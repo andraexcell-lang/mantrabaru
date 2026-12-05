@@ -1,0 +1,189 @@
+MantraRiset
+Dashboard
+AI Mantra Riset
+Grup Diskusi
+Tanya Dosen AI
+Cek Plagiasi
+🔥
+HOT
+Cek Drillbit
+
+PENELITIAN
+
+Proyek Penelitian
+Pedoman Kampus
+Brainstorming Judul
+Kelayakan Judul
+Temukan Novelty
+Cari Artikel
+Cari Ebook
+Olah Data
+Generate PPT
+Lanjutkan Skripsi
+
+UJI & REVISI
+
+Simulasi Sidang
+Verifikasi Referensi
+Lab Revisi
+Rapihkan Dokumen
+Parafrase
+AI Writer
+Mantra Word
+Karil UT
+
+PENDAMPINGAN
+
+Tutorial
+Pembelajaran
+
+AKUN
+
+Riwayat Kredit
+Billing
+Affiliate
+Pengaturan
+Install App Mantra Riset
+Buka cepat dari layar utama
+Terang
+Gelap
+
+dedi busro5
+
+Keluar
+D
+dedi busro5
+Semua kampus
+Universitas Bina Sarana Informatika
+
+UBSI · Jakarta
+
+Jurusan
+Semua / umum
+Fakultas Teknik dan Informatika (semua prodi)
+Ilmu Komputer (Program Sarjana)
+Sistem Informasi (Program Diploma Tiga)
+Sistem Informasi (Program Sarjana)
+Sistem Informasi Akuntansi (Program Diploma Tiga)
+Teknologi Komputer (Program Diploma Tiga)
+Administrasi Perkantoran (D3)
+Akuntansi (S1)
+Hukum Bisnis (S1)
+Ilmu Komunikasi (S1)
+Informatika (S1)
+Manajemen (S1)
+Pariwisata (S1)
+Penyiaran (D3)
+Perhotelan (D3)
+Rekayasa Perangkat Lunak (S1)
+Sastra Inggris (S1)
+Sistem Informasi (D3)
+Sistem Informasi (S1)
+Sistem Informasi Akuntansi (D3, PSDKU)
+Teknik Elektro (S1)
+Teknik Industri (S1)
+Teknologi Informasi (S1)
+Teknologi Komputer (D3)
+Jenis
+Skripsi / Tugas Akhir
+Metode
+Outline Khusus: Prestasi Kompetisi Bidang Akademik (kode 176)
+Outline Khusus: Artikel Ilmiah Individu/Kelompok (kode 177)
+Outline Khusus: Paten atau Paten Sederhana (kode 178)
+Outline Khusus: Program MBKM atau Program Khusus (kode 154) — edisi 2025
+Outline Pemrograman Mobile
+Outline Pemrograman Sains
+Outline Pemrograman Web
+Outline Perancangan Sistem Program Bisnis (Desktop & Web Programming)
+Outline Perancangan Animasi Interaktif
+Outline Perancangan Program Science/Sistem Pakar (Desktop & Web Programming)
+Outline Penelitian Ilmiah
+Outline Perancangan Sistem (Desktop/Web/Mobile) — studi kasus sistem berjalan masih konvensional/belum terkomputerisasi
+Outline Perancangan Sistem (Desktop/Web/Mobile) — studi kasus sistem berjalan sudah terkomputerisasi
+Outline Perancangan Sistem (Desktop/Web/Mobile) — mahasiswa riset daring (outline alternatif)
+Outline Proyek Sistem Informasi (Desktop/Web/Mobile) — Laporan Tugas Akhir + aplikasi siap diimplementasikan
+Outline Proyek Sistem Informasi — Buku Tutorial + Dokumen Protokoler + aplikasi siap diimplementasikan
+Outline Perancangan Program - Bisnis (tanpa riset/PKL, wajib observasi)
+Outline Perancangan Program - Bisnis (dengan riset/PKL)
+Outline Perancangan Program Games/IoT/Augmented Reality
+Outline Rancang Bangun Sistem Informasi Akuntansi (individu/kelompok 2 orang)
+Outline Penerapan Software Akuntansi (Zahir/Myob/Accurate/dll)
+Outline Aplikasi Program Interaktif (Desktop/Web/Animasi/Mobile)
+Outline Jaringan Komputer
+Outline Pembuatan Alat
+Outline Pemrograman Science
+Dokumen pedoman (2 cocok)
+Teknologi Informasi (S1), Informatika (S1), Teknik Industri (S1), Teknik Elektro (S1), Rekayasa Perangkat Lunak (S1), Sistem Informasi (S1), Manajemen (S1), Akuntansi (S1), Hukum Bisnis (S1), Pariwisata (S1), Ilmu Komunikasi (S1), Sastra Inggris (S1) · S1 · 2026 — Pedoman Penyusunan Tugas Akhir Universitas Bina Sarana Informatika Tahun 2026 (Tahun Akademik 2025/2026)
+Sistem Informasi (D3), Sistem Informasi Akuntansi (D3, PSDKU), Teknologi Komputer (D3), Administrasi Perkantoran (D3), Perhotelan (D3), Penyiaran (D3) · D3 · 2026 — Pedoman Penyusunan Tugas Akhir Universitas Bina Sarana Informatika Tahun 2026 (Tahun Akademik 2025/2026)
+
+4 bab · Seluruh kampus (Teknologi Informasi (S1), Informatika (S1), Teknik Industri (S1), Teknik Elektro (S1), Rekayasa Perangkat Lunak (S1), Sistem Informasi (S1), Manajemen (S1), Akuntansi (S1), Hukum Bisnis (S1), Pariwisata (S1), Ilmu Komunikasi (S1), Sastra Inggris (S1)) · S1 · klik sub-bab untuk melihat penjelasannya
+
+Gunakan pedoman ini & buat proyek
+
+BAB I
+
+PENDAHULUAN
+1.1Latar Belakang Masalah
+1.2Rumusan Masalah
+1.3Tujuan dan Manfaat
+1.4Ruang Lingkup
+
+BAB II
+
+LANDASAN TEORI
+
+Pedoman tidak merinci sub-bab untuk bab ini.
+
+BAB III
+
+PEMBAHASAN
+
+Pedoman tidak merinci sub-bab untuk bab ini.
+
+BAB IV
+
+PENUTUP
+4.1Kesimpulan
+4.2Saran
+Format penulisan
+Margin
+atas 3 cm · bawah 2,5 cm · kiri 4 cm · kanan 2,5 cm
+Huruf
+Times New Roman
+Ukuran
+isi 12 pt · judul bab 14 pt
+Spasi isi
+2
+Spasi lain
+abstraksi 1 (satu paragraf); kutipan langsung kurang dari 5 baris 2 spasi dengan tanda kutip, 5 baris atau lebih 1 spasi menjorok tanpa tanda kutip; kutipan tidak langsung 2; daftar pustaka 1 dalam satu entri, 2 antar-entri; isi tabel dan gambar disesuaikan; teks lembar judul 1,5
+Gaya sitasi
+APA 7 (wajib memakai Mendeley); kutipan (nama pengarang, tahun)
+Nomor halaman
+bagian awal: angka romawi kecil (i, ii, iii, …), tengah bawah 2 cm dari bawah; lembar judul tidak diketik tetapi tetap dihitung; bagian pokok: angka latin mulai 1 pada halaman pertama Bab I, halaman awal bab di tengah bawah (2 cm dari bawah), halaman lain di pojok kanan atas (2 cm dari atas); bagian akhir: angka latin lanjutan, tengah bawah (2 cm dari bawah)
+Batas abstrak
+200 kata
+Kertas
+A4 (ukuran halaman diatur di pengolah kata; format digital/paperless)
+Penomoran
+bab angka romawi; sub-bab angka latin mengikuti nomor bab (3.1, 3.2, 3.2.1); poin di bawahnya 1. → a. → 1) → a) → (1) → (a); gambar/tabel bernomor per bab, mis. Gambar III.1
+
+Sumber: Pedoman Penyusunan Tugas Akhir Universitas Bina Sarana Informatika Tahun 2026 (Tahun Akademik 2025/2026) (2026) 
+hlm. 25-26
+
+Ringkasan disusun dari pedoman resmi; cocokkan selalu dengan pedoman terbaru dari kampus/prodimu.
+
+Gunakan pedoman ini & buat proyek
+
+Mantra Riset tidak berafiliasi dengan kampus mana pun; logo milik kampus masing-masing.
+
+✅ Pemeliharaan Selesai
+
+Halo Kak, pemeliharaan sistem Mantra Riset sudah selesai 🎉
+
+Kapasitas server kini sudah kami tingkatkan agar website lebih cepat dan stabil. Kakak sudah bisa kembali generate, mengunggah berkas, dan mengunduh naskah seperti biasa.
+
+Semua naskah, referensi, dan kredit Kakak tetap aman tersimpan. Bila ada proses yang sempat terhenti saat pemeliharaan, kabari kami ya — akan kami bantu periksa.
+
+Terima kasih atas kesabaran dan dukungannya, Kak 🙏
+
+Mengerti

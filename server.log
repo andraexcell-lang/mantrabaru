@@ -1,0 +1,20 @@
+
+> mantra-riset@1.0.0 start
+> next start -p 3000
+
+   ▲ Next.js 15.5.4
+   - Local:        http://localhost:3000
+   - Network:      http://100.124.191.20:3000
+
+ ✓ Starting...
+ ✓ Ready in 1594ms
+ ⨯ Error: A "use server" file can only export async functions, found object.
+Read more: https://nextjs.org/docs/messages/invalid-use-server-value
+    at c (E:\GOOSE\mantra-riset\.next\server\chunks\3167.js:1:86711)
+    at 66265 (E:\GOOSE\mantra-riset\.next\server\app\dashboard\member\word\page.js:1:13927)
+    at c (E:\GOOSE\mantra-riset\.next\server\webpack-runtime.js:1:127)
+    at 58267 (E:\GOOSE\mantra-riset\.next\server\app\dashboard\member\word\page.js:1:6290)
+    at Object.c [as require] (E:\GOOSE\mantra-riset\.next\server\webpack-runtime.js:1:127)
+    at async m (E:\GOOSE\mantra-riset\.next\server\app\dashboard\member\proyek-baru\page.js:1:7088) {
+  digest: '3072355333'
+}

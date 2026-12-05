@@ -1,0 +1,217 @@
+MantraRiset
+Dashboard
+AI Mantra Riset
+Grup Diskusi
+Tanya Dosen AI
+Cek Plagiasi
+🔥
+HOT
+Cek Drillbit
+
+PENELITIAN
+
+Proyek Penelitian
+Pedoman Kampus
+Brainstorming Judul
+Kelayakan Judul
+Temukan Novelty
+Cari Artikel
+Cari Ebook
+Olah Data
+Generate PPT
+Lanjutkan Skripsi
+
+UJI & REVISI
+
+Simulasi Sidang
+Verifikasi Referensi
+Lab Revisi
+Rapihkan Dokumen
+Parafrase
+AI Writer
+Mantra Word
+Karil UT
+
+PENDAMPINGAN
+
+Tutorial
+Pembelajaran
+
+AKUN
+
+Riwayat Kredit
+Billing
+Affiliate
+Pengaturan
+Install App Mantra Riset
+Buka cepat dari layar utama
+Terang
+Gelap
+
+dedi busro5
+
+Keluar
+D
+dedi busro5
+Buat Artikel Sinta
+
+Pilih target Sinta & jurnal, lalu AI menyusun artikel IMRAD. Template jurnal opsional — bila diunggah, format Word mengikuti pedoman jurnalmu.
+
+Judul Artikel
+Belum punya judul?
+Target publikasi Sinta
+Sinta 1
+Sinta 2
+Sinta 3
+Sinta 4
+Sinta 5
+Sinta 6
+
+Sinta 1 = akreditasi tertinggi, Sinta 6 = terendah.
+
+Sudah punya jurnal tujuan? Cari dari namanya
+Cari Nama
+
+Mencocokkan setiap kata ke judul jurnal di direktori Sinta kami. Belum tahu mau ke jurnal mana? Pakai pencarian tema di bawah.
+
+Scope / Tema Artikel
+Jenis Penelitian
+Empiris
+Data penelitianmu: angket, wawancara, tes & observasi kelas, eksperimen, data sekunder, bahan pustaka
+Systematic Literature Review
+Data dari literatur/artikel (PRISMA)
+Metode penelitian
+Kuantitatif
+Survei/angket, uji pengaruh atau hubungan
+Kualitatif
+Wawancara, observasi, dokumen
+Mixed Method
+Gabungan kuantitatif & kualitatif
+Eksperimen / Rekayasa
+Kelas eksperimen–kontrol, laboratorium, alat, dataset
+R&D (Pengembangan)
+Produk/media, validasi ahli & uji coba
+PTK (Penelitian Tindakan Kelas)
+Siklus tindakan, tes & observasi kelas
+Kuantitatif — Data Sekunder
+BPS, laporan keuangan, bursa, arsip lembaga
+Studi Pustaka
+Kajian buku, teks, dokumen — tanpa lapangan
+Hukum Normatif
+Peraturan, putusan, doktrin
+Hukum Empiris
+Pelaksanaan hukum di lapangan
+Cari Jurnal Sinta
+Penulis (maks 5)
+Tambah penulis
+Penulis 1 (utama)
+Template Jurnal (opsional)
+Unggah template (.pdf/.docx, ≤10MB) — boleh dilewati
+Bila diunggah: font, margin, penomoran & sistematika Word mengikuti template. Bila tidak: format IMRAD standar.
+
+💡 Unduh template resmi di situs/OJS jurnal yang kamu pilih (biasanya di menu Author Guidelines / Template), lalu unggah di sini.
+
+Fenomena di Lokasi Penelitian (opsional)
+
+Data/kondisi nyata di lapangan (angka, kejadian, hasil observasi awal) agar latar belakang & pembahasan artikel berbasis fakta, bukan generik. Boleh diketik, diunggah, atau keduanya.
+
+Unggah file pendukung (.pdf/.docx, ≤10MB)
+Pengaturan sitasi
+
+Sesuaikan referensi dan format penulisan dengan kebutuhan artikelmu.
+
+Sortir tahun (minimal)
+Semua
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+2015
+2014
+2013
+2012
+2011
+2010
+2009
+2008
+2007
+2006
+Referensi dari
+Indonesia + Internasional
+Utama Indonesia
+Utama Internasional
+Gaya sitasi
+APA 7th
+Harvard
+IEEE
+Vancouver
+MLA 9th
+Chicago
+Chicago Fullnote (Footnote)
+Turabian (Footnote)
+Bahasa penulisan
+Indonesia
+Inggris (English)
+Melayu
+Spanyol (Español)
+Prancis (Français)
+Mandarin (中文)
+Hindi (हिन्दी)
+Arab (العربية)
+
+Sumber referensi
+
+Referensi dari jurnal terindeks Sinta (wajib)
+Rujukan Indonesia selalu dari jurnal terindeks Sinta. Tidak bisa dinonaktifkan.
+Tambahkan referensi dari jurnal terindeks Scopus
+Tanpa centang pun, rujukan internasional (porsinya mengikuti pilihan “Referensi dari”) tetap diambil dari jurnal terindeks Scopus non-Sinta. Bila dicentang, porsi jurnal Scopus boleh lebih besar.
+Target jumlah halaman
+
+Panjang artikel diatur agar mendekati jumlah ini. Umumnya 10–15 halaman.
+
+−
++
+halaman
+Target jumlah referensi
+
+Sumber dibagi ke Pendahuluan, Tinjauan, Metode, dan Pembahasan. Sesuaikan dengan ketentuan jurnal tujuanmu (Author Guidelines).
+
+Otomatis
+± 30 referensi
+± 40 referensi
+± 50 referensi
+Referensi dari luar
+OPSIONAL
+
+Jurnal atau buku pilihanmu — setiap sumber wajib dikutip di artikel dan masuk Daftar Pustaka.
+
+0/10 sumber
+
+Untuk sumber yang wajib kamu pakai — arahan pembimbing atau jurnal pilihanmu (maksimal 10). Setiap sumber yang kamu tambahkan pasti dikutip di isi artikel (minimal sekali, dengan nama & tahun persis seperti datanya) dan masuk Daftar Pustaka. Sistem membaca identitasnya, lalu kamu periksa dulu sebelum disimpan — pastikan tahun & abstraknya benar, karena kalimat yang mengutipnya disusun dari abstrak itu.
+
+Maks 15MB. PDF hasil scan tak bisa dibaca otomatis.
+
+Tambah lewat DOI
+Tak punya PDF maupun DOI?
+Isi manual (artikel)
+·
+Isi manual (buku)
+Lanjut Generate Artikel Sinta
+✅ Pemeliharaan Selesai
+
+Halo Kak, pemeliharaan sistem Mantra Riset sudah selesai 🎉
+
+Kapasitas server kini sudah kami tingkatkan agar website lebih cepat dan stabil. Kakak sudah bisa kembali generate, mengunggah berkas, dan mengunduh naskah seperti biasa.
+
+Semua naskah, referensi, dan kredit Kakak tetap aman tersimpan. Bila ada proses yang sempat terhenti saat pemeliharaan, kabari kami ya — akan kami bantu periksa.
+
+Terima kasih atas kesabaran dan dukungannya, Kak 🙏
+
+Mengerti

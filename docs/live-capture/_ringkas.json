@@ -1,0 +1,863 @@
+{
+  "total": 160,
+  "member": [
+    {
+      "path": "/dashboard/member",
+      "title": "Mantra Riset — Dari skripsi sampai artikel jurnal — lebih cepat, kredibel, sesuai standar akademik.",
+      "links": 49,
+      "buttons": 25
+    },
+    {
+      "path": "/dashboard/member/billing",
+      "title": "Billing | Mantra Riset",
+      "links": 35,
+      "buttons": 32
+    },
+    {
+      "path": "/dashboard/member/asisten",
+      "title": "AI Mantra Riset | Mantra Riset",
+      "links": 33,
+      "buttons": 26
+    },
+    {
+      "path": "/dashboard/member/komunitas",
+      "title": "Grup Diskusi | Mantra Riset",
+      "links": 54,
+      "buttons": 133
+    },
+    {
+      "path": "/dashboard/member/dosen-ai",
+      "title": "Tanya Dosen AI | Mantra Riset",
+      "links": 34,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/turnitin",
+      "title": "Cek Plagiasi | Mantra Riset",
+      "links": 33,
+      "buttons": 18
+    },
+    {
+      "path": "/dashboard/member/drillbit",
+      "title": "Cek Drillbit | Mantra Riset",
+      "links": 33,
+      "buttons": 18
+    },
+    {
+      "path": "/dashboard/member/proyek",
+      "title": "Proyek Penelitian | Mantra Riset",
+      "links": 45,
+      "buttons": 21
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 182,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/brainstorming",
+      "title": "Brainstorming Judul | Mantra Riset",
+      "links": 33,
+      "buttons": 41
+    },
+    {
+      "path": "/dashboard/member/kelayakan-judul",
+      "title": "Kelayakan Judul | Mantra Riset",
+      "links": 33,
+      "buttons": 15
+    },
+    {
+      "path": "/dashboard/member/novelty",
+      "title": "Temukan Novelty | Mantra Riset",
+      "links": 33,
+      "buttons": 16
+    },
+    {
+      "path": "/dashboard/member/citation",
+      "title": "Cari Artikel | Mantra Riset",
+      "links": 33,
+      "buttons": 17
+    },
+    {
+      "path": "/dashboard/member/cari-ebook",
+      "title": "Cari Ebook | Mantra Riset",
+      "links": 33,
+      "buttons": 16
+    },
+    {
+      "path": "/dashboard/member/olah-data",
+      "title": "Olah Data | Mantra Riset",
+      "links": 33,
+      "buttons": 21
+    },
+    {
+      "path": "/dashboard/member/ppt",
+      "title": "Generate PPT | Mantra Riset",
+      "links": 35,
+      "buttons": 40
+    },
+    {
+      "path": "/dashboard/member/custom",
+      "title": "Custom Skripsi | Mantra Riset",
+      "links": 33,
+      "buttons": 69
+    },
+    {
+      "path": "/dashboard/member/sidang",
+      "title": "Simulasi Sidang | Mantra Riset",
+      "links": 34,
+      "buttons": 30
+    },
+    {
+      "path": "/dashboard/member/verifikasi-referensi",
+      "title": "Verifikasi Referensi & Kutipan | Mantra Riset",
+      "links": 33,
+      "buttons": 15
+    },
+    {
+      "path": "/dashboard/member/revisi",
+      "title": "Lab Revisi | Mantra Riset",
+      "links": 33,
+      "buttons": 17
+    },
+    {
+      "path": "/dashboard/member/rapihkan",
+      "title": "Rapihkan Dokumen | Mantra Riset",
+      "links": 33,
+      "buttons": 15
+    },
+    {
+      "path": "/dashboard/member/parafrase",
+      "title": "Parafrase | Mantra Riset",
+      "links": 33,
+      "buttons": 21
+    },
+    {
+      "path": "/dashboard/member/penulisan",
+      "title": "Penulisan AI | Mantra Riset",
+      "links": 33,
+      "buttons": 17
+    },
+    {
+      "path": "/dashboard/member/word",
+      "title": "Mantra Word | Mantra Riset",
+      "links": 33,
+      "buttons": 21
+    },
+    {
+      "path": "/dashboard/member/karil",
+      "title": "Karil UT | Mantra Riset",
+      "links": 34,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/tutorial",
+      "title": "Video Tutorial | Mantra Riset",
+      "links": 35,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/pembelajaran",
+      "title": "Pembelajaran | Mantra Riset",
+      "links": 36,
+      "buttons": 28
+    },
+    {
+      "path": "/dashboard/member/kredit",
+      "title": "Riwayat Kredit | Mantra Riset",
+      "links": 34,
+      "buttons": 15
+    },
+    {
+      "path": "/dashboard/member/affiliate",
+      "title": "Affiliate | Mantra Riset",
+      "links": 33,
+      "buttons": 15
+    },
+    {
+      "path": "/dashboard/member/settings",
+      "title": "Pengaturan | Mantra Riset",
+      "links": 33,
+      "buttons": 33
+    },
+    {
+      "path": "/dashboard/member/proyek-baru",
+      "title": "Proyek Baru | Mantra Riset",
+      "links": 35,
+      "buttons": 90
+    },
+    {
+      "path": "/dashboard/member/studio/8ee249b2-1f79-447c-afc6-97d503e85a24",
+      "title": "Studio | Mantra Riset",
+      "links": 37,
+      "buttons": 52
+    },
+    {
+      "path": "/dashboard/member/artikel-sinta",
+      "title": "Buat Artikel Sinta | Mantra Riset",
+      "links": 35,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/artikel-scopus",
+      "title": "Buat Artikel Scopus | Mantra Riset",
+      "links": 35,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/studio/706d725f-efdc-46d3-92c5-6e6a7a41bcb1",
+      "title": "Studio | Mantra Riset",
+      "links": 99,
+      "buttons": 235
+    },
+    {
+      "path": "/dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816",
+      "title": "Studio | Mantra Riset",
+      "links": 99,
+      "buttons": 312
+    },
+    {
+      "path": "/dashboard/member/studio/c79e4bc0-4b43-4d3d-b0f2-41977e9c9f6c",
+      "title": "Studio | Mantra Riset",
+      "links": 37,
+      "buttons": 52
+    },
+    {
+      "path": "/dashboard/member/billing/peninjauan",
+      "title": "Peninjauan Pembayaran | Mantra Riset",
+      "links": 36,
+      "buttons": 15
+    },
+    {
+      "path": "/dashboard/member/artikel-sinta/baru",
+      "title": "Buat Artikel Sinta | Mantra Riset",
+      "links": 34,
+      "buttons": 41
+    },
+    {
+      "path": "/dashboard/member/tuton",
+      "title": "Tuton UT | Mantra Riset",
+      "links": 34,
+      "buttons": 15
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unpam",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 37
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/ut",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 23
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uny",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 43
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/pelitabangsa",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 46
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unm",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 39
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unesa",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 43
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unp",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 38
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unimed",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 41
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/upi",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 30
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/ub",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 27
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unnes",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 41
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unhas",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 27
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/iainptk",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 36,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/ipb",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 36
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/isibali",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 36,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/itb",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 34
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/itenas",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 36,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/its",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 33
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uad",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 31
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unair",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 38
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/amikom",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 42
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unand",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 37
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uajy",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 34
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unib",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 43
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/binus",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 19
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/ubsi",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 24
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/ubt",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 31
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/budiluhur",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 36,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/udinus",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 25
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/undip",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 31
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/esaunggul",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 36,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/ugm",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 24
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/gunadarma",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 43
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uho",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 36,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/ui",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 33
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unindra",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 36,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unisba",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 26
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uii",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 75
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unisma",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 34
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uinalauddin",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 44
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/arraniry",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 45
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uinib",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 40
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uinmalang",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 46
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/radenfatah",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 17
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/radenintan",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 36,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uinsaid",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 48
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uinsalatiga",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 36,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uinsatu",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 44
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uinssc",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 35
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uinsuska",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 48
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uinsa",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 36,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uinsgd",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 36
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uinsuka",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 26
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uinsuku",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 40
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uinjkt",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 40
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/walisongo",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 19
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uir",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 37
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unissula",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 42
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unja",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 41
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unej",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 34
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unjani",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 25
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unsoed",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 23
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unpar",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 29
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unika",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 23
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/ukwms",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 59
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unikom",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 40
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/ukdw",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 28
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/petra",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 27
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uksw",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 36,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/ulm",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 26
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unila",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 25
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unilak",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 35
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unimal",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 23
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/umrah",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 39
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unram",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 30
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uma",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 35
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/mercubuana",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 23
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/umj",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 57
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/umkt",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 43
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unismuh",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 43
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/umm",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 35
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/uhamka",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 49
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/ump",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 36,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/umpwr",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 43
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unimus",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 31
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/umsu",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 42
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/umsurabaya",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 42
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/ums",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 42
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/umt",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 26
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/umy",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 36,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unmul",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 37
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/umn",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 46
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/umk",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 39
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/umi",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 41
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unusa",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 57
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unas",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 27
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/ung",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 36
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unj",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 55
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/um",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 27
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unima",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 42
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/undana",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 39
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unpad",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 36,
+      "buttons": 14
+    },
+    {
+      "path": "/dashboard/member/pedoman-kampus/unpak",
+      "title": "Pedoman Kampus | Mantra Riset",
+      "links": 37,
+      "buttons": 33
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+Mantra Riset
+Fitur
+Cari Artikel
+Harga
+Tentang
+FAQ
+Install App
+Masuk
+Daftar Gratis
+Legal
+Kebijakan Privasi
+
+Terakhir diperbarui: Juni 2026
+
+1. Data yang Kami Kumpulkan
+
+Kami mengumpulkan data akun (nama, email, nomor HP), data profil akademik (universitas, jurusan, jenjang), dokumen panduan kampus yang kamu unggah, serta konten proyek skripsimu.
+
+2. Penggunaan Data
+
+Data digunakan untuk menjalankan layanan: menyesuaikan hasil AI dengan format kampusmu, memproses pembayaran, dan memberi dukungan. Kami tidak menjual data pribadimu kepada pihak ketiga.
+
+3. Keamanan
+
+Kata sandi di-hash dengan Argon2id. Dokumen disimpan pada object storage dengan akses terbatas (signed URL). Data sensitif dienkripsi dan koneksi memakai HTTPS.
+
+4. Akses Staf untuk Dukungan
+
+Untuk membantu menyelesaikan kendala yang kamu laporkan serta meningkatkan kualitas layanan, staf resmi Mantra Riset (peran admin/owner) dapat mengakses akun dan konten proyekmu secara terbatas dan hanya-baca. Kami tidak akan mengubah data atau karyamu tanpa sepengetahuanmu, tidak pernah melihat kata sandimu (tersimpan ter-hash), dan setiap akses tercatat dalam log audit internal. Akses ini semata untuk dukungan teknis dan pengembangan produk, bukan untuk tujuan lain, dan tidak dibagikan ke pihak ketiga.
+
+5. Hak Kamu (UU PDP)
+
+Kamu berhak mengakses, memperbaiki, dan menghapus data pribadimu. Penghapusan akun tersedia di menu Pengaturan dan akan menghapus data terkait sesuai retensi yang berlaku.
+
+Mantra Riset
+
+Platform AI untuk mahasiswa S1–S3 dan peneliti. Susun skripsi, tesis, disertasi, hingga artikel jurnal (SINTA & Scopus) secara otomatis — lengkap dengan referensi jurnal valid, verifikasi sitasi yang bisa diklik, parafrase anti-plagiasi, dan ekspor Word/PPT.
+
+Kontak Support
+Komplek Bojong Malaka Indah Blok G7 No. 15, Bojong Malaka, Baleendah, Kabupaten Bandung, Jawa Barat
+official@mantrariset.com
+WhatsApp Admin
+
+Download aplikasi
+
+Download untuk
+Komputer
+Download untuk
+Android
+Download untuk
+iPhone & iPad
+Produk
+Fitur
+Cari Artikel Jurnal
+Coba Dasbor Tanpa Daftar
+Plugin Word
+Harga
+FAQ
+Perusahaan
+Tentang
+Kontak
+Blog
+Legal
+Syarat & Ketentuan
+Kebijakan Privasi
+Kebijakan Refund
+
+© 2026 Mantra Riset. Seluruh hak cipta dilindungi.
+
+Dibuat untuk mahasiswa Indonesia.

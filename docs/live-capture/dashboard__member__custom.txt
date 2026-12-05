@@ -1,0 +1,223 @@
+MantraRiset
+Dashboard
+AI Mantra Riset
+Grup Diskusi
+Tanya Dosen AI
+Cek Plagiasi
+🔥
+HOT
+Cek Drillbit
+
+PENELITIAN
+
+Proyek Penelitian
+Pedoman Kampus
+Brainstorming Judul
+Kelayakan Judul
+Temukan Novelty
+Cari Artikel
+Cari Ebook
+Olah Data
+Generate PPT
+Lanjutkan Skripsi
+
+UJI & REVISI
+
+Simulasi Sidang
+Verifikasi Referensi
+Lab Revisi
+Rapihkan Dokumen
+Parafrase
+AI Writer
+Mantra Word
+Karil UT
+
+PENDAMPINGAN
+
+Tutorial
+Pembelajaran
+
+AKUN
+
+Riwayat Kredit
+Billing
+Affiliate
+Pengaturan
+Install App Mantra Riset
+Buka cepat dari layar utama
+Terang
+Gelap
+
+dedi busro5
+
+Keluar
+D
+dedi busro5
+Lanjutkan Skripsi
+
+Untuk skripsi yang sudah berjalan di luar sistem ini. Unggah filenya, lalu lanjutkan bab yang belum selesai.
+
+Sistem menilai tiap bab: yang sudah selesai dipakai apa adanya dan langsung tercentang, yang belum kamu susun sendiri lalu ditulis di sini. Bisa sampai Bab VII bila kampusmu memakainya.
+
+Bab yang ditulis di sini mengikuti tulisanmu — populasi, sampel, variabel, dan uji statistik diambil persis dari metodologi milikmu, bukan ditetapkan ulang oleh AI.
+
+Draft tersimpan otomatis di browser ini.
+Mulai baru
+Judul penelitian
+Jenis dan metode penelitian
+Jenis penelitian
+Skripsi (S1)
+Tesis (S2)
+Disertasi (S3)
+Metode penelitian
+Kualitatif
+Kuantitatif
+Kuantitatif — Data Sekunder
+BPS, deret waktu, arsip
+Studi Pustaka
+Library Research
+PTK
+Penelitian Tindakan Kelas
+R&D
+Mixed Method
+Hukum Normatif
+Hukum Empiris
+Eksperimen / Rekayasa
+dataset, alat, laboratorium
+
+Mengubah jenis/metode akan menyetel ulang outline default.
+
+Identitas mahasiswa dan kampus
+
+Data ini akan ditampilkan pada halaman sampul.
+
+Nama lengkap
+NIM
+Nama kampus
+Jurusan / Program studi
+Fakultas
+Skripsi yang Sedang Berjalan *
+
+Unggah skripsimu yang sedang berjalan. Sistem membaca tiap babnya: bab yang ada di filemu dipakai apa adanya (termasuk yang baru sebagian), bab yang belum ada kamu susun sendiri lalu ditulis di sini — sampai Bab VII bila kampusmu memakainya.
+Minimal Bab I harus sudah selesai di filemu.
+
+Pilih file (.pdf / .docx)
+Baca skripsi → tandai bab yang selesai
+Pengaturan sitasi
+
+Sesuaikan referensi dan format penulisan dengan kebutuhan penelitianmu.
+
+Sortir tahun (min)
+Semua
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+2015
+2014
+2013
+2012
+2011
+2010
+2009
+2008
+2007
+2006
+
+Untuk jurnal. Buku teori & metodologi dibebaskan.
+
+Referensi dari
+Indonesia + Internasional
+Utama Indonesia
+Utama Internasional
+
+Asal referensi, terpisah dari bahasa penulisan. Setiap pilihan memuat kedua asal: "Utama" = sebagian besar (±80%) rujukan jurnal dari asal itu, sisanya (±10–20%, lebih sedikit untuk kualitatif/hukum) dari asal lain bila ada yang relevan. Jurnal SINTA berbahasa Inggris dihitung Indonesia. Indeks Sinta/Scopus hanya untuk jurnal.
+
+Gaya sitasi
+APA 7th
+Harvard
+IEEE
+Vancouver
+MLA 9th
+Chicago
+Chicago Fullnote (Footnote)
+Turabian (Footnote)
+Bahasa penulisan
+Indonesia
+Inggris
+Melayu
+Arab
+✓ Umum
+Terindeks Sinta
+Terindeks Scopus
+Susunan BAB
+5 bab · 25 sub-bab
+
+Bab yang sudah selesai di filemu terkunci mengikuti tulisanmu. Sisanya bisa kamu atur — nama bab, sub-bab, sampai sub-sub-babnya — lalu ditulis di sini. Tambah Bab 6/7 bila kampusmu memakainya.
+
+Halaman Awal
+
+Cover *
+Kata Pengantar
+Lembar Persetujuan
+Lembar Pengesahan
+Lembar Keaslian Penelitian
+Abstrak
+Abstract
+Daftar Isi *
+Daftar Gambar
+Daftar Tabel
+BAB 1
+DITULIS DI SINI
+7 sub-bab
+1.1
+1.2
+1.3
+1.4
+1.5
+1.6
+1.7
+Tambah sub-bab
+Sarankan AI
+BAB 2
+DITULIS DI SINI
+6 sub-bab
+BAB 3
+DITULIS DI SINI
+6 sub-bab
+BAB 4
+DITULIS DI SINI
+4 sub-bab
+BAB 5
+DITULIS DI SINI
+2 sub-bab
+Tambah Bab (mis. Bab 6 / 7)
+
+Halaman Akhir
+
+Daftar Pustaka *
+Lampiran
+
+* wajib, tidak bisa dimatikan.
+
+Unggah dan baca skripsimu dulu, dengan Bab I yang sudah selesai. Tanpa itu tak ada rumusan masalah yang bisa diikuti bab-bab berikutnya.
+
+Buat Proyek & Buka Studio
+✅ Pemeliharaan Selesai
+
+Halo Kak, pemeliharaan sistem Mantra Riset sudah selesai 🎉
+
+Kapasitas server kini sudah kami tingkatkan agar website lebih cepat dan stabil. Kakak sudah bisa kembali generate, mengunggah berkas, dan mengunduh naskah seperti biasa.
+
+Semua naskah, referensi, dan kredit Kakak tetap aman tersimpan. Bila ada proses yang sempat terhenti saat pemeliharaan, kabari kami ya — akan kami bantu periksa.
+
+Terima kasih atas kesabaran dan dukungannya, Kak 🙏
+
+Mengerti

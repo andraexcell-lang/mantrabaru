@@ -1,0 +1,180 @@
+MantraRiset
+Dashboard
+AI Mantra Riset
+Grup Diskusi
+Tanya Dosen AI
+Cek Plagiasi
+🔥
+HOT
+Cek Drillbit
+
+PENELITIAN
+
+Proyek Penelitian
+Pedoman Kampus
+Brainstorming Judul
+Kelayakan Judul
+Temukan Novelty
+Cari Artikel
+Cari Ebook
+Olah Data
+Generate PPT
+Lanjutkan Skripsi
+
+UJI & REVISI
+
+Simulasi Sidang
+Verifikasi Referensi
+Lab Revisi
+Rapihkan Dokumen
+Parafrase
+AI Writer
+Mantra Word
+Karil UT
+
+PENDAMPINGAN
+
+Tutorial
+Pembelajaran
+
+AKUN
+
+Riwayat Kredit
+Billing
+Affiliate
+Pengaturan
+Install App Mantra Riset
+Buka cepat dari layar utama
+Terang
+Gelap
+
+dedi busro5
+
+Keluar
+D
+dedi busro5
+Semua kampus
+Universitas AMIKOM Yogyakarta
+
+Amikom · Yogyakarta
+
+Jurusan
+Semua / umum
+Fakultas Ekonomi dan Sosial (semua prodi)
+S1 Ilmu Komunikasi
+Fakultas Ilmu Komputer (semua prodi)
+D3 dan S1 Fakultas Ilmu Komputer (semua prodi)
+D3 Manajemen Informatika
+D3 Teknik Komputer (sebutan dalam dokumen)
+S1 Informatika
+S1 Sistem Informasi
+S1 Teknik Komputer
+S1 Teknologi Informasi
+Fakultas Sains dan Teknologi (semua prodi)
+S1 Geografi
+Sekolah Pascasarjana (Program Magister, FIK) (semua prodi)
+S2 Informatika
+S2 PJJ Informatika
+Jenis
+Skripsi / Tugas Akhir
+Tesis
+Proposal
+Metode
+umum (skripsi/TA reguler)
+umum (skripsi reguler)
+Non Scientist (Profesional IT, Digital Artist, Entrepreneur, Lomba)
+Scientist (Publikasi Ilmiah) — artikel ilmiah sebagai TA
+kualitatif (penelitian lapangan)
+kualitatif (penelitian teks)
+kuantitatif (survei)
+kuantitatif (analisis isi)
+skripsi
+
+5 bab · Fakultas Ilmu Komputer (S1 Informatika, S1 Sistem Informasi, S1 Teknik Komputer, S1 Teknologi Informasi, D3 Manajemen Informatika, D3 Teknik Komputer (sebutan dalam dokumen)) · S1 · klik sub-bab untuk melihat penjelasannya
+
+Gunakan pedoman ini & buat proyek
+
+BAB 1
+
+Pendahuluan
+1.1Latar Belakang
+1.2Perumusan Masalah
+1.3Batasan Masalah
+1.4Tujuan Penelitian
+1.5Manfaat Penelitian
+
+BAB II
+
+Tinjauan Pustaka
+2.1Studi Literatur
+2.2Keaslian Penelitian
+2.3Dasar Teori
+2.4Metode Pengujian
+
+BAB III
+
+Metodologi Penelitian
+3.1Lokasi Penelitian
+3.2Prosedur Penelitian
+3.3Data Penelitian
+3.4Alat/instrumen
+3.5Parameter Penelitian
+3.6Metode Analisis
+3.7Penjabaran model/perancangan yang digunakan
+Experiment metode/algoritma
+Software Engineering
+Network Engineering
+Multimedia
+UI/UX
+
+BAB IV
+
+Hasil dan Pembahasan
+
+Pedoman tidak merinci sub-bab untuk bab ini.
+
+BAB V
+
+Kesimpulan dan Saran
+5.1Kesimpulan
+5.2Saran
+Format penulisan
+Margin
+atas 3 cm · bawah 2,5 cm · kiri 3,5 cm · kanan 2,5 cm
+Huruf
+Times New Roman
+Ukuran
+isi 12 pt
+Spasi isi
+1,5
+Spasi lain
+intisari, kutipan langsung, penjelasan persamaan/rumus, penjelasan gambar dan tabel, daftar pustaka 1 spasi; daftar pustaka 1 spasi per entri, antar-entri 2 spasi; jarak antarparagraf 6 pt
+Gaya sitasi
+IEEE
+Nomor halaman
+bagian awal: romawi kecil, tengah bawah (2 cm dari bawah), halaman judul dan pengesahan tidak ditampilkan tetapi dihitung; bagian inti: angka latin, awal bab di tengah bawah, halaman lain di pojok kanan atas; bagian akhir: tengah bawah, lanjutan angka latin
+Kertas
+HVS 80 g, A4 (21 x 29,7 cm), putih polos
+Penomoran
+BAB I, II, …; sub-bab 1.1; anak sub-bab 1.1.1; rincian ke bawah a. → 1) → a) tanpa bullet
+
+Sumber: Panduan Penulisan Laporan Skripsi/TA Fakultas Ilmu Komputer (2022) 
+hlm. 10–16 (Bab 3 Sistematika Naskah)
+
+Ringkasan disusun dari pedoman resmi; cocokkan selalu dengan pedoman terbaru dari kampus/prodimu.
+
+Gunakan pedoman ini & buat proyek
+
+Mantra Riset tidak berafiliasi dengan kampus mana pun; logo milik kampus masing-masing.
+
+✅ Pemeliharaan Selesai
+
+Halo Kak, pemeliharaan sistem Mantra Riset sudah selesai 🎉
+
+Kapasitas server kini sudah kami tingkatkan agar website lebih cepat dan stabil. Kakak sudah bisa kembali generate, mengunggah berkas, dan mengunduh naskah seperti biasa.
+
+Semua naskah, referensi, dan kredit Kakak tetap aman tersimpan. Bila ada proses yang sempat terhenti saat pemeliharaan, kabari kami ya — akan kami bantu periksa.
+
+Terima kasih atas kesabaran dan dukungannya, Kak 🙏
+
+Mengerti

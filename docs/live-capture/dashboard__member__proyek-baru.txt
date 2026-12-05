@@ -1,0 +1,302 @@
+MantraRiset
+Dashboard
+AI Mantra Riset
+Grup Diskusi
+Tanya Dosen AI
+Cek Plagiasi
+🔥
+HOT
+Cek Drillbit
+
+PENELITIAN
+
+Proyek Penelitian
+Pedoman Kampus
+Brainstorming Judul
+Kelayakan Judul
+Temukan Novelty
+Cari Artikel
+Cari Ebook
+Olah Data
+Generate PPT
+Lanjutkan Skripsi
+
+UJI & REVISI
+
+Simulasi Sidang
+Verifikasi Referensi
+Lab Revisi
+Rapihkan Dokumen
+Parafrase
+AI Writer
+Mantra Word
+Karil UT
+
+PENDAMPINGAN
+
+Tutorial
+Pembelajaran
+
+AKUN
+
+Riwayat Kredit
+Billing
+Affiliate
+Pengaturan
+Install App Mantra Riset
+Buka cepat dari layar utama
+Terang
+Gelap
+
+dedi busro5
+
+Keluar
+D
+dedi busro5
+Buat Proyek Skripsi
+
+Isi semua bagian di satu halaman. Isianmu langsung tampil di pratinjau sampul.
+
+Pakai pedoman kampusmu dari katalog
+1
+
+BAGIAN 1 DARI 4
+
+Judul & penelitian
+1
+Judul penelitian
+
+Dipakai di sampul dan di seluruh naskah.
+
+Belum punya judul?
+2
+Jenis & metode penelitian
+
+Metode menentukan susunan Bab III dan Bab IV.
+
+Jenis penelitian
+Skripsi (S1)
+Tesis (S2)
+Disertasi (S3)
+Ubah Skripsi → Artikel
+Membuka formulir artikel
+Metode penelitian
+Kualitatif
+Kuantitatif
+Kuantitatif — Data Sekunder
+BPS, deret waktu, arsip
+Studi Pustaka
+Library Research
+PTK
+Penelitian Tindakan Kelas
+R&D
+Mixed Method
+Hukum Normatif
+Hukum Empiris
+Eksperimen / Rekayasa
+dataset, alat, laboratorium
+3
+Tahap pengerjaan
+
+Pilih sesuai kesiapan penelitianmu.
+
+Pra-proposal (Bab I saja)
+Untuk pengajuan judul. Latar belakang, rumusan, tujuan & manfaat sebagai bagian 1., 2., 3. — tanpa judul BAB I.
+Proposal (Bab I–III)
+Untuk seminar proposal. Bab IV–V terkunci sampai penelitian selesai.
+Skripsi Penuh (Bab I–V)
+Data penelitian sudah tersedia dan siap dilanjutkan sampai Bab V.
+
+Tahap bisa diubah dari Studio. Bab I–III tetap tersimpan dan menjadi acuan Bab IV.
+
+Pengaturan lanjutan
+Struktur bab baku Bab I–V
+Tanpa susunan bab kustom
+Ubah
+2
+
+BAGIAN 2 DARI 4
+
+Identitas & kampus
+1
+Identitas mahasiswa
+
+Tercetak di halaman sampul.
+
+Pakai data proyek terakhir
+Nama lengkap
+NIM
+2
+Kampus & logo
+
+Ditulis dengan huruf kapital di sampul.
+
+Nama kampus
+Jurusan / Program studi
+Fakultas
+Logo kampus
+Unggah logo
+
+PNG/JPG, maksimal 2 MB
+
+3
+
+BAGIAN 3 DARI 4
+
+Referensi & sitasi
+1
+Gaya sitasi
+
+Ikuti gaya yang diminta kampus atau pembimbingmu.
+
+APA 7th
+Harvard
+IEEE
+Vancouver
+MLA 9th
+Chicago
+Chicago Fullnote (Footnote)
+Turabian (Footnote)
+2
+Data awal penelitian
+OPSIONAL
+
+Angka atau hasil observasi awal untuk latar belakang Bab I.
+
+Unggah file pendukung
+PDF/DOCX · maks 10 MB
+3
+Unggah artikel atau buku
+OPSIONAL
+
+Arahan pembimbing atau jurnal pilihanmu — dipakai di bagian yang relevan.
+
+0/20 sumber
+
+Untuk sumber yang wajib kamu pakai — arahan pembimbing, buku teori, atau jurnal berlangganan yang tak muncul di pencarian. Sistem membaca identitasnya, lalu kamu periksa dulu sebelum disimpan. Sumber ini ikut masuk Daftar Pustaka bila benar-benar disitasi.
+
+Maks 15MB. PDF hasil scan tak bisa dibaca otomatis.
+
+Pengaturan lanjutan
+Semua tahun terbit
+Indonesia + Internasional
+Sumber umum
+Bahasa Indonesia
+Cari data fenomena: ya
+Ubah
+4
+
+BAGIAN 4 DARI 4
+
+Tinjau & buat
+1
+Ringkasan pilihanmu
+
+Periksa sekali lagi sebelum proyek dibuat.
+
+1
+Judul & penelitian
+ubah
+Judul
+Belum diisi
+Jenis
+Skripsi (S1)
+Metode
+Belum dipilih
+Tahap
+Skripsi Penuh (Bab I–V)
+Struktur bab
+Baku
+2
+Identitas & kampus
+ubah
+Nama
+dedi busro5
+NIM
+Belum diisi
+Kampus
+NAMA UNIVERSITAS - MOHON DIGANTI
+Program studi
+NAMA PROGRAM STUDI - MOHON DIGANTI
+Fakultas
+Tidak diisi
+Logo
+Tanpa logo
+3
+Referensi & sitasi
+ubah
+Gaya sitasi
+APA 7th
+Asal referensi
+Indonesia + Internasional
+Sumber referensi
+Umum
+Tahun terbit
+Semua tahun
+Bahasa tulisan
+Indonesia
+Data fenomena
+Dicari otomatis
+Data awal
+Tidak diisi
+Unggahan
+Tidak ada
+
+Pilihan di atas menentukan arah seluruh naskah. Mengubahnya nanti berarti generate ulang.
+
+Total — · sisa 5
+
+Buat proyek
+
+Pratinjau sampul
+
+mengikuti isianmu
+
+SKRIPSI
+
+JUDUL PENELITIAN
+
+Logo
+kampus
+
+Diajukan untuk memenuhi salah satu syarat memperoleh gelar akademik
+
+Disusun oleh:
+
+dedi busro5
+
+NIM. ———
+
+NAMA PROGRAM STUDI - MOHON DIGANTI
+
+FAKULTAS …
+
+NAMA UNIVERSITAS - MOHON DIGANTI
+
+2026/2027
+
+Bab yang akan ditulis
+
+Metode belum dipilih
+
+Pilih metode penelitian dulu — susunan bab mengikuti metode.
+
+Perkiraan kredit
+
+Muncul setelah metode penelitian dipilih.
+
+Sampul, halaman awal & daftar isi gratis
+
+Dipotong per bab saat bab itu ditulis · sisa kreditmu 5
+
+✅ Pemeliharaan Selesai
+
+Halo Kak, pemeliharaan sistem Mantra Riset sudah selesai 🎉
+
+Kapasitas server kini sudah kami tingkatkan agar website lebih cepat dan stabil. Kakak sudah bisa kembali generate, mengunggah berkas, dan mengunduh naskah seperti biasa.
+
+Semua naskah, referensi, dan kredit Kakak tetap aman tersimpan. Bila ada proses yang sempat terhenti saat pemeliharaan, kabari kami ya — akan kami bantu periksa.
+
+Terima kasih atas kesabaran dan dukungannya, Kak 🙏
+
+Mengerti

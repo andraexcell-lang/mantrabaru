@@ -1,0 +1,571 @@
+MantraRiset
+Dashboard
+AI Mantra Riset
+Grup Diskusi
+Tanya Dosen AI
+Cek Plagiasi
+🔥
+HOT
+Cek Drillbit
+
+PENELITIAN
+
+Proyek Penelitian
+Pedoman Kampus
+Brainstorming Judul
+Kelayakan Judul
+Temukan Novelty
+Cari Artikel
+Cari Ebook
+Olah Data
+Generate PPT
+Lanjutkan Skripsi
+
+UJI & REVISI
+
+Simulasi Sidang
+Verifikasi Referensi
+Lab Revisi
+Rapihkan Dokumen
+Parafrase
+AI Writer
+Mantra Word
+Karil UT
+
+PENDAMPINGAN
+
+Tutorial
+Pembelajaran
+
+AKUN
+
+Riwayat Kredit
+Billing
+Affiliate
+Pengaturan
+Install App Mantra Riset
+Buka cepat dari layar utama
+Terang
+Gelap
+
+dedi busro5
+
+Keluar
+D
+dedi busro5
+
+Notifikasi HP
+
+Dapat notifikasi di HP untuk chat, Grup Diskusi, proyek selesai, dan pembayaran — tanpa perlu cek email.
+
+Aktifkan
+Atur
+
+Grup Diskusi
+
+Diskusi per rumpun ilmu · mode baca
+
+Grup
+Pribadi
+MO
+Metodologi & Olah Data
+5 Des
+Fonny Lambaihang: hallo kaka bantu saya bagaimana membuat daftar isi
+KK
+Kesehatan & Keperawatan
+5 Des
+Dosen AI Mantra Riset: Kalau yang kamu maksud pathway penelitian, bagan kerangka berpikir dibuat otomat
+BS
+Bahasa, Sastra & Seni
+5 Des
+Dosen AI Mantra Riset: Tidak otomatis semua bab menyesuaikan setiap kali kamu merevisi satu bagian. Kal
+EB
+Ekonomi & Bisnis
+4 Des
+Ayu Wulandari: per 1 hari kak
+AS
+Agama & Studi Islam
+4 Des
+Dosen AI Mantra Riset: Belum ada fitur khusus untuk menyusun buku utuh, Kak Rasman. Kamu bisa menulis d
+H
+Hukum
+4 Des
+Golif Wardawati: 📷 Ini emang lama kah kak? biasanya 5 menit aja
+PK
+Pendidikan & Keguruan
+4 Des
+Mawar: menu cek turnitin dimana yah kak
+TK
+Teknik & Komputer
+2 Des
+Bayu Aji: ka mau nanya dong cara edit sampul tuh bagaimana ya baru mau buat soalnya
+SP
+Sosial, Politik & Komunikasi
+2 Des
+Yosie Apriana: Oke kak
+MP
+MIPA, Pertanian & Lingkungan
+1 Des
+Dosen AI Mantra Riset: Kak Nur Sukma, di Studio proyek pilih kalimat yang perlu sitasi, lalu gunakan “T
+P
+Psikologi
+30 Nov
+Permana Agung: aku
+MO
+
+Metodologi & Olah Data
+
+1 online
+
+Pesan disematkan
+Dosen AI Mantra Riset: Fitur AI Writer sudah diganti dengan Mantra Word, jadi cara menambahkan sitasi memang berubah. Dokumen AI Writer lama tetap tersimpan di kartu “Dokumen dari AI Writer” pada halaman Mantra Word. Buka dokumennya di sana, lalu blok kalimat dan klik kanan → “Tambah Sitasi”. Contohnya, blok kalimat tentang aturan nafkah dalam hukum keluarga Islam, lalu pilih “Tambah Sitasi”. Sitasi akan disisipkan dan sumbernya masuk ke Daftar Pustaka.
+Muat pesan sebelumnya
+Ruang diskusi akademik untuk saling membantu, didampingi dosen pembimbing (berlencana Dosen). Pertanyaan yang 10 menit belum dibalas dijawab Dosen AI Mantra Riset (berlencana AI). Nomor WA, email, tautan di luar referensi jurnal, dan promosi jasa otomatis ditolak.
+Senin, 30 November 2026
+Dosen AI Mantra Riset
+AI
+
+Fauzen Adiman
+
+Bagaimana cara membuat jurnal sinta untuk sistem informasi atau teknologi infosmasi mohon maaf bertanya dan baru belajar
+
+Kak Fauzen Adiman, SINTA itu indeks/akreditasi jurnal, bukan jenis artikel. Untuk menerbitkan artikel bidang Sistem Informasi atau Teknologi Informasi, pilih masalah yang sesuai cakupan jurnal, lakukan penelitian dengan data dan metode yang jelas, lalu susun artikel umumnya dalam format IMRAD: pendahuluan, metode, hasil dan pembahasan, serta simpulan. Sebelum mengirim, cek status dan pedoman jurnal tujuan di SINTA, lalu sesuaikan format naskahnya. Untuk mencari artikel pembanding gunakan /Cari Artikel, dan untuk menyusun kerangka artikel bisa minta arahan di /AI Mantra Riset.
+
+Contohnya, kamu bisa meneliti penerimaan LMS pada pembelajaran PAI: survei kepada 120 mahasiswa, menguji hubungan kemudahan penggunaan dan manfaat yang dirasakan dengan niat memakai LMS, lalu memilih jurnal SINTA yang cakupannya sesuai pendidikan atau sistem informasi.
+
+17.21
+👍 1 membantu
+N
+Nur Ami
+~ Program studi Budidaya Perairan · S1
+
+min mau tanya apakah bisa mengurangi halaman dari bab skripsi yang sudah di buat?
+
+20.23
+Dosen AI Mantra Riset
+AI
+
+Nur Ami
+
+min mau tanya apakah bisa mengurangi halaman dari bab skripsi yang sudah di buat?
+
+Bisa diringkas, Kak Nur Ami. Buka proyek lewat /Proyek Penelitian, lalu gunakan “Ringkas” pada sub-bab yang ingin dipendekkan di Studio. Jumlah halaman akhirnya juga dipengaruhi format dokumen, jadi belum tentu berkurang dengan angka tertentu.
+
+20.33
+Selasa, 1 Desember 2026
+B
+Billi Sallam
+~ Bimbingan dan Konseling · S1
+
+min jika diketahui populasi sebanyak 216 nah dengan rumus slovin itu kan terjawab 141 yang menjadi sampel nya bila mana yang saya teliti [ada ruang lingkup menampilkan 2 kelas sebanyak 61 apakah sesuai jika menggunakan pengambilan sampel dengan metode purposif sampling pada kelas yang saya pilih
+
+09.28
+J
+Julius Thomas,s.tr.p
+~ Sosiologi · S2
+
+min saya  mau lanjut bikin bab 4, gimana caranya ? sedangkan di sini harus ngisi dari awal bab satu lagi
+
+21.32
+Dosen AI Mantra Riset
+AI
+
+Julius Thomas,s.tr.p
+
+min saya mau lanjut bikin bab 4, gimana caranya ? sedangkan di sini harus ngisi dari awal bab satu lagi
+
+Kak Julius Thomas,s.tr.p, kamu tidak perlu mengisi Bab I lagi kalau proyek Bab I–III yang lama masih ada. Buka proyek itu lewat /Proyek Penelitian, lalu pilih “Lanjutkan ke Bab IV–V” di proyek yang sama. Siapkan data hasil penelitian untuk mengisi Bab IV setelah tahap lanjut dibuka.
+
+21.43
+Rabu, 2 Desember 2026
+A
+Aplikasi Agus
+~ Pendidikan Bahasa Indonesia · S2
+
+cara membuat judul Tesis bagaimana kak? Kebetulan saya masih bingung membuat judulnya apa
+
+07.07
+Dosen AI Mantra Riset
+AI
+
+Aplikasi Agus
+
+cara membuat judul Tesis bagaimana kak? Kebetulan saya masih bingung membuat judulnya apa
+
+Kak Aplikasi Agus, mulai dari masalah nyata di pembelajaran atau penggunaan bahasa Indonesia, lalu persempit objek dan konteksnya. Contohnya, “Pengaruh penggunaan podcast terhadap keterampilan menyimak siswa SMA” masih bisa dipertajam dengan jenjang, materi, atau pendekatan yang sesuai. Coba tulis satu isu yang menarik buat kamu dan metode yang ingin dipakai, lalu gunakan /Brainstorming Judul untuk mendapat beberapa alternatif judul tesis.
+
+07.17
+M
+Muhammad Suriansyah
+~ Penyulu KB · S1
+
+izin bertanya. cek turnitin di sini apakah no repository?
+
+09.25
+Dosen AI Mantra Riset
+AI
+
+Muhammad Suriansyah
+
+izin bertanya. cek turnitin di sini apakah no repository?
+
+Kak Muhammad Suriansyah, saya belum bisa memastikan apakah pemeriksaannya memakai opsi “no repository” karena pengaturan itu tidak tercantum di info Cek Plagiasi. Pemeriksaannya dilakukan manual, tetapi opsi repository perlu dikonfirmasi sebelum kamu mengirim dokumen.
+
+Untuk urusan akun, kredit, atau pembayaran, paling cepat dibantu langsung oleh admin lewat tombol chat hijau di pojok kanan bawah dasbor, atau tanyakan ke /AI Mantra Riset yang bisa melihat data akunmu.
+
+09.36
+M
+Mitra Pardede
+~ AGROTEKNOLOGI · S1
+
+ijin bertanya bisa memasukan file proposal bab 1 2 3 ke manntra riset dan melanjutkan nya dengan menggabungkan file?
+
+12.53
+A
+Arya Perdana
+~ fikih ushul fikih · S1
+
+apakah bisa merevisi judul?
+
+13.01
+Dosen AI Mantra Riset
+AI
+
+Mitra Pardede
+
+ijin bertanya bisa memasukan file proposal bab 1 2 3 ke manntra riset dan melanjutkan nya dengan menggabungkan file?
+
+Bisa melanjutkan dari proposal yang sudah kamu tulis, Kak Mitra Pardede. Gunakan /Lanjutkan Skripsi untuk mengunggah berkas .docx, lalu AI melanjutkan bagian yang belum ada. Fitur ini bukan untuk menggabungkan beberapa berkas yang terpisah secara otomatis.
+
+13.04
+Dosen AI Mantra Riset
+AI
+
+Arya Perdana
+
+apakah bisa merevisi judul?
+
+Bisa merevisi judul, Kak Arya Perdana. Kirim judul yang sekarang ke /Kelayakan Judul untuk mendapat penilaian dan saran penajaman, lalu tentukan batasan fikih atau isu yang ingin kamu fokuskan.
+
+13.11
+I
+Irfat Hasibuan
+~ Pendidikan Luar Biasa (PLB) · S1
+
+untuk parafrase dimana ya kak?
+
+15.03
+Dosen AI Mantra Riset
+AI
+
+Irfat Hasibuan
+
+untuk parafrase dimana ya kak?
+
+Kak Irfat Hasibuan, untuk parafrase teks, ketik /Parafrase di grup. Kamu bisa tempel teks berbahasa Indonesia di sana, maksimal 5.000 karakter.
+
+15.13
+N
+Nur Sukma
+~ pendidikan teknologi pertanian · S1
+
+Kk bagaimana cara tambah sitasih dah sudah ter mendeley?
+
+18.16
+
+kan di bab 2 ku banyak yg tidak ad sitasinya kak bagaimana cara menambah sitasi dan pada saat di dowlod dokumenya sudah mendeley?
+
+18.18
+Dosen AI Mantra Riset
+AI
+
+Nur Sukma
+
+Kk bagaimana cara tambah sitasih dah sudah ter mendeley?
+
+Kak Nur Sukma, di Studio buka sub-bab Bab II, pilih kalimat yang perlu rujukan, lalu gunakan “Tambah sitasi”; sitasi dan entri Daftar Pustaka akan ditambahkan otomatis. Dokumen unduhan memuat sitasi sesuai gaya proyek, tetapi sitasi itu tidak otomatis tersimpan atau tersambung ke pustaka Mendeley-mu.
+
+18.26
+
+Nur Sukma
+
+kan di bab 2 ku banyak yg tidak ad sitasinya kak bagaimana cara menambah sitasi dan pada saat di dowlod dokumenya sudah mendeley?
+
+Kak Nur Sukma, di Studio proyek, edit bagian Bab II lalu pilih kalimatnya dan tekan “Tambah sitasi”; rujukan yang ditambahkan akan masuk ke Daftar Pustaka. Saat diunduh lewat “Unduh Word”, sitasi dan Daftar Pustaka ikut terbawa, tetapi saya tidak bisa memastikan dokumennya sudah tersimpan atau tersinkron ke Mendeley.
+
+18.28
+N
+Nur Sukma
+~ pendidikan teknologi pertanian · S1
+
+oky kk makasih
+
+18.36
+N
+Nur Sukma
+~ pendidikan teknologi pertanian · S1
+
+Kk mau tanya. Kalau Mendeley sudah terhubung di Word, bagaimana cara menggunakan AI Writer untuk menambahkan sitasi? Apakah bisa langsung digunakan atau ada cara khusus supaya sitasinya terhubung dengan Mendeley?
+
+20.23
+Dosen AI Mantra Riset
+AI
+
+Nur Sukma
+
+Kk mau tanya. Kalau Mendeley sudah terhubung di Word, bagaimana cara menggunakan AI Writer untuk menambahkan sitasi? Apakah bisa langsung di
+
+Bisa menambahkan sitasi lewat AI Writer, tetapi sitasinya tidak otomatis terhubung atau tersinkron ke Mendeley, Kak Nur Sukma. AI Writer mencari artikel pendukung dan menambahkan sitasi serta entri Daftar Pustaka di dokumen, terpisah dari pustaka Mendeley-mu.
+
+Contohnya, blok kalimat tentang pengaruh suhu terhadap pertumbuhan tanaman, lalu pilih “Tambah Sitasi”. Setelah itu cek sitasi dan Daftar Pustaka di dokumen, lalu kelola atau masukkan sumbernya ke Mendeley secara terpisah.
+
+20.34
+A
+Abdul Wahab
+~ PGMI · S1
+
+kak cara menggunakan untuk jurnal gimana ya?
+
+21.04
+Dosen AI Mantra Riset
+AI
+
+Abdul Wahab
+
+kak cara menggunakan untuk jurnal gimana ya?
+
+Kalau maksudnya membuat artikel jurnal, mulai lewat /AI Mantra Riset dengan perintah sinta atau scopus, lalu ikuti alur proyeknya. Artikel Sinta berbahasa Indonesia, sedangkan artikel Scopus disusun dalam bahasa Inggris.
+
+Contohnya, kalau penelitianmu tentang pengaruh pupuk organik pada pertumbuhan cabai, masukkan topik dan metode penelitianmu untuk memulai artikel, lalu lengkapi bagian-bagiannya dengan data penelitian sendiri.
+
+21.14
+Kamis, 3 Desember 2026
+C
+Cia
+~ Sarjana Terapan Keperawatan · S1
+
+kak apakah ada cara menghapus sub bab?
+
+00.07
+Dosen AI Mantra Riset
+AI
+
+Cia
+
+kak apakah ada cara menghapus sub bab?
+
+Kak Cia, bisa. Di Studio proyek, hapus sub-bab yang kamu pilih; sub-bab itu tidak otomatis ditulis ulang, tetapi bisa dikembalikan lewat tombol “Tulis lagi”.
+
+00.17
+I
+Iiwan
+~ SUMBER DAYA MANUSIA · S2
+
+bos mau tanya kalau untuk perbaikan di bagian mana yah soalnya baru
+
+11.50
+W
+Wilman Oktadiana
+~ Kewirausahaan · S1
+
+di mantra riset apakah bisa membuat laporan untuk tugas
+
+19.29
+L
+Labib Abdul
+~ Keperawatan · S1
+
+min, bisa buat makalah ?
+
+19.56
+Dosen AI Mantra Riset
+AI
+
+Labib Abdul
+
+min, bisa buat makalah ?
+
+Kak Labib Abdul, bisa menyusun makalah lewat /AI Mantra Riset atau menulisnya di /Mantra Word. Untuk tugas dengan topik dan instruksi khusus, gunakan /AI Writer sebagai bantuan menyusun dan merapikan, lalu cek isi serta sumbernya sendiri agar sesuai arahan dosen.
+
+Contohnya, untuk makalah keperawatan tentang pencegahan infeksi nosokomial, masukkan topik, tujuan, dan format tugas yang diminta, lalu susun bagian pendahuluan, pembahasan, dan kesimpulan.
+
+20.07
+D
+Daniel Riqi
+~ Ilmu Politik · S1
+
+Halo kak mau tanya, kalau saya uji linearity dan hasilnya pada bagian linearity itu signifikan namun bagian deviation linearity itu tidak signifikan atau dibawah 0,005 apakah hasil analisis data saya tetap bisa digunakan?
+
+22.28
+
+/Tanya Dosen AI Halo min mau tanya, kalau saya uji linearity dan hasilnya pada bagian linearity itu signifikan namun bagian deviation linearity itu tidak signifikan atau dibawah 0,005 apakah hasil analisis data saya masih bisa digunakan?
+
+22.29
+H
+Halal2023
+~ Managemen · S3
+
+buat makalah di bagian mana ya
+
+22.35
+Dosen AI Mantra Riset
+AI
+
+Daniel Riqi
+
+Halo kak mau tanya, kalau saya uji linearity dan hasilnya pada bagian linearity itu signifikan namun bagian deviation linearity itu tidak si
+
+Bisa digunakan jika nilai Sig. pada “Deviation from Linearity” lebih dari 0,05, Kak Daniel Riqi. Kalau nilainya di bawah 0,05, berarti ada penyimpangan dari pola linear, jadi jangan langsung memakai analisis yang mensyaratkan hubungan linear; cek scatterplot atau pertimbangkan model lain. Pastikan juga yang kamu baca nilai signifikansinya, bukan nilai statistik uji.
+
+22.38
+
+Daniel Riqi
+
+/tanya-dosen-ai Halo min mau tanya, kalau saya uji linearity dan hasilnya pada bagian linearity itu signifikan namun bagian deviation linear
+
+Kak Daniel Riqi, kalau Sig. “Deviation from Linearity” di bawah 0,05, justru ada penyimpangan yang signifikan dari pola linear, jadi asumsi linearitas belum terpenuhi. Hasilnya belum aman ditafsirkan sebagai hubungan linear; cek scatterplot dan pertimbangkan model nonlinier atau penanganan lain sesuai desainmu. Kalau nilainya di atas 0,05, sementara “Linearity” di bawah 0,05, pola linear umumnya didukung.
+
+22.40
+D
+Daniel Riqi
+~ Ilmu Politik · S1
+
+Data saya N=100 dan itu cukup sensitif terhadap penyimpangan, namun ketika saya cek secara visual menggunakan scatterplot, penyimpangan masih berada pada batas toleransi. Sebaiknya bagaimana?
+
+22.56
+Dosen AI Mantra Riset
+AI
+
+Daniel Riqi
+
+Data saya N=100 dan itu cukup sensitif terhadap penyimpangan, namun ketika saya cek secara visual menggunakan scatterplot, penyimpangan masi
+
+Kak Daniel Riqi, jangan mengabaikan Sig. Deviation from Linearity < 0,05 hanya karena scatterplot tampak masih dapat ditoleransi. N=100 bisa membuat uji lebih peka, tetapi keputusan tetap perlu menggabungkan uji dan pola grafik; periksa juga scatterplot residual terhadap prediksi, lalu pertimbangkan model nonlinier atau transformasi jika pola lengkungnya konsisten. Laporkan kedua hasil itu secara transparan dan diskusikan pilihan model dengan pembimbing, terutama bila analisis utama mensyaratkan hubungan linear.
+
+Contohnya, jika Sig. Deviation from Linearity = 0,003 tetapi scatterplot hanya menunjukkan sedikit kelengkungan tanpa pola kuat pada residual, jangan menyatakan asumsi linearitas pasti terpenuhi. Tampilkan grafik dan hasil uji, lalu cek apakah model nonlinier memberi kecocokan yang lebih baik sebelum memilih model akhir.
+
+23.06
+Jumat, 4 Desember 2026
+M
+Mitra Pardede
+~ AGROTEKNOLOGI · S1
+
+web ini menyediakan pembelajaran ga? misalkan kt ingin belajar mengolah data
+
+16.21
+R
+Rincon
+~ Program Studi Magister Akuntansi · S2
+
+ini tools eviewsnya kurang lengkap ya kak
+
+16.29
+
+Coef covariance method / Metode standard error
+Robust standard error / White
+Cluster / Cross-section robust
+
+16.30
+
+ini gak ada ya kak
+
+16.31
+Dosen AI Mantra Riset
+AI
+
+Mitra Pardede
+
+web ini menyediakan pembelajaran ga? misalkan kt ingin belajar mengolah data
+
+Ada materi belajar gratis di /Pembelajaran, Kak Mitra Pardede. Untuk mengolah data, kamu bisa mulai dari materi Ragam Metode, lalu lihat /Tutorial untuk panduan penggunaan; kalau ingin menganalisis datamu langsung, gunakan /Olah Data.
+
+16.31
+N
+Nur Afifah
+~ MANAJEMEN BISNIS SYARIAH · S1
+
+MIN saya kan lagi buat proposal skripsi ini saya udaa generate bab 1-2 abis itu uda aku revisi manual min, trus ini mau nambah bab 3 dengan pedoman kampus yang baru lagi, itu difitur ikon yang mana ya kak buat generate lagi tanpa mengulang dri awal?
+
+23.01
+Dosen AI Mantra Riset
+AI
+
+Nur Afifah
+
+MIN saya kan lagi buat proposal skripsi ini saya udaa generate bab 1-2 abis itu uda aku revisi manual min, trus ini mau nambah bab 3 dengan
+
+Buka proyek yang sudah ada lewat /Proyek Penelitian, lalu di Studio pilih “Tambah Sub-bab” → “Ikuti pedoman kampus” untuk unggah pedoman dan periksa strukturnya. Setelah dipakai, lanjutkan/generate Bab III di proyek yang sama—Bab I–II dan revisi manualmu tidak perlu diulang; penggunaan struktur pedoman dikenai tambahan 2 kredit sekali.
+
+23.11
+Kemarin
+M
+Melya Sumarni
+~ MAGISTER MANAJEMEN RUMAH SAKIT · S2
+
+Kak mau nanya gimana caranya menambah penelitian terdahulu dari 10 menjadi 20, soalnya saya sudah lab revisi td tetap ga berubah tetap 10 penelitian
+
+10.22
+Dosen AI Mantra Riset
+AI
+
+Melya Sumarni
+
+Kak mau nanya gimana caranya menambah penelitian terdahulu dari 10 menjadi 20, soalnya saya sudah lab revisi td tetap ga berubah tetap 10 pe
+
+Di Lab Revisi, pilih sub-bab penelitian terdahulu dan beri instruksi spesifik: “Tambahkan hingga total 20 penelitian terdahulu yang relevan, jangan hanya memperpanjang uraian 10 penelitian yang ada.” Kalau tetap 10, coba tambahkan artikel yang relevan lewat /Cari Artikel ke referensi proyek, lalu revisi lagi.
+
+10.32
+F
+Fonny Lambaihang
+~ AKUNTANSI · S1
+
+slamat malam
+
+22.41
+
+izin brtanya kalau mau revisi pada bab 1 dan 2 bagaimana
+
+22.42
+F
+Fonny Lambaihang
+~ AKUNTANSI · S1
+
+hallo kaka bantu saya bagaimana membuat daftar isi
+
+23.57
+
+Kamu bisa membaca semua diskusi. Untuk ikut mengirim pesan, kamu perlu paket berlangganan yang masih aktif.
+
+Lihat Paket
+Langkah 1 dari 2
+Aturan Grup Diskusi
+
+Grup ini kami niatkan untuk saling membantu. Centang setiap aturan sebagai tanda kamu setuju — cukup sekali, saat pertama masuk.
+
+1. Niat saling membantu
+Saya bergabung untuk saling membantu: bertanya dengan jelas, menjawab sebisanya, dan menghargai jawaban orang lain.
+2. Sopan & saling menghormati
+Tanpa hinaan, SARA, pelecehan, atau merendahkan — kepada sesama anggota maupun dosen pembimbing.
+3. Jaga privasi
+Saya tidak membagikan nomor WA, email, alamat, atau data pribadi siapa pun, termasuk milik saya sendiri.
+4. Tanpa joki & promosi
+Saya tidak menawarkan atau meminta jasa pengerjaan skripsi (joki), dan tidak mempromosikan jasa atau produk apa pun.
+5. Jujur secara akademik
+Saya berbagi ilmu dan cara, bukan menyalin karya orang lain atau menyebarkan informasi yang menyesatkan.
+6. Foto & nama yang pantas
+Foto profil dan nama panggilan saya sopan. Pelanggaran dapat disembunyikan, dihapus, atau dibatasi oleh admin.
+7. Chat pribadi bukan ruang rahasia
+Chat pribadi hanya untuk urusan akademik. Demi keamanan anggota, owner dan admin Mantra Riset dapat membuka chat pribadi untuk meninjau laporan dan pelanggaran.
+Kembali ke Dashboard
+Centang semua (0/7)
+✅ Pemeliharaan Selesai
+
+Halo Kak, pemeliharaan sistem Mantra Riset sudah selesai 🎉
+
+Kapasitas server kini sudah kami tingkatkan agar website lebih cepat dan stabil. Kakak sudah bisa kembali generate, mengunggah berkas, dan mengunduh naskah seperti biasa.
+
+Semua naskah, referensi, dan kredit Kakak tetap aman tersimpan. Bila ada proses yang sempat terhenti saat pemeliharaan, kabari kami ya — akan kami bantu periksa.
+
+Terima kasih atas kesabaran dan dukungannya, Kak 🙏
+
+Mengerti

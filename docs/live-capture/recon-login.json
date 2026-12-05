@@ -1,0 +1,40 @@
+{
+  "url": "https://mantrariset.com/login",
+  "inputs": [
+    {
+      "type": "email",
+      "name": "email",
+      "id": "email",
+      "placeholder": "kamu@email.com",
+      "autocomplete": "email"
+    },
+    {
+      "type": "password",
+      "name": "password",
+      "id": "password",
+      "placeholder": "••••••••",
+      "autocomplete": "current-password"
+    },
+    {
+      "type": "hidden",
+      "name": "cf-turnstile-response",
+      "id": "cf-chl-widget-ailz0_response",
+      "placeholder": "",
+      "autocomplete": ""
+    }
+  ],
+  "buttons": [
+    {
+      "text": "",
+      "type": "button"
+    },
+    {
+      "text": "Masuk",
+      "type": "submit"
+    },
+    {
+      "text": "Masuk dengan Google",
+      "type": "button"
+    }
+  ]
+}

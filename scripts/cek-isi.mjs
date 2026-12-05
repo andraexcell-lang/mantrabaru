@@ -1,0 +1,11 @@
+import JSZip from 'jszip';
+const body = new URLSearchParams({ email: 'dedibusro5@gmail.com', password: '321penelitianku', 'cf-turnstile-response': 'turnstile-uji-otomatis' }).toString();
+const l = await fetch('http://localhost:3000/api/auth/callback/credentials', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body, redirect: 'manual' });
+const cookie = (l.headers.getSetCookie() || []).map((c) => c.split(';')[0]).join('; ');
+const r = await fetch('http://localhost:3000/api/studio/09dbb143-751e-4d62-a514-618c1f349816/docx', { headers: { cookie } });
+const z = await JSZip.loadAsync(Buffer.from(await r.arrayBuffer()));
+const t = await z.file('word/document.xml').async('string');
+console.log('judul ada:', t.includes('Literasi Digital'));
+console.log('jumlah "Bab":', (t.match(/Bab /g) || []).length);
+console.log('paragraf:', (t.match(/<w:p[ >]/g) || []).length);
+console.log('cuplikan:', t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 320));

@@ -1,0 +1,115 @@
+Mantra Riset
+Fitur
+Cari Artikel
+Harga
+Tentang
+FAQ
+Install App
+Masuk
+Daftar Gratis
+Baru
+Mantra Riset di dalam Microsoft Word
+
+Tak perlu lagi bolak-balik unggah dan unduh. Buka draf skripsimu di Word, klik sub-bab yang masih kosong, dan biarkan Mantra menuliskannya — lengkap dengan sitasi dan daftar pustaka.
+
+Unduh untuk Windows
+
+Microsoft Word 2016 ke atas · Windows 10/11 · gratis untuk semua paket berbayar
+
+Tahu bagian mana yang kosong
+
+Panel membaca struktur dokumenmu dan menampilkan sub-bab yang belum terisi.
+
+Menulis di tempat
+
+Hasil generate langsung tersisip di posisi kursor, bukan di tab lain.
+
+Daftar pustaka otomatis
+
+Setiap selesai generate, daftar pustaka di akhir dokumen ditulis ulang.
+
+Cara memasang
+1
+
+Unduh & pasang
+
+Jalankan installer-nya. Tidak perlu hak administrator dan tidak mengubah setelan Word lainnya.
+
+2
+
+Buka ulang Word
+
+Tutup Microsoft Word lalu buka kembali. Tombol “Buka Panel” muncul di tab Home.
+
+3
+
+Hubungkan akun
+
+Klik “Hubungkan akun” di panel — kode singkat akan tampil dan browser terbuka sendiri untuk kamu setujui.
+
+4
+
+Mulai menulis
+
+Pilih proyekmu, lalu klik Generate pada sub-bab yang masih kosong. Daftar pustaka menyusun sendiri di akhir dokumen.
+
+Soal peringatan Windows saat memasang
+
+Untuk sementara Windows mungkin menampilkan pesan “Windows protected your PC” karena sertifikat penerbit kami masih dalam proses penerbitan. Klik More info → Run anyway untuk melanjutkan. Peringatan ini akan hilang begitu sertifikat kami aktif.
+
+Pertanyaan yang sering muncul
+
+Apakah aman untuk dokumen saya?
+
+Plugin hanya menyisipkan teks di posisi kursor dan menulis ulang bagian Daftar Pustaka. Bagian dokumen lain tidak disentuh, dan tidak ada dokumen yang diunggah tanpa kamu minta.
+
+Apakah memakai kredit?
+
+Ya, aturannya sama persis dengan Studio: kredit dipotong sekali per bab, bukan per sub-bab.
+
+Bisa dipakai di Mac?
+
+Belum. Versi ini khusus Windows. Dukungan Mac menyusul lewat Microsoft AppSource.
+
+Bagaimana memutus perangkat?
+
+Buka Pengaturan → Kunci API di dasbor, lalu cabut kunci perangkat tersebut. Panel di Word akan langsung meminta hubung ulang.
+
+Belum punya akun? Daftar dulu — plugin ini gratis untuk semua paket berbayar.
+
+Mantra Riset
+
+Platform AI untuk mahasiswa S1–S3 dan peneliti. Susun skripsi, tesis, disertasi, hingga artikel jurnal (SINTA & Scopus) secara otomatis — lengkap dengan referensi jurnal valid, verifikasi sitasi yang bisa diklik, parafrase anti-plagiasi, dan ekspor Word/PPT.
+
+Kontak Support
+Komplek Bojong Malaka Indah Blok G7 No. 15, Bojong Malaka, Baleendah, Kabupaten Bandung, Jawa Barat
+official@mantrariset.com
+WhatsApp Admin
+
+Download aplikasi
+
+Download untuk
+Komputer
+Download untuk
+Android
+Download untuk
+iPhone & iPad
+Produk
+Fitur
+Cari Artikel Jurnal
+Coba Dasbor Tanpa Daftar
+Plugin Word
+Harga
+FAQ
+Perusahaan
+Tentang
+Kontak
+Blog
+Legal
+Syarat & Ketentuan
+Kebijakan Privasi
+Kebijakan Refund
+
+© 2026 Mantra Riset. Seluruh hak cipta dilindungi.
+
+Dibuat untuk mahasiswa Indonesia.

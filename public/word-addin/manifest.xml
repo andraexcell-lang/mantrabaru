@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xsi:type="TaskPaneApp">
+  <Id>3b0f2c1e-6a94-4b7d-9d21-7f5c1a8e4b62</Id>
+  <Version>1.4.0.0</Version>
+  <ProviderName>Mantra Riset</ProviderName>
+  <DefaultLocale>id-ID</DefaultLocale>
+  <DisplayName DefaultValue="Mantra Word Add-in"/>
+  <Description DefaultValue="Sisipkan sitasi, parafrase, dan cek format naskah langsung dari Microsoft Word."/>
+  <IconUrl DefaultValue="https://mantrariset.com/word-addin/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://mantrariset.com/word-addin/icon-80.png"/>
+  <SupportUrl DefaultValue="https://mantrariset.com/plugin-word"/>
+  <AppDomains>
+    <AppDomain>https://mantrariset.com</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://mantrariset.com/word-addin/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl"/>
+          </GetStarted>
+          <FunctionFile resid="Taskpane.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="Mantra.Group">
+                <Label resid="Mantra.GroupLabel"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16"/>
+                  <bt:Image size="32" resid="Icon.32"/>
+                  <bt:Image size="80" resid="Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Mantra.Button">
+                  <Label resid="Mantra.ButtonLabel"/>
+                  <Supertip>
+                    <Title resid="Mantra.ButtonLabel"/>
+                    <Description resid="Mantra.ButtonDesc"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>MantraPane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://mantrariset.com/word-addin/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://mantrariset.com/word-addin/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="https://mantrariset.com/word-addin/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://mantrariset.com/word-addin/taskpane.html"/>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://mantrariset.com/plugin-word"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="Mantra Word Add-in siap dipakai"/>
+        <bt:String id="Mantra.GroupLabel" DefaultValue="Mantra Riset"/>
+        <bt:String id="Mantra.ButtonLabel" DefaultValue="Mantra Riset"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="Tempel kunci API dari dasbor Mantra Riset, lalu sitasi dan parafrase langsung di Word."/>
+        <bt:String id="Mantra.ButtonDesc" DefaultValue="Buka panel sitasi, parafrase, dan pemeriksa format."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

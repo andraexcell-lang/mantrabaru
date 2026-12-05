@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mantra Riset — Word Add-in</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+  :root { --blue:#2563EB; --line:#e2e8f0; --surface:#f8fafc; --muted:#64748b; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,"Segoe UI",Roboto,sans-serif;color:#0f172a;background:#fff;font-size:13px}
+  header{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+  .logo{width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+  header strong{font-size:13px}
+  main{padding:14px;display:grid;gap:12px}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0}
+  input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--surface)}
+  button{border:0;border-radius:10px;padding:9px 12px;font:inherit;font-weight:600;background:var(--blue);color:#fff;cursor:pointer}
+  button.ghost{background:var(--surface);color:#0f172a;border:1px solid var(--line)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:6px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px}
+  .muted{color:var(--muted);font-size:12px}
+  .code{font-family:ui-monospace,Consolas,monospace;letter-spacing:.1em;font-size:16px;font-weight:700;text-align:center;padding:10px;background:var(--surface);border-radius:10px}
+  ul{margin:0;padding-left:16px}
+  li{margin:2px 0}
+  .ok{color:#047857}.err{color:#b91c1c}
+</style>
+</head>
+<body>
+<header><div class="logo">M</div><strong>Mantra Riset</strong><span class="muted" id="status">menghubungkan…</span></header>
+<main>
+  <section id="pane-pair">
+    <h2>Hubungkan akun</h2>
+    <p class="muted">Buka <b>mantrariset.com/hubungkan</b> lalu masukkan kode di bawah, atau tempel kunci API dari Pengaturan.</p>
+    <div class="code" id="kode">····-····</div>
+    <div class="row">
+      <input id="kunci" placeholder="mtr_…" />
+      <button id="simpan">Simpan</button>
+    </div>
+    <p class="muted" id="pairInfo"></p>
+  </section>
+
+  <section id="pane-kerja" hidden>
+    <h2>Proyek</h2>
+    <select id="proyek"><option value="">— pilih proyek —</option></select>
+    <div id="struktur" class="card" hidden></div>
+    <h2>Sisipkan</h2>
+    <textarea id="arahan" rows="3" placeholder="Arahan AI (opsional): teori, data, gaya bahasa…"></textarea>
+    <div class="row">
+      <button id="generate">Generate & sisipkan</button>
+      <button id="sitasi" class="ghost">Sitasi terpilih</button>
+    </div>
+    <p class="muted" id="kerjaInfo"></p>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const BASE = location.origin;
+let kunci = localStorage.getItem('mr-kunci') || '';
+let proyek = [];
+
+Office.onReady(async () => {
+  $('status').textContent = 'siap';
+  if (kunci) mulaiKerja(); else mulaiPairing();
+});
+
+async function mulaiPairing() {
+  $('pane-pair').hidden = false;
+  $('pane-kerja').hidden = true;
+  try {
+    const r = await fetch(BASE + '/api/v1/pair', { method: 'POST' });
+    const d = await r.json();
+    $('kode').textContent = d.userCode;
+    $('pairInfo').textContent = `Kode berlaku 10 menit. Periksa status tiap 3 detik…`;
+    const t = setInterval(async () => {
+      const s = await fetch(`${BASE}/api/v1/pair?deviceCode=${encodeURIComponent(d.deviceCode)}`).then((x) => x.json());
+      if (s.status === 'disetujui' && s.apiKey) {
+        clearInterval(t); kunci = s.apiKey; localStorage.setItem('mr-kunci', kunci); mulaiKerja();
+      } else if (s.status === 'kedaluwarsa') { clearInterval(t); $('pairInfo').textContent = 'Kode kedaluwarsa. Muat ulang panel.'; }
+    }, 3000);
+  } catch (e) { $('pairInfo').textContent = 'Tidak dapat menghubungi server.'; }
+}
+
+$('simpan').onclick = () => {
+  kunci = $('kunci').value.trim();
+  if (!kunci) return;
+  localStorage.setItem('mr-kunci', kunci);
+  mulaiKerja();
+};
+
+async function mulaiKerja() {
+  $('pane-pair').hidden = true;
+  $('pane-kerja').hidden = false;
+  const r = await fetch(BASE + '/api/v1/projects', { headers: { 'x-api-key': kunci } });
+  if (!r.ok) { kunci = ''; localStorage.removeItem('mr-kunci'); $('status').textContent = 'kunci tidak sah'; return mulaiPairing(); }
+  const d = await r.json();
+  proyek = d.proyek || [];
+  $('status').textContent = d.akun || '';
+  $('proyek').innerHTML = '<option value="">— pilih proyek —</option>' + proyek.map((p) => `<option value="${p.id}">${p.judul}</option>`).join('');
+}
+
+$('proyek').onchange = () => {
+  const p = proyek.find((x) => x.id === $('proyek').value);
+  const box = $('struktur');
+  if (!p) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = `<b>${p.jenjang} · ${p.metode}</b><p class="muted">progres ${p.progres}%</p>` +
+    p.bab.map((b) => `<div><b>Bab ${b.nomor} ${b.judul}</b><ul>` +
+      b.sub.map((s) => `<li><label><input type="radio" name="sub" value="${b.nomor}|${s.id}"> ${s.judul} <span class="muted">(${s.status})</span></label></li>`).join('') +
+      '</ul></div>').join('');
+};
+
+$('generate').onclick = async () => {
+  const dipilih = document.querySelector('input[name="sub"]:checked');
+  const info = $('kerjaInfo');
+  if (!dipilih) { info.className = 'err'; info.textContent = 'Pilih sub-bab dulu.'; return; }
+  const [bab, subId] = dipilih.value.split('|');
+  $('generate').disabled = true;
+  info.className = 'muted'; info.textContent = 'Menyusun…';
+  try {
+    const r = await fetch(BASE + '/api/v1/projects', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': kunci },
+      body: JSON.stringify({ proyekId: $('proyek').value, bab, subId, arahan: $('arahan').value }),
+    });
+    const d = await r.json();
+    if (!r.ok) { info.className = 'err'; info.textContent = d.error || 'Gagal.'; return; }
+    sisipkan(d.konten);
+    info.className = 'ok'; info.textContent = `Tersisipkan · ${d.kredit} kredit · sisa ${d.sisaKredit}`;
+  } catch (e) { info.className = 'err'; info.textContent = 'Kesalahan jaringan.'; }
+  finally { $('generate').disabled = false; }
+};
+
+$('sitasi').onclick = () => {
+  Office.context.document.getSelectedDataAsync(Office.CoercionType.Text, (hasil) => {
+    if (hasil.status !== 'succeeded') return;
+    const teks = String(hasil.value || '').trim();
+    if (!teks) return;
+    sisipkan(`(${teks})`);
+  });
+};
+
+function sisipkan(html) {
+  const bersih = String(html || '').replace(/<\/p>/g, '\n').replace(/<[^>]+>/g, '');
+  Office.context.document.setSelectedDataAsync(bersih, { coercionType: Office.CoercionType.Text });
+}
+</script>
+</body>
+</html>
