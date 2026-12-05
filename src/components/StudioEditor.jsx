@@ -181,9 +181,9 @@ export default function StudioEditor({ proyek }) {
   }
 
   return (
-    <div className="-m-4 flex min-h-[calc(100vh-4rem)] sm:-m-6">
+    <div className="-mx-3 -mb-3 flex min-h-dvh first:-mt-3 lg:-mx-5 lg:-mb-5 lg:first:-mt-5">
       {/* ===== Rail kiri (persis live) ===== */}
-      <aside className="hidden w-[230px] shrink-0 flex-col border-r border-line bg-card lg:flex lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)] lg:self-start">
+      <aside className="hidden w-[230px] shrink-0 flex-col border-r border-line bg-card lg:flex lg:sticky lg:top-0 lg:h-dvh lg:self-start">
         <div className="shrink-0 border-b border-line p-4">
           <p className="line-clamp-2 font-heading text-sm text-brand-dark" title={proyek.judul}>{proyek.judul}</p>
           <p className="mt-1 text-xs text-muted-fg">{jenisLabel}</p>
@@ -259,9 +259,9 @@ export default function StudioEditor({ proyek }) {
       </aside>
 
       {/* ===== Kolom utama ===== */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-clip">
         {/* Bar atas mobile */}
-        <div className="sticky top-16 z-10 border-b border-line bg-surface lg:hidden">
+        <div className="sticky top-0 z-10 border-b border-line bg-surface lg:hidden">
           <div className="flex items-center gap-2 px-3 pt-2">
             <span className="shrink-0 text-[11px] font-semibold text-brand-dark">{babSelesai}/{proyek.bab.length} Bab</span>
             <div className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-line">
@@ -291,7 +291,7 @@ export default function StudioEditor({ proyek }) {
         </div>
 
         {/* Toolbar (persis live) */}
-        <div className="border-b border-line bg-surface px-3 py-3 lg:sticky lg:top-16 lg:z-10 lg:bg-surface/95 lg:px-8 lg:py-2.5">
+        <div className="border-b border-line bg-surface px-3 py-3 lg:sticky lg:top-0 lg:z-10 lg:bg-surface/95 lg:px-8 lg:py-2.5">
           <div className="flex flex-wrap gap-1.5 lg:hidden">
             <Link href="/dashboard/member/impor" className="flex items-center gap-1 whitespace-nowrap rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-muted-fg">⬆ Unggah Artikel</Link>
             <button onClick={tambah} className="flex items-center gap-1 whitespace-nowrap rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-muted-fg">≣ Tambah Sub-bab</button>

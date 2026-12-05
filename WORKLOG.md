@@ -182,6 +182,66 @@ Lanjutan §8: menyamakan halaman **Studio** (editor naskah) dengan mantrariset.c
 - `studio/[id]/page.js` disederhanakan: cukup render `<StudioEditor/>` (header lama dihapus; sekarang di rail).
 - `scripts/cek-studio.mjs` diperbarui ke penanda baru. Bukti: 16/16 penanda lulus; smoke 91/91.
 
+## 7f. Sesi lanjutan 5 (2026-12-06) — DashShell 100% seperti live (header desktop dihapus)
+Bukti dari live: `docs/live-capture/dashboard__member.html` **tidak punya `<header>`/`placeholder`/
+`sticky top-0`** di desktop. Yang ada hanya bar atas mobile `mr-bilah-atas` (`h-14 lg:hidden`) dan
+sidebar `mr-laci` (`fixed … w-[260px] … lg:sticky lg:top-0 lg:h-dvh`, bisa dirapatkan ke `lg:w-[72px]`).
+
+- **`DashShell.jsx`**: header desktop (kolom "Cari fitur…", bell, `TemaToggle`) **dihapus**; diganti
+  bar **mobile saja** persis live: logo `logo-mantra.svg` + "Mantra Riset", tombol **Install**
+  (`bg-brand-blue`, ikon download), chip **"{N} kredit"** (ikon petir, ⇢ `/dashboard/member/billing`),
+  tombol **Menu** (`aria-label="Menu"`) yang membuka drawer.
+- Sidebar dirapikan agar sama: lebar `w-[260px]`, header `h-14` dengan logo asli + wordmark
+  `Mantra**Riset**`, tombol **Sembunyikan/Tampilkan menu** (desktop, `size-8`, state disimpan di
+  `localStorage: mantra-laci-sempit`) yang merapatkan sidebar ke `lg:w-[72px]` (ikon saja).
+- `<main>` disesuaikan ke live: `p-3 lg:p-5` (dulu `p-4 sm:p-6`).
+- **`public/logo-mantra.svg`** ditambahkan (diambil apa adanya dari live, 28.370 bita) — sebelumnya
+  aplikasi hanya memakai lencana huruf "M".
+- **`StudioEditor.jsx`** offset disesuaikan karena header desktop hilang — memakai kelas live apa adanya:
+  wrapper `-mx-3 -mb-3 flex min-h-dvh first:-mt-3 lg:-mx-5 lg:-mb-5 lg:first:-mt-5`, rail
+  `lg:sticky lg:top-0 lg:h-dvh`, bar mobile `sticky top-0`, toolbar `lg:sticky lg:top-0`,
+  kolom utama `overflow-x-clip`.
+- **`tailwind.config.js`**: tambah `minHeight: { dvh: '100dvh' }` + `borderRadius.card` (kelas live
+  `min-h-dvh`, `rounded-card`).
+- Uji baru permanen **`scripts/cek-layout-live.mjs`** (login → `/dashboard/member`): 8/8 penanda lulus
+  (bar mobile ada, "Cari fitur" hilang, logo, chip → `/billing`, Menu, `mr-laci`, tombol Sembunyikan,
+  Install) + `logo-mantra.svg` 200 `image/svg+xml`. Probe studio: `min-h-dvh`, `lg:-mx-5`, `lg:top-0`,
+  tanpa `top-16` ✓. Regresi: **build ✓ (22,1 s)**, **smoke 91/91**, **smoke-api ✓**,
+  **cek-studio 16/16**.
+
+## 7g. Sesi lanjutan 5b (2026-12-06) — beranda member disamakan + tombol apung
+Rujukan: `docs/live-capture/_member-main.html` (isi `<main>` live, 37.837 bita) — struktur **persis** dipakai.
+
+- **`src/components/BerandaMember.jsx` (BARU, client)** menggantikan beranda lama (kartu sambutan +
+  statistik). Urutan & teks persis live:
+  1. Strip **Install App** khusus HP (`lg:hidden`, gradasi biru→indigo, tombol Tutup disimpan di
+     `localStorage: mr-strip-hp`).
+  2. Baris kanan: **+ Proyek Baru**, lonceng **Notifikasi** (titik merah), **Menu akun**
+     (avatar inisial + nama → dropdown Pengaturan / Paket & Billing / Keluar).
+  3. Kotak **tanya AI**: logo + input; placeholder `Tanya AI Mantra Riset, atau ketik / untuk mulai
+     membuat proyek…` (mobile: `Tanya AI, atau ketik / untuk mulai…`) → Enter membuka `/asisten?q=`.
+  4. Grid: kartu **Terakhir dibuat** (`bg-[#E7F1FF]`, `border-[#B9D4FF]`, span 2) berisi judul,
+     progres `N/M bab · P%`, "Diperbarui …", tombol **Buka Proyek**; kartu **Paket** (nama paket,
+     `N kredit tersisa`, **Paket & Billing**, **Tambah Kredit**, **Grup WA**).
+  5. **Mulai buat karya**: 6 kartu (Skripsi, Tesis, Disertasi, Artikel Sinta, Artikel Scopus, Karil UT)
+     dengan subjudul live (`S1 · Bab 1–5 lengkap`, dst).
+  6. Banner **Pedoman Kampus** + **Proyek terakhir** dengan tab Semua/Skripsi/Artikel, daftar proyek
+     (badge jenis + jenjang, tanggal, progres ganda mobile/desktop) dan tombol **Hapus proyek**
+     (dialog konfirmasi → `hapusProyekAction`).
+- `src/app/dashboard/member/page.js` kini hanya menyiapkan data (proyek diurutkan `diperbarui`,
+  progres = bab selesai / total bab, saldo, paket) dan merender `<BerandaMember/>`. Metadata
+  (`title` absolut panjang) tetap persis live.
+- **`DashShell.jsx`**: dua tombol apung persis live — **Buka asisten** (`bg-brand-blue`, ikon
+  message-circle-question, `bottom-20 right-4 lg:bottom-24 lg:right-6`) dan **Chat admin via WhatsApp**
+  (`bg-[#25D366]`, path SVG asli live, nomor `6285624948716`).
+- Uji baru **`scripts/cek-beranda.mjs`**: 14/14 penanda lulus (strip, tanya AI, Terakhir dibuat,
+  kredit, Grup WA, 6 jenis karya, banner pedoman, tab proyek, progres, hapus, `max-w-5xl`,
+  beranda lama hilang). `cek-layout-live.mjs` ditambah 2 penanda tombol apung → 10/10.
+  Verifikasi `POST /api/auth/signout` (form dropdown) → 307 ke `/` dan sesi benar-benar berakhir
+  (`/dashboard/member` → `/login?callbackUrl=…`). Regresi: **build ✓ (22,9 s)**, **smoke 91/91**.
+- Sisa yang belum ditiru dari live: **nav bawah mobile** (`NavBawahAplikasi`) dan panel
+  notifikasi; tombol Tutup pada tombol WhatsApp.
+
 ## 8. Rencana lanjutan (TODO)
 - [x] Ekstraksi/penyesuaian **teks tepat** halaman alat dari live (`docs/live-capture/_konten.md`).
       Sebagian besar selesai (brainstorming, custom, tuton, artikel-sinta/baru, 12 halaman sederhana).
@@ -198,8 +258,13 @@ Lanjutan §8: menyamakan halaman **Studio** (editor naskah) dengan mantrariset.c
       Sisa: alur Studio di dalam chat bila perlu.
 - [x] **Pedoman Kampus**: daftar 137 kampus live + slug live (`unpam`, `ut`, …) sudah diselaraskan.
       Sisa: aset logo `/logo-kampus/<slug>.png` dan isi pedoman lengkap per kampus.
+- [x] **Beranda member** disamakan persis live (strip Install App, bar aksi, kotak tanya AI,
+      kartu Terakhir dibuat + Paket/kredit, 6 jenis karya, banner Pedoman Kampus, Proyek terakhir
+      dengan tab & hapus) — lihat §7g. Sisa: nav bawah mobile `NavBawahAplikasi` + panel notifikasi.
 - [x] **Header/footer** disamakan (footer sidebar: Install App → Terang/Gelap → user + Keluar;
-      chip user di header atas dihapus). Sisa (opsional): hapus kolom cari di header agar 100% live.
+      chip user di header atas dihapus). **Kolom cari di header atas dihapus** — header desktop
+      hilang total, sisa bar mobile `h-14 lg:hidden` persis live (§7f). Sisa: —
+      strip "Install App" di beranda member (punya live) belum dibuat.
 - [x] Brand & `<title>` konsisten dengan live (template `%s | Mantra Riset`, default persis live).
 - [x] Bersihkan skrip sementara `scripts/live/{recon,login-debug,lihat-tool}.mjs` + file nyasar `x[1])`.
 - [x] **git add/commit/push** ke https://github.com/andraexcell-lang/mantrabaru (kredensial tersimpan).

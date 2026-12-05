@@ -21,7 +21,8 @@ module.exports = {
         heading: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
         serif: ['"Times New Roman"', 'Georgia', 'serif'],
       },
-      borderRadius: { xl: '0.9rem', '2xl': '1.25rem', '3xl': '1.75rem' },
+      borderRadius: { xl: '0.9rem', '2xl': '1.25rem', '3xl': '1.75rem', card: '1.15rem' },
+      minHeight: { dvh: '100dvh' },
       boxShadow: {
         soft: '0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.18)',
         lift: '0 18px 40px -22px rgba(37,99,235,.45)',
