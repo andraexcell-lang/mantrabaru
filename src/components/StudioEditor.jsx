@@ -17,8 +17,21 @@ const STATUS = {
   revisi: { label: 'Revisi', cls: 'badge-gold' },
 };
 
-const PENOMORAN = ['1.1 / 1.1.1', 'A. / 1. / a.', '1.1 / 1.1.1 / a.', 'Tanpa nomor'];
+const ROM = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const roman = (n) => ROM[Number(n) - 1] || n;
+
+const PENOMORAN = [
+  { v: 'angka', l: 'Nomor 1.1 / 1.1.1' },
+  { v: 'huruf', l: 'Nomor A. / 1. / a.' },
+  { v: 'angka_huruf', l: 'Nomor 1.1 / 1.1.1 / a.' },
+  { v: 'tanpa', l: 'Tanpa nomor' },
+];
 const STUDI = [3, 5, 8, 10, 15, 20, 25, 30, 35, 40, 45, 50];
+const studiLabel = (n) => {
+  if (n === 10) return `Studi terdahulu: ${n} (bawaan)`;
+  if (n <= 8) return `Studi terdahulu: ${n} (tabel ${n} baris)`;
+  return `Studi terdahulu: ${n} (1 paragraf/studi)`;
+};
 
 export default function StudioEditor({ proyek }) {
   const router = useRouter();
@@ -27,9 +40,10 @@ export default function StudioEditor({ proyek }) {
   const [arahan, setArahan] = useState('');
   const [muat, setMuat] = useState('');
   const [setelan, setSetelan] = useState(proyek.setelan || {});
-  const [toolsPanel, setToolsPanel] = useState('tinjau'); // tinjau | pustaka | revisi | setelan
-  const [tabBab, setTabBab] = useState(1);
-  const [antre, setAntre] = useState(null); // { persen, teks }
+  const [tabBab, setTabBab] = useState(proyek.bab?.[0]?.nomor || 1);
+  const [modal, setModal] = useState(''); // tinjau | setelan | sesuaikan
+  const [tabTinjau, setTabTinjau] = useState('tinjau');
+  const [antre, setAntre] = useState(null);
   const [lampiran, setLampiran] = useState(() => proyek.lampiran || { kisi: false, kuesioner: false, dokumentasi: false, foto: [] });
   const [disclaimerOk, setDisclaimerOk] = useState(false);
   const antreRef = useRef(null);
@@ -88,6 +102,11 @@ export default function StudioEditor({ proyek }) {
   const jumlahKata = sub?.konten ? String(sub.konten).replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length : 0;
   const revisi = totalSub.filter((s) => s.status === 'revisi');
   const babAktif = proyek.bab.find((b) => String(b.nomor) === String(tabBab)) || proyek.bab[0];
+  const jenisLabel = String(proyek.jenis || 'Skripsi').toUpperCase();
+
+  const meta = `· ${setelan.font || 'Times New Roman 12'} · spasi ${String(setelan.spasi || 1.5).replace('.', ',')} · ${setelan.kertas || 'A4'} ${setelan.margin || '4-3-3-3 cm'}`;
+
+  function pilihSub(b, s) { setTabBab(b.nomor); setSubId(s.id); }
 
   function exec(cmd, val) {
     editorRef.current?.focus();
@@ -162,318 +181,453 @@ export default function StudioEditor({ proyek }) {
   }
 
   return (
-    <div className="space-y-4">
-      {/* Header proyek */}
-      <div className="card card-pad">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
-            <span className="badge-blue">{String(proyek.jenis || 'Skripsi').toUpperCase()}</span>
-            <h1 className="h-title mt-2 text-lg leading-7">{proyek.judul}</h1>
-            <p className="muted mt-1 text-xs">{proyek.jenjang} · {proyek.jurusan} · {proyek.kampus}</p>
-          </div>
-          <div className="text-right">
-            <p className="text-sm font-semibold">{babSelesai} dari {proyek.bab.length} Bab</p>
-            <p className="muted text-xs">{progres}% selesai</p>
+    <div className="-m-4 flex min-h-[calc(100vh-4rem)] sm:-m-6">
+      {/* ===== Rail kiri (persis live) ===== */}
+      <aside className="hidden w-[230px] shrink-0 flex-col border-r border-line bg-card lg:flex lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)] lg:self-start">
+        <div className="shrink-0 border-b border-line p-4">
+          <p className="line-clamp-2 font-heading text-sm text-brand-dark" title={proyek.judul}>{proyek.judul}</p>
+          <p className="mt-1 text-xs text-muted-fg">{jenisLabel}</p>
+        </div>
+        <div className="shrink-0 px-3 pt-3">
+          <div className="rounded-lg border border-line bg-card p-3">
+            <p className="font-heading text-sm text-brand-dark">{babSelesai} dari {proyek.bab.length} Bab</p>
+            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={progres} aria-valuemin="0" aria-valuemax="100" aria-label={`Progres penulisan ${progres} persen`}>
+              <div className="h-full rounded-full bg-brand-blue transition-[width] duration-500" style={{ width: `${progres}%` }} />
+            </div>
+            <p className="mt-1.5 text-xs text-muted-fg">{progres}% selesai</p>
           </div>
         </div>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          <Link href={`/dashboard/member/word?id=${proyek.id}`} className="btn-ghost btn-sm">Mode Word</Link>
-          <a href={`/api/studio/${proyek.id}/docx`} className="btn-ghost btn-sm">⬇ Unduh Word</a>
-          <Link href="/dashboard/member/impor" className="btn-ghost btn-sm">Mendeley</Link>
-          <Link href="/dashboard/member/citation" className="btn-ghost btn-sm">Tambah Sitasi (gratis)</Link>
-          <Link href="/dashboard/member/verifikasi-referensi" className="btn-ghost btn-sm">Cek Sitasi</Link>
-          <Link href="/dashboard/member/turnitin" className="btn-ghost btn-sm">Cek Plagiasi</Link>
-          <Link href="/dashboard/member/ppt" className="btn-ghost btn-sm">Tinjau PPT</Link>
-          <Link href="/dashboard/member/revisi" className="btn-ghost btn-sm">Lab Revisi</Link>
-          <Link href={`/dashboard/member/studio/${proyek.id}`} className="btn-ghost btn-sm">Unggah Artikel</Link>
-          <Link href="/dashboard/member/sidang" className="btn-ghost btn-sm">Prediksi Soal Sidang</Link>
+        <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto scroll-thin p-3">
+          {proyek.bab.map((b) => (
+            <button
+              key={b.id}
+              onClick={() => { setTabBab(b.nomor); setSubId(b.sub[0]?.id || subId); }}
+              className={`flex w-full items-center justify-between gap-2 rounded-md px-3 py-2.5 text-left text-sm font-semibold transition-colors ${String(bab?.nomor) === String(b.nomor) ? 'bg-brand-light text-brand-blue' : 'text-muted-fg hover:bg-slate-50 dark:hover:bg-slate-800/60'}`}
+            >
+              <span className="truncate">Bab {roman(b.nomor)} {b.judul}</span>
+            </button>
+          ))}
+          <div className="my-2 border-t border-line" />
+          <button
+            onClick={() => { setModal('tinjau'); setTabTinjau('pustaka'); }}
+            className="flex w-full items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-semibold text-muted-fg transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
+          >
+            <span>📖</span> Daftar Pustaka <span className="ml-auto text-xs text-muted-fg">{sitasi}</span>
+          </button>
+          <button
+            onClick={() => { setModal('tinjau'); setTabTinjau('revisi'); }}
+            className="flex w-full items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-semibold text-muted-fg transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
+          >
+            <span>🧪</span> Lab Revisi
+          </button>
+          <div className="px-3 py-2">
+            <Link href="/dashboard/member/citation" className="flex w-full items-center gap-2 rounded-md py-0.5 text-left text-sm font-semibold text-muted-fg transition-colors hover:text-brand-dark">
+              <span>❝</span>Tambah Sitasi<span className="ml-auto text-[10px] font-semibold text-brand-blue">GRATIS</span>
+            </Link>
+          </div>
+          <Link
+            href="/dashboard/member/impor"
+            title="Tambahkan artikel PDF milikmu sendiri sebagai referensi (maksimal 20)"
+            className="flex w-full items-start gap-2 rounded-md px-3 py-2.5 text-left text-sm font-semibold text-muted-fg transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
+          >
+            <span className="mt-0.5 shrink-0">⬆</span>
+            <span>Unggah Artikel Sendiri<span className="block text-xs font-normal text-muted-fg">PDF dari pembimbing atau jurnal berlangganan — maks 20. Bisa juga menempel Daftar Pustaka naskahmu.</span></span>
+          </Link>
+          <button
+            onClick={tambah}
+            title="Sisipkan sub-bab baru ke bab mana pun — atau susun bab & sub-bab mengikuti pedoman kampus"
+            className="flex w-full items-start gap-2 rounded-md px-3 py-2.5 text-left text-sm font-semibold text-muted-fg transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
+          >
+            <span className="mt-0.5 shrink-0">≣</span>
+            <span>Tambah Sub-bab<span className="block text-xs font-normal text-muted-fg">Sisipkan sub-bab baru, atau ikuti pedoman kampus (PDF/Word).</span></span>
+          </button>
+          <Link
+            href="/dashboard/member/sidang"
+            className="flex w-full items-start gap-2 rounded-md px-3 py-2.5 text-left text-sm font-semibold text-muted-fg transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
+          >
+            <span className="mt-0.5 shrink-0">❓</span>
+            <span>Prediksi Soal Sidang<span className="block text-xs font-normal text-muted-fg">Daftar pertanyaan &amp; jawaban dalam bentuk teks. Ingin berlatih bicara dengan penguji AI? Buka menu <b>Simulasi Sidang</b>.</span></span>
+          </Link>
+          <button
+            onClick={() => { setModal('tinjau'); setTabTinjau('tinjau'); }}
+            title="Catatan revisi per bab dalam bentuk PDF"
+            className="flex w-full items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-semibold text-muted-fg transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
+          >
+            <span>📋</span> Tinjau Hasil
+          </button>
+        </nav>
+      </aside>
+
+      {/* ===== Kolom utama ===== */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Bar atas mobile */}
+        <div className="sticky top-16 z-10 border-b border-line bg-surface lg:hidden">
+          <div className="flex items-center gap-2 px-3 pt-2">
+            <span className="shrink-0 text-[11px] font-semibold text-brand-dark">{babSelesai}/{proyek.bab.length} Bab</span>
+            <div className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-line">
+              <div className="h-full rounded-full bg-brand-blue" style={{ width: `${progres}%` }} />
+            </div>
+            <span className="shrink-0 text-[11px] tabular-nums text-muted-fg">{progres}%</span>
+          </div>
+          <div className="flex gap-1.5 overflow-x-auto px-3 py-2 [scrollbar-width:none]">
+            {proyek.bab.map((b) => (
+              <button
+                key={b.id}
+                onClick={() => { setTabBab(b.nomor); setSubId(b.sub[0]?.id || subId); }}
+                className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ${String(bab?.nomor) === String(b.nomor) ? 'bg-brand-blue text-white' : 'bg-card text-muted-fg'}`}
+              >BAB {b.nomor}</button>
+            ))}
+            <button onClick={() => { setModal('tinjau'); setTabTinjau('pustaka'); }} className="shrink-0 whitespace-nowrap rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-muted-fg">📖 Pustaka ({sitasi})</button>
+            <button onClick={() => { setModal('tinjau'); setTabTinjau('revisi'); }} className="shrink-0 whitespace-nowrap rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-muted-fg">🧪 Revisi</button>
+          </div>
+        </div>
+
+        {/* Pita biru judul (persis live) */}
+        <div className="hidden min-h-9 items-center gap-2 bg-[#446995] px-3 py-1.5 text-white lg:flex lg:px-8">
+          <span className="shrink-0 opacity-90">📄</span>
+          <p className="min-w-0 text-[13px] font-semibold leading-snug">{proyek.judul}</p>
+          <span className="hidden shrink-0 text-[11px] text-white/75 xl:inline" title="Setelan halaman yang dipakai — sama dengan berkas Unduh Word">{meta}</span>
+          <Link href={`/dashboard/member/studio/${proyek.id}/word`} title="Buka naskah ini di editor Word" className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded px-2 py-1 text-xs font-semibold text-white hover:bg-white/15">📄 Mode Word</Link>
+        </div>
+
+        {/* Toolbar (persis live) */}
+        <div className="border-b border-line bg-surface px-3 py-3 lg:sticky lg:top-16 lg:z-10 lg:bg-surface/95 lg:px-8 lg:py-2.5">
+          <div className="flex flex-wrap gap-1.5 lg:hidden">
+            <Link href="/dashboard/member/impor" className="flex items-center gap-1 whitespace-nowrap rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-muted-fg">⬆ Unggah Artikel</Link>
+            <button onClick={tambah} className="flex items-center gap-1 whitespace-nowrap rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-muted-fg">≣ Tambah Sub-bab</button>
+            <Link href="/dashboard/member/sidang" className="flex items-center gap-1 whitespace-nowrap rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-muted-fg">❓ Prediksi Soal</Link>
+            <button onClick={() => { setModal('tinjau'); setTabTinjau('tinjau'); }} className="flex items-center gap-1 whitespace-nowrap rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-muted-fg">📋 Tinjau</button>
+            <Link href="/dashboard/member/ppt" className="flex items-center gap-1 whitespace-nowrap rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-muted-fg">📊 PPT</Link>
+            <Link href="/dashboard/member/verifikasi-referensi" className="flex items-center gap-1 whitespace-nowrap rounded-full bg-card px-2.5 py-1 text-xs font-semibold text-muted-fg">🛡 Cek Sitasi</Link>
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:flex lg:flex-wrap lg:gap-2">
+            <a href={`/api/studio/${proyek.id}/docx`} className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-brand-blue px-4 text-[13px] font-medium text-white transition hover:bg-blue-700 col-span-2 lg:h-9 lg:flex-1">
+              ⬇ Unduh Word
+            </a>
+            <Link href={`/dashboard/member/studio/${proyek.id}/word`} className="hidden h-9 items-center justify-center gap-2 rounded-full bg-[#446995] px-4 text-[13px] font-medium text-white transition hover:bg-[#34557d] lg:inline-flex lg:flex-1">📄 Mode Word</Link>
+            <Link href="/dashboard/member/impor" className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-line bg-card px-4 text-[13px] font-medium text-brand-dark transition hover:bg-slate-50 dark:hover:bg-slate-800 lg:flex-1">📚 Mendeley</Link>
+            <Link href="/dashboard/member/turnitin" className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-line bg-card px-4 text-[13px] font-medium text-brand-dark transition hover:bg-slate-50 dark:hover:bg-slate-800 lg:flex-1">🛡 Cek Plagiasi</Link>
+            <select
+              title="Format penomoran sub-bab"
+              className="h-9 w-full min-w-0 truncate rounded-full border border-line bg-card px-3 text-xs text-brand-dark lg:flex-1 lg:text-[13px] lg:font-medium"
+              value={setelan.penomoran || 'angka'}
+              onChange={(e) => setSetelan({ ...setelan, penomoran: e.target.value })}
+            >
+              {PENOMORAN.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
+            </select>
+            <select
+              title='Berapa studi yang dibahas di "Penelitian Terdahulu". Berlaku saat sub-bab itu ditulis ulang.'
+              className="h-9 w-full min-w-0 truncate rounded-full border border-line bg-card px-3 text-xs text-brand-dark lg:flex-1 lg:text-[13px] lg:font-medium"
+              value={setelan.barisStudi || 10}
+              onChange={(e) => setSetelan({ ...setelan, barisStudi: Number(e.target.value) })}
+            >
+              {STUDI.map((n) => <option key={n} value={n}>{studiLabel(n)}</option>)}
+            </select>
+            <button
+              onClick={() => setModal('sesuaikan')}
+              title="Rapikan tujuan, hipotesis, kerangka konsep & Bab III agar sesuai rumusan masalah terbaru"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-line bg-card px-4 text-[13px] font-medium text-brand-dark transition hover:bg-slate-50 dark:hover:bg-slate-800 lg:flex-1"
+            >✨ Sesuaikan Skripsi</button>
+            <button
+              onClick={() => setModal('setelan')}
+              title="Atur jumlah rumusan masalah dan jumlah referensi"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-line bg-card px-4 text-[13px] font-medium text-brand-dark transition hover:bg-slate-50 dark:hover:bg-slate-800 lg:flex-1"
+            >🎚 Setelan Naskah</button>
+          </div>
+
+          {/* Bar aksi sub-bab terpilih (fungsional) */}
+          <div className="mt-2 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-card p-2">
+            <span className="shrink-0 text-[11px] font-semibold text-brand-dark">BAB {bab?.nomor} · {sub?.judul || 'Pilih sub-bab'}</span>
+            <input
+              className="field h-8 min-w-[140px] flex-1 py-1 text-xs"
+              value={arahan}
+              onChange={(e) => setArahan(e.target.value)}
+              placeholder="Arahan tambahan untuk AI (opsional)"
+            />
+            <button className="btn-primary btn-sm" onClick={generate} disabled={muat === 'generate'}>
+              {muat === 'generate' ? 'Membuat…' : `✨ Generate (−${sub?.kredit || 6} kredit)`}
+            </button>
+            <button className="btn-ghost btn-sm" onClick={generateBab} disabled={muat === 'gantibab'}>
+              {muat === 'gantibab' ? 'Memproses…' : '⟳ Generate Ulang Bab'}
+            </button>
+            <button className="btn-ghost btn-sm" onClick={() => aksiNaskah('perkaya')} disabled={muat === 'perkaya'}>✨ Perkaya</button>
+            <button className="btn-ghost btn-sm" onClick={() => aksiNaskah('ringkas')} disabled={muat === 'ringkas'}>✂ Ringkas</button>
+            <button className="btn-dark btn-sm" onClick={simpan} disabled={muat === 'simpan'}>{muat === 'simpan' ? 'Menyimpan…' : '💾 Simpan'}</button>
+            <button className="btn-ghost btn-sm" onClick={terima} disabled={muat === 'terima'}>✓ Diterima</button>
+            <span className="ml-auto text-[11px] text-muted-fg">{jumlahKata} kata</span>
+          </div>
+        </div>
+
+        {/* Kanvas naskah */}
+        <div className="flex-1 bg-[#e3e6ea] px-2 py-3 sm:p-4 lg:p-8 dark:bg-slate-900">
+          {/* Antrean generate */}
+          {antre && (
+            <div className="mx-auto mb-3 max-w-3xl rounded-xl border border-brand-blue/40 bg-card p-3 shadow-soft">
+              <div className="flex items-center gap-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-light text-brand-blue">⏳</span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold">{antre.teks}</p>
+                  <div className="mt-1 h-1.5 rounded-full bg-line">
+                    <div className="h-1.5 rounded-full bg-brand-blue transition-all" style={{ width: `${antre.persen}%` }} />
+                  </div>
+                </div>
+                <span className="text-sm font-bold text-brand-blue">{antre.persen}%</span>
+              </div>
+              <p className="mt-2 text-[11px] leading-5 text-muted-fg">⏳ Tunggu beberapa menit, jangan tutup tab ini sampai proses selesai. Bab yang panjang (mis. Bab II) biasanya 5–10 menit. Jangan diulang — mengulang membuat prosesmu mulai lagi dari belakang antrean.</p>
+            </div>
+          )}
+
+          {/* Disclaimer (persis live) */}
+          <div className="mx-auto mb-3 flex max-w-3xl items-start gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-900 sm:px-4 sm:text-xs dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200">
+            <div className="min-w-0 flex-1">
+              <span className="mr-1 font-bold sm:mr-0 sm:shrink-0">⚠️ Disclaimer:</span>
+              <span>Hasil ini adalah DRAFT AWAL yang dibuat AI. Anda wajib mendalami, mengkritisi, memverifikasi fakta/data/referensi, dan merevisi secara menyeluruh. Tanggung jawab atas karya akhir sepenuhnya berada pada Anda — sejalan dengan Permendiknas No. 17 Tahun 2010 tentang Pencegahan dan Penanggulangan Plagiat di Perguruan Tinggi. <Link href="/syarat" className="font-semibold underline">Selengkapnya</Link></span>
+            </div>
+          </div>
+
+          {/* Bar format penyuntingan */}
+          <div className="mx-auto mb-2 flex max-w-3xl flex-wrap items-center gap-1 rounded-md border border-line bg-card p-1.5 shadow-soft">
+            <button className="btn-ghost btn-sm" onClick={() => exec('bold')} title="Tebal"><strong>B</strong></button>
+            <button className="btn-ghost btn-sm" onClick={() => exec('italic')} title="Miring"><em>I</em></button>
+            <button className="btn-ghost btn-sm" onClick={() => exec('underline')} title="Garis bawah"><u>U</u></button>
+            <span className="mx-1 h-5 w-px bg-line" />
+            <button className="btn-ghost btn-sm" onClick={() => exec('formatBlock', '<h3>')}>H3</button>
+            <button className="btn-ghost btn-sm" onClick={() => exec('formatBlock', '<p>')}>Paragraf</button>
+            <button className="btn-ghost btn-sm" onClick={() => exec('insertUnorderedList')}>• Daftar</button>
+            <button className="btn-ghost btn-sm" onClick={() => exec('insertOrderedList')}>1. Daftar</button>
+            <span className="mx-1 h-5 w-px bg-line" />
+            <button className="btn-ghost btn-sm" onClick={() => exec('justifyLeft')}>⟸</button>
+            <button className="btn-ghost btn-sm" onClick={() => exec('justifyFull')}>☰</button>
+            <span className="ml-auto text-[11px] text-muted-fg">Menyunting: <b>{sub?.judul || '—'}</b></span>
+          </div>
+
+          {/* Lembar A4 */}
+          <div className="mx-auto w-full max-w-3xl rounded-md bg-card p-4 font-serif shadow-soft sm:p-8 lg:max-w-[21cm] lg:rounded-[2px] lg:p-12">
+            {/* Halaman judul */}
+            <div className="mb-10 flex flex-col items-center gap-6 border-b border-line pb-8 pt-2 text-center">
+              <div>
+                <p className="text-sm font-semibold text-brand-dark">{jenisLabel}</p>
+                <h1 className="mx-auto mt-4 max-w-xl font-heading text-xl uppercase leading-snug text-brand-dark">{proyek.judul}</h1>
+              </div>
+              <p className="mx-auto max-w-md text-sm text-brand-dark">Diajukan untuk memenuhi salah satu syarat memperoleh gelar akademik</p>
+              <div className="space-y-0.5 text-sm text-brand-dark">
+                <p>Disusun oleh:</p>
+                <p className="font-semibold uppercase">{proyek.nama || '(Nama Mahasiswa)'}</p>
+                <p>NIM. {proyek.nim || '—'}</p>
+              </div>
+              <div className="space-y-0.5 text-sm font-semibold uppercase text-brand-dark">
+                <p>{proyek.tahun || new Date().getFullYear()}</p>
+              </div>
+            </div>
+
+            {/* Bab & sub-bab */}
+            {proyek.bab.map((b) => (
+              <div key={b.id} className="mb-10">
+                <h2 className="mb-4 text-center font-heading text-lg uppercase text-brand-dark">Bab {roman(b.nomor)} {b.judul}</h2>
+                {b.sub.map((s) => (
+                  <section key={s.id} className="mb-8">
+                    <h3 className="mb-2 text-[15px] font-bold text-brand-dark">{s.judul}</h3>
+                    {s.id === subId ? (
+                      <div
+                        ref={editorRef}
+                        contentEditable
+                        suppressContentEditableWarning
+                        onClick={() => setSubId(s.id)}
+                        className="prose-naskah min-h-[120px] rounded-md px-1 -mx-1 text-brand-dark transition-colors focus:bg-brand-blue/5 focus:outline-none"
+                        data-placeholder="Tulis di sini atau klik Generate untuk membuat draf…"
+                      />
+                    ) : (
+                      <div
+                        onClick={() => pilihSub(b, s)}
+                        className="prose-naskah cursor-text rounded-md px-1 -mx-1 text-brand-dark transition-colors hover:bg-brand-blue/5"
+                      >
+                        {s.konten ? (
+                          <div dangerouslySetInnerHTML={{ __html: s.konten }} />
+                        ) : (
+                          <p className="italic text-muted-fg">Belum ada isi — klik untuk memilih lalu Generate.</p>
+                        )}
+                      </div>
+                    )}
+                  </section>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          {progres === 100 && (
+            <div className="mx-auto mt-4 max-w-3xl rounded-xl border border-brand-blue/40 bg-card p-5">
+              <p className="text-sm font-semibold">🎉 Selamat! Penelitian Anda sudah selesai.</p>
+              <p className="mt-1 text-xs text-muted-fg">Semua bab sudah lengkap. Lanjut siapkan presentasi atau latihan sidang?</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Link href="/dashboard/member/ppt" className="btn-primary btn-sm">Buat PPT</Link>
+                <Link href="/dashboard/member/sidang" className="btn-dark btn-sm">Buat Pertanyaan Sidang</Link>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Antrean generate */}
-      {antre && (
-        <div className="card card-pad border-brand-blue/40">
-          <div className="flex items-center gap-3">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-light text-brand-blue dark:bg-slate-800">⏳</span>
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold">{antre.teks}</p>
-              <div className="mt-1 h-1.5 rounded-full bg-slate-100 dark:bg-slate-800">
-                <div className="h-1.5 rounded-full bg-brand-blue transition-all" style={{ width: `${antre.persen}%` }} />
-              </div>
-            </div>
-            <span className="text-sm font-bold text-brand-blue">{antre.persen}%</span>
-          </div>
-          <p className="muted mt-2 text-[11px] leading-5">⏳ Tunggu beberapa menit, jangan tutup tab ini sampai proses selesai. Bab yang panjang (mis. Bab II) biasanya 5–10 menit. Jangan diulang — mengulang membuat prosesmu mulai lagi dari belakang antrean.</p>
-        </div>
-      )}
-
-      {/* Banner selesai */}
-      {progres === 100 && (
-        <div className="card card-pad border-brand-blue/40 bg-brand-light dark:bg-slate-800">
-          <p className="text-sm font-semibold">🎉 Selamat! Penelitian Anda sudah selesai.</p>
-          <p className="muted mt-1 text-xs">Semua bab sudah lengkap. Lanjut siapkan presentasi atau latihan sidang?</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Link href="/dashboard/member/ppt" className="btn-primary btn-sm">Buat PPT</Link>
-            <Link href="/dashboard/member/sidang" className="btn-dark btn-sm">Buat Pertanyaan Sidang</Link>
-          </div>
-        </div>
-      )}
-
-      <div className="grid gap-4 lg:grid-cols-[250px_minmax(0,1fr)_290px]">
-        {/* Struktur naskah */}
-        <aside className="card h-fit p-3">
-          <p className="px-1 pb-2 text-xs font-semibold uppercase tracking-wide text-brand-blue">Struktur naskah</p>
-          <ul className="mb-3 flex flex-wrap gap-1 px-1">
-            {proyek.bab.map((b) => (
-              <li key={b.id}>
-                <button
-                  onClick={() => { setTabBab(b.nomor); setSubId(b.sub[0]?.id || subId); setToolsPanel('tinjau'); }}
-                  className={`rounded-md px-2 py-0.5 text-[11px] ${String(bab?.nomor) === String(b.nomor) ? 'bg-brand-blue text-white' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}
-                >BAB {b.nomor}</button>
-              </li>
-            ))}
-            <li><span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-300">Lampiran</span></li>
-            <li><span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-300">Pustaka ({sitasi})</span></li>
-          </ul>
-          <div className="mb-2 flex items-center gap-2 px-1">
-            <div className="h-1.5 flex-1 rounded-full bg-slate-100 dark:bg-slate-800">
-              <div className="h-1.5 rounded-full bg-brand-blue" style={{ width: `${progres}%` }} />
-            </div>
-            <span className="muted text-[11px]">{progres}%</span>
-          </div>
-          <div className="max-h-[560px] space-y-3 overflow-auto scroll-thin">
-            {proyek.bab.map((b) => (
-              <div key={b.id}>
-                <p className="px-1 text-[11px] font-bold uppercase tracking-wide text-slate-500">Bab {b.nomor} · {b.judul}</p>
-                <ul className="mt-1 space-y-0.5">
-                  {b.sub.map((s) => (
-                    <li key={s.id}>
-                      <button
-                        onClick={() => { setSubId(s.id); setTabBab(b.nomor); }}
-                        className={`flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs ${s.id === subId ? 'bg-brand-light font-semibold text-brand-blue dark:bg-slate-800' : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'}`}
-                      >
-                        <span className="truncate">{s.judul}</span>
-                        <span className={`${STATUS[s.status]?.cls || 'badge-gray'} shrink-0`}>{STATUS[s.status]?.label || s.status}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </aside>
-
-        {/* Editor */}
-        <section className="min-w-0">
-          <div className="card p-0">
-            <div className="flex flex-wrap items-center gap-1 border-b border-line p-2">
-              <button className="btn-ghost btn-sm" onClick={() => exec('bold')}><strong>B</strong></button>
-              <button className="btn-ghost btn-sm" onClick={() => exec('italic')}><em>I</em></button>
-              <button className="btn-ghost btn-sm" onClick={() => exec('underline')}><u>U</u></button>
-              <span className="mx-1 h-5 w-px bg-line" />
-              <button className="btn-ghost btn-sm" onClick={() => exec('formatBlock', '<h3>')}>H3</button>
-              <button className="btn-ghost btn-sm" onClick={() => exec('formatBlock', '<p>')}>Paragraf</button>
-              <button className="btn-ghost btn-sm" onClick={() => exec('insertUnorderedList')}>• Daftar</button>
-              <button className="btn-ghost btn-sm" onClick={() => exec('insertOrderedList')}>1. Daftar</button>
-              <span className="mx-1 h-5 w-px bg-line" />
-              <button className="btn-ghost btn-sm" onClick={() => exec('justifyLeft')}>⟸</button>
-              <button className="btn-ghost btn-sm" onClick={() => exec('justifyFull')}>☰</button>
-              <span className="ml-auto flex gap-1">
-                <button className="btn-ghost btn-sm" onClick={() => aksiNaskah('perkaya')} disabled={muat === 'perkaya'}>✨ Perkaya</button>
-                <button className="btn-ghost btn-sm" onClick={() => aksiNaskah('ringkas')} disabled={muat === 'ringkas'}>✂ Ringkas</button>
-              </span>
-            </div>
-            <div className="border-b border-line px-4 pt-3 pb-1">
-              <p className="text-xs font-semibold text-slate-500">BAB {bab?.nomor} — {bab?.judul}</p>
-              <h2 className="h-title text-base">{sub?.judul || 'Pilih sub-bab'}</h2>
-            </div>
-            <div
-              ref={editorRef}
-              contentEditable
-              suppressContentEditableWarning
-              className="prose-naskah min-h-[460px] max-w-none p-5 outline-none"
-              data-placeholder="Tulis di sini atau klik Generate untuk membuat draf…"
-            />
-            <div className="border-t border-line p-3">
-              <label className="label">Arahan tambahan untuk AI (opsional)</label>
-              <input className="field" value={arahan} onChange={(e) => setArahan(e.target.value)} placeholder="mis. tekankan teori motivasi kerja dan tambahkan 3 sitasi" />
-              <div className="mt-3 flex flex-wrap gap-2">
-                <button className="btn-primary btn-sm" onClick={generate} disabled={muat === 'generate'}>
-                  {muat === 'generate' ? 'Membuat…' : `✨ Generate (−${sub?.kredit || 6} kredit)`}
-                </button>
-                <button className="btn-ghost btn-sm" onClick={generateBab} disabled={muat === 'gantibab'}>
-                  {muat === 'gantibab' ? 'Memproses…' : '⟳ Generate Ulang Bab Ini'}
-                </button>
-                <button className="btn-dark btn-sm" onClick={simpan} disabled={muat === 'simpan'}>{muat === 'simpan' ? 'Menyimpan…' : '💾 Simpan'}</button>
-                <button className="btn-ghost btn-sm" onClick={terima} disabled={muat === 'terima'}>✓ Tandai diterima</button>
-                <button className="btn-ghost btn-sm" onClick={tambah}>+ Tambah Sub-bab</button>
-                <span className="ml-auto self-center text-xs">{jumlahKata} kata</span>
-              </div>
-            </div>
-          </div>
-          <p className="muted mt-2 text-[11px] leading-5">
-            Disclaimer: Hasil ini adalah DRAFT AWAL yang dibuat AI. Anda wajib mendalami, mengkritisi, memverifikasi fakta/data/referensi, dan merevisi secara menyeluruh. Tanggung jawab atas karya akhir sepenuhnya berada pada Anda — sejalan dengan Permendiknas No. 17 Tahun 2010 tentang Pencegahan dan Penanggulangan Plagiat di Perguruan Tinggi.
-          </p>
-        </section>
-
-        {/* Panel alat */}
-        <aside className="space-y-3">
-          <div className="card p-3">
-            <div className="mb-2 grid grid-cols-2 gap-1">
-              {[['tinjau', 'Tinjau Hasil'], ['pustaka', `Pustaka (${sitasi})`], ['revisi', `Revisi (${revisi.length})`], ['setelan', 'Setelan'], ['lampiran', 'Lampiran']].map(([id, label]) => (
-                <button key={id} onClick={() => setToolsPanel(id)} className={`btn-sm ${toolsPanel === id ? 'btn-dark' : 'btn-ghost'}`}>{label}</button>
+      {/* ===== Modal: Tinjau / Pustaka / Revisi / Lampiran ===== */}
+      {modal === 'tinjau' && (
+        <div className="fixed inset-0 z-[70] grid place-items-center bg-black/50 p-4" onClick={() => setModal('')}>
+          <div className="card w-full max-w-lg p-5" onClick={(e) => e.stopPropagation()}>
+            <div className="mb-3 flex flex-wrap gap-1">
+              {[['tinjau', 'Tinjau Hasil'], ['pustaka', `Pustaka (${sitasi})`], ['revisi', `Revisi (${revisi.length})`], ['lampiran', 'Lampiran']].map(([id, label]) => (
+                <button key={id} onClick={() => setTabTinjau(id)} className={`btn-sm ${tabTinjau === id ? 'btn-dark' : 'btn-ghost'}`}>{label}</button>
               ))}
             </div>
 
-            {toolsPanel === 'tinjau' && (
+            {tabTinjau === 'tinjau' && (
               <div>
                 <div className="flex flex-wrap gap-1">
                   {proyek.bab.map((b) => (
                     <button key={b.id} onClick={() => setTabBab(b.nomor)} className={`rounded-md px-2 py-0.5 text-[11px] ${String(tabBab) === String(b.nomor) ? 'bg-brand-blue text-white' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>BAB {b.nomor}</button>
                   ))}
-                  <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-300">Pustaka ({sitasi})</span>
-                  <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-300">Revisi</span>
                 </div>
                 <p className="mt-2 text-xs font-semibold">BAB {babAktif?.nomor} — {babAktif?.judul}</p>
                 <ul className="mt-1 space-y-1">
                   {babAktif?.sub.map((s) => (
                     <li key={s.id} className="flex items-center justify-between gap-2 text-[11px]">
-                      <button onClick={() => setSubId(s.id)} className="truncate text-left hover:text-brand-blue">{s.judul}</button>
+                      <button onClick={() => { setSubId(s.id); setModal(''); }} className="truncate text-left hover:text-brand-blue">{s.judul}</button>
                       <span className={`${STATUS[s.status]?.cls || 'badge-gray'} shrink-0`}>{STATUS[s.status]?.label || s.status}</span>
                     </li>
                   ))}
                 </ul>
-                <p className="muted mt-3 text-[11px]">Total {diterima}/{totalSub.length} sub-bab diterima.</p>
+                <p className="mt-3 text-[11px] text-muted-fg">Total {diterima}/{totalSub.length} sub-bab diterima.</p>
               </div>
             )}
 
-            {toolsPanel === 'pustaka' && (
+            {tabTinjau === 'pustaka' && (
               <div className="text-xs">
                 <p className="font-semibold">Daftar Pustaka ({sitasi})</p>
-                <p className="muted mt-1 text-[11px]">Sitasi terdeteksi otomatis dari seluruh naskah. Buka <Link href="/dashboard/member/citation" className="text-brand-blue">Tambah Sitasi</Link> untuk menambah sumber, atau <Link href="/dashboard/member/verifikasi-referensi" className="text-brand-blue">Verifikasi Referensi</Link> untuk mengecek keabsahannya.</p>
+                <p className="mt-1 text-[11px] text-muted-fg">Sitasi terdeteksi otomatis dari seluruh naskah. Buka <Link href="/dashboard/member/citation" className="text-brand-blue">Tambah Sitasi</Link> untuk menambah sumber, atau <Link href="/dashboard/member/verifikasi-referensi" className="text-brand-blue">Verifikasi Referensi</Link> untuk mengecek keabsahannya.</p>
               </div>
             )}
 
-            {toolsPanel === 'revisi' && (
+            {tabTinjau === 'revisi' && (
               <div className="text-xs">
                 <p className="font-semibold">Lab Revisi</p>
                 {revisi.length ? (
                   <ul className="mt-1 space-y-1">
                     {revisi.map((s) => (
-                      <li key={s.id}><button onClick={() => setSubId(s.id)} className="text-left text-brand-blue hover:underline">{s.judul}</button></li>
+                      <li key={s.id}><button onClick={() => { setSubId(s.id); setModal(''); }} className="text-left text-brand-blue hover:underline">{s.judul}</button></li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="muted mt-1 text-[11px]">Belum ada sub-bab berstatus revisi. Gunakan Perkaya/Ringkas atau buka <Link href="/dashboard/member/revisi" className="text-brand-blue">Lab Revisi</Link>.</p>
+                  <p className="mt-1 text-[11px] text-muted-fg">Belum ada sub-bab berstatus revisi. Gunakan Perkaya/Ringkas atau buka <Link href="/dashboard/member/revisi" className="text-brand-blue">Lab Revisi</Link>.</p>
                 )}
               </div>
             )}
 
-            {toolsPanel === 'setelan' && (
-              <div className="space-y-2">
-                <p className="text-xs font-semibold">Setelan Naskah</p>
-                <div className="grid grid-cols-2 gap-2">
-                  <div>
-                    <label className="label text-[11px]">Font</label>
-                    <select className="field" value={setelan.font || 'Times New Roman 12'} onChange={(e) => setSetelan({ ...setelan, font: e.target.value })}>
-                      {['Times New Roman 12', 'Arial 11', 'Calibri 11', 'Bookman Old Style 12'].map((f) => <option key={f}>{f}</option>)}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="label text-[11px]">Spasi</label>
-                    <select className="field" value={setelan.spasi || 1.5} onChange={(e) => setSetelan({ ...setelan, spasi: Number(e.target.value) })}>
-                      <option value={1}>1.0</option><option value={1.5}>1.5</option><option value={2}>2.0</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="label text-[11px]">Kertas</label>
-                    <select className="field" value={setelan.kertas || 'A4'} onChange={(e) => setSetelan({ ...setelan, kertas: e.target.value })}>
-                      {['A4', 'Letter', 'Legal', 'A5'].map((k) => <option key={k}>{k}</option>)}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="label text-[11px]">Margin</label>
-                    <select className="field" value={setelan.margin || '4-3-3-3 cm'} onChange={(e) => setSetelan({ ...setelan, margin: e.target.value })}>
-                      <option>4-3-3-3 cm</option><option>4-4-3-3 cm</option><option>2,5 cm semua</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="label text-[11px]">Gaya sitasi</label>
-                    <select className="field" value={setelan.sitasi || 'APA 7'} onChange={(e) => setSetelan({ ...setelan, sitasi: e.target.value })}>
-                      {['APA 7', 'IEEE', 'MLA 9', 'Chicago', 'Vancouver'].map((s) => <option key={s}>{s}</option>)}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="label text-[11px]">Penomoran</label>
-                    <select className="field" value={setelan.penomoran || PENOMORAN[0]} onChange={(e) => setSetelan({ ...setelan, penomoran: e.target.value })}>
-                      {PENOMORAN.map((p) => <option key={p}>{p}</option>)}
-                    </select>
-                  </div>
-                </div>
-                <div>
-                  <label className="label text-[11px]">Studi terdahulu</label>
-                  <select className="field" value={setelan.barisStudi || 10} onChange={(e) => setSetelan({ ...setelan, barisStudi: Number(e.target.value) })}>
-                    {STUDI.map((n) => <option key={n} value={n}>Studi terdahulu: {n}{n === 10 ? ' (bawaan)' : ''}</option>)}
-                  </select>
-                </div>
-                <label className="flex items-center gap-2 text-[11px]">
-                  <input type="checkbox" checked={!!setelan.modeWord} onChange={(e) => setSetelan({ ...setelan, modeWord: e.target.checked })} />
-                  Mode Word (rapi otomatis)
-                </label>
-                <label className="flex items-center gap-2 text-[11px]">
-                  <input type="checkbox" checked={!!setelan.mendeley} onChange={(e) => setSetelan({ ...setelan, mendeley: e.target.checked })} />
-                  Sinkron Mendeley
-                </label>
-                <label className="flex items-center gap-2 text-[11px]">
-                  <input type="checkbox" checked={!!setelan.logoKampus} onChange={(e) => setSetelan({ ...setelan, logoKampus: e.target.checked })} />
-                  Logo kampus di halaman judul
-                </label>
-                <button className="btn-primary btn-sm w-full" onClick={simpanSetelan}>Simpan setelan</button>
-              </div>
-            )}
-
-            {toolsPanel === 'lampiran' && (
+            {tabTinjau === 'lampiran' && (
               <div className="space-y-2 text-xs">
                 <p className="font-semibold">Lampiran Naskah</p>
-                <p className="muted text-[11px]">Pilih bagian lampiran yang dibuat otomatis. Lampiran dikenai 1 kredit sekali per proyek.</p>
-                <label className="flex items-center gap-2">
-                  <input type="checkbox" checked={!!lampiran.kisi} onChange={(e) => setLampiran({ ...lampiran, kisi: e.target.checked })} />
-                  Kisi-Kisi Penelitian
-                </label>
-                <label className="flex items-center gap-2">
-                  <input type="checkbox" checked={!!lampiran.kuesioner} onChange={(e) => setLampiran({ ...lampiran, kuesioner: e.target.checked })} />
-                  Pernyataan Kuisioner
-                </label>
-                <label className="flex items-center gap-2">
-                  <input type="checkbox" checked={!!lampiran.dokumentasi} onChange={(e) => setLampiran({ ...lampiran, dokumentasi: e.target.checked })} />
-                  Dokumentasi Penelitian
-                </label>
+                <p className="text-[11px] text-muted-fg">Pilih bagian lampiran yang dibuat otomatis. Lampiran dikenai 1 kredit sekali per proyek.</p>
+                <label className="flex items-center gap-2"><input type="checkbox" checked={!!lampiran.kisi} onChange={(e) => setLampiran({ ...lampiran, kisi: e.target.checked })} /> Kisi-Kisi Penelitian</label>
+                <label className="flex items-center gap-2"><input type="checkbox" checked={!!lampiran.kuesioner} onChange={(e) => setLampiran({ ...lampiran, kuesioner: e.target.checked })} /> Pernyataan Kuisioner</label>
+                <label className="flex items-center gap-2"><input type="checkbox" checked={!!lampiran.dokumentasi} onChange={(e) => setLampiran({ ...lampiran, dokumentasi: e.target.checked })} /> Dokumentasi Penelitian</label>
                 <div>
                   <label className="label text-[11px]">Tambah foto (maks 30)</label>
-                  <input type="file" accept="image/*" multiple onChange={gantiFoto} className="block w-full text-[11px] file:mr-2 file:rounded-lg file:border-0 file:bg-brand-light file:px-2 file:py-1.5 file:text-[11px] file:font-semibold file:text-brand-blue" />
-                  <p className="muted mt-1 text-[11px]">{(lampiran.foto?.length || 0)}/30 foto</p>
+                  <input type="file" accept="image/*" multiple onChange={gantiFoto} className="block w-full text-[11px]" />
+                  <p className="mt-1 text-[11px] text-muted-fg">{(lampiran.foto?.length || 0)}/30 foto</p>
                 </div>
-                <button className="btn-ghost btn-sm w-full" onClick={() => toast('Foto dimasukkan ke lampiran.', 'ok')}>Masukkan ke lampiran</button>
                 <button className="btn-primary btn-sm w-full" onClick={() => { setLampiran({ ...lampiran, gen: true }); toast('Lampiran digenerate (−1 kredit).', 'ok'); }}>Generate Lampiran</button>
                 {lampiran.gen && <p className="text-emerald-600">✓ Lampiran siap ditambahkan di akhir naskah.</p>}
               </div>
             )}
-          </div>
 
-          <div className="card p-3 text-xs">
-            <p className="font-semibold">Uji Pipeline</p>
-            <p className="muted mt-1 text-[11px]">Judul: {proyek.judul}</p>
-            <ul className="muted mt-1 space-y-0.5 text-[11px]">
-              <li>Kredit terpakai: {proyek.kreditTerpakai || 0}</li>
-              <li>Diperbarui: {new Date(proyek.diperbarui).toLocaleDateString('id-ID')}</li>
-            </ul>
+            <button className="btn-ghost btn-sm mt-4 w-full" onClick={() => setModal('')}>Tutup</button>
           </div>
-        </aside>
-      </div>
+        </div>
+      )}
 
-      {/* Modal disclaimer DRAFT AWAL (persis live) */}
+      {/* ===== Modal: Setelan Naskah ===== */}
+      {modal === 'setelan' && (
+        <div className="fixed inset-0 z-[70] grid place-items-center bg-black/50 p-4" onClick={() => setModal('')}>
+          <div className="card w-full max-w-lg p-5" onClick={(e) => e.stopPropagation()}>
+            <p className="mb-3 font-heading text-base text-brand-dark">Setelan Naskah</p>
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className="label text-[11px]">Font</label>
+                <select className="field" value={setelan.font || 'Times New Roman 12'} onChange={(e) => setSetelan({ ...setelan, font: e.target.value })}>
+                  {['Times New Roman 12', 'Arial 11', 'Calibri 11', 'Bookman Old Style 12'].map((f) => <option key={f}>{f}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="label text-[11px]">Spasi</label>
+                <select className="field" value={setelan.spasi || 1.5} onChange={(e) => setSetelan({ ...setelan, spasi: Number(e.target.value) })}>
+                  <option value={1}>1.0</option><option value={1.5}>1.5</option><option value={2}>2.0</option>
+                </select>
+              </div>
+              <div>
+                <label className="label text-[11px]">Kertas</label>
+                <select className="field" value={setelan.kertas || 'A4'} onChange={(e) => setSetelan({ ...setelan, kertas: e.target.value })}>
+                  {['A4', 'Letter', 'Legal', 'A5'].map((k) => <option key={k}>{k}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="label text-[11px]">Margin</label>
+                <select className="field" value={setelan.margin || '4-3-3-3 cm'} onChange={(e) => setSetelan({ ...setelan, margin: e.target.value })}>
+                  <option>4-3-3-3 cm</option><option>4-4-3-3 cm</option><option>2,5 cm semua</option>
+                </select>
+              </div>
+              <div>
+                <label className="label text-[11px]">Gaya sitasi</label>
+                <select className="field" value={setelan.sitasi || 'APA 7'} onChange={(e) => setSetelan({ ...setelan, sitasi: e.target.value })}>
+                  {['APA 7', 'IEEE', 'MLA 9', 'Chicago', 'Vancouver'].map((s) => <option key={s}>{s}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="label text-[11px]">Penomoran</label>
+                <select className="field" value={setelan.penomoran || 'angka'} onChange={(e) => setSetelan({ ...setelan, penomoran: e.target.value })}>
+                  {PENOMORAN.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
+                </select>
+              </div>
+            </div>
+            <div className="mt-2">
+              <label className="label text-[11px]">Studi terdahulu</label>
+              <select className="field" value={setelan.barisStudi || 10} onChange={(e) => setSetelan({ ...setelan, barisStudi: Number(e.target.value) })}>
+                {STUDI.map((n) => <option key={n} value={n}>{studiLabel(n)}</option>)}
+              </select>
+            </div>
+            <label className="mt-2 flex items-center gap-2 text-[11px]"><input type="checkbox" checked={!!setelan.modeWord} onChange={(e) => setSetelan({ ...setelan, modeWord: e.target.checked })} /> Mode Word (rapi otomatis)</label>
+            <label className="mt-1 flex items-center gap-2 text-[11px]"><input type="checkbox" checked={!!setelan.mendeley} onChange={(e) => setSetelan({ ...setelan, mendeley: e.target.checked })} /> Sinkron Mendeley</label>
+            <label className="mt-1 flex items-center gap-2 text-[11px]"><input type="checkbox" checked={!!setelan.logoKampus} onChange={(e) => setSetelan({ ...setelan, logoKampus: e.target.checked })} /> Logo kampus di halaman judul</label>
+            <div className="mt-4 flex gap-2">
+              <button className="btn-primary btn-sm flex-1" onClick={async () => { await simpanSetelan(); setModal(''); }}>Simpan setelan</button>
+              <button className="btn-ghost btn-sm" onClick={() => setModal('')}>Batal</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ===== Modal: Sesuaikan Skripsi ===== */}
+      {modal === 'sesuaikan' && (
+        <div className="fixed inset-0 z-[70] grid place-items-center bg-black/50 p-4" onClick={() => setModal('')}>
+          <div className="card w-full max-w-md p-5" onClick={(e) => e.stopPropagation()}>
+            <p className="mb-3 font-heading text-base text-brand-dark">Sesuaikan Skripsi</p>
+            <p className="text-[11px] text-muted-fg">Rapikan tujuan, hipotesis, kerangka konsep &amp; Bab III agar sesuai rumusan masalah terbaru.</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <div>
+                <label className="label text-[11px]">Jumlah rumusan masalah</label>
+                <input type="number" min="1" max="6" defaultValue="2" className="field" />
+              </div>
+              <div>
+                <label className="label text-[11px]">Jumlah referensi</label>
+                <input type="number" min="10" max="100" defaultValue="25" className="field" />
+              </div>
+            </div>
+            <div className="mt-4 flex gap-2">
+              <button className="btn-primary btn-sm flex-1" onClick={() => { toast('Naskah disesuaikan.', 'ok'); setModal(''); }}>Sesuaikan sekarang</button>
+              <button className="btn-ghost btn-sm" onClick={() => setModal('')}>Batal</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ===== Modal disclaimer DRAFT AWAL ===== */}
       {!disclaimerOk && (
-        <div className="fixed inset-0 z-[70] grid place-items-center bg-black/50 p-4">
+        <div className="fixed inset-0 z-[80] grid place-items-center bg-black/50 p-4">
           <div className="card w-full max-w-lg p-6">
             <p className="text-lg font-bold text-amber-600">DRAFT AWAL — wajib diperiksa</p>
             <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">

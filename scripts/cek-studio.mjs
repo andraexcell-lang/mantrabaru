@@ -19,6 +19,6 @@ const lg = await req('/api/auth/callback/credentials', { method: 'POST', body })
 console.log('login:', lg.status, cookie ? 'cookie ok' : 'TANPA COOKIE');
 const r = await req('/dashboard/member/studio/' + PID);
 console.log('/dashboard/member/studio/[id]:', r.status);
-const tanda = ['Struktur naskah', 'Generate Ulang Bab Ini', 'Tinjau Hasil', 'Setelan Naskah', 'Perkaya', 'Ringkas', 'Studi terdahulu', 'Lab Revisi', 'Unduh Word', 'Mode Word', 'Cek Plagiasi', 'Prediksi Soal Sidang'];
+const tanda = ['Daftar Pustaka', 'Unggah Artikel Sendiri', 'Tambah Sitasi', 'Generate Ulang Bab', 'Tinjau Hasil', 'Setelan Naskah', 'Perkaya', 'Ringkas', 'Studi terdahulu', 'Lab Revisi', 'Unduh Word', 'Mode Word', 'Cek Plagiasi', 'Prediksi Soal Sidang', 'Sesuaikan Skripsi', 'Disclaimer'];
 for (const t of tanda) console.log((r.teks.includes(t) ? 'OK   ' : 'GAGAL') + ' memuat "' + t + '"');
 console.log('panjang HTML:', r.teks.length);

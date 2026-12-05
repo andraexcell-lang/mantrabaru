@@ -158,11 +158,41 @@ rapikan data akun contoh.
   133/139/145 sudah tidak ada). Backup: `.data/db.backup.json`; server di-restart agar cache memuat ulang.
 - `server.log` di-untrack dari git (`git rm --cached`, sudah tercakup `.gitignore` `*.log`).
 
+## 7e. Sesi lanjutan 4 (2026-12-06) — samakan halaman Studio dengan live
+Lanjutan §8: menyamakan halaman **Studio** (editor naskah) dengan mantrariset.com.
+
+- Rujukan struktur DOM live: `docs/live-capture/dashboard__member__studio__*.html` (class asli:
+  `bg-rail`, `border-line-kuat`, `rounded-chip`, `bg-sel`, pita `#446995`).
+- **`StudioEditor.jsx` DITULIS ULANG** (tata letak baru):
+  - **Rail kiri** (`w-[230px]`, sticky, `h-[calc(100dvh-4rem)]`): judul proyek (`line-clamp-2`) +
+    badge jenis; kartu progres "N dari M Bab" + bar + "% selesai"; nav Bab I–V;
+    Daftar Pustaka (jumlah sitasi), Lab Revisi, Tambah Sitasi (GRATIS), Unggah Artikel Sendiri
+    (+deskripsi), Tambah Sub-bab (+deskripsi), Prediksi Soal Sidang (+deskripsi), Tinjau Hasil.
+  - **Pita biru judul** `bg-[#446995]` (ikon + judul + meta `· {font} · spasi {s} · {kertas} {margin}`
+    + tautan **Mode Word**), hanya desktop (`lg:flex`).
+  - **Toolbar**: Unduh Word (biru), Mode Word (`#446995`), Mendeley, Cek Plagiasi, select penomoran,
+    select studi terdahulu, Sesuaikan Skripsi, Setelan Naskah. Bar atas khusus mobile (chip BAB 1..N,
+    Pustaka, Revisi). Ditambah **bar aksi sub-bab** (arahan, Generate, Generate Ulang Bab, Perkaya,
+    Ringkas, Simpan, Diterima) agar seluruh fungsi lama tetap ada.
+  - **Kanvas**: banner disclaimer amber persis live + bar format B/I/U + lembar **A4** (`max-w-[21cm]`,
+    `font-serif`) berisi halaman judul + seluruh bab/sub-bab; sub-bab terpilih `contentEditable`,
+    lainnya statis (klik untuk memilih) — meniru "click to edit" live.
+  - Panel **Tinjau/Pustaka/Revisi/Lampiran**, **Setelan Naskah**, dan **Sesuaikan Skripsi** jadi modal.
+- **Route baru** `src/app/dashboard/member/studio/[id]/word/page.js` (setara live, `<title>Mode Word</title>`).
+- `studio/[id]/page.js` disederhanakan: cukup render `<StudioEditor/>` (header lama dihapus; sekarang di rail).
+- `scripts/cek-studio.mjs` diperbarui ke penanda baru. Bukti: 16/16 penanda lulus; smoke 91/91.
+
 ## 8. Rencana lanjutan (TODO)
 - [x] Ekstraksi/penyesuaian **teks tepat** halaman alat dari live (`docs/live-capture/_konten.md`).
       Sebagian besar selesai (brainstorming, custom, tuton, artikel-sinta/baru, 12 halaman sederhana).
 - [x] Halaman **Proyek Baru** disamakan (satu halaman + kolom pratinjau sticky, copy persis live).
-      Sisa: halaman **Studio** (editor naskah) — samakan panel/label & tombol persis live.
+- [x] Halaman **Studio** (editor naskah) disamakan: rail kiri (judul+badge, kartu progres, nav bab,
+      Daftar Pustaka/Lab Revisi/Tambah Sitasi GRATIS/Unggah Artikel Sendiri/Tambah Sub-bab/
+      Prediksi Soal Sidang/Tinjau Hasil), pita biru judul `#446995` + meta setelan + Mode Word,
+      toolbar (Unduh Word, Mode Word, Mendeley, Cek Plagiasi, select penomoran, select studi,
+      Sesuaikan Skripsi, Setelan Naskah), disclaimer amber, kanvas lembar A4 + halaman judul.
+      Route baru `/dashboard/member/studio/[id]/word`. Bar format B/I/U dipertahankan (fungsional).
+      Sisa (opsional): floating toolbar saat seleksi teks persis live.
 - [x] Halaman **AI Mantra Riset (asisten)**, **Grup Diskusi/Komunitas**, **dosen-ai**: header &
       tampilan disamakan (Riwayat, daftar perintah vertikal, gerbang langganan dosen-ai).
       Sisa: alur Studio di dalam chat bila perlu.
