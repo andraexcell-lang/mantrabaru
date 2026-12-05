@@ -142,6 +142,22 @@ body `JSON.stringify([arg])`; respons stream `text/x-component`.
    `cek-impor*` OK; `uji-coba-skripsi.mjs` 9/9; `uji-admin.mjs` **11/11**; probe rute **37/37 HTTP 200**;
    uji jalur berbayar **LULUS** (saldo 145 → 139, tepat 6 kredit, Bab I 7 sub-bab).
 
+## 7d. Sesi lanjutan 3 (2026-12-06) — uji jalur berbayar penuh, push, bersih-bersih akun
+Lanjutan dari Rencana lanjutan §8: dorong commit ke remote, uji ulang jalur berbayar, dan
+rapikan data akun contoh.
+
+- **Push ke remote**: `git push origin main` → `2f5f83b..061ff7a` (BERHASIL, kredensial tersimpan).
+- **Uji jalur berbayar penuh** (`scripts/uji-jalur-berbayar.mjs`) — LULUS:
+  1. Login `dedibusro5@gmail.com` → HTTP 307, cookie `__Secure-authjs.session-token` terbentuk.
+  2. Buat proyek baru → HTTP 200, `proyekId` dibuat, saldo **tidak** berkurang (buat proyek gratis).
+  3. Generate **Bab I** → HTTP 200, 7 sub-bab, biaya **6 kredit**.
+  4. Saldo **139 → 133**, terpotong tepat **6**; ledger `kredit_keluar -6 — Generate ulang Bab 1`.
+- **Bersih-bersih artefak uji akun `u-dedi`** (opsional, higienis): 3 proyek uji
+  "PENGARUH KOMPETENSI DAN MOTIVASI KERJA…" + 3 entri ledger `-6` dihapus, **refund 18 kredit**.
+  Hasil: saldo **151** (terpakai 9) — diverifikasi via aplikasi (`/dashboard/member` menampilkan 151;
+  133/139/145 sudah tidak ada). Backup: `.data/db.backup.json`; server di-restart agar cache memuat ulang.
+- `server.log` di-untrack dari git (`git rm --cached`, sudah tercakup `.gitignore` `*.log`).
+
 ## 8. Rencana lanjutan (TODO)
 - [x] Ekstraksi/penyesuaian **teks tepat** halaman alat dari live (`docs/live-capture/_konten.md`).
       Sebagian besar selesai (brainstorming, custom, tuton, artikel-sinta/baru, 12 halaman sederhana).
@@ -156,7 +172,7 @@ body `JSON.stringify([arg])`; respons stream `text/x-component`.
       chip user di header atas dihapus). Sisa (opsional): hapus kolom cari di header agar 100% live.
 - [x] Brand & `<title>` konsisten dengan live (template `%s | Mantra Riset`, default persis live).
 - [x] Bersihkan skrip sementara `scripts/live/{recon,login-debug,lihat-tool}.mjs` + file nyasar `x[1])`.
-- [ ] **git add/commit/push** ke https://github.com/andraexcell-lang/mantrabaru (kredensial tersimpan).
+- [x] **git add/commit/push** ke https://github.com/andraexcell-lang/mantrabaru (kredensial tersimpan).
 - [x] Uji jalur berbayar penuh: login `dedibusro5` → proyek baru → studio → generate memotong 6 kredit.
 
 ## 9. Cara menjalankan
