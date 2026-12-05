@@ -111,22 +111,53 @@ body `JSON.stringify([arg])`; respons stream `text/x-component`.
    `scripts/smoke.mjs` diperbarui (`/pedoman-kampus/ut`, `/unpam`).
 4. **Verifikasi:** `npm run build` ✓; `smoke.mjs` **91/91**; probe rute member **37/37 HTTP 200**.
 
+## 7c. Sesi lanjutan 2 (2026-12-06) — Studio/Proyek Baru, chat, header/footer, brand
+1. **Proyek Baru → satu halaman persis live.** `ProyekBaruForm.jsx` ditulis ulang: bukan wizard
+   bertab lagi, melainkan **satu halaman** ("Isi semua bagian di satu halaman…") dengan 4 kartu
+   bernomor ("Bagian 1 dari 4" … "Bagian 4 dari 4") + kolom kanan **sticky** berisi
+   **Pratinjau sampul** dan **Bab yang akan ditulis**. Copy/label disamakan dengan live
+   (Judul & penelitian, Jenis & metode, Tahap pengerjaan, Identitas & kampus, Referensi & sitasi,
+   Tinjau & buat). `page.js`: H1 **"Buat Proyek Skripsi"** + tautan "Pakai pedoman kampusmu dari katalog".
+2. **Chat/perintah AI.** `SLASH_ASISTEN` disamakan persis urutan & teks live (`/judul`, `/skripsi`,
+   `/tesis`, `/disertasi`, `/sinta`, `/scopus`, `/parafrase`, `/ppt`, `/cari artikel`,
+   `/kelayakan judul`). `AsistenChat`: panel kiri berlabel **Riwayat**, empty-state
+   "Apa yang ingin kamu kerjakan?" + daftar perintah vertikal, hint
+   "Enter untuk kirim · Shift+Enter baris baru · / untuk perintah".
+3. **Tanya Dosen AI** (`dosen-ai/page.js`): digerbangi `langgananAktif()`. Bila belum aktif → penawaran
+   paket persis live ("Tanya Dosen AI khusus akun dengan paket berlangganan yang masih aktif." +
+   tombol **Lihat Paket**). **Grup Diskusi** (`komunitas`): H1 "Grup Diskusi" + subjudul
+   "Diskusi per rumpun ilmu · mode baca".
+4. **Header/footer sidebar persis live.** `DashShell`: footer sidebar kini = kartu
+   **Install App Mantra Riset** ("Buka cepat dari layar utama") → segmen **Terang/Gelap** →
+   baris user + **Keluar** (+ badge *ADMIN*). Blok kartu kredit lama diganti; chip user di header
+   atas dihapus (mengurangi duplikasi dengan live yang tak punya header bar).
+5. **Brand & `<title>`.** `layout.js`: template `%s | Mantra Riset`, default persis live
+   ("Mantra Riset — Dari skripsi sampai artikel jurnal — lebih cepat, kredibel, sesuai standar akademik.").
+   Judul halaman disejajarkan persis dengan peta `<title>` live (`scripts/audit-titles.mjs`):
+   dashboard (absolute, tanpa suffix), `tutorial` → "Video Tutorial", `studio/[id]` → "Studio".
+6. **Bersih.** Menghapus skrip sementara `scripts/live/{recon,login-debug,lihat-tool}.mjs` dan file
+   nyasar `x[1])` di root. Menambah `scripts/audit-titles.mjs` (pemetaan judul halaman vs live).
+7. **Verifikasi ulang sesi ini:** `npm run build` ✓ Compiled successfully (20.0s);
+   `smoke.mjs` **91/91**; `smoke-api.mjs` semua endpoint tulis lulus; `cek-artefak.mjs` DOCX/PPTX valid;
+   `cek-impor*` OK; `uji-coba-skripsi.mjs` 9/9; `uji-admin.mjs` **11/11**; probe rute **37/37 HTTP 200**;
+   uji jalur berbayar **LULUS** (saldo 145 → 139, tepat 6 kredit, Bab I 7 sub-bab).
+
 ## 8. Rencana lanjutan (TODO)
 - [x] Ekstraksi/penyesuaian **teks tepat** halaman alat dari live (`docs/live-capture/_konten.md`).
       Sebagian besar selesai (brainstorming, custom, tuton, artikel-sinta/baru, 12 halaman sederhana).
-- [ ] Halaman **Studio** & **Proyek Baru wizard** multi-step: samakan langkah & tombol persis.
-- [ ] Halaman **AI Mantra Riset (asisten)**, **Grup Diskusi/Komunitas**, **dosen-ai** (halaman chat):
-      samakan tampilan (bukan hanya route).
+- [x] Halaman **Proyek Baru** disamakan (satu halaman + kolom pratinjau sticky, copy persis live).
+      Sisa: halaman **Studio** (editor naskah) — samakan panel/label & tombol persis live.
+- [x] Halaman **AI Mantra Riset (asisten)**, **Grup Diskusi/Komunitas**, **dosen-ai**: header &
+      tampilan disamakan (Riwayat, daftar perintah vertikal, gerbang langganan dosen-ai).
+      Sisa: alur Studio di dalam chat bila perlu.
 - [x] **Pedoman Kampus**: daftar 137 kampus live + slug live (`unpam`, `ut`, …) sudah diselaraskan.
       Sisa: aset logo `/logo-kampus/<slug>.png` dan isi pedoman lengkap per kampus.
-- [ ] Samakan **header/footer** live (live: tanpa header bar dengan kolom cari; Keluar & toggle tema
-      ada di footer sidebar). Evaluasi apakah mau disamakan penuh.
-- [ ] Brand `Mantra Riset` konsisten (title tag, dsb.).
-- [ ] Bersihkan skrip sementara `scripts/live/{recon,login-debug,lihat-tool}.mjs` bila tak dipakai.
-- [ ] **git add/commit/push** ke https://github.com/andraexcell-lang/mantrabaru
-      (butuh kredensial/token — saat ini belum ada token).
-- [ ] (Opsional) uji jalur berbayar penuh: login `dedibusro5` → proyek baru → studio → generate
-      memotong 6 kredit.
+- [x] **Header/footer** disamakan (footer sidebar: Install App → Terang/Gelap → user + Keluar;
+      chip user di header atas dihapus). Sisa (opsional): hapus kolom cari di header agar 100% live.
+- [x] Brand & `<title>` konsisten dengan live (template `%s | Mantra Riset`, default persis live).
+- [x] Bersihkan skrip sementara `scripts/live/{recon,login-debug,lihat-tool}.mjs` + file nyasar `x[1])`.
+- [ ] **git add/commit/push** ke https://github.com/andraexcell-lang/mantrabaru (kredensial tersimpan).
+- [x] Uji jalur berbayar penuh: login `dedibusro5` → proyek baru → studio → generate memotong 6 kredit.
 
 ## 9. Cara menjalankan
 - Dev: `npm run dev` → http://localhost:3000

@@ -9,7 +9,7 @@ import { FITUR } from '@/lib/seed/konten';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = { title: 'Beranda Dasbor' };
+export const metadata = { title: { absolute: 'Mantra Riset — Dari skripsi sampai artikel jurnal — lebih cepat, kredibel, sesuai standar akademik.' } };
 
 function Stat({ label, nilai, sub }) {
   return (

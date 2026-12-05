@@ -4,7 +4,7 @@ import { FITUR } from '@/lib/seed/konten';
 import { LANGKAH_SIDANG } from '@/lib/seed/akademik';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Tutorial' };
+export const metadata = { title: 'Video Tutorial' };
 
 const PANDUAN = [
   { t: 'Mulai dari nol: buat proyek pertama', d: 'Pilih jenjang, metode, dan variabel. Studio otomatis menyusun kerangka Bab I–V.', waktu: '4 menit', alat: 'proyek' },

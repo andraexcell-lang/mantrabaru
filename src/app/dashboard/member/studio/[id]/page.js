@@ -8,9 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  const db = getDb();
-  const p = db.proyek.find((x) => x.id === id);
-  return { title: p ? p.judul.slice(0, 50) : 'Studio' };
+  return { title: 'Studio' };
 }
 
 export default async function StudioProyekPage({ params }) {

@@ -1,19 +1,37 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import TemaToggle from './TemaToggle';
 import GerbangLangganan, { picuGerbangLangganan } from './GerbangLangganan';
+import { toast } from '@/components/Toaster';
 import { GRUP_SIDEBAR, TOOLS } from '@/lib/seed/tools.js';
+
+function TemaSeg({ gelap, switchTema }) {
+  return (
+    <div className="flex items-center gap-1 rounded-xl border border-line p-1 text-xs">
+      <button type="button" onClick={() => switchTema(false)} className={`flex-1 rounded-lg px-2 py-1.5 font-semibold ${!gelap ? 'bg-brand-light text-brand-blue dark:bg-slate-800' : 'text-muted-fg'}`}>Terang</button>
+      <button type="button" onClick={() => switchTema(true)} className={`flex-1 rounded-lg px-2 py-1.5 font-semibold ${gelap ? 'bg-brand-light text-brand-blue dark:bg-slate-800' : 'text-muted-fg'}`}>Gelap</button>
+    </div>
+  );
+}
 
 export default function DashShell({ user, langganan, kredit, children }) {
   const path = usePathname();
   const router = useRouter();
   const [buka, setBuka] = useState(false);
   const [cari, setCari] = useState('');
+  const [gelap, setGelap] = useState(false);
   const admin = user?.role === 'admin';
   const berakhir = !admin && !!langganan?.sampai && new Date(langganan.sampai).getTime() < Date.now();
   const saldoTeks = admin ? '∞' : (kredit?.saldo ?? 0);
+
+  function switchTema(next) {
+    setGelap(next);
+    document.documentElement.classList.toggle('dark', next);
+    try { localStorage.setItem('mantra-tema', next ? 'dark' : 'light'); } catch {}
+  }
+  useEffect(() => { setGelap(document.documentElement.classList.contains('dark')); }, []);
 
   async function keluar() {
     try { await fetch('/api/auth/signout', { method: 'POST' }); } catch {}
@@ -55,12 +73,21 @@ export default function DashShell({ user, langganan, kredit, children }) {
             </div>
           ))}
         </div>
-        <div className="sticky bottom-0 border-t border-line bg-card p-3">
-          <div className="rounded-xl bg-brand-light p-3 dark:bg-blue-950">
-            {admin && <p className="mb-1 inline-flex rounded px-1.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-white bg-brand-gold">ADMIN</p>}
-            <p className="text-xs font-semibold text-brand-blue">{langganan?.nama || 'Tanpa paket'} · {saldoTeks} kredit</p>
-            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{admin ? 'Bebas langganan · bebas kredit' : `s.d. ${langganan?.sampai ? new Date(langganan.sampai).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-'}`}</p>
-            {!admin && <Link href="/dashboard/member/billing" className="mt-2 block text-center text-xs font-semibold text-brand-blue hover:underline">Top-up kredit</Link>}
+        {/* Footer sidebar — persis live: Install App → Terang/Gelap → user + Keluar */}
+        <div className="sticky bottom-0 space-y-2 border-t border-line bg-card p-3">
+          <div className="rounded-xl border border-line p-3">
+            <p className="text-xs font-semibold">Install App Mantra Riset</p>
+            <p className="muted mt-0.5 text-[11px]">Buka cepat dari layar utama</p>
+            <button type="button" onClick={() => toast('Buka menu browser → “Tambahkan ke layar utama”.', 'ok')} className="btn-ghost btn-sm mt-2 w-full">Install sekarang</button>
+          </div>
+          <TemaSeg switchTema={switchTema} gelap={gelap} />
+          <div className="flex items-center justify-between rounded-xl border border-line px-3 py-2">
+            <span className="flex min-w-0 items-center gap-2">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-blue text-[10px] font-bold text-white">{user?.nama?.[0]?.toUpperCase() || 'U'}</span>
+              <span className="truncate text-xs font-semibold">{user?.nama}</span>
+              {admin && <span className="rounded px-1 py-0.5 text-[9px] font-black tracking-widest text-white bg-brand-gold">ADMIN</span>}
+            </span>
+            <button onClick={keluar} className="text-xs font-semibold text-muted-fg hover:text-red-600">Keluar</button>
           </div>
         </div>
       </aside>
@@ -86,11 +113,6 @@ export default function DashShell({ user, langganan, kredit, children }) {
             <Link href="/dashboard/member/kredit" className="badge-gold hidden sm:inline-flex">🪙 {saldoTeks}</Link>
             <Link href="/dashboard/member/settings" className="hidden h-9 w-9 place-items-center rounded-xl border border-line sm:grid" aria-label="Pengaturan">🔔</Link>
             <TemaToggle />
-            <div className="flex items-center gap-2 rounded-xl border border-line px-2 py-1">
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-blue text-xs font-bold text-white">{user?.nama?.[0]?.toUpperCase() || 'U'}</span>
-              <span className="hidden max-w-[120px] truncate text-xs font-semibold sm:block">{user?.nama}</span>
-              <button onClick={keluar} className="text-xs text-muted-fg hover:text-red-600" title="Keluar">⎋</button>
-            </div>
           </div>
         </header>
         {berakhir && (

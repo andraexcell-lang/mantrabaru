@@ -60,7 +60,9 @@ export default function AsistenChat({ awalDaftar = [], awalPesan = [], awalId = 
   return (
     <div className="grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)]">
       <aside className="card h-fit p-2">
+        <p className="px-2 py-1 text-[11px] font-bold uppercase tracking-widest text-muted-fg">AI Mantra Riset</p>
         <button className="btn-primary btn-sm w-full" onClick={baru}>+ Percakapan baru</button>
+        <p className="muted mt-2 px-2 text-[11px] font-bold uppercase tracking-widest">Riwayat</p>
         <ul className="mt-2 max-h-[520px] space-y-0.5 overflow-auto scroll-thin">
           {daftar.map((d) => (
             <li key={d.id}>
@@ -90,12 +92,18 @@ export default function AsistenChat({ awalDaftar = [], awalPesan = [], awalId = 
         <div className="flex-1 space-y-3 overflow-auto scroll-thin p-4">
           {pesan.length === 0 && (
             <div className="rounded-xl border border-line bg-surface p-4">
-              <p className="text-sm font-semibold">Mulai dengan salah satu perintah:</p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
+              <p className="text-base font-semibold">Apa yang ingin kamu kerjakan?</p>
+              <p className="muted mt-0.5 text-xs">Saya bisa menyusun judul, lalu memandu sampai proyeknya siap ditulis.</p>
+              <ul className="mt-3 space-y-1.5">
                 {SLASH_ASISTEN.map((s) => (
-                  <button key={s.cmd} className="chip hover:border-brand-blue hover:text-brand-blue" onClick={() => ubah(s.cmd + ' ')}>{s.cmd}</button>
+                  <li key={s.cmd}>
+                    <button type="button" className="flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-brand-light dark:hover:bg-slate-800" onClick={() => ubah(s.cmd + ' ')}>
+                      <span className="shrink-0 text-xs font-bold text-brand-blue">{s.cmd}</span>
+                      <span className="muted text-xs">{s.desc}</span>
+                    </button>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           )}
           {pesan.map((m, i) => (
@@ -121,6 +129,7 @@ export default function AsistenChat({ awalDaftar = [], awalPesan = [], awalId = 
             <input className="field" value={teks} onChange={(e) => ubah(e.target.value)} placeholder="Tulis pertanyaan atau /perintah…" />
             <button className="btn-primary" disabled={muat}>{muat ? '…' : 'Kirim'}</button>
           </div>
+          <p className="muted mt-1.5 text-[11px]">Enter untuk kirim · Shift+Enter baris baru · / untuk perintah</p>
         </form>
       </section>
     </div>

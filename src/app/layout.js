@@ -2,7 +2,7 @@ import './globals.css';
 import Toaster from '@/components/Toaster';
 
 export const metadata = {
-  title: { default: 'Mantra Riset — AI Skripsi, Tesis, Disertasi & Artikel Jurnal', template: '%s · Mantra Riset' },
+  title: { default: 'Mantra Riset — Dari skripsi sampai artikel jurnal — lebih cepat, kredibel, sesuai standar akademik.', template: '%s | Mantra Riset' },
   description: 'Platform AI berbahasa Indonesia untuk menyusun skripsi (S1), tesis (S2), disertasi (S3), dan artikel jurnal SINTA/Scopus. Referensi nyata, verifikasi sitasi, cek plagiasi, dan 25+ alat riset.',
   applicationName: 'Mantra Riset',
   manifest: '/manifest.webmanifest',

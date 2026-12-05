@@ -180,15 +180,16 @@ export const TOOL_FORM = {
   },
 };
 
+// Daftar perintah persis seperti panel perintah live ("/ untuk perintah").
 export const SLASH_ASISTEN = [
-  { cmd: '/cari artikel', desc: 'Cari jurnal SINTA/Scopus' },
-  { cmd: '/kelayakan judul', desc: 'Nilai kelayakan judul' },
-  { cmd: '/judul', desc: 'Brainstorming judul' },
-  { cmd: '/skripsi', desc: 'Susun bab skripsi' },
-  { cmd: '/tesis', desc: 'Susun tesis' },
-  { cmd: '/disertasi', desc: 'Susun disertasi' },
-  { cmd: '/sinta', desc: 'Artikel SINTA' },
-  { cmd: '/scopus', desc: 'Artikel Scopus' },
-  { cmd: '/parafrase', desc: 'Parafrase teks' },
-  { cmd: '/ppt', desc: 'Buat presentasi' },
+  { cmd: '/judul', desc: 'Buatkan 10 judul dari tema & metode' },
+  { cmd: '/skripsi', desc: 'Mulai skripsi dari judul yang sudah kamu punya' },
+  { cmd: '/tesis', desc: 'Mulai tesis dari judul yang sudah kamu punya' },
+  { cmd: '/disertasi', desc: 'Mulai disertasi dari judul yang sudah kamu punya' },
+  { cmd: '/sinta', desc: 'Mulai artikel jurnal Sinta dari judulmu' },
+  { cmd: '/scopus', desc: 'Mulai artikel jurnal Scopus (Bahasa Inggris)' },
+  { cmd: '/parafrase', desc: 'Parafrase teks langsung di chat (biaya dihitung meter)' },
+  { cmd: '/ppt', desc: 'Unggah skripsi/proposal → jadi PPT, diunduh dari chat' },
+  { cmd: '/cari artikel', desc: 'Cari artikel jurnal: tahun, indeks, asal' },
+  { cmd: '/kelayakan judul', desc: 'Nilai kelayakan judulmu: skor, kekuatan, celah — gratis' },
 ];
