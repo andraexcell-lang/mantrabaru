@@ -144,7 +144,7 @@ export default function DashShell({ user, langganan, kredit, children }) {
           </div>
         )}
 
-        <main className="min-w-0 flex-1 p-3 lg:p-5">{children}</main>
+        <main className="flex-1 p-3 lg:p-5">{children}</main>
       </div>
       {/* Tombol apung — persis live */}
       <Link href="/dashboard/member/asisten" title="Tanya tentang proyek & akunmu" aria-label="Buka asisten"

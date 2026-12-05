@@ -1,0 +1,146 @@
+MantraRiset
+Dashboard
+AI Mantra Riset
+Grup Diskusi
+Tanya Dosen AI
+Cek Plagiasi
+🔥
+HOT
+Cek Drillbit
+
+PENELITIAN
+
+Proyek Penelitian
+Pedoman Kampus
+Brainstorming Judul
+Kelayakan Judul
+Temukan Novelty
+Cari Artikel
+Cari Ebook
+Olah Data
+Generate PPT
+Lanjutkan Skripsi
+
+UJI & REVISI
+
+Simulasi Sidang
+Verifikasi Referensi
+Lab Revisi
+Rapihkan Dokumen
+Parafrase
+AI Writer
+Mantra Word
+Karil UT
+
+PENDAMPINGAN
+
+Tutorial
+Pembelajaran
+
+AKUN
+
+Riwayat Kredit
+Billing
+Affiliate
+Pengaturan
+Install App Mantra Riset
+Buka cepat dari layar utama
+Terang
+Gelap
+
+dedi busro5
+
+Keluar
+D
+dedi busro5
+Semua kampus
+Universitas Sriwijaya
+
+Unsri · Palembang/Indralaya
+
+Jurusan
+Semua / umum
+Fakultas Ilmu Komputer (semua prodi)
+Sistem Informasi
+Jenis
+Skripsi / Tugas Akhir
+Proposal
+Metode
+skripsi (umum)
+luaran prestasi (artikel ilmiah terpublikasi sebagai skripsi)
+
+5 bab · Fakultas Ilmu Komputer (Sistem Informasi) · S1 · klik sub-bab untuk melihat penjelasannya
+
+Gunakan pedoman ini & buat proyek
+
+BAB I
+
+PENDAHULUAN
+1.1Latar Belakang
+1.2Tujuan dan Manfaat
+1.3Batasan Masalah
+1.4Metode Penelitian
+
+BAB II
+
+TINJAUAN PUSTAKA
+2.1Penelitian Sebelumnya
+2.2Metode/konsep/pendekatan yang di gunakan
+
+BAB III
+
+METODE PENELITIAN
+3.1Data
+3.2Metode
+
+BAB IV
+
+HASIL DAN PEMBAHASAN
+4.1Hasil
+4.2Pembahasan
+
+BAB V
+
+KESIMPULAN DAN SARAN
+5.1Kesimpulan
+5.2Saran
+Format penulisan
+Margin
+atas 3 cm · bawah 3 cm · kiri 4 cm · kanan 3 cm
+Huruf
+Times New Roman (bila memakai MS-Word; pengolah kata lain dapat menyesuaikan); listing program Courier New 10 point
+Ukuran
+isi 12 pt
+Spasi isi
+2
+Spasi lain
+1 spasi untuk kutipan lebih dari 5 baris, judul tabel, nama gambar, daftar tabel, daftar gambar, daftar lampiran, daftar isi, dan daftar pustaka yang lebih dari satu baris (3.2 b); listing program spasi tunggal. Catatan: bagian 3.5 d menyebut kutipan 4 baris atau lebih diketik satu spasi, menjorok 5 ketukan/satu tab dari tepi kiri
+Gaya sitasi
+nama-tahun-halaman (nama gaya tidak disebut): Nama Belakang (tahun:halaman) atau (Nama Belakang, tahun:halaman); 3 penulis atau lebih: nama pertama + et al/dkk.; daftar pustaka urut abjad, diawali nama belakang, semua penulis ditulis
+Nomor halaman
+bagian awal (halaman judul s.d. Daftar Lampiran): angka Romawi kecil (i, ii, iii, …) di tengah bawah; bagian isi (BAB I PENDAHULUAN s.d. DAFTAR PUSTAKA): angka Arab di tepi kanan atas, kecuali halaman yang memuat judul bab di tengah bawah; lampiran: huruf dan angka Arab (A-1, A-2, B-1, …) di tengah bawah
+Kertas
+HVS 80 gr ukuran A4 warna putih (boleh kertas khusus untuk gambar, grafik, diagram, dokumen tertentu dari perusahaan, dan pembatas)
+Penomoran
+angka Romawi besar untuk BAB; kombinasi angka Arab untuk sub-bab dan seterusnya (BAB I PENDAHULUAN, 1.1 Latar Belakang, 1.1.1 Sejarah Perusahaan, 1.2 …); tabel dan gambar: nomor bab.urut (mis. Gambar 3.5); persamaan: nomor bab.urut dalam kurung di dekat tepi kanan, mis. (1.5)
+
+Sumber: Panduan Skripsi Sistem Informasi Versi 4.0 (2021) 
+hlm. 14-15 (Bagian Isi Skripsi Untuk S1); sub-bab dari hlm. 38, Lampiran 9 Contoh Daftar Isi ('Hanya sekedar contoh')
+
+Ringkasan disusun dari pedoman resmi; cocokkan selalu dengan pedoman terbaru dari kampus/prodimu.
+
+Gunakan pedoman ini & buat proyek
+
+Mantra Riset tidak berafiliasi dengan kampus mana pun; logo milik kampus masing-masing.
+
+✅ Pemeliharaan Selesai
+
+Halo Kak, pemeliharaan sistem Mantra Riset sudah selesai 🎉
+
+Kapasitas server kini sudah kami tingkatkan agar website lebih cepat dan stabil. Kakak sudah bisa kembali generate, mengunggah berkas, dan mengunduh naskah seperti biasa.
+
+Semua naskah, referensi, dan kredit Kakak tetap aman tersimpan. Bila ada proses yang sempat terhenti saat pemeliharaan, kabari kami ya — akan kami bantu periksa.
+
+Terima kasih atas kesabaran dan dukungannya, Kak 🙏
+
+Mengerti

@@ -3,17 +3,23 @@
 @tailwind utilities;
 
 :root {
-  --surface: 248 250 252;
+  --surface: 241 245 249;
   --card: 255 255 255;
+  --secondary: 241 245 249;
+  --muted: 148 163 184;
   --muted-fg: 71 85 105;
   --line: 226 232 240;
+  --line-kuat: 203 213 225;
   color-scheme: light;
 }
 .dark {
-  --surface: 2 6 23;
-  --card: 15 23 42;
-  --muted-fg: 148 163 184;
-  --line: 30 41 59;
+  --surface: 11 18 32;
+  --card: 23 33 54;
+  --secondary: 34 45 68;
+  --muted: 117 131 155;
+  --muted-fg: 169 183 206;
+  --line: 58 74 102;
+  --line-kuat: 68 85 122;
   color-scheme: dark;
 }
 
@@ -58,6 +64,11 @@ body {
   .prose-naskah ol { @apply list-decimal; }
   .prose-naskah table { @apply mb-4 w-full border-collapse text-sm; }
   .prose-naskah th, .prose-naskah td { @apply border border-line p-2 text-left; }
+}
+
+/* Utiliti khusus agar sama dengan kelas live. */
+@layer utilities {
+  .border-kotak { border-width: 1px; }
 }
 
 .hero-grid {

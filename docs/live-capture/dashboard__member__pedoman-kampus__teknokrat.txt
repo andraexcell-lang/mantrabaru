@@ -1,0 +1,164 @@
+MantraRiset
+Dashboard
+AI Mantra Riset
+Grup Diskusi
+Tanya Dosen AI
+Cek Plagiasi
+🔥
+HOT
+Cek Drillbit
+
+PENELITIAN
+
+Proyek Penelitian
+Pedoman Kampus
+Brainstorming Judul
+Kelayakan Judul
+Temukan Novelty
+Cari Artikel
+Cari Ebook
+Olah Data
+Generate PPT
+Lanjutkan Skripsi
+
+UJI & REVISI
+
+Simulasi Sidang
+Verifikasi Referensi
+Lab Revisi
+Rapihkan Dokumen
+Parafrase
+AI Writer
+Mantra Word
+Karil UT
+
+PENDAMPINGAN
+
+Tutorial
+Pembelajaran
+
+AKUN
+
+Riwayat Kredit
+Billing
+Affiliate
+Pengaturan
+Install App Mantra Riset
+Buka cepat dari layar utama
+Terang
+Gelap
+
+dedi busro5
+
+Keluar
+D
+dedi busro5
+Semua kampus
+Universitas Teknokrat Indonesia
+
+Teknokrat · Bandar Lampung
+
+Jurusan
+Semua / umum
+Fakultas Sastra dan Ilmu Pendidikan (FSIP) (semua prodi)
+S1 Pendidikan Bahasa Inggris
+S1 Pendidikan Matematika
+S1 Pendidikan Olahraga
+S1 Sastra Inggris
+Fakultas Teknik dan Ilmu Komputer (FTIK) (semua prodi)
+S1 Informatika
+S1 Sistem Informasi
+Jenis
+Skripsi / Tugas Akhir
+Proposal
+Metode
+skripsi – penelitian eksperimental
+skripsi – penelitian pengembangan sistem
+naskah/makalah publikasi (ringkasan skripsi untuk Digital Library / JTSI)
+laporan prototipe produk
+skripsi berbahasa Inggris (Sastra Inggris, Pendidikan Bahasa Inggris)
+skripsi berbahasa Indonesia (Pendidikan Matematika, Pendidikan Olahraga)
+
+5 bab · Fakultas Teknik dan Ilmu Komputer (FTIK) (S1 Informatika, S1 Sistem Informasi) · S1 · klik sub-bab untuk melihat penjelasannya
+
+Gunakan pedoman ini & buat proyek
+
+BAB I
+
+PENDAHULUAN
+1.1Latar Belakang
+1.2Rumusan Masalah
+1.3Batasan Masalah
+1.4Tujuan Masalah
+1.5Manfaat Penelitian
+1.6Tahapan Penelitian
+1.7Sistematika Penulisan
+
+BAB II
+
+LANDASAN TEORI
+2.1Penelitian Terdahulu/Tinjauan Pustaka
+2.2Sistem Informasi
+2.2Hipotesis
+
+BAB III
+
+METODE PENELITIAN
+3.1Objek Penelitian
+3.2Metode Pengumpulan Data
+3.3Analisis Perancangan
+3.4Desain Experimen
+3.4Desain Pengujian
+
+BAB IV
+
+HASIL DAN PEMBAHASAN
+4.1Implementasi
+4.2Pengujian
+4.3Analisis Hasil
+
+BAB V
+
+KESIMPULAN DAN SARAN
+5.1Kesimpulan
+5.2Saran
+Format penulisan
+Margin
+atas 3 cm · bawah 3 cm · kiri 4 cm · kanan 3 cm
+Huruf
+Times New Roman
+Ukuran
+isi 12 pt · judul bab 12 pt
+Spasi isi
+2
+Spasi lain
+1 spasi untuk intisari, kutipan langsung, judul tabel dan gambar lebih dari 1 baris, serta daftar pustaka; antar-entri daftar pustaka 1,5 spasi, baris pertama rata kiri dan baris berikutnya menjorok
+Gaya sitasi
+Harvard (nama-tahun); daftar pustaka sistem Harvard, urut abjad nama belakang penulis pertama; >2 penulis ditulis 'dkk.' atau 'et al.' secara konsisten di teks, tetapi semua nama ditulis di daftar pustaka
+Nomor halaman
+bagian awal (halaman judul s.d. intisari): romawi kecil, bawah tengah; bagian utama dan akhir (BAB I s.d. halaman terakhir): angka Arab di kanan atas, 1 spasi di atas margin atas dan 3 cm dari tepi kanan; halaman yang memuat judul bab tidak diberi nomor tetapi tetap dihitung
+Kertas
+HVS A4 (tertulis 21 cm x 28 cm) 80 g/m², tidak bolak-balik
+Penomoran
+BAB I, II, …; sub-bab 1.1., 1.1.1., 1.1.2.1.; persamaan (3.52) di dekat tepi kanan; tabel/gambar bernomor bab (Tabel 3.1, Gambar 3.1), judul tabel di atas dan judul gambar di bawah; penomoran tidak boleh memakai bullet
+
+Sumber: Panduan Penulisan Laporan Skripsi (Panduan Penulisan Proposal Penelitian dan Skripsi) Fakultas Teknik dan Ilmu Komputer (2020) 
+hlm. 19–22 (uraian) dan Lampiran 8 'Format Halaman Daftar Isi Penelitian Experimental' (PDF hlm. 51–52)
+
+Ringkasan disusun dari pedoman resmi; cocokkan selalu dengan pedoman terbaru dari kampus/prodimu.
+
+Gunakan pedoman ini & buat proyek
+
+Mantra Riset tidak berafiliasi dengan kampus mana pun; logo milik kampus masing-masing.
+
+✅ Pemeliharaan Selesai
+
+Halo Kak, pemeliharaan sistem Mantra Riset sudah selesai 🎉
+
+Kapasitas server kini sudah kami tingkatkan agar website lebih cepat dan stabil. Kakak sudah bisa kembali generate, mengunggah berkas, dan mengunduh naskah seperti biasa.
+
+Semua naskah, referensi, dan kredit Kakak tetap aman tersimpan. Bila ada proses yang sempat terhenti saat pemeliharaan, kabari kami ya — akan kami bantu periksa.
+
+Terima kasih atas kesabaran dan dukungannya, Kak 🙏
+
+Mengerti

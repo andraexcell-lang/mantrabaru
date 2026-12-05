@@ -242,6 +242,36 @@ Rujukan: `docs/live-capture/_member-main.html` (isi `<main>` live, 37.837 bita) 
 - Sisa yang belum ditiru dari live: **nav bawah mobile** (`NavBawahAplikasi`) dan panel
   notifikasi; tombol Tutup pada tombol WhatsApp.
 
+## 7h. Sesi lanjutan 6 (2026-12-06) — Pedoman Kampus 100% seperti live
+- **Aset logo**: 137 logo kampus diunduh ke `public/logo-kampus/<slug>.png`
+  (skrip `scripts/unduh-logo-kampus.mjs`), dipakai di daftar & detail.
+- **Data pedoman**: `src/data/pedoman-live.json` (4,9 MB; 137 kampus: 117 berpedoman, 20 kosong),
+  loader server-only `src/lib/pedoman-data.js` (cache `globalThis.__MR_PEDOMAN`), dan helper
+  tampilan murni `src/lib/pedoman.js` — port PERSIS helper live: `jenisOf`, `opsiJurusan`,
+  `urutPedoman`, `formatRows`, `inisial`, konstanta `CATATAN_RINGKASAN/TEKS_RINCI/LABEL_JENIS`.
+  (Dipisah murni vs `node:fs` agar aman di bundel klien; versi awal gagal build `UnhandledSchemeError`.)
+- **Komponen baru**: `Card.jsx`, `Ikon.jsx` (SVG lucide + kelas `lucide lucide-*`),
+  `DaftarKampus.jsx`, `PedomanKampusClient.jsx` — semua port dari bundel JS live
+  (`chunk 9260` modul 3339 & 39260; `page-…js` modul 37794), bukan tebakan.
+- **Halaman**: `/dashboard/member/pedoman-kampus` (kotak cari, "Kampus teratas", "Semua kampus (137)"
+  abjad `localeCompare('id')`, chip "Pedoman belum tersedia", footer afiliasi) dan
+  `/dashboard/member/pedoman-kampus/[slug]` (filter Jurusan/Jenis/Metode/Dokumen, kartu bab horizontal
+  `snap-x`, sub-bab lipat, format penulisan, sumber, tombol gunakan pedoman; empty-state 20 kampus kosong).
+- **Token disamakan dengan CSS live**: radius (`rounded-card`=20px, `chip`=8px, `xl`=12px, …),
+  warna `:root/.dark` (`surface 241 245 249`, …), utilitas `.border-kotak{border-width:1px}`.
+- **Kelas tombol** kini persis komponen `Button` live (primary/secondary + varian `w-full`).
+- **`DashShell`**: `<main>` → `flex-1 p-3 lg:p-5` (hapus `min-w-0`) agar identik live.
+- **Koreksi penting**: `Card` live TIDAK memakai tailwind-merge — kelas radius pemanggil
+  (`rounded-xl`) DIPERTAHANKAN bersama `rounded-card`; ItemSub sub-bab hanya memakai
+  `text-sm leading-snug` di tingkat 1 (tingkat >1 pakai `text-[13px] text-muted-fg`). Semua diselaraskan.
+- **Verifikasi byte-per-byte**: `scripts/_diff-all.mjs` membandingkan URUTAN kelas & simpul teks subtree
+  `<main>` tiap halaman vs HTML live (`docs/live-capture/`) → **138/138 halaman IDENTIK** (0 beda kelas,
+  0 beda teks; entitas `&#x27;`/`&quot;` dinormalisasi karena itu artefak serialisasi DOM browser).
+  `scripts/cek-pedoman.mjs` **LULUS 35/35**; regresi aman: build ✓, smoke 91/91, beranda ✓, studio ✓.
+- Skrip uji yang dipertahankan di repo: `scripts/cek-pedoman.mjs`, `scripts/unduh-logo-kampus.mjs`,
+  `scripts/live/crawl-pedoman.mjs`. Artefak probe sementara (`scripts/_*.mjs`, `.tmp-chunks/`,
+  `.tmp-shots/`) sudah dihapus dan tidak di-commit.
+
 ## 8. Rencana lanjutan (TODO)
 - [x] Ekstraksi/penyesuaian **teks tepat** halaman alat dari live (`docs/live-capture/_konten.md`).
       Sebagian besar selesai (brainstorming, custom, tuton, artikel-sinta/baru, 12 halaman sederhana).
@@ -256,8 +286,9 @@ Rujukan: `docs/live-capture/_member-main.html` (isi `<main>` live, 37.837 bita) 
 - [x] Halaman **AI Mantra Riset (asisten)**, **Grup Diskusi/Komunitas**, **dosen-ai**: header &
       tampilan disamakan (Riwayat, daftar perintah vertikal, gerbang langganan dosen-ai).
       Sisa: alur Studio di dalam chat bila perlu.
-- [x] **Pedoman Kampus**: daftar 137 kampus live + slug live (`unpam`, `ut`, …) sudah diselaraskan.
-      Sisa: aset logo `/logo-kampus/<slug>.png` dan isi pedoman lengkap per kampus.
+- [x] **Pedoman Kampus SELESAI** (§7h): 137 logo `/logo-kampus/<slug>.png` + isi pedoman lengkap
+      per kampus (`src/data/pedoman-live.json`), daftar & detail **138/138 halaman identik live**
+      (dibuktikan diff kelas+teks byte-per-byte). Sisa: —
 - [x] **Beranda member** disamakan persis live (strip Install App, bar aksi, kotak tanya AI,
       kartu Terakhir dibuat + Paket/kredit, 6 jenis karya, banner Pedoman Kampus, Proyek terakhir
       dengan tab & hapus) — lihat §7g. Sisa: nav bawah mobile `NavBawahAplikasi` + panel notifikasi.
