@@ -9,7 +9,7 @@ export default function Page() {
     <ToolPage
       kind="rapihkan"
       judul="Rapihkan Dokumen"
-      desc="Format ulang dokumen mengikuti pedoman kampus/APA 7."
+      desc="Periksa skor format naskah Word, rapikan margin, huruf, spasi, judul, nomor, daftar isi, dan nomor halaman — isi naskah tidak diubah"
       kredit={TOOL_FORM["rapihkan"].kredit}
     />
   );

@@ -9,7 +9,7 @@ export default function Page() {
     <ToolPage
       kind="verifikasi-referensi"
       judul="Verifikasi Referensi & Kutipan"
-      desc="Periksa apakah setiap klaim benar-benar didukung artikel."
+      desc="Unggah .docx · cek referensi nyata & bisa diakses · cek kutipan mendukung · cocokkan sitasi ↔ Daftar Pustaka"
       kredit={TOOL_FORM["verifikasi-referensi"].kredit}
     />
   );

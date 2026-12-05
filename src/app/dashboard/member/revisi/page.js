@@ -9,7 +9,7 @@ export default function Page() {
     <ToolPage
       kind="revisi"
       judul="Lab Revisi"
-      desc="Revisi terarah sesuai instruksi pembimbing, per paragraf."
+      desc="Pilih proyek & sub-bab, lalu tulis instruksi revisi. AI akan merevisi otomatis dan file Word-mu langsung ter-update. Skripsi, tesis, disertasi, hingga artikel bisa direvisi di sini."
       kredit={TOOL_FORM["revisi"].kredit}
     />
   );

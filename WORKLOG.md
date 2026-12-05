@@ -87,13 +87,38 @@ Potong **sekali per bab**: Bab I–IV 6/bab, Bab V 2, Lampiran 1 → total 27. A
 RPC: POST ke URL halaman + header `Next-Action:<id>`, `Content-Type: text/plain;charset=UTF-8`,
 body `JSON.stringify([arg])`; respons stream `text/x-component`.
 
+## 7b. Sesi lanjutan (2026-12-06) — hasil
+1. **Uji jalur berbayar penuh — LULUS.** `scripts/uji-jalur-berbayar.mjs`:
+   login `dedibusro5@gmail.com` → Proyek Baru → Studio → generate Bab I → saldo **151 → 145**
+   (terpotong **tepat 6 kredit**), ledger `kredit_keluar -6 — Generate ulang Bab 1`.
+   Catatan: langganan `u-dedi` sebelumnya kedaluwarsa (19 Nov 2026) → diaktifkan s/d 30 Jun 2027
+   di `.data/db.json` agar gerbang langganan tidak memblokir.
+2. **Copywriting disamakan dengan live** (dari `docs/live-capture/_konten.md`, hasil ekstraksi `<main>`).
+   - `AlatForm.jsx`: dukung `heading` bernomor + subjudul, `type:'note'`, `hint` (catatan field),
+     dan badge **Opsional**.
+   - `brainstorming`: ditulis ulang 3 seksi (Topik/Jenis & metode/Pengaturan variabel) + 12 field
+     persis live ("Buat 10 Judul").
+   - `custom` (Lanjutkan Skripsi): seksi Jenis & metode, Identitas, Skripsi Berjalan, Pengaturan
+     sitasi, Susunan BAB + opsi gaya sitasi/bahasa persis live.
+   - `tuton`: seksi Mata kuliah + Identitas BJT (UPBJJ, Masa ujian) + lembar soal; aksi "Buat & tempel soal".
+   - `artikel-sinta/baru`: field persis live (Target Sinta 1–6, cari jurnal, scope, jenis/metode,
+     fenomena, pengaturan sitasi, sumber referensi).
+   - 12 halaman sederhana: H1/deskripsi disamakan dengan live (`gen-pages.mjs` diperbarui & dijalankan).
+3. **Pedoman Kampus diselaraskan.** `scripts/live/gen-kampus.mjs` → `src/lib/seed/kampus-live.js`
+   (137 kampus persis live + 12 "Kampus teratas" + penanda "Pedoman belum tersedia").
+   Landing `pedoman-kampus` ditulis ulang (judul/deskripsi/kartu persis live) dan `[slug]`
+   memakai **slug live** (mis. `unpam`, `ut`, `uny`) dengan fallback format lokal.
+   `scripts/smoke.mjs` diperbarui (`/pedoman-kampus/ut`, `/unpam`).
+4. **Verifikasi:** `npm run build` ✓; `smoke.mjs` **91/91**; probe rute member **37/37 HTTP 200**.
+
 ## 8. Rencana lanjutan (TODO)
-- [ ] Ekstraksi/penyesuaian **teks tepat** tiap halaman alat dari `docs/live-capture/*.txt`
-      agar copywriting semirip mungkin (label, placeholder, catatan, tombol).
+- [x] Ekstraksi/penyesuaian **teks tepat** halaman alat dari live (`docs/live-capture/_konten.md`).
+      Sebagian besar selesai (brainstorming, custom, tuton, artikel-sinta/baru, 12 halaman sederhana).
 - [ ] Halaman **Studio** & **Proyek Baru wizard** multi-step: samakan langkah & tombol persis.
-- [ ] Halaman **AI Mantra Riset (asisten)**, **Grup Diskusi/Komunitas**: samakan tampilan (bukan hanya route).
-- [ ] **Pedoman Kampus** per-universitas: selaraskan daftar & halaman `/pedoman-kampus/[slug]`
-      dengan live (live punya 100+ kampus).
+- [ ] Halaman **AI Mantra Riset (asisten)**, **Grup Diskusi/Komunitas**, **dosen-ai** (halaman chat):
+      samakan tampilan (bukan hanya route).
+- [x] **Pedoman Kampus**: daftar 137 kampus live + slug live (`unpam`, `ut`, …) sudah diselaraskan.
+      Sisa: aset logo `/logo-kampus/<slug>.png` dan isi pedoman lengkap per kampus.
 - [ ] Samakan **header/footer** live (live: tanpa header bar dengan kolom cari; Keluar & toggle tema
       ada di footer sidebar). Evaluasi apakah mau disamakan penuh.
 - [ ] Brand `Mantra Riset` konsisten (title tag, dsb.).

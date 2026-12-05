@@ -3,18 +3,18 @@ import path from 'node:path';
 
 const base = 'src/app/dashboard/member';
 const simple = [
-  ['dosen-ai', 'Tanya Dosen AI', 'Tanya apa saja tentang naskahmu', 'Konsultasi metodologi dengan dosen AI. Pilih karakter penguji, pembimbing, atau metodolog.'],
-  ['kelayakan-judul', 'Kelayakan Judul', 'Kelayakan Judul', 'Skor kelayakan judul, kekuatan, celah penelitian, dan saran perbaikan.'],
-  ['novelty', 'Temukan Novelty', 'Temukan Novelty', 'Petakan teori, populasi, metode, dan celah kebaruan penelitian Anda.'],
-  ['citation', 'Cari Artikel', 'Cari Artikel', 'Telusuri jurnal SINTA & Scopus, lalu ekspor ke RIS/CSV (Mendeley/Zotero).'],
-  ['cari-ebook', 'Cari Ebook', 'Cari Ebook', 'Telusuri buku dan ebook akademik berdasarkan judul, penulis, atau ISBN.'],
-  ['verifikasi-referensi', 'Verifikasi Referensi & Kutipan', 'Verifikasi Referensi & Kutipan', 'Periksa apakah setiap klaim benar-benar didukung artikel.'],
-  ['revisi', 'Lab Revisi', 'Lab Revisi', 'Revisi terarah sesuai instruksi pembimbing, per paragraf.'],
-  ['rapihkan', 'Rapihkan Dokumen', 'Rapihkan Dokumen', 'Format ulang dokumen mengikuti pedoman kampus/APA 7.'],
-  ['parafrase', 'Parafrase', 'Parafrase', 'Parafrase kalimat per kalimat tanpa mengubah makna.'],
-  ['penulisan', 'Penulisan AI', 'Penulisan AI', 'Tulis bagian naskah dengan sitasi otomatis sesuai gaya yang dipilih.'],
-  ['karil', 'Karil UT', 'Karil UT', 'Karya ilmiah Universitas Terbuka (MKWI4560) sesuai format resmi.'],
-  ['artikel-scopus', 'Buat Artikel Scopus', 'Buat Artikel Scopus', 'Artikel berbahasa Inggris dengan protokol PRISMA opsional.'],
+  ['dosen-ai', 'Tanya Dosen AI', 'Tanya apa saja tentang naskahmu', 'Privat — tidak tampil di grup, tidak terlihat pengguna lain. Dosen AI membaca isi babmu lalu menjawab seperti dosen pembimbing.'],
+  ['kelayakan-judul', 'Kelayakan Judul', 'Kelayakan Judul', 'Tulis judul penelitianmu — dapatkan skor kelayakan, kekuatan, celah penelitian yang bisa digarap, dan saran penajamannya. Gratis, tanpa kredit.'],
+  ['novelty', 'Temukan Novelty', 'Temukan Novelty', 'Tulis topik atau calon judulmu. Sistem membaca ratusan artikel terbit, lalu menunjukkan apa yang sudah diteliti — teori, populasi, metode, dan variabel moderasi yang pernah dicoba.'],
+  ['citation', 'Cari Artikel', 'Cari Artikel', 'Jurnal ber-DOI · tabel Gap & Hasil dari abstrak · saring tahun, bahasa, SINTA/Scopus · gratis, tanpa kredit'],
+  ['cari-ebook', 'Cari Ebook', 'Cari Ebook', 'Buku teks & ebook · tabel ringkasan isi & relevansi · penulis, penerbit, ISBN · tautan baca bila tersedia · sitasi siap salin · gratis, tanpa kredit'],
+  ['verifikasi-referensi', 'Verifikasi Referensi & Kutipan', 'Verifikasi Referensi & Kutipan', 'Unggah .docx · cek referensi nyata & bisa diakses · cek kutipan mendukung · cocokkan sitasi ↔ Daftar Pustaka'],
+  ['revisi', 'Lab Revisi', 'Lab Revisi', 'Pilih proyek & sub-bab, lalu tulis instruksi revisi. AI akan merevisi otomatis dan file Word-mu langsung ter-update. Skripsi, tesis, disertasi, hingga artikel bisa direvisi di sini.'],
+  ['rapihkan', 'Rapihkan Dokumen', 'Rapihkan Dokumen', 'Periksa skor format naskah Word, rapikan margin, huruf, spasi, judul, nomor, daftar isi, dan nomor halaman — isi naskah tidak diubah'],
+  ['parafrase', 'Parafrase', 'Parafrase', 'Tulis ulang naskah formal dengan kalimat baru tanpa menggeser maknanya — alur antarparagraf tetap terjaga.'],
+  ['penulisan', 'Penulisan AI', 'Penulisan AI', 'Ruang menulis bebas dengan sitasi otomatis: tulis atau tempel teks, blok sebuah kalimat, klik Tambah Sitasi — sistem mencarikan artikel pendukung dan memasukkan bodynote APA 7.'],
+  ['karil', 'Karil UT', 'Karil UT', 'Karya Ilmiah (artikel ilmiah) Universitas Terbuka · MKWI4560'],
+  ['artikel-scopus', 'Buat Artikel Scopus', 'Buat Artikel Scopus', 'Artikel berbahasa Inggris siap submit ke jurnal terindeks Scopus (Q1–Q4).'],
 ];
 
 for (const [slug, title, h1, desc] of simple) {

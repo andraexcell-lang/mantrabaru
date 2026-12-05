@@ -165,10 +165,18 @@ export default function AlatForm({ kind, fields = [], aksi = 'Jalankan', kredit 
           {kredit > 0 ? <span className="badge-gold">{kredit} kredit</span> : <span className="badge-green">Gratis</span>}
         </div>
         {fields.map((f) => f.type === 'heading' ? (
-          <h2 key={'h-' + f.label} className="h-title border-b border-line pt-2 pb-1 text-base">{f.label}</h2>
+          <div key={'h-' + f.label} className="border-b border-line pt-2 pb-1">
+            <h2 className="h-title text-base">
+              {f.nomor && <span className="mr-2 inline-grid h-5 w-5 place-items-center rounded-full bg-brand-blue text-[11px] font-bold text-white align-middle">{f.nomor}</span>}
+              {f.label}
+            </h2>
+            {f.sub && <p className="muted text-xs">{f.sub}</p>}
+          </div>
+        ) : f.type === 'note' ? (
+          <p key={'n-' + (f.label || '')} className="muted -mt-1 text-xs">{f.label}</p>
         ) : (
           <div key={f.name}>
-            <label className="label">{f.label}{f.required && <span className="text-red-500"> *</span>}</label>
+            <label className="label">{f.label}{f.required && <span className="text-red-500"> *</span>}{f.optional && <span className="muted ml-1 font-normal">Opsional</span>}</label>
             {f.type === 'textarea' ? (
               <textarea className="field" rows={f.rows || 5} required={f.required} placeholder={f.placeholder} value={data[f.name]} onChange={set(f.name)} />
             ) : f.type === 'select' ? (
@@ -176,6 +184,7 @@ export default function AlatForm({ kind, fields = [], aksi = 'Jalankan', kredit 
             ) : (
               <input className="field" required={f.required} placeholder={f.placeholder} value={data[f.name]} onChange={set(f.name)} />
             )}
+            {f.hint && <p className="muted mt-1 text-xs">{f.hint}</p>}
           </div>
         ))}
         {catatan && <p className="muted text-xs">{catatan}</p>}

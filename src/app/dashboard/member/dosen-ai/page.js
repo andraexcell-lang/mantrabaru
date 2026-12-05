@@ -9,7 +9,7 @@ export default function Page() {
     <ToolPage
       kind="dosen-ai"
       judul="Tanya apa saja tentang naskahmu"
-      desc="Konsultasi metodologi dengan dosen AI. Pilih karakter penguji, pembimbing, atau metodolog."
+      desc="Privat — tidak tampil di grup, tidak terlihat pengguna lain. Dosen AI membaca isi babmu lalu menjawab seperti dosen pembimbing."
       kredit={TOOL_FORM["dosen-ai"].kredit}
     />
   );

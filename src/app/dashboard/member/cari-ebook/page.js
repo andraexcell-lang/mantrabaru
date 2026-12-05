@@ -9,7 +9,7 @@ export default function Page() {
     <ToolPage
       kind="cari-ebook"
       judul="Cari Ebook"
-      desc="Telusuri buku dan ebook akademik berdasarkan judul, penulis, atau ISBN."
+      desc="Buku teks & ebook · tabel ringkasan isi & relevansi · penulis, penerbit, ISBN · tautan baca bila tersedia · sitasi siap salin · gratis, tanpa kredit"
       kredit={TOOL_FORM["cari-ebook"].kredit}
     />
   );

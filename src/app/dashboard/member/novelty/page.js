@@ -9,7 +9,7 @@ export default function Page() {
     <ToolPage
       kind="novelty"
       judul="Temukan Novelty"
-      desc="Petakan teori, populasi, metode, dan celah kebaruan penelitian Anda."
+      desc="Tulis topik atau calon judulmu. Sistem membaca ratusan artikel terbit, lalu menunjukkan apa yang sudah diteliti — teori, populasi, metode, dan variabel moderasi yang pernah dicoba."
       kredit={TOOL_FORM["novelty"].kredit}
     />
   );

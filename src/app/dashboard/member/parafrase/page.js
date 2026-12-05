@@ -9,7 +9,7 @@ export default function Page() {
     <ToolPage
       kind="parafrase"
       judul="Parafrase"
-      desc="Parafrase kalimat per kalimat tanpa mengubah makna."
+      desc="Tulis ulang naskah formal dengan kalimat baru tanpa menggeser maknanya — alur antarparagraf tetap terjaga."
       kredit={TOOL_FORM["parafrase"].kredit}
     />
   );

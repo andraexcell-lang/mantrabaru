@@ -9,7 +9,7 @@ export default function Page() {
     <ToolPage
       kind="artikel-scopus"
       judul="Buat Artikel Scopus"
-      desc="Artikel berbahasa Inggris dengan protokol PRISMA opsional."
+      desc="Artikel berbahasa Inggris siap submit ke jurnal terindeks Scopus (Q1–Q4)."
       kredit={TOOL_FORM["artikel-scopus"].kredit}
     />
   );

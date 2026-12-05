@@ -9,7 +9,7 @@ export default function Page() {
     <ToolPage
       kind="kelayakan-judul"
       judul="Kelayakan Judul"
-      desc="Skor kelayakan judul, kekuatan, celah penelitian, dan saran perbaikan."
+      desc="Tulis judul penelitianmu — dapatkan skor kelayakan, kekuatan, celah penelitian yang bisa digarap, dan saran penajamannya. Gratis, tanpa kredit."
       kredit={TOOL_FORM["kelayakan-judul"].kredit}
     />
   );

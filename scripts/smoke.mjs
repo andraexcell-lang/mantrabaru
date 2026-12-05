@@ -69,7 +69,7 @@ const dasbor = ['/dashboard/member', '/dashboard/member/proyek', '/dashboard/mem
   '/dashboard/member/drillbit', '/dashboard/member/ppt', '/dashboard/member/olah-data', '/dashboard/member/sidang',
   '/dashboard/member/word', '/dashboard/member/billing', '/dashboard/member/billing/peninjauan', '/dashboard/member/kredit',
   '/dashboard/member/affiliate', '/dashboard/member/settings', '/dashboard/member/pembelajaran', '/dashboard/member/tutorial',
-  '/dashboard/member/pedoman-kampus', '/dashboard/member/pedoman-kampus/universitas-terbuka',
+  '/dashboard/member/pedoman-kampus', '/dashboard/member/pedoman-kampus/ut', '/dashboard/member/pedoman-kampus/unpam',
   '/dashboard/member/brainstorming', '/dashboard/member/kelayakan-judul', '/dashboard/member/novelty', '/dashboard/member/citation',
   '/dashboard/member/cari-ebook', '/dashboard/member/parafrase', '/dashboard/member/revisi', '/dashboard/member/rapihkan',
   '/dashboard/member/penulisan', '/dashboard/member/karil', '/dashboard/member/artikel-sinta', '/dashboard/member/artikel-scopus',

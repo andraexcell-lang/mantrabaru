@@ -9,7 +9,7 @@ export default function Page() {
     <ToolPage
       kind="citation"
       judul="Cari Artikel"
-      desc="Telusuri jurnal SINTA & Scopus, lalu ekspor ke RIS/CSV (Mendeley/Zotero)."
+      desc="Jurnal ber-DOI · tabel Gap & Hasil dari abstrak · saring tahun, bahasa, SINTA/Scopus · gratis, tanpa kredit"
       kredit={TOOL_FORM["citation"].kredit}
     />
   );

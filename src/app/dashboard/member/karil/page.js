@@ -9,7 +9,7 @@ export default function Page() {
     <ToolPage
       kind="karil"
       judul="Karil UT"
-      desc="Karya ilmiah Universitas Terbuka (MKWI4560) sesuai format resmi."
+      desc="Karya Ilmiah (artikel ilmiah) Universitas Terbuka · MKWI4560"
       kredit={TOOL_FORM["karil"].kredit}
     />
   );
