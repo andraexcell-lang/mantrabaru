@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { PROYEK_AWAL, PERCAKAPAN_AWAL, PEDOMAN_AWAL, PPT_AWAL, CEK_AWAL } from './seed/proyek.js';
+import { INFO_UPDATE_DEFAULT } from './seed/info.js';
 
 const DIR = path.join(process.cwd(), '.data');
 const FILE = path.join(DIR, 'db.json');
@@ -109,6 +110,10 @@ function initial() {
     turnitinAntrean: [],
     pair: {},
     konsultasi: [],
+    keluhan: [],
+    asistenNilai: [],
+    // Info Update (mirror live: InfoUpdateModal) — muncul sekali per `versi` per perangkat.
+    infoUpdate: INFO_UPDATE_DEFAULT,
     kunjungan: 0,
   };
   return seed;

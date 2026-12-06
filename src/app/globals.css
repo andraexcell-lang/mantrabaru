@@ -10,6 +10,13 @@
   --muted-fg: 71 85 105;
   --line: 226 232 240;
   --line-kuat: 203 213 225;
+  --danger: 220 38 38;
+  --success: 22 163 74;
+  --accent: 245 158 11;
+  --ai: 13 148 136;
+  --sel: 231 237 249;
+  --sel-fg: 15 23 42;
+  --rail: 199 214 239;
   color-scheme: light;
 }
 .dark {
@@ -20,6 +27,13 @@
   --muted-fg: 169 183 206;
   --line: 58 74 102;
   --line-kuat: 68 85 122;
+  --danger: 229 72 77;
+  --success: 22 163 74;
+  --accent: 251 191 36;
+  --ai: 13 148 136;
+  --sel: 15 23 42;
+  --sel-fg: 255 255 255;
+  --rail: 33 46 74;
   color-scheme: dark;
 }
 

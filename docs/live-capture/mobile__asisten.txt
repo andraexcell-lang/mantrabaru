@@ -1,0 +1,42 @@
+Mantra Riset
+Install
+5 kredit
+AI Mantra Riset
+Riwayat
+Apa yang ingin kamu kerjakan?
+
+Saya bisa menyusun judul, lalu memandu sampai proyeknya siap ditulis.
+
+Enter untuk kirim · Shift+Enter baris baru · / untuk perintah
+
+/judul
+Buatkan 10 judul dari tema & metode
+/skripsi
+Mulai skripsi dari judul yang sudah kamu punya
+/tesis
+Mulai tesis dari judul yang sudah kamu punya
+/disertasi
+Mulai disertasi dari judul yang sudah kamu punya
+/sinta
+Mulai artikel jurnal Sinta dari judulmu
+/scopus
+Mulai artikel jurnal Scopus (Bahasa Inggris)
+/parafrase
+Parafrase teks langsung di chat (biaya dihitung meter)
+/ppt
+Unggah skripsi/proposal → jadi PPT, diunduh dari chat
+/cari artikel
+Cari artikel jurnal: tahun, indeks, asal
+/kelayakan judul
+Nilai kelayakan judulmu: skor, kekuatan, celah — gratis
+✅ Pemeliharaan Selesai
+
+Halo Kak, pemeliharaan sistem Mantra Riset sudah selesai 🎉
+
+Kapasitas server kini sudah kami tingkatkan agar website lebih cepat dan stabil. Kakak sudah bisa kembali generate, mengunggah berkas, dan mengunduh naskah seperti biasa.
+
+Semua naskah, referensi, dan kredit Kakak tetap aman tersimpan. Bila ada proses yang sempat terhenti saat pemeliharaan, kabari kami ya — akan kami bantu periksa.
+
+Terima kasih atas kesabaran dan dukungannya, Kak 🙏
+
+Mengerti

@@ -18,6 +18,13 @@ module.exports = {
         'muted-fg': 'rgb(var(--muted-fg) / <alpha-value>)',
         line: 'rgb(var(--line) / <alpha-value>)',
         'line-kuat': 'rgb(var(--line-kuat) / <alpha-value>)',
+        danger: 'rgb(var(--danger) / <alpha-value>)',
+        success: 'rgb(var(--success) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
+        ai: 'rgb(var(--ai) / <alpha-value>)',
+        sel: 'rgb(var(--sel) / <alpha-value>)',
+        'sel-fg': 'rgb(var(--sel-fg) / <alpha-value>)',
+        rail: 'rgb(var(--rail) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'Segoe UI', 'sans-serif'],

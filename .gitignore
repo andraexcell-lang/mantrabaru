@@ -6,3 +6,5 @@ npm-debug.log*
 *.log
 .tmp-chunks/
 .tmp-shots/
+.tmp*/
+.tmp-*

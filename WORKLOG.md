@@ -272,6 +272,44 @@ Rujukan: `docs/live-capture/_member-main.html` (isi `<main>` live, 37.837 bita) 
   `scripts/live/crawl-pedoman.mjs`. Artefak probe sementara (`scripts/_*.mjs`, `.tmp-chunks/`,
   `.tmp-shots/`) sudah dihapus dan tidak di-commit.
 
+## 7i. Sesi lanjutan 7 (2026-12-06) — 3 komponen apung dashboard (AsistenPanel, WhatsAppBubble, InfoUpdateModal)
+- **Sumber**: ekstraksi penuh `chunk 503` (`.tmp-chunks2/layout-f0735f3c845c6dbc.js`) → modul
+  `AsistenPanel(1982)`, `WhatsAppBubble(11088)`, `InfoUpdateModal(33303)` + tabel ikon lucide live.
+- **Ikon baru** di `src/components/Ikon.jsx` (path persis live, kelas `lucide lucide-*`):
+  `megaphone`, `loader-circle`, `send`, `thumbs-up`, `thumbs-down`, `message-circle-question`,
+  `circle-play`, `download`, `menu`, `zap`.
+- **Token warna live** ditambah ke `tailwind.config.js` + `:root/.dark` `globals.css` (nilai diambil
+  dari CSS live asli): `danger 220 38 38` / `229 72 77`, `success 22 163 74`, `accent 245 158 11` /
+  `251 191 36`, `ai 13 148 136`, `sel 231 237 249` / `15 23 42`, `sel-fg 15 23 42` / `255 255 255`,
+  `rail 199 214 239` / `33 46 74`.
+- **Komponen baru** (port 1:1 dari sumber live):
+  - `src/components/AsistenPanel.jsx` — tombol apung `bg-brand-blue` ikon `MessageCircleQuestion size-6`;
+    saat dibuka panel "Bantuan" `w-[min(23rem,calc(100vw-2rem))]` dengan tab **Tanya**/**Adukan masalah**,
+    daftar contoh pertanyaan, form tanya, tombol nilai (thumbs up/down), form keluhan + pilih kategori
+    + tiket. Memakai server action replika `tanyaAsistenPanelAction(pesan, riwayat)`,
+    `nilaiAsistenAction(chatId, berguna)`, `kirimKeluhanAction(kategori, pesan)`.
+  - `src/components/WhatsAppBubble.jsx` — `mr-apung fixed bottom-5 right-5`, tombol Tutup
+    (simpan `sessionStorage['mr_wa_bubble_ditutup']='1'`), ikon WhatsApp `bg-[#25D366]`.
+  - `src/components/InfoUpdateModal.jsx` — modal `z-[60]`, `localStorage['mantra_info_update_seen']`
+    == `info.versi`; header megaphone + judul, dukungan video YouTube, footer "Mengerti".
+- **Server action** `src/server/actions/asisten.js`: 3 action baru (dibuat sesi lalu, kini **posisional**
+  mengikuti urutan argumen live) → `tanyaAsistenPanelAction(pesan, riwayat)`,
+  `nilaiAsistenAction(chatId, berguna)`, `kirimKeluhanAction(kategori, pesan)`.
+- **Seed** `src/lib/db.js`: `keluhan: []`, `asistenNilai: []`, `infoUpdate: INFO_UPDATE_DEFAULT`
+  (modul baru `src/lib/seed/info.js`; juga dipakai fallback `src/app/dashboard/layout.js` untuk db.json lama).
+- **`DashShell.jsx`**: tombol apung asisten → `<AsistenPanel/>`, WhatsApp → `<WhatsAppBubble/>`,
+  tambah `<InfoUpdateModal info={info}/>`; chip kredit bar mobile diganti `rounded-chip bg-danger/10
+  text-danger hover:bg-danger/20`, ikon bar mobile (install/menu/kredit) pakai `Ikon` (`lucide-*`).
+  `src/app/dashboard/layout.js` meneruskan prop `info`.
+- **Verifikasi otomatis** `scripts/cek-apung.mjs` (Edge headless + login lewat fetch di konteks halaman):
+  bandingkan URUTAN kelas + URUTAN simpul teks replika vs `docs/live-capture/dashboard__member.html`
+  → **3/3 area IDENTIK** (tombol apung asisten `2/2` kelas; WhatsAppBubble `5/5`; InfoUpdateModal
+  `11/11` kelas & `3/3` teks). Uji fungsi panel (buka → jawab contoh → tombol nilai → kirim keluhan)
+  berhasil: jawaban muncul, keluhan tersimpan (`nomor: 1001`) di `.data/db.json`.
+- Regresi aman: `npm run build` ✓, `scripts/cek-beranda.mjs` **LULUS 14/14**.
+- Capture mobile live (`docs/live-capture/mobile__*`) ikut di-commit sebagai bukti.
+- **Sisa/opsional**: `NavBawahAplikasi` (nav bawah mobile PWA-only) & floating toolbar seleksi teks Studio.
+
 ## 8. Rencana lanjutan (TODO)
 - [x] Ekstraksi/penyesuaian **teks tepat** halaman alat dari live (`docs/live-capture/_konten.md`).
       Sebagian besar selesai (brainstorming, custom, tuton, artikel-sinta/baru, 12 halaman sederhana).
@@ -291,7 +329,10 @@ Rujukan: `docs/live-capture/_member-main.html` (isi `<main>` live, 37.837 bita) 
       (dibuktikan diff kelas+teks byte-per-byte). Sisa: —
 - [x] **Beranda member** disamakan persis live (strip Install App, bar aksi, kotak tanya AI,
       kartu Terakhir dibuat + Paket/kredit, 6 jenis karya, banner Pedoman Kampus, Proyek terakhir
-      dengan tab & hapus) — lihat §7g. Sisa: nav bawah mobile `NavBawahAplikasi` + panel notifikasi.
+      dengan tab & hapus) — lihat §7g. Sisa: nav bawah mobile `NavBawahAplikasi`.
+- [x] **Komponen apung dashboard** (lihat §7i): `AsistenPanel` (panel Bantuan + tab Tanya/Adukan masalah),
+      `WhatsAppBubble` (tombol Tutup), `InfoUpdateModal` ("✅ Pemeliharaan Selesai") — semua identik live
+      (3/3 area diff kelas+teks). "Panel notifikasi" beranda ternyata = `InfoUpdateModal`. Sisa: —
 - [x] **Header/footer** disamakan (footer sidebar: Install App → Terang/Gelap → user + Keluar;
       chip user di header atas dihapus). **Kolom cari di header atas dihapus** — header desktop
       hilang total, sisa bar mobile `h-14 lg:hidden` persis live (§7f). Sisa: —
