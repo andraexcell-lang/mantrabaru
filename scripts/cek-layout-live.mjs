@@ -19,6 +19,20 @@ const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '(tak ada)';
 console.log('title:', title);
 
 const ada = (s) => html.includes(s);
+
+// Komponen apung WhatsAppBubble & InfoUpdateModal adalah client component (null saat SSR).
+// Uji otomatis tanpa browser: kumpulkan seluruh chunk JS yang dirujuk halaman, lalu cari
+// tanda khasnya di dalam bundel (pesan tombol WhatsApp & tombol "Mengerti" modal info).
+const srcs = [...new Set([...html.matchAll(/\/_next\/static\/chunks\/[^"'\\\s]+?\.js/g)].map((m) => m[0]))];
+let waChunk = false, modalChunk = false;
+for (const s of srcs) {
+  try {
+    const t = await (await fetch(BASE + s)).text();
+    if (t.includes('Chat admin via WhatsApp')) waChunk = true;
+    if (t.includes('mantra_info_update_seen')) modalChunk = true;
+  } catch {}
+}
+console.log('chunk JS dirujuk:', srcs.length, '| bundel WhatsApp:', waChunk, '| bundel Info Update:', modalChunk);
 const cek = [
   ['bar mobile mr-bilah-atas', ada('mr-bilah-atas')],
   ['placeholder cari fitur (harus TIDAK ada)', !ada('Cari fitur')],
@@ -29,7 +43,10 @@ const cek = [
   ['tombol Sembunyikan menu', ada('Sembunyikan menu')],
   ['Install App Mantra Riset', ada('Install App Mantra Riset')],
   ['tombol apung Buka asisten', ada('aria-label="Buka asisten"')],
-  ['tombol apung WhatsApp', ada('Chat admin via WhatsApp')],
+  // WhatsAppBubble & InfoUpdateModal adalah client component (render null saat SSR), jadi diuji
+  // dari bundel JS yang dirujuk halaman (uji DOM lengkapnya: scripts/cek-apung.mjs).
+  ['bundel memuat WhatsAppBubble', waChunk],
+  ['bundel memuat InfoUpdateModal', modalChunk],
 ];
 let gagal = 0;
 for (const [nama, ok] of cek) { console.log((ok ? '✓' : '✗') + ' ' + nama); if (!ok) gagal++; }

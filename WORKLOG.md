@@ -310,7 +310,65 @@ Rujukan: `docs/live-capture/_member-main.html` (isi `<main>` live, 37.837 bita) 
 - Capture mobile live (`docs/live-capture/mobile__*`) ikut di-commit sebagai bukti.
 - **Sisa/opsional**: `NavBawahAplikasi` (nav bawah mobile PWA-only) & floating toolbar seleksi teks Studio.
 
+## 7j. Sesi lanjutan 8 (2026-12-06) — uji lintas-halaman (diff `<main>` 198 capture)
+
+Alat uji baru **`scripts/cek-halaman.mjs`**: login otomatis ke replika, lalu untuk SETIAP berkas
+capture di `docs/live-capture/*.html` (kecuali `mobile__*`, `debug-*`, `_*`) membandingkan
+**URUTAN semua `class="..."`** + **URUTAN simpul teks** di dalam subtree `<main>` replika vs live.
+`<script>` dibuang lebih dulu (agar JSON-LD, mis. FAQ, tidak ikut dinormalisasi) dan capture studio
+ber-UUID dipetakan ke id proyek milik akun uji (diambil dari `.data/db.json`).
+Jalankan: `node scripts/cek-halaman.mjs [filter]`.
+
+### Hasil (198 berkas)
+**138 identik / 58 beda-gagal.**
+
+| kategori | identik | beda | lain |
+|---|---|---|---|
+| pedoman-kampus (`/dashboard/member/pedoman-kampus/...`) | **138** | 0 | 0 |
+| member (`/dashboard/member` + 34 halaman alat) | 0 | 35 | 0 |
+| studio (`/dashboard/member/studio/<uuid>`) | 0 | 4 | 0 |
+| publik | 0 | 14 | 7 |
+
+Yang "lain": `paket/mahasiswa` & `paket/profesor` & `unduh/MantraRisetWordSetup.exe` → HTTP404 di
+replika; `login` & `register` → HTTP307 (redirect normal); `daftar` & `wa-admin` → live tanpa `<main>` (SKIP).
+
+### Catatan penting
+- **Semua selisih berada di dalam `<main>`** (yakni isi halaman itu sendiri), **bukan** di kerangka
+  `DashShell` (sidebar, bar mobile, tombol apung). Jadi **bukan regresi** dari sesi 7:
+  `scripts/cek-apung.mjs` 3/3 identik & `scripts/cek-layout-live.mjs` 11/11 lulus.
+- Halaman **pedoman-kampus sudah 100% byte-identik** (138/138) — konsisten dengan catatan §7h.
+- Sisa pekerjaan = **53 halaman** yang isinya masih template ringkas (header emoji + judul) atau
+  susunan bloknya beda dari live. Contoh: `/dashboard/member/drillbit` live punya
+  `<header class="space-y-6">` + kartu ikon `rounded-2xl bg-brand-blue/10` + `<ol>` 3 langkah,
+  sedangkan replika masih `<div class="mx-auto max-w-3xl"><div class="mb-4">…emoji…`.
+
+### Daftar prioritas penyamaan (jumlah kelas `<main>` live/replika — kecil = cepat)
+`tentang 5/44` · `blog 6/37` · `affiliate 11/40` · `rapihkan 11/15` · `kelayakan-judul 12/15` ·
+`penulisan 12/18` · `artikel-scopus 14/20` · `lupa-password 14/20` · `refund 14/4` · `artikel-sinta 16/11` ·
+`privasi 16/4` · `novelty 18/15` · `syarat 18/4` · `verifikasi-referensi 23/15` · `dosen-ai 25/15` ·
+`word 25/35` · `kontak 26/26` · `cari-ebook 29/15` · `billing/peninjauan 33/24` · `revisi 33/16` ·
+`citation 34/19` · `karil 36/18` · `tutorial 40/212` · `fitur 40/326` · `tuton 51/35` · `asisten 54/47` ·
+`member/asisten 54/30` · `faq 56/49` · `plugin-word 63/36` · `olah-data 78/66` · `drillbit 82/21` ·
+`turnitin 94/43` · `parafrase 103/17` · `sidang 109/46` · `brainstorming 151/46` · `proyek 152/83` ·
+`pembelajaran 162/157` · `settings 178/28` · `ppt 210/28` · `artikel-sinta/baru 231/48` · `paket 232/207` ·
+`dashboard/member 233/226` · `kredit 237/92` · `custom 333/54` · `harga 423/63` · `billing 433/74` ·
+`proyek-baru 611/207` · `komunitas 807/46` · `beranda 886/80`.
+Studio: selisih kelas rail (live `border-r border-line-kuat bg-rail` vs replika `border-r border-line bg-card`)
++ judul/outline proyek (data akun berbeda) → perlu normalisasi data di uji.
+
+### Perbaikan uji lama
+`scripts/cek-layout-live.mjs`: cek `Chat admin via WhatsApp` di HTML SSR **selalu gagal** karena
+`WhatsAppBubble`/`InfoUpdateModal` adalah client component (render `null` saat SSR). Diganti: kumpulkan
+semua chunk JS yang dirujuk halaman lalu cari penanda di dalam bundel (`Chat admin via WhatsApp` &
+`mantra_info_update_seen`) → sekarang **11/11 LULUS**.
+
 ## 8. Rencana lanjutan (TODO)
+- [ ] **PRIORITAS UTAMA — samakan 53 halaman yang masih beda** (lihat §7j): 35 halaman member
+      (`/dashboard/member` + alat), 4 studio, 14 publik. Alat ujinya `node scripts/cek-halaman.mjs`.
+      Urutkan dari gap terkecil (tentang, blog, affiliate, rapihkan, kelayakan-judul, …) lalu
+      halaman besar (beranda, komunitas, proyek-baru, billing, harga).
+      Catatan: status "disamakan" pada butir-butir di bawah artinya *sudah mendekati live*,
+      bukan byte-identik — verifikasi ulang pakai `cek-halaman.mjs`.
 - [x] Ekstraksi/penyesuaian **teks tepat** halaman alat dari live (`docs/live-capture/_konten.md`).
       Sebagian besar selesai (brainstorming, custom, tuton, artikel-sinta/baru, 12 halaman sederhana).
 - [x] Halaman **Proyek Baru** disamakan (satu halaman + kolom pratinjau sticky, copy persis live).
