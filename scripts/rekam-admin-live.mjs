@@ -22,6 +22,7 @@
  * Opsi:
  *   --rencana   cetak daftar calon rute lalu keluar (tanpa membuka browser)
  *   --browser   rekam page.content() apa adanya (bukan fetch HTML server)
+ *   --tinjau    hanya LAPOR (tidak menulis rekaman / _admin-scan.json) — aman untuk validasi
  *
  * Setelah rekaman terkumpul, langkah perakitan (dijelaskan di WORKLOG §7v):
  *   - buat rute /dashboard/admin/** yang DIJAGA ROLE (admin lihat panel;
@@ -41,6 +42,7 @@ const UA =
 
 const RENCANA = process.argv.includes('--rencana');
 const BROWSER = process.argv.includes('--browser');
+const TINJAU = process.argv.includes('--tinjau'); // lapor saja, JANGAN tulis file (aman untuk validasi)
 
 /** Calon rute admin (dari audit §7r + pola umum) — murni untuk disisir, bukan asumsi UI. */
 const CALON = [
@@ -290,10 +292,14 @@ async function periksa(p) {
   if (tampakAdmin) {
     const main = isiMain(bersihkan(isiBody(html)));
     const potong = main ? bersihkan(main.isi) : bersihkan(isiBody(html));
-    fs.writeFileSync(path.join(dirRekaman, slug + '.html'), potong);
-    fs.writeFileSync(path.join(dirCapture, slug + '.html'), html);
-    tercatat.push({ p, slug, skor, byte: potong.length, main: !!main });
-    console.log(`  200 ${p}  [ADMIN? skor=${skor}] -> public/rekaman/halaman/${slug}.html (${potong.length} B${main ? ', main' : ', body'})`);
+    if (!TINJAU) {
+      fs.writeFileSync(path.join(dirRekaman, slug + '.html'), potong);
+      fs.writeFileSync(path.join(dirCapture, slug + '.html'), html);
+    }
+    tercatat.push({ p, slug, skor, byte: potong.length, main: !!main, ditulis: !TINJAU });
+    console.log(
+      `  200 ${p}  [ADMIN? skor=${skor}] ${TINJAU ? '(TINJAU — tidak ditulis)' : '-> public/rekaman/halaman/' + slug + '.html'} (${potong.length} B${main ? ', main' : ', body'})`
+    );
   } else {
     lain.push({ p, status: 200, skor });
     console.log(`  200 ${p}  [bukan admin, skor=${skor}]`);
@@ -314,10 +320,9 @@ for (const p of CALON) await periksa(p);
 console.log('\n== Halaman pendaratan admin ==');
 await periksa('/dashboard');
 
-fs.writeFileSync(
-  path.join(akar, 'docs', 'live-capture', '_admin-scan.json'),
-  JSON.stringify({ mendarat: sesi.mendarat, tercatat, redirect, hilang, lain }, null, 1)
-);
+const pindai = JSON.stringify({ mendarat: sesi.mendarat, tercatat, redirect, hilang, lain }, null, 1);
+if (TINJAU) console.log('\n(TINJAU) tidak menulis _admin-scan.json / rekaman.');
+else fs.writeFileSync(path.join(akar, 'docs', 'live-capture', '_admin-scan.json'), pindai);
 
 console.log('\n================ RINGKASAN ================');
 console.log('mendarat admin   :', sesi.mendarat);
@@ -327,7 +332,7 @@ console.log('redirect         :', redirect.length);
 for (const d of redirect) console.log(`  ${d.p} -> ${d.loc} (${d.status})`);
 console.log('404              :', hilang.length, hilang.join(' '));
 console.log('lain-lain        :', lain.length);
-console.log('scan lengkap     : docs/live-capture/_admin-scan.json');
+console.log('scan lengkap     :', TINJAU ? '(TINJAU — tidak ditulis)' : 'docs/live-capture/_admin-scan.json');
 console.log('==========================================');
 
 await sesi.browser.close();

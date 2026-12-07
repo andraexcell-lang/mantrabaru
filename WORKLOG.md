@@ -1060,9 +1060,19 @@ Menebak isi/rute panel admin akan **melanggar prinsip "jangan mengubah kode berd
   node scripts\rekam-admin-live.mjs --rencana
   ```
 
-### 2) Diverifikasi
+### 2) Diverifikasi (termasuk satu kali jalan nyata ke live)
 - `node --check scripts\rekam-admin-live.mjs` → SYNTAX_OK; `--rencana` mencetak 26 rute; tanpa
   kredensial → keluar dengan pesan "KREDENSIAL ADMIN BELUM ADA".
+- **Uji jalan nyata** (`--tinjau`, membaca-saja, akun uji `dedibusro5@gmail.com`):
+  login live **OK** → mendarat `/dashboard/member` (menegaskan akun itu **member**, bukan admin);
+  **15 rute** `/dashboard/admin*` & `/dashboard` → **307** ke `/dashboard/member`;
+  **12 rute** `/admin /admin/pengguna /panel /manage /backend /cp /superadmin /admin-dashboard
+  /d /d/admin /dasbor /root-admin` → **404**; halaman admin terekam **0**. Tidak ada file ditulis
+  (`--tinjau`). Ini mengonfirmasi ulang audit §7r: sesi member **tidak** mengekspos UI admin.
+
+### 2b) Opsi `--tinjau` (baru)
+- Mode lapor saja: tidak menulis `public/rekaman/halaman/*` maupun `_admin-scan.json` — aman untuk
+  validasi/inspeksi tanpa memengaruhi baseline uji.
 
 ### 3) Re-verifikasi baseline (semua hijau, tidak ada regresi)
 - `cek-halaman`: **202 identik / 0 beda**. `cek-halaman --body`: **192 identik / 10 beda**.
