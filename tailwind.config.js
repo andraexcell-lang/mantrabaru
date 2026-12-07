@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: 'class',
-  content: ['./src/**/*.{js,jsx,mdx}'],
+  content: ['./src/**/*.{js,jsx,mdx}', './public/rekaman/**/*.html'],
   theme: {
     extend: {
       colors: {
@@ -27,10 +27,17 @@ module.exports = {
         rail: 'rgb(var(--rail) / <alpha-value>)',
         ring: 'rgb(var(--ring) / <alpha-value>)',
       },
+      // PERSIS LIVE (mantrariset.com):
+      //   .font-sans    { font-family: var(--font-jakarta), system-ui, sans-serif }
+      //   .font-heading { font-weight: 700 }            (tanpa font-family — warisan Inter)
+      //   .font-serif   { font-family: Times New Roman, Times, Liberation Serif, Tinos, serif }
+      // Variabel --font-jakarta diisi kelas .__variable_3ccf5d (lihat src/app/live-font.css),
+      // nilainya "Inter","Inter Fallback" — jadi heading juga Inter, bukan Plus Jakarta Sans.
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'Segoe UI', 'sans-serif'],
-        heading: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
-        serif: ['"Times New Roman"', 'Georgia', 'serif'],
+        sans: ['var(--font-jakarta)', 'system-ui', 'sans-serif'],
+        heading: ['var(--font-jakarta)', 'system-ui', 'sans-serif'],
+        serif: ['Times New Roman', 'Times', 'Liberation Serif', 'Tinos', 'serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace'],
       },
       borderRadius: {
         sm: '4px',

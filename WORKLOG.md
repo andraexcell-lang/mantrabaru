@@ -430,6 +430,87 @@ Setiap perubahan `.data/db.json` **wajib disusul restart** `npm run start`, kala
 memakai salinan lama — inilah penyebab indikator "1 online" sempat muncul terus setelah presence
 dikosongkan (proses lama menulis ulang salinan in-memory-nya saat ada request).
 
+## 7l. Sesi lanjutan 10 (2026-12-07) — font Inter, CSS kustom `.mr-*`, utiliti rekaman, dan bukti layout identik
+
+Sesi ini menutup 3 **gap fidelity nyata** yang belum tertangkap uji kelas+teks, lalu membuktikan
+bahwa sisa selisih tinggi gambar full-page **bukan** beda aplikasi.
+
+### 1) Font: live memakai **Inter via `next/font`**, bukan Plus Jakarta Sans
+- CSS live `936c5edf7318a383.css` berisi 36 `@font-face` **Inter** (weight 400–800) + `Inter Fallback`,
+  dan mengekspos `. __variable_3ccf5d{--font-jakarta:"Inter","Inter Fallback"}` (nama variabel
+  warisan "jakarta", isinya Inter).
+- `.font-heading` di live **hanya** `font-weight:700` (tanpa `font-family`); `.font-serif` =
+  `Times New Roman,Times,Liberation Serif,Tinos,serif`.
+- Aksi: unduh 7 `woff2` unik dari `/_next/static/media/` → **`public/fonts/`**; salin verbatim CSS
+  font-face → **`src/app/live-font.css`** (URL ditulis ulang ke `/fonts/`); `<html lang="id"
+  class="__variable_3ccf5d">`; `<body class="min-h-dvh bg-surface font-sans">`; `tailwind.config.js`
+  `fontFamily.sans/heading = var(--font-jakarta),system-ui,sans-serif`.
+- Verifikasi: `_gagal.mjs` → computed `body` = `Inter, "Inter Fallback", system-ui, sans-serif`,
+  `document.fonts.check('16px Inter')=true`, 0 request gagal / 0 respons ≥400.
+
+### 2) CSS kustom `.mr-*` (globals.css tidak punya satu pun)
+- `src` memakai `mr-eyebrow`(9), `mr-h1`(1), `mr-lead`(5), `mr-muncul`(24), `mr-seksi`(7),
+  `mr-tautan`(2), `mr-kaca`(3), `mr-apung`(3), `mr-bilah-atas`(1), `mr-laci`(1) — semuanya tak
+  terdefinisi di `globals.css` → jadi kelas mati (no-op).
+- Aksi: rakit **`src/app/live-kustom.css`** (5.003 byte) dari 2 CSS live: potongan publik utuh
+  (`8159932fab5e9953.css`, 1.715 byte: `:root --radius`, `scroll-behavior`, `::selection`, `.mr-h1/h2/h3`,
+  `.mr-lead`, `.mr-eyebrow`, `.mr-seksi`, `.mr-kaca` + `@supports`, `@keyframes mr-muncul` +
+  `@supports animation-timeline:view()`, `.mr-tautan`, `.mr-panah`) **dan** potongan dashboard dari
+  `90bbf863f823be3a.css` (2.523 byte, dari `@keyframes fade-up` s/d sebelum `.marker\:text-line-kuat`:
+  `animate-fade-up`, `mr-ketik`, `html.mr-nav-bawah body`, `.mr-apung`, `.mr-laci`, `.mr-layar-chat`,
+  `.mr-bingkai-chat`, `.mr-strip-hp`, `@media max-width:767.98px mr-chat-terbuka`, `html.mr-terpasang`,
+  `@media display-mode:standalone`). Diimpor di `layout.js` setelah `globals.css`.
+
+### 3) Utiliti Tailwind dari rekaman Studio
+- `content` glob semula hanya `./src/**/*.{js,jsx,mdx}`, padahal rekaman Studio
+  (`public/rekaman/studio/*.html`) memuat kelas seperti `aspect-[210/297]`, `min-w-[14rem]`,
+  `max-w-[21cm]`, `lg:h-dvh`, `--hw-kanvas` → tidak ter-generate.
+- Aksi: `content: ['./src/**/*.{js,jsx,mdx}', './public/rekaman/**/*.html']`.
+- Verifikasi `_cekcss.mjs`/`_cek21.mjs`: `.aspect-\[210\/297\]`, `.min-w-\[14rem\]`,
+  `.lg\:max-w-\[21cm\]`, `.lg\:h-dvh`, `.lg\:sticky`, `.lg\:self-start`, `.w-\[230px\]`,
+  `--hw-kanvas`, `.mr-h1`, `.mr-seksi`, `.__variable_3ccf5d`, `--font-jakarta` **ADA** di CSS build.
+
+### 4) Regresi DOM tetap
+| perintah | hasil |
+|---|---|
+| `node scripts/cek-halaman.mjs` (subtree `<main>`) | **197 identik / 0 beda** |
+| `node scripts/cek-halaman.mjs --body` | **187 identik / 10 beda** (presence, lihat §7k) |
+
+### 5) Overlay gelap: 3 elemen di DOM, hanya **2 lapis** ter-paint (sama dengan live)
+`bg-black/50` ada 3× di DOM (1× `z-50` "Perhatian DRAFT AWAL", 1× `z-[60]` InfoUpdateModal,
+1× `z-[60]` gerbang langganan) tetapi hanya 2 ter-paint (0.5²=0.25 → RGB **63** di atas putih).
+Gambar replika sempat RGB 31 (3 lapis, 0.5³) karena `InfoUpdateModal` **terbuka** di screenshot:
+`_shot.mjs` menyetel `localStorage['mantra_info_update_seen']` ke nilai salah. Setelah diganti ke
+`info.versi` asli **`1791392434119`** (`src/lib/seed/info.js`), scrim replika = **63** = live.
+
+### 6) Tinggi halaman: replika **identik** dengan layout live; selisih PNG = artefak capture
+| halaman | PNG live | replika (`_ukur.mjs`) | layout live asli (`_liveukur.mjs`) |
+|---|---|---|---|
+| studio 706d725f | 63.248 | 63.233 | **63.233** |
+| studio 09dbb143 | 92.359 | 92.344 | — |
+| studio 8ee249b2 | 6.623 | 6.902 | **6.902** |
+| studio c79e4bc0 | 6.517 | 6.797 | **6.797** |
+
+**Bukti kunci (`scripts/live/_liveukur.mjs`)**: berkas capture live (`docs/live-capture/...studio....html`)
+dirender lokal memakai **CSS live yang diunduh** (server mini memetakan `/_next/static/css/*` → `_css/`,
+`/_next/static/media/*` → `public/fonts/`) pada viewport 1425×2400. Hasil pohon elemen **byte-identik**
+dengan replika: `BODY 6902`, `root 6902`, `mr-laci 2400`, `main 6902`, `aside 230px 2400`, kertas
+`max-w-3xl … lg:max-w-[21cm] y=275 h=6596`, dst. Jadi **layout replika = layout live yang sebenarnya**.
+Selisih PNG full-page live (−280 pada halaman pendek, +15 pada halaman panjang) berasal dari **proses
+screenshot** sesi live (state viewport/scroll headful Edge saat capture), bukan beda aplikasi.
+Metrik kesamaan resmi tetap uji DOM (`cek-halaman.mjs`).
+
+### Berkas (sesi ini)
+- **BARU**: `src/app/live-font.css`, `src/app/live-kustom.css`, `public/fonts/*.woff2` (7),
+  `scripts/live/_css/` (3 CSS live), `_css-urls.txt`, `_mr.css`; skrip: `_rakit-font.mjs`,
+  `_rakit-css.mjs`, `_cssurl.mjs`, `_ambil-mr.mjs`, `_letak.mjs`, `_potongcss.mjs`, `_fontcek.mjs`,
+  `_cekcss.mjs`, `_cek21.mjs`, `_liveukur.mjs`, `_sampel.mjs`, `_scan.mjs`, `_diag2.mjs`, `_gagal.mjs`,
+  `_ukur.mjs`, `_cekoverlay.mjs`, `_konteksz50.mjs`, `_pngh.mjs`, `_diagrender.mjs`, `_bandingpng.mjs`.
+- **UBAH**: `src/app/layout.js` (impor 2 CSS baru, `<html class="__variable_3ccf5d">`, `<body
+  min-h-dvh bg-surface font-sans>`), `tailwind.config.js` (content glob rekaman + fontFamily),
+  `scripts/live/_shot.mjs` (env `SHOT_HEADFUL/SHOT_VP/SHOT_HIDE_FIXED/SHOT_SCROLL_BAWAH`, versi info
+  `1791392434119`).
+
 ## 8. Rencana lanjutan (TODO)
 - [x] **SAMPAI (2026-12-07): 197/197 capture identik di mode `<main>`** dan **187/197 identik di mode
       `--body`** (sisa 10 = halaman presence, lihat §7k butir 2). Artinya seluruh 53 halaman yang dulu

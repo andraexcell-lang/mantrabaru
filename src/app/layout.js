@@ -1,4 +1,6 @@
 import './globals.css';
+import './live-font.css';
+import './live-kustom.css';
 import Toaster from '@/components/Toaster';
 
 export const metadata = {
@@ -29,14 +31,14 @@ export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="id" className="__variable_3ccf5d" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: TEMA_SCRIPT }} />
         <script id="meta-pixel" dangerouslySetInnerHTML={{ __html: PIXEL }} />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
       </head>
-      <body className="font-sans">
+      <body className="min-h-dvh bg-surface font-sans">
         {/* PERSIS LIVE: <noscript> pixel Meta tepat setelah pembuka <body> */}
         <noscript>
           {/* eslint-disable-next-line @next/next/no-img-element */}

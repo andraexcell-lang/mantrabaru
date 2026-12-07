@@ -7,6 +7,11 @@ const KEEP_LIVE = new Set([
   '_peta-ikon.mjs', '_peta-beranda.txt', '_peta-dash.txt', '_body-beranda.txt', '_body-dash.txt',
   // alat baru yang berguna (dipertahankan, tercatat di WORKLOG §7k)
   '_setpresence.mjs', '_setgerbang.mjs', '_cektitle2.mjs', '_gatepotong.mjs',
+  // alat fidelity CSS/font + pengukuran (dipertahankan, tercatat di WORKLOG §7l)
+  '_cssurl.mjs', '_ambil-mr.mjs', '_letak.mjs', '_potongcss.mjs', '_fontcek.mjs',
+  '_rakit-font.mjs', '_rakit-css.mjs', '_cekcss.mjs', '_cek21.mjs', '_liveukur.mjs',
+  '_ukur.mjs', '_sampel.mjs', '_scan.mjs', '_pngh.mjs', '_gagal.mjs', '_shot.mjs',
+  '_css-urls.txt', '_mr.css',
 ]);
 
 const LANGKAH = ['_bersih.mjs'];
