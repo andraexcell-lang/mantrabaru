@@ -8,3 +8,5 @@ npm-debug.log*
 .tmp-shots/
 .tmp*/
 .tmp-*
+.live-profile/
+docs/live-capture/aktivitas/
