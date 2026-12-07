@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { kampusPedoman } from '@/lib/pedoman-data';
+import { bakuPedoman, kampusPedoman } from '@/lib/pedoman-data';
 import PedomanKampusClient from '@/components/PedomanKampusClient';
 import Ikon from '@/components/Ikon';
 
@@ -18,7 +18,7 @@ export default async function PedomanDetailPage({ params }) {
   if (!kampus) notFound();
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5">
+    <div className="mx-auto max-w-7xl space-y-5">
       <Link
         href="/dashboard/member/pedoman-kampus"
         className="inline-flex items-center gap-1 text-xs font-semibold text-muted-fg hover:text-brand-blue"
@@ -42,7 +42,7 @@ export default async function PedomanDetailPage({ params }) {
         </div>
       </div>
 
-      <PedomanKampusClient kampus={kampus} />
+      <PedomanKampusClient kampus={kampus} baku={bakuPedoman()} />
 
       <p className="text-xs text-muted-fg">
         Mantra Riset tidak berafiliasi dengan kampus mana pun; logo milik kampus masing-masing.

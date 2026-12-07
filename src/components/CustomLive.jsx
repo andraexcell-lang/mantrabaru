@@ -27,7 +27,7 @@ const METODE = [
   { v: 'Eksperimen / Rekayasa', sub: 'dataset, alat, laboratorium' },
 ];
 const TAHUN = ['', '2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015', '2014', '2013', '2012', '2011', '2010', '2009', '2008', '2007', '2006'];
-const REF_DARI = [['all', 'Indonesia + Internasional'], ['id', 'Utama Indonesia'], ['en', 'Utama Internasional']];
+const REF_DARI = [['all', 'Indonesia + Internasional'], ['id', 'Utama Indonesia'], ['id_saja', 'Bahasa Indonesia saja'], ['en', 'Utama Internasional']];
 const GAYA = ['APA 7th', 'Harvard', 'IEEE', 'Vancouver', 'MLA 9th', 'Chicago', 'Chicago Fullnote (Footnote)', 'Turabian (Footnote)'];
 const BAHASA = [['id', 'Indonesia'], ['en', 'Inggris'], ['ms', 'Melayu'], ['ar', 'Arab']];
 const AWAL = [
@@ -124,14 +124,6 @@ export default function CustomLive({ user = {} }) {
   }));
   const addBab = () => setBabs((prev) => [...prev, { id: prev.length + 1, name: '', open: false, count: 0, subs: [] }]);
 
-  function mulaiBaru() {
-    if (typeof window !== 'undefined' && !window.confirm('Mulai baru? Semua isian pada halaman ini akan dikosongkan.')) return;
-    setJudul(''); setBerkas(''); setBaca('idle'); setBabs(BAB_AWAL); setChip('Umum');
-    setJenis('Skripsi (S1)'); setMetode('Kuantitatif');
-    setTahunMin(''); setRefDari('all'); setSitasi('APA 7th'); setBahasa('id');
-    toast('Draft dikosongkan. Silakan mulai lagi.', 'info');
-  }
-
   function pakaiBerkas(f) {
     if (!f) return;
     setBerkas(f.name);
@@ -214,8 +206,7 @@ export default function CustomLive({ user = {} }) {
 
       <div className="space-y-6">
         <div className="flex items-center justify-between gap-2 rounded-md border border-line-kuat bg-secondary/20 px-3 py-2 text-xs">
-          <span className="flex items-center gap-1.5 text-muted-fg"><Ikon nama="check" className="size-3.5 text-success" />Draft tersimpan otomatis di browser ini.</span>
-          <button type="button" onClick={mulaiBaru} className="inline-flex items-center gap-1 font-semibold text-muted hover:text-danger"><Ikon nama="rotate-ccw" className="size-3.5" /> Mulai baru</button>
+          <span className="flex items-center gap-1.5 text-muted-fg"><Ikon nama="check" className="size-3.5 text-muted" />Perubahan akan disimpan otomatis di browser ini.</span>
         </div>
 
         <div className={`${KARTU} p-6`}>
@@ -317,7 +308,7 @@ export default function CustomLive({ user = {} }) {
                 </select>
                 <Ikon nama="chevron-down" className={CHEV} />
               </div>
-              <p className="text-[11px] leading-snug text-muted-fg">{`Asal referensi, terpisah dari bahasa penulisan. `}{`Setiap pilihan memuat kedua asal: "Utama" = sebagian besar (±80%) rujukan jurnal dari asal itu, sisanya (±10–20%, lebih sedikit untuk kualitatif/hukum) dari asal lain bila ada yang relevan. Jurnal SINTA berbahasa Inggris dihitung Indonesia.`}{` Indeks Sinta/Scopus hanya untuk jurnal.`}</p>
+              <p className="text-[11px] leading-snug text-muted-fg">{`Asal referensi, terpisah dari bahasa penulisan. `}{`"Utama" = sebagian besar (±80%) rujukan jurnal dari asal itu, sisanya (±10–20%, lebih sedikit untuk kualitatif/hukum) dari asal lain bila ada yang relevan. "Utama Indonesia" menghitung asal jurnal, termasuk jurnal Indonesia yang artikelnya berbahasa Inggris. "Bahasa Indonesia saja" menyaring bahasa artikelnya: hanya artikel & buku berbahasa Indonesia.`}{` Indeks Sinta/Scopus hanya untuk jurnal.`}</p>
             </div>
             <div className="space-y-1.5">
               <label className={SEL_LBL}>Gaya sitasi</label>

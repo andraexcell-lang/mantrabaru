@@ -1,50 +1,16 @@
 // Halaman replika dari capture live: dashboard__member
 // Dibuat mengikuti docs/PANDUAN-REPLIKA.md (urutan class + simpul teks).
 import MemberAksi from '@/components/MemberAksi';
+import StripInstall from '@/components/StripInstall';
 export const dynamic = 'force-dynamic';
-export const metadata = { title: "Mantra Riset — Dari skripsi sampai artikel jurnal — lebih cepat, kredibel, sesuai standar akademik." };
+export const metadata = { title: { absolute: "Mantra Riset — Dari skripsi sampai artikel jurnal — lebih cepat, kredibel, sesuai standar akademik." } };
 
 export default function Page() {
   return (
     <>
     <MemberAksi />
     <div className="mb-4 space-y-3 empty:hidden">
-      <div className="rounded-card border-line bg-card shadow-soft mr-strip-hp relative overflow-hidden border-0 bg-gradient-to-br from-brand-blue to-indigo-500 p-4 text-white shadow-md">
-        <button type="button" aria-label="Tutup" className="absolute right-3 top-3 rounded-full p-1 text-white/80 hover:bg-white/15">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-x size-4">
-            <path d="M18 6 6 18">
-            </path>
-            <path d="m6 6 12 12">
-            </path>
-          </svg>
-        </button>
-        <div className="flex items-start gap-3 pr-6">
-          <img alt="" className="size-12 shrink-0 rounded-2xl shadow-sm" src="/pwa/ikon-192.png" />
-          <div className="min-w-0 space-y-1">
-            <p className="font-semibold">
-              {"Install App Mantra Riset"}
-            </p>
-            <p className="text-sm text-white/85">
-              {"Buka Mantra Riset langsung dari layar utama HP-mu — tanpa Play Store, tanpa mengunduh berkas apa pun."}
-            </p>
-          </div>
-        </div>
-        <div className="mt-3 space-y-3 text-sm">
-          <div className="space-y-3">
-            <button className="inline-flex items-center justify-center whitespace-nowrap rounded-full font-sans transition-[background-color,color,border-color,transform] duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 h-9 px-4 text-[13px] gap-2 bg-white font-bold text-brand-blue hover:bg-white/90" type="button">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-download size-4">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4">
-                </path>
-                <polyline points="7 10 12 15 17 10">
-                </polyline>
-                <line x1="12" x2="12" y1="15" y2="3">
-                </line>
-              </svg>
-              {" Install sekarang"}
-            </button>
-          </div>
-        </div>
-      </div>
+      <StripInstall />
     </div>
     <div className="mx-auto max-w-5xl space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
@@ -66,8 +32,6 @@ export default function Page() {
                 <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326">
                 </path>
               </svg>
-              <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-danger ring-2 ring-surface">
-              </span>
             </button>
           </div>
           <div className="relative">

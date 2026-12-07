@@ -50,7 +50,9 @@ function Kartu({ k }) {
         <span className="line-clamp-2 text-sm font-semibold leading-snug text-brand-dark">{k.nama}</span>
         <span className="text-xs text-muted-fg">{k.kota}</span>
         {!k.punyaPedoman && (
-          <span className="rounded-chip bg-muted/40 px-2 py-0.5 text-[11px] text-muted-fg">Pedoman belum tersedia</span>
+          <span className="rounded-chip bg-muted/40 px-2 py-0.5 text-[11px] text-muted-fg">
+            {k.kerangkaMantra ? 'Kerangka populer, bukan resmi' : 'Pedoman belum tersedia'}
+          </span>
         )}
       </Card>
     </Link>

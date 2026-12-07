@@ -124,7 +124,10 @@ export default function BillingLive({
   const pct = total > 0 ? (saldo / total) * 100 : 0;
 
   const pilihPaket = (grup, kunci) => setPilih((prev) => ({ ...prev, [grup]: kunci }));
-  const jenis = (t) => (t?.paketId || '').split('_')[1] || 'bulanan';
+  const jenis = (t) => (t?.paketId || '').split('_')[1] || 'transaksi';
+  const LABEL_STATUS = { menunggu: 'pending', pending: 'pending', berhasil: 'berhasil', sukses: 'berhasil', kadaluarsa: 'kadaluarsa', expired: 'kadaluarsa', gagal: 'gagal', dibatalkan: 'dibatalkan' };
+  const KLS_STATUS = { pending: 'bg-accent/10 text-accent', berhasil: 'bg-success/10 text-success', kadaluarsa: 'bg-danger/10 text-danger', gagal: 'bg-danger/10 text-danger', dibatalkan: 'bg-secondary text-muted-fg' };
+  const statusOf = (t) => LABEL_STATUS[t?.status] || t?.status || 'pending';
 
   /* Checkout QRIS nyata: membuat transaksi (order MR-…), menampilkan QR, lalu
      polling status. Modal hanya ada di runtime (state), tidak ada di SSR —
@@ -313,17 +316,25 @@ export default function BillingLive({
       <div className="mx-auto w-full max-w-5xl">
         <h2 className="mb-4 font-heading text-lg text-brand-dark">Riwayat Transaksi</h2>
         <div className="rounded-card border-kotak border-line bg-card shadow-soft divide-y divide-line">
-          {transaksi.map((t) => (
+          {transaksi.map((t) => {
+            const st = statusOf(t);
+            return (
             <div className="flex items-center justify-between p-4" key={t.id}>
               <div>
                 <p className="text-sm font-semibold capitalize text-brand-dark">{jenis(t)} · {rp(t.nominal)}</p>
                 <p className="text-xs text-muted">{tanggal(t.at)} · {t.metode}</p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-success/10 text-success">{t.status}</span>
+                {st === 'pending' && (
+                  <button type="button" onClick={() => beliTopup(t.paketId || 'topup_kecil')} className="inline-flex items-center gap-1.5 rounded-md bg-brand-blue px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-blue/90">
+                    <Ikon nama="qr-code" className="size-3.5" /> Lanjutkan Bayar
+                  </button>
+                )}
+                <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ${KLS_STATUS[st] || 'bg-secondary text-muted-fg'}`}>{st}</span>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
         <p className="mt-3 text-right text-xs text-muted">Ada masalah dengan pembayaran?{' '}<a href="/dashboard/member/billing/peninjauan" className="font-medium text-brand-blue underline underline-offset-2">Ajukan peninjauan</a></p>
       </div>

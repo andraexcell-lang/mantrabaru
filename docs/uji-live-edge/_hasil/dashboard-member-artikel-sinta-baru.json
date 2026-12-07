@@ -1,0 +1,299 @@
+{
+ "rute": "/dashboard/member/artikel-sinta/baru",
+ "info": {
+  "title": "Buat Artikel Sinta | Mantra Riset",
+  "judul": [
+   "Buat Artikel Sinta",
+   "Pengaturan sitasi",
+   "Referensi dari luar OPSIONAL"
+  ]
+ },
+ "jumlahUnik": 71,
+ "diuji": 71,
+ "baris": [
+  [
+   "Tampilkan menu",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Cek Plagiasi",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ],
+  [
+   "Notifikasi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Menu akun",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Belum punya judul?",
+   "pindah halaman → /dashboard/member/brainstorming?return=sinta"
+  ],
+  [
+   "Sinta 1",
+   "DOM berubah (+25 byte)"
+  ],
+  [
+   "Sinta 2",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Sinta 3",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Sinta 4",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Sinta 5",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Sinta 6",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Cari Nama",
+   "nonaktif (disabled)"
+  ],
+  [
+   "Empiris Data penelitianmu: angket, wawancara, tes & observasi kelas, e",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Systematic Literature Review Data dari literatur/artikel (PRISMA)",
+   "DOM berubah (-6380 byte)"
+  ],
+  [
+   "Kuantitatif Survei/angket, uji pengaruh atau hubungan",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Kualitatif Wawancara, observasi, dokumen",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Mixed Method Gabungan kuantitatif & kualitatif",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Eksperimen / Rekayasa Kelas eksperimen–kontrol, laboratorium, alat, da",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "R&D (Pengembangan) Produk/media, validasi ahli & uji coba",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "PTK (Penelitian Tindakan Kelas) Siklus tindakan, tes & observasi kelas",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Kuantitatif — Data Sekunder BPS, laporan keuangan, bursa, arsip lembag",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Studi Pustaka Kajian buku, teks, dokumen — tanpa lapangan",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Hukum Normatif Peraturan, putusan, doktrin",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Hukum Empiris Pelaksanaan hukum di lapangan",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Cari Jurnal Sinta",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Tambah penulis",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "Semua 2026 2025 2024 2023 2022 2021 2020 2019 2018 2017 2016 2015 2014",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Indonesia + Internasional Utama Indonesia Bahasa Indonesia saja Utama ",
+   "DOM berubah (+1 byte)"
+  ],
+  [
+   "APA 7th Harvard IEEE Vancouver MLA 9th Chicago Chicago Fullnote (Footn",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Indonesia Inggris (English) Melayu Spanyol (Español) Prancis (Français",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "−",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "+",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Target jumlah referensi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Tambah lewat DOI",
+   "nonaktif (disabled)"
+  ],
+  [
+   "Isi manual (artikel)",
+   "DOM berubah (+4463 byte)"
+  ],
+  [
+   "Isi manual (buku)",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Lanjut Generate Artikel Sinta",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "Buka asisten",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Tutup",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Mengerti",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Saya sudah bayar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ]
+ ]
+}

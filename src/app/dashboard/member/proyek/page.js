@@ -2,7 +2,7 @@
 // Dibuat mengikuti docs/PANDUAN-REPLIKA.md (urutan class + simpul teks).
 import MemberAksi from '@/components/MemberAksi';
 export const dynamic = 'force-dynamic';
-export const metadata = { title: "Proyek Penelitian | Mantra Riset" };
+export const metadata = { title: { absolute: "Proyek Penelitian | Mantra Riset" } };
 
 export default function Page() {
   return (

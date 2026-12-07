@@ -180,6 +180,7 @@ export default function KarilBaruForm({ nama = '', afiliasi = '' }) {
                 <select className={SEL} defaultValue="id" onChange={(e) => { setRefDari(e.target.value); toast(`Referensi dari: ${e.target.options[e.target.selectedIndex].text}.`, 'info'); }}>
                   <option value="all">Indonesia + Internasional</option>
                   <option value="id">Utama Indonesia</option>
+                  <option value="id_saja">Bahasa Indonesia saja</option>
                   <option value="en">Utama Internasional</option>
                 </select>
                 <Ikon nama="chevron-down" className={CHV} />

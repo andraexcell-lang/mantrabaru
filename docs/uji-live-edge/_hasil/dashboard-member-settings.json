@@ -1,0 +1,233 @@
+{
+ "rute": "/dashboard/member/settings",
+ "info": {
+  "title": "Pengaturan | Mantra Riset",
+  "judul": [
+   "Pengaturan"
+  ]
+ },
+ "jumlahUnik": 55,
+ "diuji": 55,
+ "baris": [
+  [
+   "Sembunyikan menu",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Cek Plagiasi 🔥 HOT",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Generate PPT",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "DOM berubah (+1889 byte)"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "DOM berubah (+275 byte)"
+  ],
+  [
+   "Install App Mantra Riset",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Terang",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Gelap",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ],
+  [
+   "Notifikasi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Menu akun",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Ganti foto profil",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Unggah foto (JPG/PNG, maks 8 MB)",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "— S1 S2 S3",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Simpan Perubahan",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "Tampilkan password",
+   "DOM berubah (+150 byte)"
+  ],
+  [
+   "Simpan Password",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "Aktifkan",
+   "DOM berubah (-195 byte)"
+  ],
+  [
+   "Atur",
+   "DOM berubah (-3624 byte)"
+  ],
+  [
+   "Tutup",
+   "DOM berubah (-2039 byte)"
+  ],
+  [
+   "Install sekarang",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Per sub-bab Sub-bab langsung tampil utuh begitu selesai — paling cepat",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Kata per kata Diketik seperti AI menulis langsung. Lebih menarik untuk",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Keluar dari akun",
+   "DILEWATI (aksi berisiko/biaya)"
+  ],
+  [
+   "Hapus Akun Saya",
+   "nonaktif (disabled)"
+  ],
+  [
+   "Buat kunci",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "Cabut kunci",
+   "DOM berubah (-882 byte)"
+  ],
+  [
+   "Buka asisten",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Mengerti",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Saya sudah bayar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ]
+ ]
+}

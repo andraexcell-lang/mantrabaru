@@ -1,0 +1,292 @@
+{
+ "rute": "/dashboard/member/custom",
+ "info": {
+  "title": "Custom Skripsi | Mantra Riset",
+  "judul": [
+   "Lanjutkan Skripsi",
+   "Jenis dan metode penelitian",
+   "Identitas mahasiswa dan kampus",
+   "Skripsi yang Sedang Berjalan *"
+  ]
+ },
+ "jumlahUnik": 69,
+ "diuji": 69,
+ "baris": [
+  [
+   "Tampilkan menu",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Cek Plagiasi",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pindah halaman → /pasang"
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ],
+  [
+   "Notifikasi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Menu akun",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Mulai baru",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "Skripsi (S1)",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Tesis (S2)",
+   "DOM berubah (+61824 byte)"
+  ],
+  [
+   "Disertasi (S3)",
+   "DOM berubah (+14862 byte)"
+  ],
+  [
+   "Kualitatif",
+   "DOM berubah (+36 byte)"
+  ],
+  [
+   "Kuantitatif",
+   "DOM berubah (-36 byte)"
+  ],
+  [
+   "Kuantitatif — Data Sekunder BPS, deret waktu, arsip",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Studi Pustaka Library Research",
+   "DOM berubah (-14791 byte)"
+  ],
+  [
+   "PTK Penelitian Tindakan Kelas",
+   "DOM berubah (+12394 byte)"
+  ],
+  [
+   "R&D",
+   "DOM berubah (-56988 byte)"
+  ],
+  [
+   "Mixed Method",
+   "DOM berubah (+59385 byte)"
+  ],
+  [
+   "Hukum Normatif",
+   "DOM berubah (+7605 byte)"
+  ],
+  [
+   "Hukum Empiris",
+   "DOM berubah (+14879 byte)"
+  ],
+  [
+   "Eksperimen / Rekayasa dataset, alat, laboratorium",
+   "DOM berubah (-52079 byte)"
+  ],
+  [
+   "Baca skripsi → tandai bab yang selesai",
+   "nonaktif (disabled)"
+  ],
+  [
+   "Semua 2026 2025 2024 2023 2022 2021 2020 2019 2018 2017 2016 2015 2014",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Indonesia + Internasional Utama Indonesia Bahasa Indonesia saja Utama ",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "APA 7th Harvard IEEE Vancouver MLA 9th Chicago Chicago Fullnote (Footn",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Indonesia Inggris Melayu Arab",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "✓ Umum",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Terindeks Sinta",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Terindeks Scopus",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Tutup",
+   "DOM berubah (-18542 byte)"
+  ],
+  [
+   "Naikkan",
+   "nonaktif (disabled)"
+  ],
+  [
+   "Turunkan",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Tambah sub-sub-bab",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "Hapus sub-bab",
+   "DILEWATI (aksi berisiko/biaya)"
+  ],
+  [
+   "Tambah sub-bab",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "Sarankan AI",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Buka",
+   "DOM berubah (+18542 byte)"
+  ],
+  [
+   "Tambah Bab (mis. Bab 6 / 7)",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "Buat Proyek & Buka Studio",
+   "nonaktif (disabled)"
+  ],
+  [
+   "Buka asisten",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Mengerti",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Saya sudah bayar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ]
+ ]
+}

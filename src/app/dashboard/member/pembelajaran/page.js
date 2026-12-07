@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 import Ikon from '@/components/Ikon';
 import BelajarAksi from '@/components/BelajarAksi';
 
@@ -23,6 +24,13 @@ const EBOOK = [
   { judul: 'Karya Ilmiah Lain', materi: 32, ikon: 'layers' },
 ];
 
+// Konten ditunda dalam Suspense agar live-streaming-nya PERSIS seperti live
+// (raw HTML live hanya memuat <nav> di dalam <main>; isi halaman di-stream).
+async function Tunda({ children }) {
+  await new Promise((r) => setTimeout(r, 0));
+  return children;
+}
+
 export default function PembelajaranPage() {
   return (
     <div className="space-y-4">
@@ -31,6 +39,8 @@ export default function PembelajaranPage() {
         <Link className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 font-semibold text-muted-fg hover:text-brand-dark" href="/dashboard/member/tutorial"><Ikon nama="circle-play" className="size-4" /> Video Tutorial</Link>
         <Link aria-current="page" className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 font-semibold bg-brand-blue text-white" href="/dashboard/member/pembelajaran"><Ikon nama="book-open" className="size-4" /> Pembelajaran &amp; Ebook</Link>
       </nav>
+      <Suspense fallback={null}>
+        <Tunda>
       <div className="mx-auto max-w-6xl space-y-6 pb-16">
         <section className="pembelajaran_latarGelap__Bmkzr relative overflow-hidden rounded-3xl border border-white/5 px-6 py-8 text-white sm:px-10 sm:py-12">
           <div className="pembelajaran_kilau__dOy_w pointer-events-none absolute inset-0" aria-hidden="true"></div>
@@ -104,6 +114,8 @@ export default function PembelajaranPage() {
           </div>
         </section>
       </div>
+        </Tunda>
+      </Suspense>
     </div>
   );
 }

@@ -326,10 +326,12 @@ export default function ArtikelSintaBaruForm({ nama = '', afiliasi = '' }) {
                 <select className={SEL} defaultValue="id" onChange={(e) => { setRefDari(e.target.value); toast(`Referensi dari: ${e.target.options[e.target.selectedIndex].text}.`, 'info'); }}>
                   <option value="all">Indonesia + Internasional</option>
                   <option value="id">Utama Indonesia</option>
+                  <option value="id_saja">Bahasa Indonesia saja</option>
                   <option value="en">Utama Internasional</option>
                 </select>
                 <Ikon nama="chevron-down" className={CHV} />
               </div>
+              <p className="text-[11px] leading-snug text-muted-fg">Termasuk jurnal Indonesia berbahasa Inggris.</p>
             </div>
             <div className="space-y-1.5">
               <label className={LBL_XS}>Gaya sitasi</label>

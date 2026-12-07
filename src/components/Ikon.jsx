@@ -1,5 +1,5 @@
 /* Ikon bentuk lucide (inline SVG) — dipakai halaman Pedoman Kampus. */
-export default function Ikon({ nama, className = 'size-4', tebal = 2 }) {
+export default function Ikon({ nama, className = 'size-4', tebal = 2, ariaHidden = true }) {
   const p = {
     search: (
       <>
@@ -798,6 +798,19 @@ export default function Ikon({ nama, className = 'size-4', tebal = 2 }) {
         <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
       </>
     ),
+    'trending-up': (
+      <>
+        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+        <polyline points="16 7 22 7 22 13" />
+      </>
+    ),
+    'arrow-down-to-line': (
+      <>
+        <path d="M12 17V3" />
+        <path d="m6 11 6 6 6-6" />
+        <path d="M19 21H5" />
+      </>
+    ),
     'credit-card': (
       <>
         <rect width="20" height="14" x="2" y="5" rx="2" />
@@ -852,7 +865,7 @@ export default function Ikon({ nama, className = 'size-4', tebal = 2 }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       className={['lucide', `lucide-${nama}`, className].filter(Boolean).join(' ')}
-      aria-hidden="true"
+      {...(ariaHidden ? { 'aria-hidden': 'true' } : {})}
     >
       {p}
     </svg>

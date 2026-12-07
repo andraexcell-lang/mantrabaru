@@ -11,7 +11,6 @@ const OUT_NOGAP = BTN_BASE.replace('justify-center gap-2 ', 'justify-center ');
 const OUT_SM = BTN.replace('bg-brand-blue text-white hover:bg-brand-blue/90', 'border border-line-kuat bg-card text-brand-dark hover:bg-secondary');
 
 const KUNCI_AWAL = [
-  { id: 'k1', nama: 'Plugin Word', kode: 'mtr_qTD9NUFC…', dibuat: '5/10/2026', terakhir: '9/11/2026' },
   { id: 'k2', nama: 'Plugin Word', kode: 'mtr_lSb10Qzf…', dibuat: '5/10/2026', terakhir: '5/10/2026' },
   { id: 'k3', nama: 'Plugin Word', kode: 'mtr_4z4uK8-N…', dibuat: '5/10/2026', terakhir: '12/10/2026' },
 ];
@@ -41,9 +40,10 @@ export default function PengaturanLive() {
   const [show, setShow] = useState({ cur: false, nw: false, cf: false });
   const [notif, setNotif] = useState({ chat: true, grup: true, proyek: true, affiliate: true, pembayaran: true });
   const [aturBuka, setAturBuka] = useState(true);
-  const [tampilan, setTampilan] = useState('sub');
-  const [install, setInstall] = useState(true);
-  const [kunciList, setKunciList] = useState(KUNCI_AWAL);
+  const [tampilan, setTampilan] = useState(null);
+  const [install, setInstall] = useState(false);
+  const [memuatKunci, setMemuatKunci] = useState(true);
+  const [kunciList, setKunciList] = useState([]);
   const [namaKunci, setNamaKunci] = useState('Plugin Word');
   const [inisial, setInisial] = useState('D');
   const fileRef = useRef(null);
@@ -53,10 +53,20 @@ export default function PengaturanLive() {
     const simpan = (e) => {
       e.preventDefault();
       promptPwa.current = e;
+      setInstall(true);
     };
     window.addEventListener('beforeinstallprompt', simpan);
     return () => window.removeEventListener('beforeinstallprompt', simpan);
   }, []);
+
+  // Tampilan & daftar kunci dimuat di klien (live: SSR hanya menampilkan "Memuat…" + tanpa pilihan terpilih).
+  useEffect(() => {
+    try { const v = localStorage.getItem('mr-tampilan-hasil'); setTampilan(v === 'kata' ? 'kata' : 'sub'); } catch { setTampilan('sub'); }
+    setKunciList(KUNCI_AWAL);
+    setMemuatKunci(false);
+  }, []);
+
+  const pilihTampilan = (v) => { setTampilan(v); try { localStorage.setItem('mr-tampilan-hasil', v); } catch {} };
 
   const set = (k) => (e) => setProfil((s) => ({ ...s, [k]: e.target.value }));  const setPwField = (k) => (e) => setPw((s) => ({ ...s, [k]: e.target.value }));
   const togShow = (k) => () => setShow((s) => ({ ...s, [k]: !s[k] }));
@@ -217,35 +227,6 @@ export default function PengaturanLive() {
           </div>
         </div>
 
-        <div className="rounded-card border-kotak border-line bg-card shadow-soft mr-strip-hp p-3 sm:p-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-blue/10 text-brand-blue"><Ikon nama="bell-off" className="size-5" /></span>
-            <div className="min-w-0 flex-1 basis-56">
-              <p className="text-sm font-semibold text-brand-dark">Notifikasi HP</p>
-              <p className="text-xs text-muted-fg">Dapat notifikasi di HP untuk chat, Grup Diskusi, proyek selesai, dan pembayaran — tanpa perlu cek email.</p>
-            </div>
-            <div className="flex shrink-0 flex-wrap gap-2">
-              <button className={`${OUT_NOGAP} bg-brand-blue text-white hover:bg-brand-blue/90 h-9 px-4 text-[13px] gap-1.5`} type="button" onClick={aktifkanPush}><Ikon nama="bell-ring" className="size-4" /> Aktifkan</button>
-              <button className={`${OUT_NOGAP} text-brand-dark hover:bg-secondary h-9 px-4 text-[13px] gap-1`} type="button" aria-expanded={aturBuka} onClick={() => setAturBuka((v) => !v)}>Atur <Ikon nama="chevron-down" className={['size-4', 'transition-transform', aturBuka && 'rotate-180'].filter(Boolean).join(' ')} /></button>
-            </div>
-          </div>
-          <ul className="mt-3 divide-y divide-line rounded-xl border border-line">
-            {TOGEL.map((t) => (
-              <li key={t.k} className="flex items-center justify-between gap-3 px-3 py-2.5">
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-brand-dark">{t.judul}</p>
-                  <p className="text-xs text-muted-fg">{t.desc}</p>
-                </div>
-                <label className={t.nonaktif ? 'relative inline-flex shrink-0 items-center cursor-not-allowed opacity-70' : 'relative inline-flex shrink-0 items-center cursor-pointer'}>
-                  <input className="peer sr-only" aria-label={t.label || t.judul} type="checkbox" disabled={t.nonaktif} checked={notif[t.k]} onChange={(e) => simpanNotif(t.k, e.target.checked)} />
-                  <span className="h-6 w-11 rounded-full bg-line transition-colors peer-checked:bg-brand-blue peer-focus-visible:ring-2 peer-focus-visible:ring-brand-blue/40"></span>
-                  <span className="absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow transition-transform peer-checked:translate-x-5"></span>
-                </label>
-              </li>
-            ))}
-          </ul>
-        </div>
-
         <div className="empty:hidden">
           {install ? (
             <div className="rounded-card border-line bg-card shadow-soft mr-strip-hp relative overflow-hidden border-0 bg-gradient-to-br from-brand-blue to-indigo-500 p-4 text-white shadow-md">
@@ -273,11 +254,11 @@ export default function PengaturanLive() {
           <div className="p-6 pt-0">
             <div className="space-y-3">
               <div className="grid gap-2 sm:grid-cols-2">
-                <button type="button" aria-pressed={tampilan === 'sub'} className={tampilan === 'sub' ? 'rounded-md border p-3 text-left transition-colors border-brand-blue bg-brand-blue/5' : 'rounded-md border p-3 text-left transition-colors border-line-kuat bg-card shadow-soft hover:border-brand-blue/50'} onClick={() => setTampilan('sub')}>
-                  <span className="block text-xs font-semibold text-brand-blue">Per sub-bab</span>
+                <button type="button" aria-pressed={tampilan === 'sub'} className={tampilan === 'sub' ? 'rounded-md border p-3 text-left transition-colors border-brand-blue bg-brand-blue/5' : 'rounded-md border p-3 text-left transition-colors border-line-kuat bg-card shadow-soft hover:border-brand-blue/50'} onClick={() => pilihTampilan('sub')}>
+                  <span className={`block text-xs font-semibold ${tampilan === 'sub' ? 'text-brand-blue' : 'text-brand-dark'}`}>Per sub-bab</span>
                   <span className="mt-0.5 block text-[11px] leading-snug text-muted-fg">Sub-bab langsung tampil utuh begitu selesai — paling cepat sampai ke layar.</span>
                 </button>
-                <button type="button" aria-pressed={tampilan === 'kata'} className={tampilan === 'kata' ? 'rounded-md border p-3 text-left transition-colors border-brand-blue bg-brand-blue/5' : 'rounded-md border p-3 text-left transition-colors border-line-kuat bg-card shadow-soft hover:border-brand-blue/50'} onClick={() => setTampilan('kata')}>
+                <button type="button" aria-pressed={tampilan === 'kata'} className={tampilan === 'kata' ? 'rounded-md border p-3 text-left transition-colors border-brand-blue bg-brand-blue/5' : 'rounded-md border p-3 text-left transition-colors border-line-kuat bg-card shadow-soft hover:border-brand-blue/50'} onClick={() => pilihTampilan('kata')}>
                   <span className="block text-xs font-semibold text-brand-dark">Kata per kata</span>
                   <span className="mt-0.5 block text-[11px] leading-snug text-muted-fg">Diketik seperti AI menulis langsung. Lebih menarik untuk direkam, sedikit lebih lama.</span>
                 </button>
@@ -317,17 +298,21 @@ export default function PengaturanLive() {
           </div>
           <button className={`${BTN} h-11 px-5 py-2`} onClick={tambahKunci}><Ikon nama="plus" className="size-4" /> Buat kunci</button>
         </div>
-        <div className="space-y-2">
-          {kunciList.map((k) => (
-            <div key={k.id} className="flex items-center gap-3 rounded-md border border-line p-2.5">
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-brand-dark">{k.nama}</p>
-                <p className="text-[11px] text-muted"><code className="font-mono">{k.kode}</code>{` · dibuat ${k.dibuat} · terakhir dipakai ${k.terakhir}`}</p>
+        {memuatKunci ? (
+          <p className="text-xs text-muted">Memuat…</p>
+        ) : (
+          <div className="space-y-2">
+            {kunciList.map((k) => (
+              <div key={k.id} className="flex items-center gap-3 rounded-md border border-line p-2.5">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-brand-dark">{k.nama}</p>
+                  <p className="text-[11px] text-muted"><code className="font-mono">{k.kode}</code>{` · dibuat ${k.dibuat} · terakhir dipakai ${k.terakhir}`}</p>
+                </div>
+                <button className="shrink-0 rounded p-1.5 text-muted hover:bg-danger/10 hover:text-danger" aria-label="Cabut kunci" onClick={() => cabut(k.id)}><Ikon nama="trash2" className="size-4" /></button>
               </div>
-              <button className="shrink-0 rounded p-1.5 text-muted hover:bg-danger/10 hover:text-danger" aria-label="Cabut kunci" onClick={() => cabut(k.id)}><Ikon nama="trash2" className="size-4" /></button>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

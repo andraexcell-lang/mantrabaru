@@ -231,6 +231,7 @@ export default function ProyekBaruForm({ user, kreditSaldo = 0 }) {
                   <select className="field" value={f.referensiDari} onChange={set('referensiDari')}>
                     <option value="all">Indonesia + Internasional</option>
                     <option value="id">Utama Indonesia</option>
+                    <option value="id_saja">Bahasa Indonesia saja</option>
                     <option value="en">Utama Internasional</option>
                   </select>
                 </div>
@@ -298,7 +299,7 @@ export default function ProyekBaruForm({ user, kreditSaldo = 0 }) {
                 <div className="flex items-center justify-between"><p className="font-semibold">3 · Referensi &amp; sitasi</p><span className="muted">ubah</span></div>
                 <dl className="muted mt-1 space-y-0.5">
                   <div className="flex justify-between gap-2"><dt>Gaya sitasi</dt><dd>{f.gayaSitasi}</dd></div>
-                  <div className="flex justify-between gap-2"><dt>Asal referensi</dt><dd>{f.referensiDari === 'id' ? 'Utama Indonesia' : f.referensiDari === 'en' ? 'Utama Internasional' : 'Indonesia + Internasional'}</dd></div>
+                  <div className="flex justify-between gap-2"><dt>Asal referensi</dt><dd>{f.referensiDari === 'id' ? 'Utama Indonesia' : f.referensiDari === 'id_saja' ? 'Bahasa Indonesia saja' : f.referensiDari === 'en' ? 'Utama Internasional' : 'Indonesia + Internasional'}</dd></div>
                   <div className="flex justify-between gap-2"><dt>Sumber referensi</dt><dd>Umum</dd></div>
                   <div className="flex justify-between gap-2"><dt>Tahun terbit</dt><dd>{f.tahun === 'Semua' ? 'Semua tahun' : `≥ ${f.tahun}`}</dd></div>
                   <div className="flex justify-between gap-2"><dt>Bahasa tulisan</dt><dd>{f.bahasa === 'en' ? 'Inggris' : 'Indonesia'}</dd></div>

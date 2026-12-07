@@ -85,10 +85,6 @@ export default function Page() {
               <b className="text-brand-dark">{45} hari</b>
             </span>
           </div>
-          <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-muted-fg">
-            <Ikon nama="shopping-bag" className="size-3.5" />
-            {" 10.000+ terjual"}
-          </span>
         </div>
         <p className="mt-4 text-sm leading-relaxed text-muted-fg">
           {"Semua yang kamu butuhkan untuk menuntaskan skripsi S1 dari nol sampai siap sidang: susun Bab 1–5 dengan referensi jurnal nyata, parafrase aman, cek plagiasi, hingga PPT sidang — semua dalam satu tempat."}

@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const r = await fetch('http://localhost:3000/api/auth/callback/credentials', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'dedibusro5@gmail.com', password: '321penelitianku', 'cf-turnstile-response': 'turnstile-uji-otomatis', callbackUrl: '/' }), redirect: 'manual' });
+const cookie = (r.headers.getSetCookie ? r.headers.getSetCookie() : []).map((c) => c.split(';')[0]).join('; ');
+const res = await fetch('http://localhost:3000/dashboard/member/pembelajaran', { headers: { cookie } });
+const h = (await res.text()).replace(/<script[\s\S]*?<\/script>/gi, '');
+const m = h.match(/<main\b[^>]*>([\s\S]*?)<\/main>/);
+console.log('REP main:', JSON.stringify(m[1]).slice(0, 900));
+const l = fs.readFileSync('docs/live-capture/fresh/dashboard__member__pembelajaran.html', 'utf8').replace(/<script[\s\S]*?<\/script>/gi, '');
+const lm = l.match(/<main\b[^>]*>([\s\S]*?)<\/main>/);
+console.log('LIVE main:', JSON.stringify(lm[1]).slice(0, 900));

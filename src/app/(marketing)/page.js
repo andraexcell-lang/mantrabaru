@@ -278,7 +278,7 @@ export default function Page() {
             </div>
             <div className="text-center md:border-l md:border-line-kuat md:first:border-l-0">
               <dt className="text-[2.25rem] font-semibold leading-none text-brand-dark md:text-[3rem]">
-                {"72.557+"}
+                {"73.777+"}
               </dt>
               <dd className="mt-3 text-sm text-muted-fg">
                 {"Penelitian telah dibuat"}
@@ -1887,17 +1887,6 @@ export default function Page() {
                 {"Buka dari layar utama HP atau komputermu seperti aplikasi biasa. Kabar chat, bab yang selesai ditulis, dan pembayaran langsung masuk sebagai notifikasi. Gratis, tanpa Play Store, akun tetap satu."}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
-                <button type="button" aria-label="Download untuk Komputer" className="inline-flex items-center border border-white/15 bg-[#0b0b0f] text-left text-white shadow-md transition hover:bg-black hover:shadow-lg active:scale-[0.98] dark:border-white/25 min-w-[11.75rem] gap-3 rounded-xl px-4 py-2.5">
-                  <Ikon nama="laptop" className="shrink-0 size-7" />
-                  <span className="leading-none">
-                    <span className="block font-medium text-white/80 text-[11px]">
-                      {"Download untuk"}
-                    </span>
-                    <span className="mt-0.5 block whitespace-nowrap font-semibold tracking-tight text-lg">
-                      {"Komputer"}
-                    </span>
-                  </span>
-                </button>
                 <button type="button" aria-label="Download untuk Android" className="inline-flex items-center border border-white/15 bg-[#0b0b0f] text-left text-white shadow-md transition hover:bg-black hover:shadow-lg active:scale-[0.98] dark:border-white/25 min-w-[11.75rem] gap-3 rounded-xl px-4 py-2.5">
                   <Ikon nama="smartphone" className="shrink-0 size-7" />
                   <span className="leading-none">
@@ -1917,6 +1906,17 @@ export default function Page() {
                     </span>
                     <span className="mt-0.5 block whitespace-nowrap font-semibold tracking-tight text-lg">
                       {"iPhone & iPad"}
+                    </span>
+                  </span>
+                </button>
+                <button type="button" aria-label="Download untuk Komputer" className="inline-flex items-center border border-white/15 bg-[#0b0b0f] text-left text-white shadow-md transition hover:bg-black hover:shadow-lg active:scale-[0.98] dark:border-white/25 min-w-[11.75rem] gap-3 rounded-xl px-4 py-2.5">
+                  <Ikon nama="laptop" className="shrink-0 size-7" />
+                  <span className="leading-none">
+                    <span className="block font-medium text-white/80 text-[11px]">
+                      {"Download untuk"}
+                    </span>
+                    <span className="mt-0.5 block whitespace-nowrap font-semibold tracking-tight text-lg">
+                      {"Komputer"}
                     </span>
                   </span>
                 </button>

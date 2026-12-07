@@ -9,10 +9,13 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Riwayat Kredit' };
 
 const AKHIR_AKTIF = '19 November 2026';
+const TOTAL_KREDIT = 160;
+const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 const MEDAN = 'Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan';
 const MALANG = 'Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Malang';
 
 const LEDGER = [
+  { judul: 'Generate Pertanyaan Sidang', proyek: MEDAN, tanggal: '7 Desember 2026', nilai: '-2', tone: 'ai', muted: false },
   { judul: 'Tulis ulang bab — Bab 1', proyek: MEDAN, tanggal: '7 November 2026', nilai: '-1', tone: 'ai', muted: false },
   { judul: 'Generate Bab V Penutup', proyek: MEDAN, tanggal: '1 November 2026', nilai: '-3', tone: 'ai', muted: false },
   { judul: 'Generate Bab IV Hasil Penelitian dan Pembahasan', proyek: MEDAN, tanggal: '1 November 2026', nilai: '-7', tone: 'ai', muted: false },
@@ -44,6 +47,11 @@ const LEDGER = [
 ];
 
 export default function KreditPage() {
+  const terpakai = 157;
+  const sisa = TOTAL_KREDIT - terpakai;
+  const now = new Date();
+  const sufiksBulan = `${BULAN[now.getMonth()]} ${now.getFullYear()}`;
+  const bulanIni = LEDGER.reduce((a, l) => { const n = parseInt(l.nilai, 10); return a + (Number.isFinite(n) && n < 0 && l.tanggal.includes(sufiksBulan) ? -n : 0); }, 0);
   return (
     <div className="space-y-6">
       <BelajarAksi />
@@ -56,8 +64,8 @@ export default function KreditPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-fg">Sisa kredit</p>
-            <p className="font-heading text-4xl text-danger">5</p>
-            <p className="mt-1 text-xs text-muted">Terpakai {155} dari {160} kredit</p>
+            <p className="font-heading text-4xl text-danger">{sisa}</p>
+            <p className="mt-1 text-xs text-muted">Terpakai {terpakai} dari {TOTAL_KREDIT} kredit{bulanIni > 0 ? ` · ${bulanIni} kredit bulan ini` : ''}</p>
             <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-fg">
               <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-success/10 text-success"></span>
               <span>Aktif sampai {AKHIR_AKTIF}</span>

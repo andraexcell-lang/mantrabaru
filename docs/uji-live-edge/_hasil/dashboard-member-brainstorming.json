@@ -1,0 +1,276 @@
+{
+ "rute": "/dashboard/member/brainstorming",
+ "info": {
+  "title": "Brainstorming Judul | Mantra Riset",
+  "judul": [
+   "Brainstorming Judul",
+   "Topik penelitian",
+   "Jenis dan metode",
+   "Pengaturan variabel"
+  ]
+ },
+ "jumlahUnik": 65,
+ "diuji": 65,
+ "baris": [
+  [
+   "Tampilkan menu",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Cek Plagiasi",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pindah halaman → /pasang"
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ],
+  [
+   "Notifikasi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Menu akun",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Indonesia",
+   "DOM berubah (-19 byte)"
+  ],
+  [
+   "Inggris (English)",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Skripsi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Tesis",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Disertasi",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Artikel Sinta",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Artikel Scopus",
+   "DOM berubah (+5 byte)"
+  ],
+  [
+   "Review Literatur (SLR)",
+   "DOM berubah (-8793 byte)"
+  ],
+  [
+   "Kualitatif",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Kuantitatif",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Kuantitatif (Data Sekunder)",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Studi Pustaka",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "PTK",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "R&D",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Mixed Method",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Hukum Normatif",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Hukum Empiris",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Eksperimen/Rekayasa",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Belum tahu",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "1 variabel",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "2 variabel",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "3 variabel",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "4 variabel",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Mediasi",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Moderasi",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Kontrol",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Buat 10 Judul",
+   "nonaktif (disabled)"
+  ],
+  [
+   "Buka asisten",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Tutup",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Mengerti",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Saya sudah bayar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ]
+ ]
+}

@@ -1,0 +1,320 @@
+{
+ "rute": "/dashboard/member/proyek-baru",
+ "info": {
+  "title": "Proyek Baru | Mantra Riset",
+  "judul": [
+   "Buat Proyek Skripsi",
+   "Judul penelitian",
+   "Jenis & metode penelitian",
+   "Tahap pengerjaan"
+  ]
+ },
+ "jumlahUnik": 76,
+ "diuji": 76,
+ "baris": [
+  [
+   "Sembunyikan menu",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Cek Plagiasi 🔥 HOT",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pindah halaman → /pasang"
+  ],
+  [
+   "Terang",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Gelap",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ],
+  [
+   "Notifikasi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Menu akun",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Pakai pedoman kampusmu dari katalog",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Belum punya judul?",
+   "pindah halaman → /dashboard/member/brainstorming?return=core"
+  ],
+  [
+   "Skripsi (S1)",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Tesis (S2)",
+   "DOM berubah (+3916 byte)"
+  ],
+  [
+   "Disertasi (S3)",
+   "DOM berubah (+10074 byte)"
+  ],
+  [
+   "Ubah Skripsi → Artikel Membuka formulir artikel",
+   "pindah halaman → /dashboard/member/artikel-sinta/baru?ubahSkripsi=1"
+  ],
+  [
+   "Kualitatif",
+   "DOM berubah (+2716 byte)"
+  ],
+  [
+   "Kuantitatif",
+   "DOM berubah (-3 byte)"
+  ],
+  [
+   "Kuantitatif — Data Sekunder BPS, deret waktu, arsip",
+   "DOM berubah (+16 byte)"
+  ],
+  [
+   "Studi Pustaka Library Research",
+   "DOM berubah (-2860 byte)"
+  ],
+  [
+   "PTK Penelitian Tindakan Kelas",
+   "DOM berubah (+459 byte)"
+  ],
+  [
+   "R&D",
+   "DOM berubah (-4862 byte)"
+  ],
+  [
+   "Mixed Method",
+   "DOM berubah (+7272 byte)"
+  ],
+  [
+   "Hukum Normatif",
+   "DOM berubah (+7282 byte)"
+  ],
+  [
+   "Hukum Empiris",
+   "DOM berubah (-2423 byte)"
+  ],
+  [
+   "Eksperimen / Rekayasa dataset, alat, laboratorium",
+   "DOM berubah (-4847 byte)"
+  ],
+  [
+   "Proposal (Bab I–III) Untuk seminar proposal. Bab IV–V terkunci sampai ",
+   "DOM berubah (+1165 byte)"
+  ],
+  [
+   "Skripsi Penuh (Bab I–V) Data penelitian sudah tersedia dan siap dilanj",
+   "DOM berubah (-1165 byte)"
+  ],
+  [
+   "Aktifkan struktur bab kustom",
+   "DOM berubah (+32 byte)"
+  ],
+  [
+   "Pakai data proyek terakhir",
+   "DOM berubah (-75 byte)"
+  ],
+  [
+   "Cari data fenomena di internet",
+   "DOM berubah (-3 byte)"
+  ],
+  [
+   "APA 7th",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Harvard",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "IEEE",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Vancouver",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "MLA 9th",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Chicago",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Chicago Fullnote (Footnote)",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Turabian (Footnote)",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Semua tahun 2026 2025 2024 2023 2022 2021 2020 2019 2018 2017 2016 201",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Indonesia + Internasional Utama Indonesia Bahasa Indonesia saja Utama ",
+   "DOM berubah (+98 byte)"
+  ],
+  [
+   "Indonesia Inggris (English) Melayu Spanyol (Español) Prancis (Français",
+   "DOM berubah (+11 byte)"
+  ],
+  [
+   "Umum",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Sinta",
+   "DOM berubah (+362 byte)"
+  ],
+  [
+   "Scopus",
+   "DOM berubah (+254 byte)"
+  ],
+  [
+   "Buat proyek",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "Buka asisten",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Tutup",
+   "DOM berubah (-18495 byte)"
+  ],
+  [
+   "Mengerti",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Saya sudah bayar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ]
+ ]
+}

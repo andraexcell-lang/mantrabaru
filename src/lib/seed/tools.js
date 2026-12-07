@@ -1,10 +1,15 @@
 // Registry seluruh fitur dasbor (sidebar + konfigurasi halaman alat)
+// Urutan & judul grup PERSIS sidebar live (dikonfirmasi dari capture
+// docs/live-capture/live-now/dashboard-member.html + label.json):
+// tanpa judul: Dashboard, AI Mantra Riset, Cek Plagiasi HOT
+// Penelitian / Uji & Revisi / (tanpa judul: Parafrase..Karil UT)
+// Pendampingan (Grup Diskusi, Tanya Dosen AI, Tutorial, Pembelajaran) / Akun
 export const GRUP_SIDEBAR = [
-  { id: 'ai', label: '', item: ['dashboard', 'asisten', 'komunitas', 'dosen-ai', 'turnitin', 'drillbit'] },
+  { id: 'ai', label: '', item: ['dashboard', 'asisten', 'turnitin'] },
   { id: 'riset', label: 'Penelitian', item: ['proyek', 'pedoman-kampus', 'brainstorming', 'kelayakan-judul', 'novelty', 'citation', 'cari-ebook', 'olah-data', 'ppt', 'custom'] },
   { id: 'uji', label: 'Uji & Revisi', item: ['sidang', 'verifikasi-referensi', 'revisi', 'rapihkan'] },
   { id: 'uji-lanjut', label: '', item: ['parafrase', 'penulisan', 'word', 'karil'] },
-  { id: 'damping', label: 'Pendampingan', item: ['tutorial', 'pembelajaran'] },
+  { id: 'damping', label: 'Pendampingan', item: ['komunitas', 'dosen-ai', 'tutorial', 'pembelajaran'] },
   { id: 'akun', label: 'Akun', item: ['kredit', 'billing', 'affiliate', 'settings'] },
 ];
 

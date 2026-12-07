@@ -1,0 +1,493 @@
+{
+ "rute": "/dashboard/member/komunitas",
+ "info": {
+  "title": "Grup Diskusi | Mantra Riset",
+  "judul": [
+   "Aturan Grup Diskusi"
+  ]
+ },
+ "jumlahUnik": 129,
+ "diuji": 120,
+ "baris": [
+  [
+   "Tampilkan menu",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Cek Plagiasi",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Grup Diskusi — 1 orang sedang online di Grup Diskusi",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ],
+  [
+   "Notifikasi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Menu akun",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Aktifkan",
+   "DOM berubah (-195 byte)"
+  ],
+  [
+   "Atur",
+   "DOM berubah (+3624 byte)"
+  ],
+  [
+   "Grup",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Pribadi",
+   "DOM berubah (-15510 byte)"
+  ],
+  [
+   "MO Metodologi & Olah Data 7 Des Adita Hilma: membandingkan antara meto",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Pilihan untuk Metodologi & Olah Data",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "SP Sosial, Politik & Komunikasi 7 Des Dosen AI Mantra Riset: Kak Ukhti",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Pilihan untuk Sosial, Politik & Komunikasi",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "KK Kesehatan & Keperawatan 7 Des Vinny Cahya: 📷 kak mau tanya untuk s",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Pilihan untuk Kesehatan & Keperawatan",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "TK Teknik & Komputer 6 Des Ahmad Bahrudin: apa ada yang ambil skripsi ",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Pilihan untuk Teknik & Komputer",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "PK Pendidikan & Keguruan 6 Des Dosen AI Mantra Riset: Bisa menambah su",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Pilihan untuk Pendidikan & Keguruan",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "H Hukum 6 Des Dosen AI Mantra Riset: Metode normatif-empiris tetap bis",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Pilihan untuk Hukum",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "EB Ekonomi & Bisnis 6 Des Dosen AI Mantra Riset: Bisa cari pengganti l",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Pilihan untuk Ekonomi & Bisnis",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "MP MIPA, Pertanian & Lingkungan 6 Des Dosen AI Mantra Riset: Untuk min",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Pilihan untuk MIPA, Pertanian & Lingkungan",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "BS Bahasa, Sastra & Seni 5 Des Dosen AI Mantra Riset: Tidak otomatis s",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Pilihan untuk Bahasa, Sastra & Seni",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "AS Agama & Studi Islam 4 Des Dosen AI Mantra Riset: Belum ada fitur kh",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Pilihan untuk Agama & Studi Islam",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "P Psikologi 30 Nov Permana Agung: aku",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Pilihan untuk Psikologi",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Anggota grup",
+   "DOM berubah (+59970 byte)"
+  ],
+  [
+   "Cari pesan",
+   "DOM berubah (+1552 byte)"
+  ],
+  [
+   "Belum terjawab",
+   "DOM berubah (+39583 byte)"
+  ],
+  [
+   "Buka pesan yang disematkan",
+   "DOM berubah (+1750 byte)"
+  ],
+  [
+   "Muat pesan sebelumnya",
+   "DOM berubah (+77736 byte)"
+  ],
+  [
+   "Profil Dosen AI Mantra Riset",
+   "DOM berubah (+1363 byte)"
+  ],
+  [
+   "Dosen AI Mantra Riset AI",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Buka AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Profil Cia",
+   "DOM berubah (+950 byte)"
+  ],
+  [
+   "Cia ~ Sarjana Terapan Keperawatan · S1",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Iiwan",
+   "DOM berubah (-6 byte)"
+  ],
+  [
+   "Iiwan ~ SUMBER DAYA MANUSIA · S3",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Wilman Oktadiana",
+   "DOM berubah (+4 byte)"
+  ],
+  [
+   "Wilman Oktadiana ~ Kewirausahaan · S1",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Labib Abdul",
+   "DOM berubah (-6 byte)"
+  ],
+  [
+   "Labib Abdul ~ Keperawatan · S1",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Buka Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Buka AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Profil Daniel Riqi",
+   "DOM berubah (+942 byte)"
+  ],
+  [
+   "Daniel Riqi ~ Ilmu Politik · S1",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Buka Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Profil Halal2023",
+   "DOM berubah (+937 byte)"
+  ],
+  [
+   "Halal2023 ~ Managemen · S3",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Mitra Pardede",
+   "DOM berubah (+9 byte)"
+  ],
+  [
+   "Mitra Pardede ~ AGROTEKNOLOGI · S1",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Rincon",
+   "DOM berubah (+12 byte)"
+  ],
+  [
+   "Rincon ~ Program Studi Magister Akuntansi · S2",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Buka Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Buka Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Buka Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Profil Nur Afifah",
+   "DOM berubah (+954 byte)"
+  ],
+  [
+   "Nur Afifah ~ MANAJEMEN BISNIS SYARIAH · S1",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Buka Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Profil Melya Sumarni",
+   "DOM berubah (+962 byte)"
+  ],
+  [
+   "Melya Sumarni ~ MAGISTER MANAJEMEN RUMAH SAKIT · S2",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Buka Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Profil Fonny Lambaihang",
+   "DOM berubah (+945 byte)"
+  ],
+  [
+   "Fonny Lambaihang ~ AKUNTANSI · S1",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Mantri Deso",
+   "DOM berubah (+13 byte)"
+  ],
+  [
+   "Mantri Deso ~ PROGRAM STUDI S1 KEPERAWATAN · S1",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Cut Suci",
+   "DOM berubah (-8 byte)"
+  ],
+  [
+   "Cut Suci ~ Pendidikan Agama Islam · S1",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Darmanto",
+   "DOM berubah (-4 byte)"
+  ],
+  [
+   "Darmanto ~ MAGESTER MANAJEMEN · S2",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Lukman",
+   "DOM berubah (+1 byte)"
+  ],
+  [
+   "Lukman ~ Pendidikan Agama Islam · S1",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Korinna Al",
+   "DOM berubah (-20 byte)"
+  ],
+  [
+   "Korinna Al ~ S2",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Nur Cahyati",
+   "DOM berubah (+13 byte)"
+  ],
+  [
+   "Nur Cahyati ~ Akuntansi · S1",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Fina Dwihana",
+   "DOM berubah (+17 byte)"
+  ],
+  [
+   "Fina Dwihana ~ Pendidikan Anak Usia Dini · S1",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Faiz Mujtaba",
+   "DOM berubah (+1 byte)"
+  ],
+  [
+   "Faiz Mujtaba ~ MANAJEMEN PENDIDIKAN ISLAM · S2",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Adita Hilma",
+   "DOM berubah (-16 byte)"
+  ],
+  [
+   "Adita Hilma ~ S1 Akuntansi · S1",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Muhammad Rizal",
+   "DOM berubah (+17 byte)"
+  ],
+  [
+   "Muhammad Rizal ~ Manajemen pendidikan islam · S1",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Profil Satya|Mantra Riset",
+   "DOM berubah (+114 byte)"
+  ],
+  [
+   "Satya|Mantra Riset Admin Grup",
+   "tidak ada perubahan terlihat"
+  ]
+ ]
+}

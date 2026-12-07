@@ -53,10 +53,6 @@ export default function Page() {
                     {"/bulan"}
                   </span>
                 </div>
-                <span className="mt-1.5 inline-flex w-fit items-center gap-1 text-[11px] font-semibold text-muted-fg">
-                  <Ikon nama="shopping-bag" className="size-3.5" />
-                  {" 10.000+ terjual"}
-                </span>
                 <span className="mt-1.5 inline-block w-fit rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-bold text-success">
                   {"🎁 +"}
                   {"15"}
@@ -107,10 +103,6 @@ export default function Page() {
                     {"/bulan"}
                   </span>
                 </div>
-                <span className="mt-1.5 inline-flex w-fit items-center gap-1 text-[11px] font-semibold text-muted-fg">
-                  <Ikon nama="shopping-bag" className="size-3.5" />
-                  {" 4.800+ terjual"}
-                </span>
                 <span className="mt-1.5 inline-block w-fit rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-bold text-success">
                   {"🎁 +"}
                   {"15"}

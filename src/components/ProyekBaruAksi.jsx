@@ -61,6 +61,7 @@ const NAMA_BAB = [
 const ASAL = {
   all: 'Indonesia + Internasional',
   id: 'Utama Indonesia',
+  id_saja: 'Bahasa Indonesia saja',
   en: 'Utama Internasional',
 };
 

@@ -109,6 +109,7 @@ export default function CobaWizard({ jenis = 'skripsi' }) {
             <select className="field" value={f.referensiDari} onChange={set('referensiDari')}>
               <option value="all">Indonesia + Internasional</option>
               <option value="id">Utama Indonesia</option>
+              <option value="id_saja">Bahasa Indonesia saja</option>
               <option value="en">Utama Internasional</option>
             </select>
           </div>

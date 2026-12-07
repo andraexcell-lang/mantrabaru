@@ -3,7 +3,13 @@ import Ikon from '@/components/Ikon';
 export const metadata = { title: 'Kontak' };
 
 const KARTU = [
-  { href: 'mailto:official@mantrariset.com', ikon: 'mail', judul: 'Email', ket: 'official@mantrariset.com' },
+  {
+    href: '/cdn-cgi/l/email-protection#523d34343b313b333e123f333c262033203b2137267c313d3f',
+    ikon: 'mail',
+    judul: 'Email',
+    ketHtml:
+      '<span class="__cf_email__" data-cfemail="e9868f8f808a808885a98488879d9b889b809a8c9dc78a8684">[email&#160;protected]</span>',
+  },
   { href: '/wa-admin?teks=Halo%20Admin%20Mantra%20Riset%2C%20saya%20ingin%20bertanya.', ikon: 'message-circle', judul: 'WhatsApp', ket: 'Chat tim kami' },
   { href: 'https://instagram.com/mantrariset', ikon: 'instagram', judul: 'Instagram', ket: '@mantrariset' },
 ];
@@ -20,7 +26,10 @@ export default function Page() {
             <a key={k.judul} href={k.href} target="_blank" rel="noopener noreferrer" className="rounded-card bg-card p-6 shadow-soft transition-all duration-300 hover:border-line-kuat">
               <span className="mx-auto flex size-12 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue"><Ikon nama={k.ikon} className="size-6" /></span>
               <h3 className="mt-4 font-heading text-brand-dark">{k.judul}</h3>
-              <p className="mt-1 text-sm text-muted-fg">{k.ket}</p>
+              <p
+                className="mt-1 text-sm text-muted-fg"
+                {...(k.ketHtml ? { dangerouslySetInnerHTML: { __html: k.ketHtml } } : { children: k.ket })}
+              />
             </a>
           ))}
         </div>

@@ -824,4 +824,4 @@ export const KAMPUS_LIVE = [
  }
 ];
 
-export const KAMPUS_TERATAS = ["unpam","ut","uny","pelitabangsa","unm","unesa","unp","unimed","upi","ub","unnes","unhas"];
+export const KAMPUS_TERATAS = ["ui","ugm","telkom","undip","itb","binus","ub","ipb","unair","umsu","its","gunadarma"];

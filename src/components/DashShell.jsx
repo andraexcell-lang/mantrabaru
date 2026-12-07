@@ -334,7 +334,6 @@ export default function DashShell({ user, langganan, kredit, info, online = 0, g
               <div className="relative">
                 <button className="relative rounded-full p-2 text-muted-fg hover:bg-secondary hover:text-brand-dark" aria-label="Notifikasi">
                   <Ikon nama="bell" className="size-5" />
-                  <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-danger ring-2 ring-surface"></span>
                 </button>
               </div>
               <div className="relative">

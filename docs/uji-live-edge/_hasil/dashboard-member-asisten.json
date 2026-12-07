@@ -1,0 +1,221 @@
+{
+ "rute": "/dashboard/member/asisten",
+ "info": {
+  "title": "AI Mantra Riset | Mantra Riset",
+  "judul": [
+   "Apa yang ingin kamu kerjakan?"
+  ]
+ },
+ "jumlahUnik": 52,
+ "diuji": 52,
+ "baris": [
+  [
+   "Sembunyikan menu",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Dashboard",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "AI Mantra Riset",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Cek Plagiasi 🔥 HOT",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Proyek Penelitian",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Pedoman Kampus",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Brainstorming Judul",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Kelayakan Judul",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Temukan Novelty",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Cari Artikel",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Cari Ebook",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Olah Data",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Generate PPT",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Simulasi Sidang",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Verifikasi Referensi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Lab Revisi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pindah halaman → /pasang"
+  ],
+  [
+   "Terang",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Gelap",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ],
+  [
+   "Notifikasi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Menu akun",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Riwayat",
+   "DOM berubah (+5863 byte)"
+  ],
+  [
+   "Kirim",
+   "nonaktif (disabled)"
+  ],
+  [
+   "/judul Buatkan 10 judul dari tema & metode",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "/skripsi Mulai skripsi dari judul yang sudah kamu punya",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "/tesis Mulai tesis dari judul yang sudah kamu punya",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "/disertasi Mulai disertasi dari judul yang sudah kamu punya",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "/sinta Mulai artikel jurnal Sinta dari judulmu",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "/scopus Mulai artikel jurnal Scopus (Bahasa Inggris)",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "/parafrase Parafrase teks langsung di chat (biaya dihitung meter)",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "/ppt Unggah skripsi/proposal → jadi PPT, diunduh dari chat",
+   "DILEWATI (pemicu generasi AI/kirim — hemat kredit)"
+  ],
+  [
+   "/cari artikel Cari artikel jurnal: tahun, indeks, asal",
+   "DOM berubah (+78 byte)"
+  ],
+  [
+   "/kelayakan judul Nilai kelayakan judulmu: skor, kekuatan, celah — grat",
+   "DOM berubah (+6 byte)"
+  ],
+  [
+   "Buka asisten",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Tutup",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Mengerti",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Saya sudah bayar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ]
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "rute": "/dashboard/member/billing",
+ "info": {
+  "title": "Billing | Mantra Riset",
+  "judul": [
+   "Billing",
+   "Pilih Paket",
+   "Riwayat Transaksi"
+  ]
+ },
+ "jumlahUnik": 55,
+ "diuji": 55,
+ "baris": [
+  [
+   "Tampilkan menu",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Cek Plagiasi",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ],
+  [
+   "Notifikasi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Menu akun",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Top-up 50 kredit + 15 hari — Rp 29.000",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Perpanjang 30 hari — Rp 15.000",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "BULANAN Rp 109.000 / bulan 100 + 10 bonus kredit ≈ 4 skripsi lengkap (",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Pilih Bulanan",
+   "DOM berubah (+4074 byte)"
+  ],
+  [
+   "Populer 3 BULAN Rp 299.000 / 3 bulan 300 + 65 bonus kredit ≈ 13 skrips",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Pilih 3 Bulan",
+   "DOM berubah (+4074 byte)"
+  ],
+  [
+   "SEMESTER (6 BLN) Rp 599.000 / 6 bulan 600 + 150 bonus kredit ≈ 27 skri",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Pilih Semester (6 bln)",
+   "DOM berubah (+4074 byte)"
+  ],
+  [
+   "TAHUNAN Rp 999.000 / tahun 1200 + 300 bonus kredit ≈ 55 skripsi lengka",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Pilih Tahunan",
+   "DOM berubah (+4074 byte)"
+  ],
+  [
+   "BULANAN Rp 159.000 / bulan 150 + 10 bonus kredit ≈ 5 skripsi lengkap (",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Populer 3 BULAN Rp 450.000 / 3 bulan 450 + 75 bonus kredit ≈ 19 skrips",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "SEMESTER (6 BLN) Rp 900.000 / 6 bulan 900 + 200 bonus kredit ≈ 40 skri",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "TAHUNAN Rp 1.800.000 / tahun 3000 + 500 bonus kredit ≈ 129 skripsi len",
+   "DOM berubah (status aktif berubah)"
+  ],
+  [
+   "Hubungi Tim Kami",
+   "pindah halaman → /kontak"
+  ],
+  [
+   "Lanjutkan Bayar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ],
+  [
+   "Ajukan peninjauan",
+   "pindah halaman → /dashboard/member/billing/peninjauan"
+  ],
+  [
+   "Buka asisten",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Tutup",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Mengerti",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Saya sudah bayar",
+   "DILEWATI (aksi berisiko/biaya)"
+  ]
+ ]
+}

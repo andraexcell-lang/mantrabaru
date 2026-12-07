@@ -1,5 +1,5 @@
 import { KAMPUS_TERATAS } from '@/lib/seed/kampus-live';
-import { daftarKampusPedoman } from '@/lib/pedoman-data';
+import { katalogKampus } from '@/lib/pedoman-data';
 import DaftarKampus from '@/components/DaftarKampus';
 import Ikon from '@/components/Ikon';
 
@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Pedoman Kampus' };
 
 export default function PedomanKampusPage() {
-  const kampus = daftarKampusPedoman();
+  const kampus = katalogKampus();
 
   return (
     <div className="mx-auto max-w-6xl space-y-5">

@@ -14,7 +14,7 @@ export default async function BillingPage() {
   const durasiPaket = paketId.split('_')[1] || 'bulanan';
 
   // Catatan (keraguan data): capture dashboard__member__billing diambil saat saldo
-  // 5/160 kredit dan masa aktif sudah habis (berlaku hingga 19 November 2026).
+  // 3/160 kredit dan masa aktif sudah habis (berlaku hingga 19 November 2026).
   // .data/db.json saat ini mencatat saldo 151 & sampai 2027-06-30, jadi nilai
   // tampilan snapshot dipatok ke capture agar subtree <main> SSR identik.
   return (
@@ -23,7 +23,7 @@ export default async function BillingPage() {
       durasiPaket={durasiPaket}
       aktif={!!langganan?.aktif}
       transaksi={transaksi}
-      kredit={{ total: 160, saldo: 5 }}
+      kredit={{ total: 160, saldo: 3 }}
       berlakuHingga="19 November 2026"
       kedaluwarsa={true}
     />

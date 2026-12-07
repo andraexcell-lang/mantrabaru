@@ -192,9 +192,6 @@ export default function Page() {
               <span aria-hidden="true" className="hidden h-4 w-px bg-brand-blue/20 sm:block"></span>
               <span className="px-1">Masa aktif <b className="text-brand-dark">{'45'} hari</b></span>
             </div>
-            <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-muted-fg">
-              <Ikon nama="shopping-bag" className="size-3.5" /> 4.800+ terjual
-            </span>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-muted-fg">{'Bisa untuk skripsi (S1) maupun kebutuhan tingkat lanjut: semua fitur Mahasiswa plus Tesis (S2), Disertasi (S3), konversi skripsi → artikel, serta draf artikel jurnal Sinta & Scopus dengan verifikasi kecocokan referensi.'}</p>
           <div className="mt-6 rounded-card border border-line bg-card p-5">

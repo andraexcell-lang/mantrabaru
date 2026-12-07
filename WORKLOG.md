@@ -1423,6 +1423,43 @@ hanya berpedoman pada rekaman `docs/live-capture/aktivitas/*`.
   kompres jadi JPEG (`scripts/kompres-shots.mjs`, 0,64 MB) dan push bertahap 8 berkas per commit
   (`scripts/push-shots.ps1`). Simpan gambar ke `.jpg` ke depan.
 
+## 7ac. Sesi lanjutan 26 (2026-12-08) — BANDING FRESH LIVE vs REPLIKA + PERBAIKAN SISA BEDA
+Metode: banding **URUTAN `class`** + **URUTAN simpul teks** pada subtree `<main>`
+(normalisasi trim + collapse spasi; `dec()` entitas HTML terbatas). Halaman **identik** bila
+`bedaK=0` & `bedaT=0`. Alat: `scripts/_banding-fresh-all.mjs` (menulis
+`docs/live-capture/fresh/LAPORAN.md`), `scripts/_difflcs.mjs` (LCS, tahan pergeseran indeks),
+`scripts/_ringkas-diff.mjs`, `scripts/_diff-penuh.mjs`.
+
+Hasil: **185 identik | 14 beda | 2 CSR | 0 error** dari 201 halaman (naik dari 180 identik).
+
+Perbaikan sesi ini (semua terverifikasi `bedaT=0` & `bedaK=0`):
+1. **INDEX `/dashboard/member/pedoman-kampus`** — sebelumnya pakai 137 kampus ter-sort abjad + `teratas` salah.
+   Kini: data `src/data/kampus-index.json` (**254** objek, urutan persis prop RSC live), loader
+   `katalogKampus()` di `src/lib/pedoman-data.js` (cache `globalThis.__MR_KATALOG`), `KAMPUS_TERATAS`
+   live di `src/lib/seed/kampus-live.js`, cabang badge `kerangkaMantra` ('Kerangka populer, bukan resmi')
+   di `src/components/DaftarKampus.jsx`. Ekstraksi: `scripts/_extract-index-kampus.mjs`.
+2. **`/panduan`** — live memakai entitas `&ldquo;`/`&rdquo;` sedangkan rekaman pakai kutip literal →
+   patch `public/rekaman/halaman/panduan.html`.
+3. **`/kontak`** — tiru markup **Cloudflare Email Obfuscation** (href `/cdn-cgi/l/email-protection#…` +
+   `span.__cf_email__` + `data-cfemail`) di `src/app/(marketing)/kontak/page.js`.
+4. **`/dashboard/member/pembelajaran`** — live men-stream konten ke `<div hidden id="S:0">` **setelah** `</main>`;
+   replika: bungkus konten dengan `<Suspense fallback={null}>` + komponen async `Tunda` → `<main>` replika
+   jadi nav-only (identik). Berkas: `src/app/dashboard/member/pembelajaran/page.js`.
+5. **`/dashboard/member/proyek-baru`** — KELAS sudah identik (452=452); sisa 41 beda **TEKS** murni
+   segmentasi React `<!-- -->` (anak array teks). Samakan struktur children JSX via
+   `scripts/_fix-proyekbaru.mjs`: `{"Bab 1"}`→`Bab {1}` (1–5), `{"n sub-bab"}`→`{n} sub-bab`,
+   `{"0/20 sumber"}`→`{0}/{20} sumber`, `{" · sisa 3"}`→`{" · sisa "}{3}`.
+
+Sisa **14 BEDA** — semua kategori **DATA/demo** atau **STUDIO** (DITUNDA atas permintaan user):
+judul proyek demo (`dashboard__member`, `dosen-ai`, `proyek`, `sidang`, `login`, `register`);
+kode affiliate (`affiliate`: `DEDIBUF09782` vs `dedibu801`); transaksi billing (`billing`: `kadaluarsa` vs `pending`);
+tanggal komunitas (`7 Des` vs `5 Des`); harga turnitin (`Rp 21.900` vs `Rp 22.500`); 4× `studio__[id]` (isi naskah/penomoran).
+
+**2 CSR** (`asisten`, `dashboard__member__penulisan`): `<main>` live kosong pada SSR (tak bisa banding raw).
+
+Keterbatasan: **117 kampus** ber-`punyaPedoman` di index live belum punya halaman `[slug]` di replika
+(data tak tersedia; DNS `mantrariset.com` mati pada sesi ini). Perlu diambil saat internet tersedia.
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.
