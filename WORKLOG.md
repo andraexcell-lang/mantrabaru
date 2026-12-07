@@ -591,6 +591,95 @@ Bukti dari live: pada viewport 390×844 live **tidak** merender nav bawah (0 ele
   `src/components/StudioLive.jsx` (`[data-studio-naskah]` + `StudioPilihTeks`), `src/lib/db.js` (seed
   apiKeys "Plugin Word"), `.data/db.json` (apiKeys + `pushSetting.proyek`).
 
+## 7n. Sesi lanjutan 12 (2026-12-07) — audit SEMUA tombol & pilihan, perbaikan kontrol yang mati
+
+Sasaran: **setiap tombol, tautan, select, checkbox, radio, tab, akordeon** harus bereaksi saat diklik.
+Syarat keras: **DOM statis replika tidak boleh berubah** (uji `cek-halaman` tetap 197 identik / 0 beda).
+
+### 1) Cara audit
+- **Statis**: `scripts/audit-tombol.mjs` (daftar `<button>` tanpa `onClick`/`onSubmit`) dan pemindai
+  `<select>`/checkbox/radio tanpa handler. Hasil awal: 618 `<button>`, 312 tanpa handler; 5 select
+  `ArtikelSintaBaruForm`, 4 select `CustomLive`, 1 select `ParafraseLive`.
+- **Statis over-report** karena banyak tombol ditangani **pola `*Aksi`** (komponen `'use client'` yang
+  `return null` lalu memasang listener DOM) — jadi keputusan akhir diambil dari pemetaan manual per berkas.
+- **Dinamis**: `scripts/uji-klik-tombol.mjs` (BARU) mengklik kontrol nyata di browser (puppeteer-core + Edge)
+  dan memeriksa reaksinya (panel muncul / toast / nilai berubah / navigasi).
+
+### 2) Komponen `*Aksi` (penutup kontrol global & per-halaman)
+Semua `'use client'`, **SSR `null`** / elemen kondisional → markup awal tidak berubah:
+- **`AksiGlobal.jsx`** (dipasang di `app/layout.js`): tombol "Install App" (nav + footer), "Download untuk
+  Komputer/Android/iPhone", `aria-label="Notifikasi"`, `aria-label="Menu akun"` (Profil & Pengaturan, Kredit
+  Saya, Langganan, Affiliate, Bantuan, Keluar → `POST /api/signout`). Kategori ini **dilewati** komponen Aksi lain.
+- **`MemberAksi.jsx`** (`/dashboard/member`, `/dashboard/member/proyek`): tab filter (Semua/Skripsi/Artikel),
+  filter badge, "Hapus proyek" (confirm → `hapusProyekAction` → toast + hapus `<li>` + `router.refresh()`),
+  tutup strip HP, panel "Tambah Kredit", tombol "Buka asisten" di kotak tanya → `CustomEvent 'mr-tanya'`.
+- **`BelajarAksi.jsx`** (`/pembelajaran`, `/kredit`): CTA hero, unduh ebook (`/api/pembelajaran/ebook-asli`),
+  kartu jalur (daftar materi + progres `localStorage 'mr-progres-belajar'`), top-up kredit → `/billing`.
+- **`ProyekBaruAksi.jsx`** (957 baris): seluruh form Proyek Baru (radio jenis/metode/tahap, pill gaya sitasi,
+  checkbox sumber, switch struktur bab, akordeon lanjutan, editor bab, unggah berkas, pratinjau sampul,
+  ringkasan kredit, submit → `buatProyekAction` → `router.push('/studio/<id>')`).
+- **`PublikAksi.jsx`** + **`PaketAksi.jsx`** + helper **`aksiDom.js`**: zoom testimoni, "Lihat cara kerja",
+  8 tombol "Bayar Sekarang" → `/daftar?paket=…#paket`; di halaman paket: korsel (prev/next/dot), pilih durasi →
+  update CTA sticky, "Beli Sekarang" → `/daftar`, "Checkout" → `/register`.
+
+### 3) Kontrol inert yang diperbaiki sesi ini (semua di `'use client'`)
+- **`AsistenLive.jsx`** — "Riwayat" membuka panel percakapan tersimpan (`daftarPercakapanAction`);
+  "Kirim" + Enter mengirim pesan (`tanyaAsistenAction`) dan menampilkan thread; Shift+Enter = baris baru.
+- **`NoveltyLive.jsx`** — tombol riwayat menjalankan pemetaan: status "Memetakan artikel…" → panel hasil
+  4 kartu (teori/populasi/metode/celah) + catatan pratinjau.
+- **`PenulisanLive.jsx`** — "Ambil dari Proyek" membuka daftar proyek (`daftarProyekRingkasAction`) dan
+  menyalin proyek terpilih ke ruang menulis.
+- **`PengaturanLive.jsx`** — avatar "Ganti foto profil" membuka pemilih berkas; "Install sekarang" memakai
+  `beforeinstallprompt` (atau petunjuk manual bila belum tersedia).
+- **`ParafraseLive.jsx`** — "Tempel teks" (clipboard), "Salin hasil", select proyek → daftar bab, klik bab →
+  `parafraseAction` → kartu hasil + Salin/Terapkan.
+- **`CustomLive.jsx`** — "Mulai baru" (confirm + reset), "Sarankan AI" (+3 sub-bab usulan), input berkas
+  `.pdf/.docx` (+ nama berkas tampil, drag & drop), "Baca skripsi" (`disabled` sampai ada berkas, status
+  "Membaca berkas…" → "Bab I terbaca ✓"), submit "Buat Proyek & Buka Studio" (`disabled` sampai baca selesai →
+  `buatProyekAction` → `/studio/<id>`), 4 select sitasi (tahun/referensi/gaya/bahasa) + toast.
+- **`ArtikelSintaBaruForm.jsx`** — "Cari Nama" (cocokkan nama jurnal dari `searchJournalsPublicAction`,
+  panel hasil bisa diklik untuk memilih jurnal), "Cari Jurnal Sinta" (daftar artikel relevan per tema),
+  unggah template & file pendukung (nama berkas tampil), "Tambah lewat DOI", "Isi manual (artikel/buku)"
+  (daftar sumber bisa diedit/dihapus, badge `n/10` tetap apa adanya), 5 select (tahun/referensi/gaya/bahasa/
+  target referensi) + toast, submit divalidasi (judul & target Sinta wajib).
+- **`src/server/actions/proyek.js`** — tambah `daftarProyekRingkasAction()` (karena `/api/v1/projects`
+  butuh `x-api-key` sehingga tak bisa dipakai dari UI).
+
+### 4) Aset PWA (memperbaiki 404 dari §7m)
+- `public/manifest.webmanifest`, `public/sw.js` (live `mantra-sw-v3`), `public/pwa/ikon-192.png`,
+  `ikon-512.png`, `ikon-maskable-512.png`, `lencana-96.png` — diunduh **identik** dari live.
+  Efek: `GET /manifest.webmanifest` & `/pwa/ikon-192.png` tidak 404 lagi dan "Install App" benar-benar jalan.
+
+### 5) Aturan teknis yang dipakai agar DOM statis tetap identik
+1. Client component **tetap di-SSR-render**; menambah `onClick`/`onChange` **aman** (handler tidak diserialisasi).
+2. Elemen/panel **baru** wajib dirender di dalam kondisi `false/null` pada render awal (`{buka ? … : null}`).
+3. `disabled` boleh diberi ekspresi **asal bernilai `true` saat render awal** (`disabled=""` identik).
+4. `<select>` dipertahankan `defaultValue`, cukup tambah `onChange` (tetap uncontrolled, tanpa warning).
+5. **Jangan** menambah `checked`/`defaultChecked` pada input yang belum punya (mengubah HTML SSR).
+6. Teks tombol boleh dibuat kondisional **asal berupa satu ekspresi** yang menghasilkan string awal sama
+   (jumlah simpul teks tidak berubah).
+
+### 6) Hasil uji
+- `node scripts/cek-halaman.mjs` → **197 identik / 0 beda** (`<main>`).
+- `node scripts/cek-halaman.mjs --body` → **187 identik / 10 beda** (10 = halaman presence, sama seperti §7k).
+- Uji terarah 8 halaman yang diubah → **8 identik / 0 beda**.
+- `node scripts/uji-klik-tombol.mjs` → **21 lulus / 0 gagal** (custom 7, artikel-sinta 7, parafrase 2,
+  novelty 1, penulisan 1, asisten 2, settings 1).
+- `node scripts/uji-sisa.mjs` → **15 lulus / 0 gagal** (tidak ada regresi nav PWA & toolbar seleksi).
+- Catatan uji: `innerText` mengikuti `text-transform:uppercase`, jadi assertion memakai `textContent`
+  atau teks non-uppercase; `Riwayat` juga ada di sidebar ("Riwayat Kredit") → klik diuji dengan selector
+  berlingkup (`header button`).
+
+### 7) Berkas (sesi ini)
+- **BARU**: `src/components/AksiGlobal.jsx`, `MemberAksi.jsx`, `BelajarAksi.jsx`, `ProyekBaruAksi.jsx`,
+  `PublikAksi.jsx`, `PaketAksi.jsx`, `aksiDom.js`, `public/manifest.webmanifest`, `public/sw.js`,
+  `public/pwa/*.png`, `scripts/uji-klik-tombol.mjs`, `scripts/audit-tombol.mjs`.
+- **UBAH**: `src/app/layout.js`, `src/components/{AsistenLive,NoveltyLive,PenulisanLive,PengaturanLive,
+  ParafraseLive,CustomLive,ArtikelSintaBaruForm,InteraksiPublik,KomunitasLive}.jsx`,
+  `src/app/(marketing)/page.js`, `src/app/(marketing)/paket/{page,mahasiswa/page,profesor/page}.js`,
+  `src/app/dashboard/member/{page,proyek/page,kredit/page,pembelajaran/page,proyek-baru/page}.js`,
+  `src/server/actions/proyek.js`, `public/sw.js`.
+
 ## 8. Rencana lanjutan (TODO)
 - [x] **SAMPAI (2026-12-07): 197/197 capture identik di mode `<main>`** dan **187/197 identik di mode
       `--body`** (sisa 10 = halaman presence, lihat §7k butir 2). Artinya seluruh 53 halaman yang dulu
@@ -642,6 +731,9 @@ Bukti dari live: pada viewport 390×844 live **tidak** merender nav bawah (0 ele
   - `node scripts/cek-halaman.mjs` → 197/197 identik (subtree `<main>`)
   - `node scripts/cek-halaman.mjs --body` → 187/197 identik (seluruh `<body>`; lihat §7k)
   - `node scripts/cek-halaman.mjs --hanya=nama1,nama2` → uji capture tertentu saja
+  - `node scripts/uji-klik-tombol.mjs` → uji KLIK nyata 21 kontrol (Custom, Artikel Sinta, Parafrase, Novelty, Penulisan, Asisten, Pengaturan)
+  - `node scripts/uji-sisa.mjs` → uji nav bawah PWA + toolbar seleksi teks Studio
+  - `node scripts/audit-tombol.mjs` → daftar `<button>` tanpa handler (audit statis, over-report untuk pola `*Aksi`)
   - `node scripts/live/_setpresence.mjs 60` → isi presence 60 detik (untuk menguji indikator "N online")
 
 ## 10. Kendala harian (Windows)

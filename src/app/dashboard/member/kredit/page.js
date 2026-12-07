@@ -1,5 +1,6 @@
 import Ikon from '@/components/Ikon';
 import { BTN_BASE } from '@/lib/kelas.js';
+import BelajarAksi from '@/components/BelajarAksi';
 
 // Varian outline live tanpa `gap-2` (dipakai tombol kecil sekunder).
 const OUT_NOGAP = `${BTN_BASE.replace('justify-center gap-2 ', 'justify-center ')} border border-line-kuat bg-card text-brand-dark hover:bg-secondary`;
@@ -45,6 +46,7 @@ const LEDGER = [
 export default function KreditPage() {
   return (
     <div className="space-y-6">
+      <BelajarAksi />
       <div>
         <h1 className="font-heading text-xl text-brand-dark">Riwayat Kredit</h1>
         <p className="text-sm text-muted-fg">Sisa kredit dan rincian setiap aktivitas yang memakainya.</p>

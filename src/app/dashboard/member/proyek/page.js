@@ -1,11 +1,13 @@
 // Halaman replika dari capture live: dashboard__member__proyek
 // Dibuat mengikuti docs/PANDUAN-REPLIKA.md (urutan class + simpul teks).
+import MemberAksi from '@/components/MemberAksi';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: "Proyek Penelitian | Mantra Riset" };
 
 export default function Page() {
   return (
     <>
+    <MemberAksi />
     <div className="mx-auto max-w-5xl space-y-5">
       <div>
         <h1 className="text-xl font-heading text-brand-dark">

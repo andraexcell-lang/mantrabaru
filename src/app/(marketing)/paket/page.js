@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Ikon from '@/components/Ikon';
 import InteraksiPublik from '@/components/InteraksiPublik';
+import PaketAksi from '@/components/PaketAksi';
 
 export const metadata = { title: "Pilih Paket — Mantra Riset" };
 
@@ -8,6 +9,7 @@ export default function Page() {
   return (
     <>
       <InteraksiPublik />
+      <PaketAksi />
       <div className="py-12 sm:py-16">
         <div className="mx-auto w-full max-w-3xl px-4">
           <div className="flex flex-col items-center text-center">

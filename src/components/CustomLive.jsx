@@ -1,7 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Ikon from '@/components/Ikon';
+import { toast } from '@/components/Toaster';
+import { buatProyekAction } from '@/server/actions/proyek';
 import { BTN, BTN_BASE, BTN_OUT, LBL, INP, SEL, KARTU } from '@/lib/kelas';
 
 const CHEV = 'pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-fg';
@@ -91,6 +94,13 @@ export default function CustomLive({ user = {} }) {
   const [fakultas, setFakultas] = useState(user.fakultas || '');
   const [chip, setChip] = useState('Umum');
   const [babs, setBabs] = useState(BAB_AWAL);
+  const [berkas, setBerkas] = useState('');
+  const [baca, setBaca] = useState('idle');
+  const [tahunMin, setTahunMin] = useState('');
+  const [refDari, setRefDari] = useState('all');
+  const [sitasi, setSitasi] = useState('APA 7th');
+  const [bahasa, setBahasa] = useState('id');
+  const [kirim, setKirim] = useState(false);
 
   const setBab = (bi, patch) => setBabs((prev) => prev.map((b, i) => (i === bi ? { ...b, ...patch } : b)));
   const toggleBab = (bi) => setBabs((prev) => prev.map((b, i) => (i === bi ? { ...b, open: !b.open } : b)));
@@ -114,6 +124,76 @@ export default function CustomLive({ user = {} }) {
   }));
   const addBab = () => setBabs((prev) => [...prev, { id: prev.length + 1, name: '', open: false, count: 0, subs: [] }]);
 
+  function mulaiBaru() {
+    if (typeof window !== 'undefined' && !window.confirm('Mulai baru? Semua isian pada halaman ini akan dikosongkan.')) return;
+    setJudul(''); setBerkas(''); setBaca('idle'); setBabs(BAB_AWAL); setChip('Umum');
+    setJenis('Skripsi (S1)'); setMetode('Kuantitatif');
+    setTahunMin(''); setRefDari('all'); setSitasi('APA 7th'); setBahasa('id');
+    toast('Draft dikosongkan. Silakan mulai lagi.', 'info');
+  }
+
+  function pakaiBerkas(f) {
+    if (!f) return;
+    setBerkas(f.name);
+    setBaca('idle');
+    toast(`Berkas “${f.name}” siap dibaca.`, 'ok');
+  }
+
+  function pilihBerkas(e) {
+    const f = e.target.files && e.target.files[0];
+    if (f) pakaiBerkas(f);
+  }
+
+  function jatuhkanBerkas(e) {
+    e.preventDefault();
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) pakaiBerkas(f);
+  }
+
+  function bacaSkripsi() {
+    if (!berkas || baca === 'membaca') return;
+    if (baca === 'selesai') { setBaca('idle'); toast('Tandai ulang: klik tombol baca untuk memproses lagi.', 'info'); return; }
+    setBaca('membaca');
+    setTimeout(() => {
+      setBaca('selesai');
+      setBabs((prev) => prev.map((b, i) => (i === 0 ? { ...b, selesai: true } : b)));
+      toast('Bab I terbaca selesai. Bab berikutnya bisa kamu susun di sini.', 'ok');
+    }, 1200);
+  }
+
+  function sarankanAi(bi) {
+    const usul = ['Teknik Pengumpulan Data', 'Uji Validitas dan Reliabilitas', 'Teknik Analisis Data'];
+    setBabs((prev) => prev.map((b, i) => {
+      if (i !== bi) return b;
+      const ada = b.subs.map((s) => s.name);
+      const baru = usul.filter((u) => !ada.includes(u)).map((u) => ({ no: '', name: u }));
+      const next = renum({ ...b, subs: [...b.subs, ...baru] });
+      return { ...next, count: next.subs.length };
+    }));
+    toast('3 sub-bab usulan ditambahkan. Tinjau lalu sesuaikan.', 'ok');
+  }
+
+  async function buatProyek() {
+    if (baca !== 'selesai' || kirim) return;
+    if (!judul.trim()) { toast('Isi judul penelitian dulu.', 'error'); return; }
+    setKirim(true);
+    const jenisBase = jenis.split(' ')[0];
+    const jenjang = jenis.includes('S2') ? 'S2' : jenis.includes('S3') ? 'S3' : 'S1';
+    const r = await buatProyekAction({
+      judul: judul.trim(), jenis: jenisBase, jenjang, metode, tahap: 'penuh',
+      nama, nim, kampus, jur: prodi, fak: fakultas,
+      gayaSitasi: sitasi, tahun: tahunMin || 'Semua', referensiDari: refDari, bahasa,
+      struktur: { bab: babs.map((b) => ({ judul: b.name || `Bab ${b.id}`, sub: b.subs.map((s) => s.name).filter(Boolean) })) },
+    }).catch(() => null);
+    setKirim(false);
+    if (r && r.ok && r.proyekId) {
+      toast('Proyek dibuat. Membuka Studio…', 'ok');
+      router.push('/dashboard/member/studio/' + r.proyekId);
+    } else {
+      toast((r && r.error) || 'Gagal membuat proyek. Coba lagi.', 'error');
+    }
+  }
+
   return (
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="flex items-start gap-3">
@@ -135,7 +215,7 @@ export default function CustomLive({ user = {} }) {
       <div className="space-y-6">
         <div className="flex items-center justify-between gap-2 rounded-md border border-line-kuat bg-secondary/20 px-3 py-2 text-xs">
           <span className="flex items-center gap-1.5 text-muted-fg"><Ikon nama="check" className="size-3.5 text-success" />Draft tersimpan otomatis di browser ini.</span>
-          <button type="button" className="inline-flex items-center gap-1 font-semibold text-muted hover:text-danger"><Ikon nama="rotate-ccw" className="size-3.5" /> Mulai baru</button>
+          <button type="button" onClick={mulaiBaru} className="inline-flex items-center gap-1 font-semibold text-muted hover:text-danger"><Ikon nama="rotate-ccw" className="size-3.5" /> Mulai baru</button>
         </div>
 
         <div className={`${KARTU} p-6`}>
@@ -200,12 +280,13 @@ export default function CustomLive({ user = {} }) {
           </div>
           <p className="text-xs text-muted-fg">Unggah skripsimu yang <b>sedang berjalan</b>. Sistem membaca tiap babnya: bab yang <b>ada di filemu</b> dipakai apa adanya (termasuk yang baru sebagian), bab yang <b>belum ada</b> kamu susun sendiri lalu ditulis di sini — sampai Bab {'VII'} bila kampusmu memakainya.<br />Minimal <b>Bab {'I'} harus sudah selesai</b> di filemu.</p>
           <div className="space-y-2">
-            <label className="flex cursor-pointer items-center gap-2 rounded-md border border-dashed border-line p-3 hover:border-brand-blue/50">
+            <label className="flex cursor-pointer items-center gap-2 rounded-md border border-dashed border-line p-3 hover:border-brand-blue/50" onDragOver={(e) => e.preventDefault()} onDrop={jatuhkanBerkas}>
               <Ikon nama="upload" className="size-5 text-muted" />
               <span className="min-w-0 flex-1 truncate text-xs font-semibold text-brand-dark">Pilih file (.pdf / .docx)</span>
-              <input type="file" accept=".pdf,.docx" className="hidden" />
+              <input type="file" accept=".pdf,.docx" className="hidden" onChange={pilihBerkas} />
+              {berkas ? <span className="shrink-0 rounded-chip bg-brand-blue/10 px-2 py-0.5 text-[10px] font-semibold text-brand-blue">{berkas}</span> : null}
             </label>
-            <button className={`${BTN_OUT} h-9 px-4 text-[13px] w-full`} disabled><Ikon nama="check" className="size-4" /> Baca skripsi → tandai bab yang selesai</button>
+            <button className={`${BTN_OUT} h-9 px-4 text-[13px] w-full`} disabled={!berkas || baca === 'membaca'} onClick={bacaSkripsi}><Ikon nama="check" className="size-4" /> {baca === 'membaca' ? 'Membaca berkas…' : baca === 'selesai' ? 'Bab I terbaca ✓ — baca ulang' : 'Baca skripsi → tandai bab yang selesai'}</button>
           </div>
         </div>
 
@@ -221,7 +302,7 @@ export default function CustomLive({ user = {} }) {
             <div className="space-y-1.5">
               <label className={SEL_LBL}>Sortir tahun (min)</label>
               <div className="relative w-full min-w-0">
-                <select className={SEL} defaultValue="">
+                <select className={SEL} defaultValue="" onChange={(e) => { setTahunMin(e.target.value); toast(e.target.value ? `Sortir tahun minimum: ${e.target.value}.` : 'Sortir tahun: semua tahun dibebaskan.', 'info'); }}>
                   {TAHUN.map((y) => <option key={y || 'semua'} value={y}>{y || 'Semua'}</option>)}
                 </select>
                 <Ikon nama="chevron-down" className={CHEV} />
@@ -231,7 +312,7 @@ export default function CustomLive({ user = {} }) {
             <div className="space-y-1.5">
               <label className={SEL_LBL}>Referensi dari</label>
               <div className="relative w-full min-w-0">
-                <select className={SEL} defaultValue="all">
+                <select className={SEL} defaultValue="all" onChange={(e) => { setRefDari(e.target.value); const t = (REF_DARI.find(([v]) => v === e.target.value) || [, e.target.value])[1]; toast(`Referensi dari: ${t}.`, 'info'); }}>
                   {REF_DARI.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
                 </select>
                 <Ikon nama="chevron-down" className={CHEV} />
@@ -241,7 +322,7 @@ export default function CustomLive({ user = {} }) {
             <div className="space-y-1.5">
               <label className={SEL_LBL}>Gaya sitasi</label>
               <div className="relative w-full min-w-0">
-                <select className={SEL} defaultValue="APA 7th">
+                <select className={SEL} defaultValue="APA 7th" onChange={(e) => { setSitasi(e.target.value); toast(`Gaya sitasi: ${e.target.value}.`, 'info'); }}>
                   {GAYA.map((g) => <option key={g} value={g}>{g}</option>)}
                 </select>
                 <Ikon nama="chevron-down" className={CHEV} />
@@ -250,7 +331,7 @@ export default function CustomLive({ user = {} }) {
             <div className="space-y-1.5">
               <label className={SEL_LBL}>Bahasa penulisan</label>
               <div className="relative w-full min-w-0">
-                <select className={SEL} defaultValue="id">
+                <select className={SEL} defaultValue="id" onChange={(e) => { setBahasa(e.target.value); const t = (BAHASA.find(([v]) => v === e.target.value) || [, e.target.value])[1]; toast(`Bahasa penulisan: ${t}.`, 'info'); }}>
                   {BAHASA.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
                 </select>
                 <Ikon nama="chevron-down" className={CHEV} />
@@ -317,7 +398,7 @@ export default function CustomLive({ user = {} }) {
                   ))}
                   <div className="flex items-center gap-4">
                     <button type="button" onClick={() => addSub(bi)} className="inline-flex items-center gap-1 text-xs font-semibold text-brand-blue hover:underline"><Ikon nama="plus" className="size-3.5" /> Tambah sub-bab</button>
-                    <button type="button" className="inline-flex items-center gap-1 text-xs font-semibold text-ai hover:underline disabled:opacity-50"><Ikon nama="wand-sparkles" className="size-3.5" /> Sarankan AI</button>
+                    <button type="button" onClick={() => sarankanAi(bi)} className="inline-flex items-center gap-1 text-xs font-semibold text-ai hover:underline disabled:opacity-50"><Ikon nama="wand-sparkles" className="size-3.5" /> Sarankan AI</button>
                   </div>
                 </div>
               </div>
@@ -350,7 +431,8 @@ export default function CustomLive({ user = {} }) {
 
         <div className="space-y-2 pb-20 sm:pb-0">
           <p className="rounded-md bg-amber-50 dark:bg-amber-400/10 px-3 py-2 text-xs text-amber-900 dark:text-amber-200">Unggah dan baca skripsimu dulu, dengan <b>Bab {'I'} yang sudah selesai</b>. Tanpa itu tak ada rumusan masalah yang bisa diikuti bab-bab berikutnya.</p>
-          <button className={`${BTN_BASE} bg-brand-blue text-white hover:bg-brand-blue/90 h-12 px-7 text-base w-full`} disabled><Ikon nama="sparkles" className="size-4" /> Buat Proyek & Buka Studio</button>
+          {baca === 'selesai' ? <p className="rounded-md bg-emerald-50 px-3 py-2 text-xs text-emerald-900">Bab I terbaca selesai ✓ — kamu bisa membuat proyek dan membuka Studio.</p> : null}
+          <button className={`${BTN_BASE} bg-brand-blue text-white hover:bg-brand-blue/90 h-12 px-7 text-base w-full`} disabled={baca !== 'selesai' || kirim} onClick={buatProyek}><Ikon nama="sparkles" className="size-4" /> {kirim ? 'Menyiapkan studio…' : 'Buat Proyek & Buka Studio'}</button>
         </div>
       </div>
     </div>

@@ -64,6 +64,8 @@ function hidupkanKorsel(korsel) {
   if (!track) return null;
   const slide = [...track.children].filter((n) => n.getAttribute('aria-roledescription') === 'slide');
   if (slide.length < 2) return null;
+  // tanda bahwa korsel ini sudah hidup, agar komponen *Aksi lain tidak dobel
+  korsel.setAttribute('data-mr-korsel', 'interaksi');
   const titik = [...korsel.querySelectorAll('button[aria-label^="Ke posisi"]')];
   let indeks = 0;
 

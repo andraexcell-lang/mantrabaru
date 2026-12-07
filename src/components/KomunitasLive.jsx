@@ -5,32 +5,652 @@ import { toast } from '@/components/Toaster';
 
 export default function KomunitasLive() {
   useEffect(() => {
+    const bersih = [];
+    const pasang = (target, ev, fn, opt) => {
+      if (!target) return;
+      target.addEventListener(ev, fn, opt);
+      bersih.push(() => target.removeEventListener(ev, fn, opt));
+    };
+    const el = (tag, cls, txt) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (txt != null) n.textContent = txt;
+      return n;
+    };
+
     try {
+      /* bersihkan sisa mount sebelumnya (StrictMode / navigasi) */
+      document.querySelectorAll('[data-live-kirim],[data-live-pesan],[data-live-dm],[data-live-cari-pesan],[data-live-pop]').forEach((n) => n.remove());
+
+      /* ---------- elemen replika ---------- */
       const cari = document.querySelector('input[aria-label="Cari grup"]');
-      const wadah = cari?.closest('div')?.nextElementSibling;
-      const item = wadah ? Array.from(wadah.querySelectorAll(':scope > .group')) : [];
-      const saatCari = (e) => {
-        const q = (e.target.value || '').toLowerCase();
-        for (const it of item) {
-          it.style.display = it.textContent.toLowerCase().includes(q) ? '' : 'none';
+      const daftar = cari?.closest('div')?.nextElementSibling || null;
+      const baris = daftar ? Array.from(daftar.querySelectorAll(':scope > .group')) : [];
+      const bingkai = document.querySelector('.mr-bingkai-chat');
+      const panel = bingkai ? bingkai.querySelector('section') : null;
+      const pesanStatis = panel ? Array.from(panel.querySelectorAll('[data-pesan-id]')) : [];
+      const gulir = pesanStatis[0]?.parentElement || null;
+      const footer = panel ? panel.querySelector('footer') : null;
+      const header = panel ? panel.querySelector('header') : null;
+      const judulChat = header ? header.querySelector('.min-w-0 p') : null;
+      const avatarChat = header ? header.querySelector('span[style]') : null;
+
+      /* ---------- util grup ---------- */
+      const petaId = [
+        [/metodologi/i, 'g-metode'],
+        [/psikologi|kesehatan|kualitatif/i, 'g-kualitatif'],
+        [/ekonomi|hukum|publikasi|sinta|keuangan/i, 'g-sinta'],
+      ];
+      const idGrup = (nama) => (petaId.find(([re]) => re.test(nama)) || [null, 'g-umum'])[1];
+      const namaBaris = (row) => {
+        const lbl = row.querySelector('[aria-label^="Pilihan untuk "]')?.getAttribute('aria-label') || '';
+        if (lbl) return lbl.replace('Pilihan untuk ', '').trim();
+        const sp = row.querySelector('span.truncate') || row.querySelector('.truncate');
+        return (sp?.textContent || 'Grup').trim();
+      };
+      const avatarBaris = (row) => {
+        const sp = row.querySelector('span[style]');
+        return {
+          inisial: (sp?.textContent || '?').trim().slice(0, 2).toUpperCase() || '?',
+          warna: sp?.style.background || '#00a884',
+        };
+      };
+      const namaLawan = (id) => {
+        const kamus = { 'u-nadia': 'Nadia P.', 'u-dedi': 'Dedi Busro', 'u-rizky': 'Rizky A.', 'u-bu-retno': 'Bu Retno' };
+        if (kamus[id]) return kamus[id];
+        return String(id || 'Anggota')
+          .replace(/^u-/, '')
+          .replace(/[-_]+/g, ' ')
+          .replace(/\b\w/g, (c) => c.toUpperCase());
+      };
+      const jam = (iso) => {
+        try { return new Date(iso).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }); } catch { return ''; }
+      };
+
+      const state = {
+        mode: 'grup',
+        grupId: 'g-metode',
+        grupNama: 'Metodologi & Olah Data',
+        grupInfo: { nama: 'Metodologi & Olah Data', id: 'g-metode', inisial: 'MO', warna: '#2563eb' },
+        lawan: 'u-nadia',
+        dm: [],
+        statisSembunyi: false,
+        q: '',
+      };
+      if (baris[0]) {
+        const nama0 = namaBaris(baris[0]);
+        const av0 = avatarBaris(baris[0]);
+        state.grupNama = nama0;
+        state.grupId = idGrup(nama0);
+        state.grupInfo = { nama: nama0, id: state.grupId, inisial: av0.inisial, warna: av0.warna };
+      }
+
+      /* ---------- kotak tulis pesan (dinamis) ---------- */
+      const kirimBar = el('div', 'flex flex-wrap items-center gap-2 border-t border-line bg-[#f0f2f5] px-3 py-2 dark:bg-[#202c33]');
+      kirimBar.setAttribute('data-live-kirim', '');
+      const inputPesan = el('input', 'min-w-0 flex-1 rounded-lg border border-line bg-white px-3 py-2 text-sm text-brand-dark outline-none placeholder:text-muted dark:bg-[#202c33] dark:text-[#e9edef]');
+      inputPesan.type = 'text';
+      inputPesan.placeholder = `Tulis pesan ke ${state.grupNama}...`;
+      inputPesan.setAttribute('aria-label', 'Tulis pesan');
+      const tombolEmoji = el('button', 'shrink-0 rounded-full px-2 py-2 text-xs text-muted-fg hover:bg-black/5 dark:hover:bg-white/10', 'Emoji');
+      tombolEmoji.type = 'button';
+      tombolEmoji.title = 'Sisipkan emoji';
+      tombolEmoji.setAttribute('aria-label', 'Sisipkan emoji');
+      const tombolKirim = el('button', 'shrink-0 rounded-full bg-[#00a884] px-4 py-2 text-xs font-semibold text-white hover:bg-[#008f72]', 'Kirim');
+      tombolKirim.type = 'button';
+      kirimBar.append(tombolEmoji, inputPesan, tombolKirim);
+      if (footer && footer.parentElement) footer.parentElement.insertBefore(kirimBar, footer);
+      else if (panel) panel.appendChild(kirimBar);
+      bersih.push(() => kirimBar.remove());
+
+      /* ---------- wadah pesan dinamis ---------- */
+      const wadahPesan = el('div', 'space-y-1');
+      wadahPesan.setAttribute('data-live-pesan', '');
+      if (gulir) gulir.appendChild(wadahPesan);
+      bersih.push(() => wadahPesan.remove());
+
+      /* ---------- wadah daftar DM ---------- */
+      const wadahDm = el('div', '');
+      wadahDm.setAttribute('data-live-dm', '');
+      wadahDm.style.display = 'none';
+      if (daftar) daftar.appendChild(wadahDm);
+      bersih.push(() => wadahDm.remove());
+
+      /* ---------- helper tampilan ---------- */
+      const scrollBawah = () => { if (gulir) gulir.scrollTop = gulir.scrollHeight; };
+      const aturHeader = (nama, inisial, warna) => {
+        if (judulChat && nama) judulChat.textContent = nama;
+        if (avatarChat && inisial) {
+          avatarChat.textContent = inisial;
+          if (warna) avatarChat.style.background = warna;
         }
       };
-      cari?.addEventListener('input', saatCari);
+      const sembunyikanStatis = () => {
+        if (state.statisSembunyi) return;
+        for (const p of pesanStatis) p.style.display = 'none';
+        state.statisSembunyi = true;
+      };
+      const gelembung = (m, sendiri) => {
+        const wrap = el('div', `flex items-start gap-1.5 ${sendiri ? 'justify-end' : 'justify-start'} mt-2`);
+        wrap.setAttribute('data-live-item', '');
+        const isi = el('div', 'group relative max-w-[85%] rounded-lg px-2.5 pb-1.5 pt-1.5 text-sm shadow-sm sm:max-w-[65%] bg-white text-[#111b21] dark:bg-[#202c33] dark:text-[#e9edef]');
+        isi.setAttribute('data-gelembung', '');
+        if (sendiri) isi.style.background = '#d9fdd3';
+        if (!sendiri && m?.nama) {
+          const nm = el('p', 'mb-0.5 text-[13px] font-semibold', m.nama);
+          nm.style.color = '#008069';
+          isi.appendChild(nm);
+        }
+        isi.appendChild(el('p', 'whitespace-pre-wrap break-words leading-snug', String(m?.teks || '')));
+        const kaki = el('div', 'mt-0.5 flex items-center justify-end gap-2 text-[10.5px] text-[#667781] dark:text-[#8696a0]');
+        kaki.appendChild(el('span', '', jam(m?.at)));
+        isi.appendChild(kaki);
+        wrap.appendChild(isi);
+        return wrap;
+      };
+      const renderPesan = (list) => {
+        if (!wadahPesan) return;
+        wadahPesan.replaceChildren();
+        if (!list || !list.length) {
+          wadahPesan.appendChild(el('p', 'muted px-1 py-2 text-xs', state.mode === 'grup' ? 'Belum ada pesan di grup ini. Mulai percakapan.' : 'Belum ada pesan langsung. Mulai percakapan.'));
+          return;
+        }
+        for (const m of list) wadahPesan.appendChild(gelembung(m, false));
+        scrollBawah();
+      };
+      const tambahPesan = (m, sendiri) => {
+        if (!wadahPesan) return;
+        const kosong = wadahPesan.querySelector('p.muted');
+        if (kosong && wadahPesan.children.length === 1) kosong.remove();
+        wadahPesan.appendChild(gelembung(m, sendiri));
+        scrollBawah();
+      };
+      const tampilMemuat = (teks = 'Memuat pesan...') => {
+        if (!wadahPesan) return;
+        wadahPesan.replaceChildren(el('p', 'muted px-1 py-2 text-xs', teks));
+      };
+
+      /* ---------- popover bersama ---------- */
+      let pop = null;
+      let popDibuka = 0;
+      const tutupPop = () => { if (pop) { pop.remove(); pop = null; } };
+      const bukaPop = (anchor, judul, isiFn) => {
+        try {
+          tutupPop();
+          const p = el('div', 'rounded-xl border border-line bg-card p-3 text-sm shadow-2xl');
+          p.setAttribute('data-live-pop', '');
+          p.style.position = 'fixed';
+          p.style.zIndex = '90';
+          p.style.width = '260px';
+          p.style.maxWidth = 'calc(100vw - 24px)';
+          const h = el('p', 'font-semibold text-brand-dark', judul);
+          const x = el('button', 'rounded-full p-1 text-muted-fg hover:bg-secondary', 'x');
+          x.type = 'button';
+          x.setAttribute('aria-label', 'Tutup');
+          const bar = el('div', 'mb-2 flex items-start justify-between gap-2');
+          bar.append(h, x);
+          p.appendChild(bar);
+          x.addEventListener('click', tutupPop);
+          isiFn(p, tutupPop);
+          document.body.appendChild(p);
+          const r = anchor.getBoundingClientRect();
+          const top = Math.min(Math.max(8, r.bottom + 6), Math.max(8, window.innerHeight - p.offsetHeight - 8));
+          const kiri = Math.min(Math.max(8, r.left), Math.max(8, window.innerWidth - p.offsetWidth - 8));
+          p.style.top = `${top}px`;
+          p.style.left = `${kiri}px`;
+          pop = p;
+          popDibuka = Date.now();
+          bersih.push(() => p.remove());
+        } catch {
+          /* abaikan */
+        }
+      };
+      const opsi = (p, tutup, teks, fn) => {
+        const b = el('button', 'mt-1 block w-full rounded-lg px-2 py-2 text-left text-xs hover:bg-secondary', teks);
+        b.type = 'button';
+        b.addEventListener('click', () => { tutup(); try { fn(); } catch { /* abaikan */ } });
+        p.appendChild(b);
+      };
+      const bukaProfil = (anchor, nama) => {
+        bukaPop(anchor, nama, (p, tutup) => {
+          p.appendChild(el('p', 'muted mt-0.5 text-xs', /dosen ai/i.test(nama) ? 'Dosen pendamping AI - Grup Diskusi' : 'Anggota Grup Diskusi'));
+          const b1 = el('button', 'mt-2 w-full rounded-full bg-[#00a884] px-3 py-2 text-xs font-semibold text-white hover:bg-[#008f72]', 'Kirim pesan langsung');
+          b1.type = 'button';
+          b1.addEventListener('click', () => {
+            tutup();
+            setMode('dm');
+            pilihDm(nama);
+            toast(`Percakapan langsung dengan ${nama} dibuka.`, 'ok');
+          });
+          const b2 = el('button', 'mt-1 w-full rounded-full border border-line px-3 py-2 text-xs font-semibold text-brand-dark hover:bg-secondary', 'Tutup');
+          b2.type = 'button';
+          b2.addEventListener('click', tutup);
+          p.append(b1, b2);
+        });
+      };
+      const bukaMenuGrup = (anchor, row, info) => {
+        bukaPop(anchor, `Grup ${info.nama}`, (p, tutup) => {
+          opsi(p, tutup, 'Buka grup', () => pilihGrup(row, info));
+          opsi(p, tutup, 'Bisukan notifikasi grup', () => toast(`Notifikasi grup "${info.nama}" dibisukan.`, 'ok'));
+          opsi(p, tutup, 'Tandai sudah dibaca', () => toast(`Grup "${info.nama}" ditandai sudah dibaca.`, 'ok'));
+          opsi(p, tutup, 'Salin tautan grup', () => {
+            const tautan = `${location.origin}/dashboard/member/komunitas?grup=${encodeURIComponent(info.id)}`;
+            try { navigator.clipboard?.writeText(tautan); } catch { /* abaikan */ }
+            toast('Tautan grup disalin.', 'ok');
+          });
+        });
+      };
+
+      /* ---------- pilih grup / DM ---------- */
+      const KELAS_TAB_AKTIF = ['border-[#00a884]', 'text-[#008069]', 'dark:text-[#00a884]'];
+      const KELAS_TAB_NON = ['border-transparent', 'text-muted-fg', 'hover:text-brand-dark'];
+      const tabGrup = Array.from(document.querySelectorAll('[role="tab"]')).find((b) => (b.textContent || '').includes('Grup'));
+      const tabPribadi = Array.from(document.querySelectorAll('[role="tab"]')).find((b) => (b.textContent || '').includes('Pribadi'));
+      const setTab = (aktif) => {
+        for (const [b, on] of [[tabGrup, aktif === 'grup'], [tabPribadi, aktif === 'pribadi']]) {
+          if (!b) continue;
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+          b.classList.remove(...KELAS_TAB_AKTIF, ...KELAS_TAB_NON);
+          b.classList.add(...(on ? KELAS_TAB_AKTIF : KELAS_TAB_NON));
+        }
+      };
+      const tampilBaris = (tampil) => {
+        for (const r of baris) {
+          if (!tampil) { r.style.display = 'none'; continue; }
+          r.style.display = !state.q || r.textContent.toLowerCase().includes(state.q) ? '' : 'none';
+        }
+      };
+
+      const muatPesan = async (id) => {
+        try {
+          sembunyikanStatis();
+          tampilMemuat();
+          const r = await fetch(`/api/komunitas/pesan?grupId=${encodeURIComponent(id)}`, { cache: 'no-store' });
+          const j = await r.json().catch(() => ({}));
+          if (!j.ok) throw new Error(j.error || 'Gagal memuat pesan grup.');
+          if (state.mode !== 'grup' || state.grupId !== id) return;
+          renderPesan(j.pesan || []);
+        } catch (e) {
+          if (wadahPesan) renderPesan([]);
+          toast(e?.message || 'Gagal memuat pesan grup.', 'error');
+        }
+      };
+
+      const pilihGrup = (row, info) => {
+        state.mode = 'grup';
+        state.grupId = info.id;
+        state.grupNama = info.nama;
+        state.grupInfo = info;
+        if (wadahPesan) wadahPesan.style.display = '';
+        setTab('grup');
+        if (wadahDm) wadahDm.style.display = 'none';
+        for (const r of baris) r.classList.toggle('bg-secondary', r === row);
+        tampilBaris(true);
+        inputPesan.placeholder = `Tulis pesan ke ${info.nama}...`;
+        aturHeader(info.nama, info.inisial, info.warna);
+        muatPesan(info.id);
+        toast(`Grup "${info.nama}" dibuka.`, 'ok');
+      };
+
+      const pilihDm = (lawan) => {
+        state.mode = 'dm';
+        state.lawan = lawan;
+        if (wadahPesan) wadahPesan.style.display = '';
+        inputPesan.placeholder = `Tulis pesan langsung ke ${namaLawan(lawan)}...`;
+        aturHeader(namaLawan(lawan), (namaLawan(lawan)[0] || '?').toUpperCase(), '#7c3aed');
+        sembunyikanStatis();
+        const isi = state.dm.filter((m) => m.dari === lawan || m.ke === lawan);
+        renderPesan(isi);
+        for (const b of wadahDm.querySelectorAll('button[data-lawan]')) {
+          b.classList.toggle('bg-secondary', b.getAttribute('data-lawan') === lawan);
+        }
+      };
+
+      const renderDmList = (lawan) => {
+        if (!wadahDm) return;
+        wadahDm.replaceChildren();
+        wadahDm.appendChild(el('p', 'px-4 py-2 text-xs font-semibold text-muted', 'Pesan langsung'));
+        if (!lawan || !lawan.length) {
+          wadahDm.appendChild(el('p', 'muted px-4 py-2 text-xs', 'Belum ada percakapan pribadi.'));
+          return;
+        }
+        for (const id of lawan) {
+          const b = el('button', 'flex w-full items-center gap-3 border-b border-line/60 px-4 py-3 text-left hover:bg-secondary');
+          b.type = 'button';
+          b.setAttribute('data-lawan', id);
+          const av = el('span', 'flex size-11 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white', (namaLawan(id)[0] || '?').toUpperCase());
+          av.style.background = '#7c3aed';
+          const isi = el('span', 'min-w-0 flex-1');
+          isi.appendChild(el('span', 'block truncate text-sm font-semibold text-brand-dark dark:text-[#e9edef]', namaLawan(id)));
+          const akhir = state.dm.filter((m) => m.dari === id || m.ke === id).slice(-1)[0];
+          isi.appendChild(el('span', 'block truncate text-xs text-muted-fg', akhir?.teks || 'Percakapan pribadi'));
+          b.append(av, isi);
+          b.addEventListener('click', () => { pilihDm(id); toast(`Percakapan dengan ${namaLawan(id)} dibuka.`, 'ok'); });
+          wadahDm.appendChild(b);
+        }
+        if (state.mode === 'dm') {
+          for (const b of wadahDm.querySelectorAll('button[data-lawan]')) {
+            b.classList.toggle('bg-secondary', b.getAttribute('data-lawan') === state.lawan);
+          }
+        }
+      };
+
+      const muatDm = async () => {
+        try {
+          const r = await fetch('/api/komunitas/dm', { cache: 'no-store' });
+          const j = await r.json().catch(() => ({}));
+          const daftarPesan = Array.isArray(j.pesan) ? j.pesan : [];
+          state.dm = daftarPesan.map((m) => ({ ...m, nama: namaLawan(m.dari) }));
+          const lawan = (j.lawanBicara || []).filter(Boolean);
+          renderDmList(lawan);
+          if (state.mode === 'dm') {
+            if (!lawan.includes(state.lawan) && lawan[0]) state.lawan = lawan[0];
+            const isi = state.dm.filter((m) => m.dari === state.lawan || m.ke === state.lawan);
+            inputPesan.placeholder = `Tulis pesan langsung ke ${namaLawan(state.lawan)}...`;
+            aturHeader(namaLawan(state.lawan), (namaLawan(state.lawan)[0] || '?').toUpperCase(), '#7c3aed');
+            renderPesan(isi);
+          }
+        } catch {
+          toast('Gagal memuat pesan langsung.', 'error');
+        }
+      };
+
+      const setMode = (mode) => {
+        state.mode = mode;
+        if (mode === 'dm') {
+          setTab('pribadi');
+          tampilBaris(false);
+          if (wadahDm) wadahDm.style.display = '';
+          inputPesan.placeholder = `Tulis pesan langsung ke ${namaLawan(state.lawan)}...`;
+          aturHeader('Pesan pribadi', 'DM', '#7c3aed');
+          muatDm();
+        } else {
+          setTab('grup');
+          if (wadahDm) wadahDm.style.display = 'none';
+          tampilBaris(true);
+          inputPesan.placeholder = `Tulis pesan ke ${state.grupNama}...`;
+          aturHeader(state.grupInfo.nama, state.grupInfo.inisial, state.grupInfo.warna);
+          muatPesan(state.grupId);
+        }
+      };
+
+      /* ---------- wire baris grup ---------- */
+      for (const row of baris) {
+        const nama = namaBaris(row);
+        const av = avatarBaris(row);
+        const info = { nama, id: idGrup(nama), inisial: av.inisial, warna: av.warna };
+        row.setAttribute('data-live-grup', info.id);
+        const utama = row.querySelector(':scope > button:not([aria-label])') || row.querySelector('button');
+        pasang(utama, 'click', () => pilihGrup(row, info));
+        const titik = row.querySelector('[aria-label^="Pilihan untuk "]');
+        if (titik) pasang(titik, 'click', (e) => { e.preventDefault(); bukaMenuGrup(titik, row, info); });
+      }
+
+      /* ---------- kotak cari grup ---------- */
+      const saatCari = (e) => {
+        state.q = (e.target.value || '').toLowerCase();
+        if (state.mode === 'dm' && state.q) setMode('grup');
+        else tampilBaris(true);
+      };
+      pasang(cari, 'input', saatCari);
+
+      /* ---------- tab Grup / Pribadi ---------- */
+      pasang(tabGrup, 'click', () => setMode('grup'));
+      pasang(tabPribadi, 'click', () => { setMode('dm'); toast('Mode pesan langsung dibuka.', 'ok'); });
+
+      /* ---------- kirim pesan ---------- */
+      const kirim = async () => {
+        const teks = (inputPesan.value || '').trim();
+        if (!teks) {
+          toast('Tulis pesan dulu ya.', 'error');
+          inputPesan.focus();
+          return;
+        }
+        try {
+          tombolKirim.disabled = true;
+          if (state.mode === 'grup') {
+            const r = await fetch('/api/komunitas/pesan', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ grupId: state.grupId, teks }),
+            });
+            const j = await r.json().catch(() => ({}));
+            if (!j.ok) throw new Error(j.error || 'Gagal mengirim pesan.');
+            inputPesan.value = '';
+            tambahPesan({ ...(j.pesan || {}), teks, nama: '' }, true);
+            toast('Pesan terkirim ke grup.', 'ok');
+          } else {
+            const r = await fetch('/api/komunitas/dm', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ke: state.lawan, teks }),
+            });
+            const j = await r.json().catch(() => ({}));
+            if (!j.ok) throw new Error(j.error || 'Gagal mengirim pesan langsung.');
+            inputPesan.value = '';
+            const baru = { ...(j.pesan || {}), teks, nama: '' };
+            state.dm.push({ ...baru, nama: namaLawan(baru.dari) });
+            tambahPesan(baru, true);
+            toast('Pesan langsung terkirim.', 'ok');
+          }
+          inputPesan.focus();
+        } catch (e) {
+          toast(e?.message || 'Gagal mengirim pesan.', 'error');
+        } finally {
+          tombolKirim.disabled = false;
+        }
+      };
+      pasang(tombolKirim, 'click', kirim);
+      pasang(inputPesan, 'keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          kirim();
+        }
+      });
+      pasang(tombolEmoji, 'click', () => {
+        try {
+          const mulai = inputPesan.selectionStart ?? inputPesan.value.length;
+          inputPesan.value = `${inputPesan.value.slice(0, mulai)} :) ${inputPesan.value.slice(mulai)}`;
+          inputPesan.focus();
+          inputPesan.selectionStart = inputPesan.selectionEnd = mulai + 4;
+          toast('Emoji disisipkan.', 'ok');
+        } catch {
+          toast('Emoji cepat: :)', 'ok');
+        }
+      });
+
+      /* ---------- tombol header chat ---------- */
+      const tombolHeader = (label) => (panel ? panel.querySelector(`button[aria-label="${label}"]`) : null);
+
+      pasang(tombolHeader('Anggota grup'), 'click', (e) => {
+        const b = e.currentTarget;
+        const nama = [];
+        for (const t of document.querySelectorAll('button[aria-label^="Profil "]')) {
+          const n = (t.getAttribute('aria-label') || '').replace('Profil ', '').trim();
+          if (n && !nama.includes(n)) nama.push(n);
+        }
+        bukaPop(b, `Anggota grup (${nama.length})`, (p) => {
+          const ul = el('div', 'mt-1 max-h-64 space-y-1 overflow-y-auto pr-1');
+          for (const n of nama.slice(0, 30)) {
+            const li = el('div', 'flex items-center gap-2 rounded-lg px-1 py-1 text-xs text-brand-dark');
+            const av = el('span', 'flex size-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white', (n[0] || '?').toUpperCase());
+            av.style.background = '#00a884';
+            li.append(av, el('span', 'min-w-0 flex-1 truncate', n));
+            ul.appendChild(li);
+          }
+          p.appendChild(ul);
+        });
+      });
+
+      /* ---------- cari pesan ---------- */
+      const barCariPesan = el('div', 'flex items-center gap-2 border-b border-line bg-white px-3 py-1.5 dark:border-[#222d34] dark:bg-[#111b21]');
+      barCariPesan.setAttribute('data-live-cari-pesan', '');
+      barCariPesan.style.display = 'none';
+      const inputCariPesan = el('input', 'min-w-0 flex-1 bg-transparent text-sm text-brand-dark outline-none placeholder:text-muted dark:text-[#e9edef]');
+      inputCariPesan.type = 'text';
+      inputCariPesan.placeholder = 'Cari pesan...';
+      inputCariPesan.setAttribute('aria-label', 'Cari pesan di percakapan');
+      barCariPesan.appendChild(inputCariPesan);
+      if (gulir && gulir.parentElement) gulir.parentElement.insertBefore(barCariPesan, gulir);
+      else if (panel && footer) panel.insertBefore(barCariPesan, footer);
+      bersih.push(() => barCariPesan.remove());
+
+      const saringPesan = () => {
+        const q = (inputCariPesan.value || '').toLowerCase();
+        const semua = Array.from(panel?.querySelectorAll('[data-pesan-id], [data-live-item]') || []);
+        let cocok = 0;
+        for (const it of semua) {
+          if (state.statisSembunyi && it.hasAttribute('data-pesan-id')) {
+            it.style.display = 'none';
+            continue;
+          }
+          const tampil = !q || (it.textContent || '').toLowerCase().includes(q);
+          it.style.display = tampil ? '' : 'none';
+          if (tampil) cocok += 1;
+        }
+        if (q) toast(`${cocok} pesan cocok dengan "${q}".`, 'ok');
+      };
+      pasang(inputCariPesan, 'input', saringPesan);
+      pasang(tombolHeader('Cari pesan'), 'click', (e) => {
+        e.preventDefault();
+        const buka = barCariPesan.style.display === 'none';
+        barCariPesan.style.display = buka ? '' : 'none';
+        if (buka) {
+          inputCariPesan.focus();
+          toast('Kotak cari pesan dibuka.', 'ok');
+        } else {
+          inputCariPesan.value = '';
+          saringPesan();
+        }
+      });
+
+      /* ---------- belum terjawab ---------- */
+      let sorotBelum = false;
+      pasang(tombolHeader('Belum terjawab'), 'click', () => {
+        sorotBelum = !sorotBelum;
+        let n = 0;
+        for (const it of panel?.querySelectorAll('[data-gelembung]') || []) {
+          if (state.statisSembunyi && it.closest('[data-pesan-id]')) continue;
+          const tanya = (it.textContent || '').includes('?');
+          if (tanya) n += 1;
+          it.style.outline = sorotBelum && tanya ? '2px solid #f59e0b' : '';
+        }
+        toast(sorotBelum ? `${n} pesan berisi pertanyaan disorot.` : 'Sorotan pertanyaan dimatikan.', 'ok');
+      });
+
+      /* ---------- pesan disematkan ---------- */
+      pasang(tombolHeader('Buka pesan yang disematkan'), 'click', (e) => {
+        const teks = (e.currentTarget.textContent || '').replace('Pesan disematkan', '').replace(/\s+/g, ' ').trim();
+        toast(`Pesan disematkan: ${teks.slice(0, 140)}${teks.length > 140 ? '...' : ''}`, 'ok');
+        if (gulir) gulir.scrollTop = 0;
+      });
+
+      /* ---------- Kembali (mobile) ---------- */
+      pasang(tombolHeader('Kembali'), 'click', () => {
+        toast('Kembali ke daftar grup.', 'ok');
+        try { document.querySelector('input[aria-label="Cari grup"]')?.focus(); } catch { /* abaikan */ }
+      });
+
+      /* ---------- muat pesan sebelumnya ---------- */
+      const muatLama = gulir ? gulir.querySelector('button') : null;
+      pasang(muatLama, 'click', () => {
+        if (state.mode === 'grup' && state.statisSembunyi && pesanStatis.length && wadahPesan) {
+          state.statisSembunyi = false;
+          for (const p of pesanStatis) p.style.display = '';
+          wadahPesan.style.display = 'none';
+          if (gulir) gulir.scrollTop = 0;
+          toast('Menampilkan riwayat pesan sebelumnya.', 'ok');
+          return;
+        }
+        toast('Semua pesan terbaru sudah ditampilkan.', 'ok');
+      });
+
+      /* ---------- presence / online ---------- */
+      const perbaruiOnline = (n) => {
+        const p = header ? header.querySelector('.min-w-0 p:last-child') : null;
+        if (!p) return;
+        let ketemu = false;
+        for (const node of p.childNodes) {
+          if (node.nodeType === 3 && /^\s*\d+\s*$/.test(node.nodeValue || '')) {
+            node.nodeValue = String(n);
+            ketemu = true;
+          }
+        }
+        if (!ketemu) p.appendChild(document.createTextNode(`${n} online`));
+      };
+      const denyut = async () => {
+        try {
+          const r = await fetch('/api/komunitas/denyut', { method: 'POST' });
+          const j = await r.json().catch(() => ({}));
+          if (j.online) perbaruiOnline(j.online);
+        } catch {
+          /* presence opsional */
+        }
+      };
+      denyut();
+      const timerDenyut = setInterval(denyut, 30000);
+      bersih.push(() => clearInterval(timerDenyut));
+
+      /* ---------- klik di luar popover ---------- */
+      pasang(document, 'click', (e) => {
+        if (!pop) return;
+        if (Date.now() - popDibuka < 80) return;
+        if (e.target.closest?.('[data-live-pop]')) return;
+        if (e.target.closest?.('button[aria-label^="Profil "]')) return;
+        if (e.target.closest?.('button[aria-label^="Pilihan untuk "]')) return;
+        tutupPop();
+      });
+
+      /* ---------- profil pengirim (delegasi) ---------- */
+      pasang(document, 'click', (e) => {
+        const b = e.target.closest?.('button[aria-label^="Profil "]');
+        if (!b) return;
+        const nama = (b.getAttribute('aria-label') || '').replace('Profil ', '').trim();
+        bukaProfil(b, nama);
+      });
+
+      /* ---------- notifikasi HP ---------- */
       const tombol = Array.from(document.querySelectorAll('button'));
       const aktif = tombol.find((b) => b.textContent.trim() === 'Aktifkan');
       const atur = tombol.find((b) => b.textContent.trim().startsWith('Atur'));
-      const saatAktif = () => toast('Notifikasi HP diaktifkan.', 'ok');
-      const saatAtur = () => toast('Pengaturan notifikasi HP dibuka.', 'ok');
-      aktif?.addEventListener('click', saatAktif);
-      atur?.addEventListener('click', saatAtur);
-      return () => {
-        cari?.removeEventListener('input', saatCari);
-        aktif?.removeEventListener('click', saatAktif);
-        atur?.removeEventListener('click', saatAtur);
-      };
+      pasang(aktif, 'click', () => toast('Notifikasi HP diaktifkan.', 'ok'));
+      pasang(atur, 'click', () => toast('Pengaturan notifikasi HP dibuka.', 'ok'));
+
+      /* ---------- modal aturan grup ---------- */
+      const modal = document.querySelector('[role="dialog"][aria-modal="true"]');
+      if (modal) {
+        const cek = Array.from(modal.querySelectorAll('input[type="checkbox"]'));
+        const btnSemua = Array.from(modal.querySelectorAll('button')).find((b) => (b.textContent || '').includes('Centang semua'));
+        const nodeHit = btnSemua
+          ? Array.from(btnSemua.childNodes).find((n) => n.nodeType === 3 && (n.nodeValue || '').includes('Centang'))
+          : null;
+        const hitung = () => {
+          const n = cek.filter((c) => c.checked).length;
+          if (nodeHit) nodeHit.nodeValue = `Centang semua (${n}/${cek.length})`;
+          if (btnSemua) btnSemua.disabled = n !== cek.length;
+        };
+        for (const c of cek) pasang(c, 'change', hitung);
+        pasang(btnSemua, 'click', () => {
+          if (!cek.every((c) => c.checked)) {
+            for (const c of cek) c.checked = true;
+            hitung();
+            toast('Semua aturan dicentang. Klik sekali lagi untuk masuk.', 'ok');
+            return;
+          }
+          modal.style.display = 'none';
+          toast('Selamat bergabung di Grup Diskusi!', 'ok');
+        });
+        hitung();
+      }
     } catch {
       /* abaikan */
     }
+
+    return () => {
+      for (const f of bersih) {
+        try { f(); } catch { /* abaikan */ }
+      }
+    };
   }, []);
   return (
     <>

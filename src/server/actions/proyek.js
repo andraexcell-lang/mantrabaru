@@ -20,6 +20,17 @@ function jumlahBabTahap(tahap) {
   return tahap === 'pra-proposal' ? 1 : tahap === 'proposal' ? 3 : 5;
 }
 
+// Dipakai komponen yang perlu daftar proyek milik pengguna (mis. "Ambil dari Proyek" di Penulisan AI).
+export async function daftarProyekRingkasAction() {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, hasil: [] };
+  const db = getDb();
+  return {
+    ok: true,
+    hasil: db.proyek.filter((p) => p.userId === user.id).map((p) => ({ id: p.id, judul: p.judul, jenjang: p.jenjang, progres: p.progres })),
+  };
+}
+
 export async function buatProyekAction(data = {}) {
   const user = await getCurrentUser();
   if (!user) return { ok: false, error: 'Belum masuk.' };

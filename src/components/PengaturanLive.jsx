@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Ikon from '@/components/Ikon';
 import { BTN, BTN_BASE, LBL, INP, SEL } from '@/lib/kelas.js';
 import { toast } from '@/components/Toaster';
@@ -47,9 +47,18 @@ export default function PengaturanLive() {
   const [namaKunci, setNamaKunci] = useState('Plugin Word');
   const [inisial, setInisial] = useState('D');
   const fileRef = useRef(null);
+  const promptPwa = useRef(null);
 
-  const set = (k) => (e) => setProfil((s) => ({ ...s, [k]: e.target.value }));
-  const setPwField = (k) => (e) => setPw((s) => ({ ...s, [k]: e.target.value }));
+  useEffect(() => {
+    const simpan = (e) => {
+      e.preventDefault();
+      promptPwa.current = e;
+    };
+    window.addEventListener('beforeinstallprompt', simpan);
+    return () => window.removeEventListener('beforeinstallprompt', simpan);
+  }, []);
+
+  const set = (k) => (e) => setProfil((s) => ({ ...s, [k]: e.target.value }));  const setPwField = (k) => (e) => setPw((s) => ({ ...s, [k]: e.target.value }));
   const togShow = (k) => () => setShow((s) => ({ ...s, [k]: !s[k] }));
 
   async function simpanProfil(e) {
@@ -66,6 +75,23 @@ export default function PengaturanLive() {
     if (pw.nw !== pw.cf) { toast('Ulangi password tidak cocok.', 'error'); return; }
     toast('Password diperbarui.', 'ok');
     setPw({ cur: '', nw: '', cf: '' });
+  }
+
+  // Tombol "Install sekarang" di kartu PWA: dahulu inert. Pakai prompt PWA bila tersedia; jika tidak, beri petunjuk manual.
+  async function installAplikasi() {
+    const p = promptPwa.current;
+    if (!p) {
+      toast('Buka menu browser → “Tambahkan ke layar utama / Install app”, lalu pilih Mantra Riset.', 'info');
+      return;
+    }
+    try {
+      await p.prompt();
+      const { outcome } = await p.userChoice;
+      promptPwa.current = null;
+      toast(outcome === 'accepted' ? 'Mantra Riset dipasang di perangkatmu.' : 'Pemasangan dibatalkan.', outcome === 'accepted' ? 'ok' : 'info');
+    } catch {
+      toast('Pemasangan sudah dipicu — ikuti dialog di browser.', 'info');
+    }
   }
 
   async function simpanNotif(k, v) {
@@ -125,7 +151,7 @@ export default function PengaturanLive() {
         <div className="p-6 pt-0">
           <div className="space-y-5">
             <div className="flex items-center gap-4">
-              <button type="button" className="group relative size-20 overflow-hidden rounded-full border border-line-kuat bg-secondary" title="Ganti foto profil">
+              <button type="button" onClick={() => fileRef.current?.click()} className="group relative size-20 overflow-hidden rounded-full border border-line-kuat bg-secondary" title="Ganti foto profil">
                 <span className="flex size-full items-center justify-center font-heading text-2xl text-muted-fg">{inisial}</span>
                 <span className="absolute inset-x-0 bottom-0 flex items-center justify-center bg-black/50 py-1 text-white opacity-0 transition-opacity group-hover:opacity-100"><Ikon nama="camera" className="size-4" /></span>
               </button>
@@ -233,7 +259,7 @@ export default function PengaturanLive() {
               </div>
               <div className="mt-3 space-y-3 text-sm">
                 <div className="space-y-3">
-                  <button className="inline-flex items-center justify-center whitespace-nowrap rounded-full font-sans transition-[background-color,color,border-color,transform] duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 h-9 px-4 text-[13px] gap-2 bg-white font-bold text-brand-blue hover:bg-white/90" type="button"><Ikon nama="download" className="size-4" /> Install sekarang</button>
+                  <button className="inline-flex items-center justify-center whitespace-nowrap rounded-full font-sans transition-[background-color,color,border-color,transform] duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 h-9 px-4 text-[13px] gap-2 bg-white font-bold text-brand-blue hover:bg-white/90" type="button" onClick={installAplikasi}><Ikon nama="download" className="size-4" /> Install sekarang</button>
                 </div>
               </div>
             </div>

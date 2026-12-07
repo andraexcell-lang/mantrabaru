@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Ikon from '@/components/Ikon';
 import InteraksiPublik from '@/components/InteraksiPublik';
 import { BTN, BTN_OUT } from '@/lib/kelas.js';
+import PaketAksi from '@/components/PaketAksi';
 
 export const metadata = { title: 'Paket Profesor — Mantra Riset' };
 
@@ -163,6 +164,7 @@ export default function Page() {
   return (
     <>
       <InteraksiPublik />
+      <PaketAksi />
       <div className="py-10 sm:py-14">
         <div className="mx-auto w-full max-w-xl px-4">
           <Link className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue hover:underline" href="/paket">

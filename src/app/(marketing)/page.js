@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Ikon from '@/components/Ikon';
 import AkordeonRiset from '@/components/AkordeonRiset';
 import InteraksiPublik from '@/components/InteraksiPublik';
+import PublikAksi from '@/components/PublikAksi';
 
 export const metadata = { title: "Mantra Riset — AI Skripsi, Tesis, Disertasi & Jurnal (Sinta/Scopus)" };
 
@@ -22,6 +23,7 @@ export default function Page() {
   return (
     <>
       <InteraksiPublik />
+      <PublikAksi />
       <section className="relative overflow-hidden">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pt-14 text-center md:pt-24">
           <div className="animate-fade-up">

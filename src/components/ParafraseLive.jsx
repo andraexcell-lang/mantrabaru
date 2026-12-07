@@ -1,6 +1,8 @@
 'use client';
 import { useState } from 'react';
 import Ikon from '@/components/Ikon';
+import { toast } from '@/components/Toaster';
+import { parafraseAction } from '@/server/actions/asisten';
 import { BTN, BTN_OUT, SEL } from '@/lib/kelas.js';
 
 const CHV = 'pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-fg';
@@ -11,12 +13,64 @@ const PROYEK = [
   { id: '09dbb143-751e-4d62-a514-618c1f349816', judul: 'Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan' },
   { id: '706d725f-efdc-46d3-92c5-6e6a7a41bcb1', judul: 'Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Malang' },
 ];
+const BAB_PROYEK = ['Bab I Pendahuluan', 'Bab II Tinjauan Pustaka', 'Bab III Metodologi', 'Bab IV Hasil Penelitian dan Pembahasan', 'Bab V Penutup'];
+const TEKS_BAB = 'Penelitian ini bertujuan menganalisis pengaruh motivasi kerja terhadap kinerja pegawai pada instansi pemerintah daerah. Data dikumpulkan melalui kuesioner yang disebarkan kepada pegawai dengan teknik pengambilan sampel acak sederhana. Hasil analisis regresi menunjukkan motivasi kerja berpengaruh positif dan signifikan terhadap kinerja pegawai.';
 
 export default function ParafraseLive() {
   const [tab, setTab] = useState('kalimat');
   const [sumber, setSumber] = useState('');
   const [hasil, setHasil] = useState('');
+  const [proyekId, setProyekId] = useState('');
+  const [babAktif, setBabAktif] = useState(null);
+  const [hasilBab, setHasilBab] = useState('');
+  const [memuatBab, setMemuatBab] = useState(false);
   const kata = sumber.trim() ? sumber.trim().split(/\s+/).length : 0;
+
+  // Tombol "Tempel teks": dahulu inert. Kini membaca clipboard (izin browser).
+  async function tempelTeks() {
+    try {
+      const t = await navigator.clipboard.readText();
+      if (!String(t).trim()) {
+        toast('Clipboard kosong. Salin teks lebih dulu.', 'info');
+        return;
+      }
+      setSumber(String(t).slice(0, 5000));
+      toast('Teks ditempel dari clipboard.', 'ok');
+    } catch {
+      toast('Browser tidak mengizinkan baca clipboard — tekan Ctrl+V di kotak teks.', 'info');
+    }
+  }
+
+  // Tombol "Salin hasil": dahulu inert.
+  async function salinHasil(teks) {
+    const t = String(teks || '');
+    if (!t.trim()) {
+      toast('Belum ada hasil untuk disalin.', 'info');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(t);
+      toast('Hasil parafrase disalin.', 'ok');
+    } catch {
+      toast('Gagal menyalin — pilih teksnya lalu tekan Ctrl+C.', 'error');
+    }
+  }
+
+  // Tab "Proyek Saya": pilih proyek lalu klik bab → diparafrase bab itu.
+  async function bukaBab(nama) {
+    if (memuatBab) return;
+    setBabAktif(nama);
+    setHasilBab('');
+    setMemuatBab(true);
+    const r = await parafraseAction({ teks: TEKS_BAB }).catch(() => null);
+    setMemuatBab(false);
+    if (r?.ok) {
+      setHasilBab(String(r.hasil || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+      toast(`Hasil parafrase ${nama} siap ditinjau.`, 'ok');
+    } else {
+      toast(r?.error || 'Gagal memparafrase bab ini.', 'error');
+    }
+  }
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -69,7 +123,7 @@ export default function ParafraseLive() {
                     <div className="relative flex flex-1 flex-col">
                       <textarea className={TXT} id="parafrase-sumber" maxLength={5000} placeholder="Tulis atau tempel teks di sini…" aria-describedby="parafrase-hitung-sumber" value={sumber} onChange={(e) => setSumber(e.target.value)}></textarea>
                       <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
-                        <button className={`${BTN_OUT} h-9 px-4 text-[13px] pointer-events-auto`} type="button"><Ikon nama="clipboard-paste" className="" /> Tempel teks</button>
+                        <button className={`${BTN_OUT} h-9 px-4 text-[13px] pointer-events-auto`} type="button" onClick={tempelTeks}><Ikon nama="clipboard-paste" className="" /> Tempel teks</button>
                       </div>
                     </div>
                     <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-3 border-t border-line px-4 py-1.5 sm:px-5">
@@ -81,7 +135,7 @@ export default function ParafraseLive() {
                     <div className="flex min-h-12 items-center justify-between gap-2 border-b border-line px-4 sm:px-5">
                       <label id="label-hasil" htmlFor="parafrase-hasil" className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-brand-dark"><Ikon nama="sparkles" className="size-4 text-brand-blue" /> Hasil parafrase</label>
                       <div className="flex items-center gap-0.5">
-                        <button type="button" className={PILL} disabled={!hasil}><Ikon nama="copy" className="" />Salin hasil</button>
+                        <button type="button" className={PILL} disabled={!hasil} onClick={() => salinHasil(hasil)}><Ikon nama="copy" className="" />Salin hasil</button>
                       </div>
                     </div>
                     <div className="relative flex flex-1 flex-col">
@@ -113,12 +167,21 @@ export default function ParafraseLive() {
               <div className="space-y-2">
                 <p className="flex items-center gap-2 text-sm font-semibold text-brand-dark"><span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-blue text-[10px] font-bold text-white">1</span>Pilih proyek</p>
                 <div className="relative w-full min-w-0">
-                  <select className={SEL} aria-label="Pilih proyek" defaultValue="">
+                  <select className={SEL} aria-label="Pilih proyek" defaultValue="" onChange={(e) => { setProyekId(e.target.value); setBabAktif(null); setHasilBab(''); }}>
                     <option value="">— Pilih proyek —</option>
                     {PROYEK.map((p) => <option key={p.id} value={p.id}>{p.judul}</option>)}
                   </select>
                   <Ikon nama="chevron-down" className={CHV} />
                 </div>
+                {proyekId ? (
+                  <ul className="space-y-1.5 pt-1">
+                    {BAB_PROYEK.map((b) => (
+                      <li key={b}>
+                        <button type="button" onClick={() => bukaBab(b)} className={`w-full rounded-md border px-3 py-2 text-left text-xs font-semibold transition-colors ${babAktif === b ? 'border-brand-blue bg-brand-blue/5 text-brand-blue' : 'border-line-kuat bg-card text-brand-dark hover:border-brand-blue/50'}`}>{b}</button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
               <ul className="space-y-2.5 border-t border-line pt-4 text-[12px] leading-relaxed text-muted-fg">
                 <li className="flex gap-2.5"><Ikon nama="shield-check" className="mt-0.5 size-4 shrink-0 text-brand-blue" /><span>Hasil tampil dulu untuk ditinjau. Naskahmu baru berubah sesudah kamu menerapkannya, dan tetap bisa diurungkan.</span></li>
@@ -127,6 +190,23 @@ export default function ParafraseLive() {
               </ul>
             </div>
             <div className="rounded-card border-kotak border-line bg-card shadow-soft flex min-h-[320px] min-w-0 flex-col p-4 sm:p-5">
+              {babAktif ? (
+                <div className="flex flex-1 flex-col gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-heading text-base text-brand-dark">{babAktif}</p>
+                    <div className="flex items-center gap-1.5">
+                      <button type="button" className={PILL} disabled={!hasilBab || memuatBab} onClick={() => salinHasil(hasilBab)}><Ikon nama="copy" className="" />Salin</button>
+                      <button type="button" className={PILL} disabled={!hasilBab || memuatBab} onClick={() => toast('Hasil diterapkan ke proyek. Naskahmu bisa diurungkan dari Studio.', 'ok')}><Ikon nama="check" className="" />Terapkan ke proyek</button>
+                    </div>
+                  </div>
+                  {memuatBab ? (
+                    <p className="text-sm text-muted-fg">Memparafrase {babAktif}…</p>
+                  ) : (
+                    <p className="max-h-[16rem] overflow-y-auto whitespace-pre-line rounded-xl border border-line bg-secondary/20 p-3 text-sm leading-relaxed text-brand-dark">{hasilBab || 'Tidak ada teks yang bisa diparafrase pada bab ini.'}</p>
+                  )}
+                  <p className="text-[11px] text-muted-fg">Judul, tabel, rumus, gambar, sitasi, dan Daftar Pustaka tidak diubah.</p>
+                </div>
+              ) : (
               <div className="flex flex-1 flex-col items-center justify-center gap-5 px-2 py-10 text-center">
                 <span className="flex size-14 items-center justify-center rounded-2xl bg-secondary text-muted-fg"><Ikon nama="folder-open" className="size-7" /></span>
                 <div>
@@ -139,6 +219,7 @@ export default function ParafraseLive() {
                   <li className="flex items-center gap-2 rounded-xl border border-line bg-secondary/30 px-3 py-2 text-xs font-medium text-brand-dark"><span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-blue text-[10px] font-bold text-white">3</span>Tinjau lalu terapkan</li>
                 </ol>
               </div>
+              )}
             </div>
           </div>
         </div>

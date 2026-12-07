@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Ikon from '@/components/Ikon';
+import { toast } from '@/components/Toaster';
+import { searchJournalsPublicAction } from '@/server/actions/referensi';
 import { BTN, BTN_OUT, LBL, INP, SEL, KARTU } from '@/lib/kelas.js';
 
 const CARI_NAMA_BTN = `${BTN_OUT.replace('font-sans ', 'font-sans text-sm ')} h-11 px-5 py-2`;
@@ -50,10 +52,100 @@ export default function ArtikelSintaBaruForm({ nama = '', afiliasi = '' }) {
   const [scopus, setScopus] = useState(false);
   const [halaman, setHalaman] = useState(12);
   const [doi, setDoi] = useState('');
-  const [sumber] = useState([]);
+  const [sumber, setSumber] = useState([]);
+  const [hasilCari, setHasilCari] = useState(null);
+  const [tahunMin, setTahunMin] = useState('');
+  const [refDari, setRefDari] = useState('id');
+  const [gaya, setGaya] = useState('APA 7th');
+  const [bahasa, setBahasa] = useState('id');
+  const [targetRef, setTargetRef] = useState('');
+  const [berkasTpl, setBerkasTpl] = useState('');
+  const [berkasPendukung, setBerkasPendukung] = useState('');
+  const [cari, setCari] = useState(false);
+  const [kirim, setKirim] = useState(false);
 
   const setP = (i, key, val) => setPenulis((ps) => ps.map((p, j) => (j === i ? { ...p, [key]: val } : p)));
   const tambahPenulis = () => setPenulis((ps) => (ps.length >= 5 ? ps : [...ps, { nama: '', afiliasi: '', email: '', orcid: '' }]));
+
+  async function cariNama() {
+    const q = namaJurnal.trim();
+    if (!q) { toast('Ketik nama jurnal dulu.', 'error'); return; }
+    setCari(true);
+    const r = await searchJournalsPublicAction({ kataKunci: q, tahun: tahunMin || 'Semua', bahasa: 'Semua' }).catch(() => null);
+    setCari(false);
+    const items = (r && r.hasil) || [];
+    const kata = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const peta = new Map();
+    for (const it of items) {
+      if (!it.jurnal) continue;
+      const nl = it.jurnal.toLowerCase();
+      if (!kata.some((k) => nl.includes(k))) continue;
+      const cur = peta.get(it.jurnal) || { nama: it.jurnal, jml: 0, indeks: it.indeks || '' };
+      cur.jml += 1;
+      peta.set(it.jurnal, cur);
+    }
+    const daftar = [...peta.values()].slice(0, 6);
+    setHasilCari({ tipe: 'jurnal', items: daftar });
+    toast(daftar.length ? `${daftar.length} jurnal cocok dengan “${q}”.` : `Belum ada jurnal cocok dengan “${q}”. Coba kata kunci lain atau pakai pencarian tema.`, daftar.length ? 'ok' : 'info');
+  }
+
+  async function cariJurnal() {
+    const q = (scope || namaJurnal).trim();
+    setCari(true);
+    const r = await searchJournalsPublicAction({ kataKunci: q, tahun: tahunMin || 'Semua', indeks: 'Semua', bahasa: 'Semua' }).catch(() => null);
+    setCari(false);
+    const items = (r && r.hasil) || [];
+    setHasilCari({ tipe: 'artikel', items: items.slice(0, 6) });
+    toast(q ? `${Math.min(items.length, 6)} artikel ditampilkan untuk tema “${q}”.` : `Menampilkan ${Math.min(items.length, 6)} artikel contoh.`, items.length ? 'ok' : 'info');
+  }
+
+  function pilihJurnal(j) {
+    setNamaJurnal(j.nama);
+    setHasilCari(null);
+    toast(`Jurnal “${j.nama}” dipilih sebagai target.`, 'ok');
+  }
+
+  function tambahDOI() {
+    const d = doi.trim();
+    if (!d) { toast('Tempel DOI atau tautan dulu.', 'error'); return; }
+    if (sumber.length >= 10) { toast('Maksimal 10 sumber referensi.', 'error'); return; }
+    setSumber((s) => [...s, { id: 'sr-' + Date.now() + '-' + s.length, jenis: 'doi', judul: d, doi: d }]);
+    setDoi('');
+    toast('Sumber lewat DOI ditambahkan. Periksa identitasnya sebelum disimpan.', 'ok');
+  }
+
+  function pilihFileSumber(e) {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    if (sumber.length >= 10) { toast('Maksimal 10 sumber referensi.', 'error'); return; }
+    setSumber((s) => [...s, { id: 'sr-' + Date.now() + '-' + s.length, jenis: 'berkas', judul: f.name, doi: '' }]);
+    toast(`Berkas “${f.name}” ditambahkan sebagai sumber. Periksa identitasnya.`, 'ok');
+  }
+
+  function manual(jenis) {
+    if (sumber.length >= 10) { toast('Maksimal 10 sumber referensi.', 'error'); return; }
+    setSumber((s) => [...s, { id: 'sr-' + Date.now() + '-' + s.length, jenis, judul: '', doi: '', isiManual: true }]);
+    toast(jenis === 'artikel' ? 'Sumber artikel ditambahkan — lengkapi identitasnya.' : 'Sumber buku ditambahkan — lengkapi identitasnya.', 'ok');
+  }
+
+  const ubahJudulSumber = (id, val) => setSumber((s) => s.map((x) => (x.id === id ? { ...x, judul: val } : x)));
+  const hapusSumber = (id) => setSumber((s) => s.filter((x) => x.id !== id));
+
+  function pilihBerkasUmum(e, jenis) {
+    const f = e.target.files && e.target.files[0];
+    if (jenis === 'template') setBerkasTpl(f ? f.name : '');
+    else setBerkasPendukung(f ? f.name : '');
+    if (f) toast(jenis === 'template' ? `Template “${f.name}” dipakai untuk format Word.` : `Berkas pendukung “${f.name}” diunggah.`, 'ok');
+  }
+
+  function kirimForm(e) {
+    e.preventDefault();
+    if (!judul.trim()) { toast('Isi judul artikel dulu.', 'error'); return; }
+    if (!sinta) { toast('Pilih target publikasi Sinta dulu.', 'error'); return; }
+    if (kirim) return;
+    setKirim(true);
+    setTimeout(() => { setKirim(false); toast('Artikel Sinta siap digenerate. Susun isinya di Studio.', 'ok'); }, 900);
+  }
 
   return (
     <div className="mx-auto max-w-4xl space-y-5">
@@ -69,7 +161,7 @@ export default function ArtikelSintaBaruForm({ nama = '', afiliasi = '' }) {
         </div>
       </div>
 
-      <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+      <form className="space-y-6" onSubmit={kirimForm}>
         <div className={`${KARTU} p-6 scroll-mt-28 transition-shadow`}>
           <div className="flex items-center justify-between">
             <label className={LBL} htmlFor="judul">Judul Artikel</label>
@@ -96,9 +188,22 @@ export default function ArtikelSintaBaruForm({ nama = '', afiliasi = '' }) {
             <label className={LBL} htmlFor="namaJurnal">Sudah punya jurnal tujuan? Cari dari namanya</label>
             <div className="flex gap-2">
               <input id="namaJurnal" className={INP} placeholder="Mis. Jurnal Pendidikan Matematika, Cakrawala Pendidikan, JIPI…" value={namaJurnal} onChange={(e) => setNamaJurnal(e.target.value)} />
-              <button type="button" disabled={!namaJurnal.trim()} className={CARI_NAMA_BTN}>Cari Nama</button>
+              <button type="button" onClick={cariNama} disabled={!namaJurnal.trim() || cari} className={CARI_NAMA_BTN}>Cari Nama</button>
             </div>
             <p className="text-[11px] text-muted-fg">Mencocokkan setiap kata ke judul jurnal di direktori Sinta kami. Belum tahu mau ke jurnal mana? Pakai pencarian tema di bawah.</p>
+            {hasilCari && hasilCari.tipe === 'jurnal' ? (
+              <div className="space-y-1.5 rounded-md border border-line-kuat bg-card p-3">
+                <p className="text-[11px] font-semibold text-muted-fg">Hasil pencarian jurnal</p>
+                <div className="flex flex-wrap gap-2">
+                  {hasilCari.items.length ? hasilCari.items.map((j) => (
+                    <button key={j.nama} type="button" onClick={() => pilihJurnal(j)} className="rounded-md border border-line-kuat bg-card px-2.5 py-1.5 text-left text-xs text-brand-dark hover:border-brand-blue/50">
+                      <span className="block font-semibold">{j.nama}</span>
+                      <span className="block text-[10px] text-muted-fg">{j.jml} artikel · {j.indeks || 'Sinta'}</span>
+                    </button>
+                  )) : <span className="text-[11px] text-muted-fg">Tidak ada jurnal yang cocok. Coba kata kunci lain.</span>}
+                </div>
+              </div>
+            ) : null}
           </div>
 
           <div className="space-y-2">
@@ -130,7 +235,22 @@ export default function ArtikelSintaBaruForm({ nama = '', afiliasi = '' }) {
             </div>
           </div>
 
-          <button type="button" className={CARI_JURNAL_BTN + ' h-11 py-2 self-start rounded-full px-6'}><Ikon nama="search" className="size-4" />{' '}Cari Jurnal Sinta</button>
+          <button type="button" onClick={cariJurnal} disabled={cari} className={CARI_JURNAL_BTN + ' h-11 py-2 self-start rounded-full px-6'}><Ikon nama="search" className="size-4" />{' '}Cari Jurnal Sinta</button>
+          {hasilCari && hasilCari.tipe === 'artikel' ? (
+            <div className="space-y-2 rounded-md border border-line-kuat bg-card p-3">
+              <p className="text-[11px] font-semibold text-muted-fg">Artikel relevan ({hasilCari.items.length})</p>
+              {hasilCari.items.length ? (
+                <ul className="space-y-1.5">
+                  {hasilCari.items.map((a, i) => (
+                    <li key={(a.doi || a.judul || '') + i} className="rounded-md bg-secondary/30 p-2 text-xs text-brand-dark">
+                      <span className="block font-semibold leading-snug">{a.judul}</span>
+                      <span className="mt-0.5 block text-[10px] text-muted-fg">{a.jurnal} · {a.tahun} · {a.indeks || 'Sinta'}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : <p className="text-[11px] text-muted-fg">Belum ada artikel untuk tema ini. Isi “Scope / Tema Artikel” lalu cari lagi.</p>}
+            </div>
+          ) : null}
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
@@ -160,7 +280,8 @@ export default function ArtikelSintaBaruForm({ nama = '', afiliasi = '' }) {
               <Ikon nama="upload" className="size-7 text-muted" />
               <span className="text-xs font-semibold text-brand-dark">Unggah template (.pdf/.docx, ≤10MB) — boleh dilewati</span>
               <span className="text-[11px] text-muted">Bila diunggah: font, margin, penomoran & sistematika Word mengikuti template. Bila tidak: format IMRAD standar.</span>
-              <input type="file" accept=".pdf,.docx" className="hidden" />
+              <input type="file" accept=".pdf,.docx" className="hidden" onChange={(e) => pilihBerkasUmum(e, 'template')} />
+              {berkasTpl ? <span className="rounded-chip bg-brand-blue/10 px-2 py-0.5 text-[10px] font-semibold text-brand-blue">{berkasTpl}</span> : null}
             </label>
             <p className="text-[11px] text-muted-fg">💡 Unduh template resmi di situs/OJS jurnal yang kamu pilih (biasanya di menu <em>Author Guidelines</em> / <em>Template</em>), lalu unggah di sini.</p>
           </div>
@@ -175,7 +296,8 @@ export default function ArtikelSintaBaruForm({ nama = '', afiliasi = '' }) {
           <label className="flex cursor-pointer items-center gap-2 rounded-md border border-dashed border-line p-3 text-center hover:border-brand-blue/50">
             <Ikon nama="upload" className="size-5 text-muted" />
             <span className="text-xs font-semibold text-brand-dark">Unggah file pendukung (.pdf/.docx, ≤10MB)</span>
-            <input type="file" accept=".pdf,.docx" className="hidden" />
+            <input type="file" accept=".pdf,.docx" className="hidden" onChange={(e) => pilihBerkasUmum(e, 'pendukung')} />
+            {berkasPendukung ? <span className="rounded-chip bg-brand-blue/10 px-2 py-0.5 text-[10px] font-semibold text-brand-blue">{berkasPendukung}</span> : null}
           </label>
         </div>
 
@@ -191,7 +313,7 @@ export default function ArtikelSintaBaruForm({ nama = '', afiliasi = '' }) {
             <div className="space-y-1.5">
               <label className={LBL_XS}>Sortir tahun (minimal)</label>
               <div className="relative w-full min-w-0">
-                <select className={SEL} defaultValue="">
+                <select className={SEL} defaultValue="" onChange={(e) => { setTahunMin(e.target.value); toast(e.target.value ? `Sortir tahun minimum: ${e.target.value}.` : 'Sortir tahun: semua tahun.', 'info'); }}>
                   <option value="">Semua</option>
                   {TAHUN.map((y) => <option key={y} value={String(y)}>{y}</option>)}
                 </select>
@@ -201,7 +323,7 @@ export default function ArtikelSintaBaruForm({ nama = '', afiliasi = '' }) {
             <div className="space-y-1.5">
               <label className={LBL_XS}>Referensi dari</label>
               <div className="relative w-full min-w-0">
-                <select className={SEL} defaultValue="id">
+                <select className={SEL} defaultValue="id" onChange={(e) => { setRefDari(e.target.value); toast(`Referensi dari: ${e.target.options[e.target.selectedIndex].text}.`, 'info'); }}>
                   <option value="all">Indonesia + Internasional</option>
                   <option value="id">Utama Indonesia</option>
                   <option value="en">Utama Internasional</option>
@@ -212,7 +334,7 @@ export default function ArtikelSintaBaruForm({ nama = '', afiliasi = '' }) {
             <div className="space-y-1.5">
               <label className={LBL_XS}>Gaya sitasi</label>
               <div className="relative w-full min-w-0">
-                <select className={SEL} defaultValue="APA 7th">
+                <select className={SEL} defaultValue="APA 7th" onChange={(e) => { setGaya(e.target.value); toast(`Gaya sitasi: ${e.target.value}.`, 'info'); }}>
                   <option value="APA 7th">APA 7th</option>
                   <option value="Harvard">Harvard</option>
                   <option value="IEEE">IEEE</option>
@@ -228,7 +350,7 @@ export default function ArtikelSintaBaruForm({ nama = '', afiliasi = '' }) {
             <div className="space-y-1.5">
               <label className={LBL_XS}>Bahasa penulisan</label>
               <div className="relative w-full min-w-0">
-                <select className={SEL} defaultValue="id">
+                <select className={SEL} defaultValue="id" onChange={(e) => { setBahasa(e.target.value); toast(`Bahasa penulisan: ${e.target.value}.`, 'info'); }}>
                   <option value="id">Indonesia</option>
                   <option value="en">Inggris (English)</option>
                   <option value="ms">Melayu</option>
@@ -274,7 +396,7 @@ export default function ArtikelSintaBaruForm({ nama = '', afiliasi = '' }) {
               <p className="mt-0.5 text-xs text-muted-fg">Sumber dibagi ke Pendahuluan, Tinjauan, Metode, dan Pembahasan. Sesuaikan dengan ketentuan jurnal tujuanmu (Author Guidelines).</p>
             </div>
             <div className="relative w-full min-w-0">
-              <select className={SEL_W40} aria-label="Target jumlah referensi" defaultValue="">
+              <select className={SEL_W40} aria-label="Target jumlah referensi" defaultValue="" onChange={(e) => { setTargetRef(e.target.value); toast(e.target.value ? `Target ${e.target.value} referensi.` : 'Jumlah referensi: otomatis.', 'info'); }}>
                 <option value="">Otomatis</option>
                 <option value="30">± {30}{' referensi'}</option>
                 <option value="40">± {40}{' referensi'}</option>
@@ -297,25 +419,37 @@ export default function ArtikelSintaBaruForm({ nama = '', afiliasi = '' }) {
           <div className="space-y-4">
             <p className="rounded-lg border-kotak border-brand-blue/30 bg-brand-blue/5 p-3 text-xs leading-relaxed text-brand-dark">Untuk sumber yang <b>wajib kamu pakai</b> — arahan pembimbing atau jurnal pilihanmu (maksimal {10}). Setiap sumber yang kamu tambahkan <b>pasti dikutip</b> di isi artikel (minimal sekali, dengan nama & tahun persis seperti datanya) dan <b>masuk Daftar Pustaka</b>. Sistem membaca identitasnya, lalu <b>kamu periksa dulu</b> sebelum disimpan — pastikan tahun & abstraknya benar, karena kalimat yang mengutipnya disusun dari abstrak itu.</p>
             <div>
-              <input type="file" accept=".pdf" className={FILE_INP} />
+              <input type="file" accept=".pdf" className={FILE_INP} onChange={pilihFileSumber} />
               <p className="mt-1 text-[11px] text-muted">Maks 15MB. PDF hasil scan tak bisa dibaca otomatis.</p>
               <div className="mt-3 space-y-2">
                 <div className="flex flex-col gap-2 sm:flex-row">
                   <input className={DOI_INP} placeholder="atau tempel DOI / tautan doi.org, mis. 10.1234/jurnal.2023.5" aria-label="DOI referensi" value={doi} onChange={(e) => setDoi(e.target.value)} />
-                  <button type="button" disabled={!doi.trim()} className={DOI_BTN}><Ikon nama="plus" className="size-3.5" /> Tambah lewat DOI</button>
+                  <button type="button" onClick={tambahDOI} disabled={!doi.trim()} className={DOI_BTN}><Ikon nama="plus" className="size-3.5" /> Tambah lewat DOI</button>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted">
                   <span>Tak punya PDF maupun DOI?</span>
-                  <button type="button" className="font-semibold text-brand-blue hover:underline">Isi manual (artikel)</button>
+                  <button type="button" onClick={() => manual('artikel')} className="font-semibold text-brand-blue hover:underline">Isi manual (artikel)</button>
                   <span aria-hidden="true">·</span>
-                  <button type="button" className="font-semibold text-brand-blue hover:underline">Isi manual (buku)</button>
+                  <button type="button" onClick={() => manual('buku')} className="font-semibold text-brand-blue hover:underline">Isi manual (buku)</button>
                 </div>
+                {sumber.length ? (
+                  <div className="space-y-2 rounded-md border border-line-kuat bg-card p-2.5">
+                    <p className="text-[11px] font-semibold text-muted-fg">Sumber ditambahkan ({sumber.length}/10)</p>
+                    {sumber.map((s) => (
+                      <div key={s.id} className="flex items-center gap-2">
+                        <span className="shrink-0 rounded-chip bg-secondary px-1.5 py-0.5 text-[10px] font-bold uppercase text-muted-fg">{s.jenis}</span>
+                        <input className={INP} placeholder="Judul / identitas sumber" value={s.judul} onChange={(e) => ubahJudulSumber(s.id, e.target.value)} />
+                        <button type="button" title="Hapus sumber" onClick={() => hapusSumber(s.id)} className="shrink-0 rounded p-1 text-muted hover:text-danger"><Ikon nama="trash2" className="size-4" /></button>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
               </div>
             </div>
           </div>
         </div>
 
-        <button type="submit" className={SUBMIT_BTN + ' h-12 px-7 text-base w-full'}><Ikon nama="sparkles" className="size-4" />{' Lanjut Generate '}{'Artikel Sinta'}</button>
+        <button type="submit" disabled={kirim} className={SUBMIT_BTN + ' h-12 px-7 text-base w-full'}><Ikon nama="sparkles" className="size-4" />{' Lanjut Generate '}{'Artikel Sinta'}</button>
       </form>
     </div>
   );

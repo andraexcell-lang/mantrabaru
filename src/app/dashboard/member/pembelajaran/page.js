@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Ikon from '@/components/Ikon';
+import BelajarAksi from '@/components/BelajarAksi';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Pembelajaran' };
@@ -25,6 +26,7 @@ const EBOOK = [
 export default function PembelajaranPage() {
   return (
     <div className="space-y-4">
+      <BelajarAksi />
       <nav aria-label="Tutorial" className="inline-flex max-w-full rounded-lg border border-line-kuat bg-card p-1 text-sm">
         <Link className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 font-semibold text-muted-fg hover:text-brand-dark" href="/dashboard/member/tutorial"><Ikon nama="circle-play" className="size-4" /> Video Tutorial</Link>
         <Link aria-current="page" className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 font-semibold bg-brand-blue text-white" href="/dashboard/member/pembelajaran"><Ikon nama="book-open" className="size-4" /> Pembelajaran &amp; Ebook</Link>

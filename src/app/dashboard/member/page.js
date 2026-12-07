@@ -1,11 +1,13 @@
 // Halaman replika dari capture live: dashboard__member
 // Dibuat mengikuti docs/PANDUAN-REPLIKA.md (urutan class + simpul teks).
+import MemberAksi from '@/components/MemberAksi';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: "Mantra Riset — Dari skripsi sampai artikel jurnal — lebih cepat, kredibel, sesuai standar akademik." };
 
 export default function Page() {
   return (
     <>
+    <MemberAksi />
     <div className="mb-4 space-y-3 empty:hidden">
       <div className="rounded-card border-line bg-card shadow-soft mr-strip-hp relative overflow-hidden border-0 bg-gradient-to-br from-brand-blue to-indigo-500 p-4 text-white shadow-md">
         <button type="button" aria-label="Tutup" className="absolute right-3 top-3 rounded-full p-1 text-white/80 hover:bg-white/15">

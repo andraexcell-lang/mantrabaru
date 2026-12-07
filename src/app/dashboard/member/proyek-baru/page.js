@@ -1,5 +1,6 @@
 // Halaman replika dari capture live: dashboard__member__proyek-baru
 // Dibuat mengikuti docs/PANDUAN-REPLIKA.md (urutan class + simpul teks).
+import ProyekBaruAksi from '@/components/ProyekBaruAksi';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: "Proyek Baru | Mantra Riset" };
 
@@ -2003,6 +2004,7 @@ export default function Page() {
         </div>
       </form>
     </div>
+    <ProyekBaruAksi />
     </>
   );
 }

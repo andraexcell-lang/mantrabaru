@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Ikon from '@/components/Ikon';
 import { BTN, BTN_OUT } from '@/lib/kelas';
+import PaketAksi from '@/components/PaketAksi';
 
 export const metadata = { title: 'Paket Mahasiswa — Mantra Riset' };
 
@@ -43,6 +44,7 @@ const TESTIMONI = [
 export default function Page() {
   return (
     <div className="py-10 sm:py-14">
+      <PaketAksi />
       <div className="mx-auto w-full max-w-xl px-4">
         <Link className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue hover:underline" href="/paket">
           <Ikon nama="arrow-left" className="size-4" />

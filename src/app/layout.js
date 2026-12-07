@@ -2,6 +2,7 @@ import './globals.css';
 import './live-font.css';
 import './live-kustom.css';
 import Toaster from '@/components/Toaster';
+import AksiGlobal from '@/components/AksiGlobal';
 
 export const metadata = {
   title: { default: 'Mantra Riset — Dari skripsi sampai artikel jurnal — lebih cepat, kredibel, sesuai standar akademik.', template: '%s | Mantra Riset' },
@@ -45,6 +46,7 @@ export default function RootLayout({ children }) {
           <img height="1" width="1" style={{ display: 'none' }} alt="" src="https://www.facebook.com/tr?id=1121882863702549&ev=PageView&noscript=1" />
         </noscript>
         {children}
+        <AksiGlobal />
         <Toaster />
         <script
           dangerouslySetInnerHTML={{
