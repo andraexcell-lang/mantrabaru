@@ -66,8 +66,10 @@ fs.mkdirSync(path.join(SESI, 'shots'), { recursive: true });
 
 const logPath = path.join(SESI, 'log.jsonl');
 const netPath = path.join(SESI, 'net.jsonl');
+const mutPath = path.join(SESI, 'mutasi.jsonl');
 const tulisLog = (obj) => { try { fs.appendFileSync(logPath, JSON.stringify(obj) + '\n'); } catch {} };
 const tulisNet = (obj) => { try { fs.appendFileSync(netPath, JSON.stringify(obj) + '\n'); } catch {} };
+const tulisMut = (obj) => { try { fs.appendFileSync(mutPath, JSON.stringify(obj) + '\n'); } catch {} };
 
 let seq = 0;
 const urut = () => String(++seq).padStart(4, '0');
@@ -76,7 +78,7 @@ const urut = () => String(++seq).padStart(4, '0');
 const ruteDilihat = new Set();
 const aksi = [];
 const endpoint = new Map();
-let nKlik = 0, nInput = 0, nNav = 0, nShots = 0;
+let nKlik = 0, nInput = 0, nNav = 0, nShots = 0, nMutasi = 0;
 
 // Antrean agar screenshot/snapshot tidak tumpang tindih
 let rantai = Promise.resolve();
@@ -140,6 +142,59 @@ function pasangPerekam() {
   }
   window.addEventListener('popstate', kirimRute);
   window.addEventListener('hashchange', kirimRute);
+
+  // --- Mutasi DOM: rekam perubahan keadaan halaman (modal, toast, tab aktif, badge, teks) ---
+  try {
+    const ringkasUbah = (el) => {
+      if (!el || el.nodeType !== 1) {
+        if (el && el.nodeType === 3) {
+          const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+          return t ? { teks: t.slice(0, 120) } : null;
+        }
+        return null;
+      }
+      const o = { tag: el.tagName.toLowerCase() };
+      if (el.id) o.id = el.id;
+      const cls = String(el.className || '').split(/\s+/).filter(Boolean).slice(0, 4);
+      if (cls.length) o.kls = cls.join(' ');
+      const peran = el.getAttribute && (el.getAttribute('role') || el.getAttribute('data-state') || el.getAttribute('aria-expanded'));
+      if (peran) o.peran = String(peran).slice(0, 40);
+      const t = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t) o.teks = t.slice(0, 120);
+      return o;
+    };
+    let antriMut = [];
+    const sampah = (n) => !!(n && n.nodeType === 1 && /^(SCRIPT|LINK|STYLE|META|NOSCRIPT|TEMPLATE)$/.test(n.tagName));
+    const obs = new MutationObserver((daftar) => {
+      for (const m of daftar) {
+        if (m.target && m.target.nodeType === 1 && document.head && (m.target === document.head || document.head.contains(m.target))) continue;
+        if (m.target && m.target.nodeType === 1 && sampah(m.target)) continue;
+        const dasar = { w: Date.now(), url: location.href, jenis: m.type };
+        if (m.type === 'childList') {
+          const tambah = [...m.addedNodes].filter((n) => !sampah(n)).map(ringkasUbah).filter(Boolean).slice(0, 3);
+          const buang = [...m.removedNodes].filter((n) => !sampah(n)).map(ringkasUbah).filter(Boolean).slice(0, 3);
+          if (!tambah.length && !buang.length) continue;
+          dasar.tambah = tambah;
+          if (buang.length) dasar.buang = buang;
+          dasar.induk = m.target && m.target.nodeType === 1 ? (m.target.tagName.toLowerCase() + (m.target.id ? '#' + m.target.id : '')) : null;
+        } else if (m.type === 'attributes') {
+          if (!/^(class|aria-expanded|aria-hidden|aria-selected|data-state|data-aktif|hidden|open|style)$/.test(m.attributeName || '')) continue;
+          dasar.el = ringkasUbah(m.target);
+          dasar.atribut = m.attributeName;
+          dasar.nilai = String((m.target.getAttribute && m.target.getAttribute(m.attributeName)) || '').slice(0, 120);
+        } else {
+          dasar.el = ringkasUbah(m.target.parentElement || m.target);
+        }
+        antriMut.push(dasar);
+        if (antriMut.length >= 60) { kirim({ t: 'mutasi', w: Date.now(), url: location.href, ubah: antriMut.splice(0, 60) }); }
+      }
+    });
+    const mulai = () => {
+      try { obs.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true }); } catch (e) {}
+    };
+    if (document.documentElement) mulai(); else document.addEventListener('DOMContentLoaded', mulai, { once: true });
+    setInterval(() => { if (antriMut.length) kirim({ t: 'mutasi', w: Date.now(), url: location.href, ubah: antriMut.splice(0, 60) }); }, 400);
+  } catch (e) {}
 }
 
 async function ambilSnapshot(page, label) {
@@ -197,6 +252,7 @@ async function main() {
     let ev;
     try { ev = JSON.parse(json); } catch { return; }
     ev.hrefHalaman = page.url();
+    if (ev.t === 'mutasi') { nMutasi += (ev.ubah || []).length; tulisMut(ev); return; }
     tulisLog(ev);
     if (ev.t === 'klik') {
       nKlik++;
@@ -324,7 +380,7 @@ function tulisRingkasan() {
   baris.push('');
   baris.push(`- Sesi: \`${path.basename(SESI)}\``);
   baris.push(`- Selesai: ${waktu()}`);
-  baris.push(`- Navigasi: ${nNav} · Klik: ${nKlik} · Input: ${nInput} · Screenshot: ${nShots}`);
+  baris.push(`- Navigasi: ${nNav} · Klik: ${nKlik} · Input: ${nInput} · Screenshot: ${nShots} · Perubahan DOM: ${nMutasi}`);
   baris.push('');
   baris.push('## Rute yang dikunjungi');
   for (const r of [...ruteDilihat]) baris.push(`- ${r}`);

@@ -1212,6 +1212,44 @@ Dibuat alat perekam agar semua interaksi terekam rapi untuk dijadikan spesifikas
 - Skrip bantu sementara (boleh dihapus kapan saja): `scripts/_login-live.mjs`, `_login-live2.mjs`,
   `_login-live3.mjs`, `_inspect-login.mjs`, `_probe-turnstile.mjs`, `_tes-turnstile-bersih.mjs`.
 
+## 7z. Sesi lanjutan 23 (2026-12-07) — REKAMAN DEMO FITUR v2 (`mutasi.jsonl`)
+
+### 1) Tambahan alat: `mutasi.jsonl` ("video versi teks")
+- `pasangPerekam()` sekarang memasang **MutationObserver** (subtree, attributes, characterData):
+  mencatat elemen/teks **muncul-hilang**, perubahan `class`/`aria-selected`/`aria-expanded`/`data-state`/
+  `hidden`/`open`/`style`, dan teks yang berubah — dibuffer lalu ditulis tiap **400 ms**
+  (maks 60 perubahan per baris). Noise `<head>` + `SCRIPT/LINK/STYLE/META/NOSCRIPT/TEMPLATE` disaring.
+- Ditulis ke `docs/live-capture/aktivitas/<sesi>/mutasi.jsonl`; `ringkasan-akhir.md` kini memuat
+  **Perubahan DOM: N**. Alasan: video mentah tidak bisa dianalisis oleh agen (model teks; `ffmpeg`
+  & `tesseract` tidak ada di mesin), sedangkan mutasi DOM terbaca sebagai teks.
+- Rekaman lama (`20261207-223745`, `20261207-224829`) **dihapus** atas permintaan user.
+
+### 2) Sesi demo baru `20261207-230103` (login otomatis, user yang mengeklik)
+- 18 navigasi · **35 klik** · 2 input · 35 screenshot · **20.851 perubahan DOM**.
+- Ukuran: `log.jsonl` 31,7 KB (107 baris) · `net.jsonl` 600,8 KB (530) · `mutasi.jsonl` 10,9 MB (435) ·
+  `html/` 45 berkas 35,9 MB · `shots/` 35 berkas 169 MB → total **216 MB** (gitignored).
+- **Fitur yang didemokan** (peta fitur untuk penyamaan replika):
+  1. Modal **QRIS** ("Scan untuk Bayar", paket Rp 29.000, biaya admin Rp 807) — dari beranda member.
+  2. **Olah Data** (`/dashboard/member/olah-data`): kartu **Transkripsi Audio/Video** (KUALITATIF) dan
+     **Olah Data SPSS** (KUANTITATIF) + tombol "Pilih fitur lain".
+  3. **Proyek Penelitian** → buka proyek → **Studio** (`/studio/09dbb143-…`).
+  4. Di Studio: klik paragraf → **Batal** / **Penjelasan** (panel "PENJELASAN · LATAR BELAKANG"),
+     klik **Mode Word** (`/studio/…/word`) lalu balik **Studio**.
+  5. **Sitasi**: klik `(Wazirman & Efendi, 2026)`, `Robbins, 2017`, tautan **DOI** → modal + **Tutup**;
+     tombol **Mendeley**.
+  6. **Ringkas** → pilihan "Ringkas sedikit · 30% lebih pendek" → Tutup.
+  7. **Penomoran**: "Nomor 1.1 / 1.1.1", "Nomor A. / 1. / a.", "Tanpa nomor" → pilih **"huruf"**.
+  8. **Studi terdahulu**: 3 / 5 / 8 / 10 (bawaan) → **Sesuaikan Skripsi** → modal peringatan
+     "Bab IV/V sudah berisi … Penyesuaian otomatis DIHENTIKAN" → **Mengerti**.
+  9. Sidebar Studio: "5/5 Bab 100%", BAB 1–6, **Pustaka (62)**, **Revisi**, **Unggah Artikel**, **Tambah Sub-bab**.
+  10. **Brainstorming** (`/dashboard/member/brainstorming`).
+- Endpoint dominan: `POST /dashboard/member/studio/09dbb143-…` ×22 (Server Action), `GET /api/komunitas/denyut`
+  ×10, `GET /api/komunitas/dm` ×10, `POST /dashboard/member` ×6, `GET /dashboard/member/olah-data` ×5.
+
+### 3) Cara menghentikan (yang dipakai)
+- `node -e "...puppeteer.connect(browserURL dari .live-profile/DevToolsActivePort).then(b=>b.close())"`
+  → perekam menulis `ringkasan-akhir.md` lalu berhenti. Tidak menyisakan proses `msedge` profil itu.
+
 ## 8. Rencana lanjutan (TODO)
 - [x] **SAMPAI (2026-12-07): 202/202 capture identik di mode `<main>`** dan **192/202 identik di mode
       `--body`** (sisa 10 = halaman presence, lihat §7k butir 2). Artinya seluruh halaman yang dulu
