@@ -161,7 +161,7 @@ for (const rute of HALAMAN) {
     title: document.title,
     judul: [...document.querySelectorAll('main h1, main h2')].slice(0, 4).map((e) => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean),
   }));
-  await page.screenshot({ path: path.join(DIR, 'shots', slug + '.png') }).catch(() => {});
+  await page.screenshot({ path: path.join(DIR, 'shots', slug + '.jpg'), type: 'jpeg', quality: 60 }).catch(() => {});
 
   // daftar unik
   const semua = (await batas(daftarKlik(), 30000, null)) || [];
@@ -266,7 +266,7 @@ function susun(arr, akhir) {
   md.push('');
   for (const p of arr) {
     md.push(`## ${p.rute}`, '', `- **Tampilan:** \`${p.info.title}\`${p.info.judul.length ? ` — heading: ${p.info.judul.join(' · ')}` : ''}`);
-    md.push(`- Screenshot: \`shots/${p.rute.replace(/^\//, '').replace(/[^a-z0-9]+/gi, '-').replace(/-$/, '').toLowerCase()}.png\``);
+    md.push(`- Screenshot: \`shots/${p.rute.replace(/^\//, '').replace(/[^a-z0-9]+/gi, '-').replace(/-$/, '').toLowerCase()}.jpg\``);
     md.push('', '| Tombol / tautan | Fungsi teramati |', '|---|---|');
     for (const [t, f] of p.baris) md.push(`| ${(t || '(tanpa label)').replace(/\|/g, '/')} | ${f.replace(/\|/g, '/')} |`);
     md.push('');
