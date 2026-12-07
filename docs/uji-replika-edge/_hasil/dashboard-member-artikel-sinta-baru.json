@@ -1,0 +1,299 @@
+{
+ "rute": "/dashboard/member/artikel-sinta/baru",
+ "info": {
+  "title": "Buat Artikel Sinta | Mantra Riset",
+  "judul": [
+   "Buat Artikel Sinta",
+   "Pengaturan sitasi",
+   "Referensi dari luar OPSIONAL"
+  ]
+ },
+ "jumlahUnik": 71,
+ "diuji": 71,
+ "baris": [
+  [
+   "Tampilkan menu",
+   "DOM berubah (-2191 byte)"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Cek Plagiasi",
+   "elemen ada tapi tidak bisa diklik (tertutup/berubah state)"
+  ],
+  [
+   "Cek Drillbit",
+   "pindah halaman → /dashboard/member/drillbit"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pesan (toast): Buka menu browser → “Tambahkan ke layar utama”."
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Notifikasi",
+   "membuka menu/popover"
+  ],
+  [
+   "Menu akun",
+   "membuka menu/dialog/panel"
+  ],
+  [
+   "Belum punya judul?",
+   "pindah halaman → /dashboard/member/brainstorming?return=sinta"
+  ],
+  [
+   "Sinta 1",
+   "DOM berubah (+25 byte)"
+  ],
+  [
+   "Sinta 2",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Sinta 3",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Sinta 4",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Sinta 5",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Sinta 6",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Cari Nama",
+   "nonaktif (disabled)"
+  ],
+  [
+   "Empiris Data penelitianmu: angket, wawancara, tes & observasi kelas, e",
+   "DOM berubah (-2947 byte)"
+  ],
+  [
+   "Systematic Literature Review Data dari literatur/artikel (PRISMA)",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Kuantitatif Survei/angket, uji pengaruh atau hubungan",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Kualitatif Wawancara, observasi, dokumen",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Mixed Method Gabungan kuantitatif & kualitatif",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Eksperimen / Rekayasa Kelas eksperimen–kontrol, laboratorium, alat, da",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "R&D (Pengembangan) Produk/media, validasi ahli & uji coba",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "PTK (Penelitian Tindakan Kelas) Siklus tindakan, tes & observasi kelas",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Kuantitatif — Data Sekunder BPS, laporan keuangan, bursa, arsip lembag",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Studi Pustaka Kajian buku, teks, dokumen — tanpa lapangan",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Hukum Normatif Peraturan, putusan, doktrin",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Hukum Empiris Pelaksanaan hukum di lapangan",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Cari Jurnal Sinta",
+   "pesan (toast): Menampilkan 6 artikel contoh."
+  ],
+  [
+   "Tambah penulis",
+   "DOM berubah (+1937 byte)"
+  ],
+  [
+   "Semua 2026 2025 2024 2023 2022 2021 2020 2019 2018 2017 2016 2015 2014",
+   "pesan (toast): Sortir tahun minimum: 2026."
+  ],
+  [
+   "Indonesia + Internasional Utama Indonesia Utama Internasional",
+   "pesan (toast): Referensi dari: Utama Internasional."
+  ],
+  [
+   "APA 7th Harvard IEEE Vancouver MLA 9th Chicago Chicago Fullnote (Footn",
+   "pesan (toast): Gaya sitasi: Harvard."
+  ],
+  [
+   "Indonesia Inggris (English) Melayu Spanyol (Español) Prancis (Français",
+   "pesan (toast): Bahasa penulisan: en."
+  ],
+  [
+   "−",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "+",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Target jumlah referensi",
+   "pesan (toast): Target 30 referensi."
+  ],
+  [
+   "Tambah lewat DOI",
+   "nonaktif (disabled)"
+  ],
+  [
+   "Isi manual (artikel)",
+   "pesan (toast): Sumber artikel ditambahkan — lengkapi identitasnya."
+  ],
+  [
+   "Isi manual (buku)",
+   "pesan (toast): Sumber buku ditambahkan — lengkapi identitasnya."
+  ],
+  [
+   "Lanjut Generate Artikel Sinta",
+   "pesan (toast): Isi judul artikel dulu."
+  ],
+  [
+   "Buka asisten",
+   "DOM berubah (+2225 byte)"
+  ],
+  [
+   "Tutup",
+   "DOM berubah (-2225 byte)"
+  ],
+  [
+   "Mengerti",
+   "tidak ada perubahan terlihat"
+  ]
+ ]
+}

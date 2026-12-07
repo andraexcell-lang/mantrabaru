@@ -1,0 +1,288 @@
+{
+ "rute": "/dashboard/member/studio/c79e4bc0-4b43-4d3d-b0f2-41977e9c9f6c",
+ "info": {
+  "title": "Studio | Mantra Riset",
+  "judul": [
+   "PENGARUH MOTIVASI KERJA DAN DISIPLIN KERJA TERHADAP KINERJA PEGAWAI DINAS PEDIDIKAN KOTA MAGELANG",
+   "KATA PENGANTAR",
+   "LEMBAR PERSETUJUAN",
+   "LEMBAR PENGESAHAN"
+  ]
+ },
+ "jumlahUnik": 68,
+ "diuji": 68,
+ "baris": [
+  [
+   "Tampilkan menu",
+   "DOM berubah (-2191 byte)"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Cek Plagiasi",
+   "pindah halaman → /dashboard/member/turnitin"
+  ],
+  [
+   "Cek Drillbit",
+   "pindah halaman → /dashboard/member/drillbit"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pesan (toast): Buka menu browser → “Tambahkan ke layar utama”."
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Bab I Pendahuluan",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Bab II Tinjauan Pustaka",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Bab III Metodologi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Bab IV Hasil Penelitian dan Pembahasan",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Bab V Penutup",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Lampiran",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Daftar Pustaka 0",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Tambah Sitasi GRATIS",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Tambahkan artikel PDF milikmu sendiri sebagai referensi (maksimal 20)",
+   "pindah halaman → /dashboard/member/impor"
+  ],
+  [
+   "Sisipkan sub-bab baru ke bab mana pun — atau susun bab & sub-bab mengi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Prediksi Soal Sidang Daftar pertanyaan & jawaban dalam bentuk teks. In",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Catatan revisi per bab dalam bentuk PDF",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Buka naskah ini di editor Word (salinan Word milik proyek — heading, d",
+   "pindah halaman → /dashboard/member/studio/c79e4bc0-4b43-4d3d-b0f2-41977e9c9f6c/word"
+  ],
+  [
+   "Unduh Word",
+   "pindah halaman → /api/studio/c79e4bc0-4b43-4d3d-b0f2-41977e9c9f6c/docx"
+  ],
+  [
+   "Buka hasil generate di editor Word (ribbon, klik kanan Tambah Sitasi/P",
+   "pindah halaman → /dashboard/member/studio/c79e4bc0-4b43-4d3d-b0f2-41977e9c9f6c/word"
+  ],
+  [
+   "Hubungkan Mendeley supaya referensi proyek otomatis masuk ke pustakamu",
+   "pindah halaman → /dashboard/member/impor"
+  ],
+  [
+   "Cek Plagiasi",
+   "pindah halaman → /dashboard/member/turnitin"
+  ],
+  [
+   "Format penomoran sub-bab",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Berapa studi yang dibahas di \"Penelitian Terdahulu\". Berlaku saat sub-",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Rapikan tujuan, hipotesis, kerangka konsep & Bab III agar sesuai rumus",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Atur jumlah rumusan masalah dan jumlah referensi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Selengkapnya",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Mulai Generate",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Generate Lampiran",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Kisi-Kisi Penelitian Pernyataan Kuisioner Dokumentasi Penelitian",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Tambah foto",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Lab Revisi Skripsi Revisi isi tiap sub-bab atau format penulisan langs",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Syarat, Ketentuan & Kebijakan Privasi",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Saya mengerti",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Buka asisten",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Tutup",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Mengerti",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Lanjut Berlangganan",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Nanti saja",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ]
+ ]
+}

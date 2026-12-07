@@ -1,0 +1,276 @@
+{
+ "rute": "/dashboard/member/brainstorming",
+ "info": {
+  "title": "Brainstorming Judul | Mantra Riset",
+  "judul": [
+   "Brainstorming Judul",
+   "Topik penelitian",
+   "Jenis dan metode",
+   "Pengaturan variabel"
+  ]
+ },
+ "jumlahUnik": 65,
+ "diuji": 65,
+ "baris": [
+  [
+   "Tampilkan menu",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Cek Plagiasi",
+   "elemen ada tapi tidak bisa diklik (tertutup/berubah state)"
+  ],
+  [
+   "Cek Drillbit",
+   "pindah halaman → /dashboard/member/drillbit"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pesan (toast): Buka menu browser → “Tambahkan ke layar utama”."
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Notifikasi",
+   "membuka menu/popover"
+  ],
+  [
+   "Menu akun",
+   "membuka menu/dialog/panel"
+  ],
+  [
+   "Indonesia",
+   "DOM berubah (-1031 byte)"
+  ],
+  [
+   "Inggris (English)",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Skripsi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Tesis",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Disertasi",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Artikel Sinta",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Artikel Scopus",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Review Literatur (SLR)",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Kualitatif",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Kuantitatif",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Kuantitatif (Data Sekunder)",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Studi Pustaka",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "PTK",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "R&D",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Mixed Method",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Hukum Normatif",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Hukum Empiris",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Eksperimen/Rekayasa",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Belum tahu",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "1 variabel",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "2 variabel",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "3 variabel",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "4 variabel",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Mediasi",
+   "DOM berubah (+310 byte)"
+  ],
+  [
+   "Moderasi",
+   "DOM berubah (+310 byte)"
+  ],
+  [
+   "Kontrol",
+   "DOM berubah (+310 byte)"
+  ],
+  [
+   "Buat 10 Judul",
+   "nonaktif (disabled)"
+  ],
+  [
+   "Buka asisten",
+   "DOM berubah (+2225 byte)"
+  ],
+  [
+   "Tutup",
+   "DOM berubah (-2225 byte)"
+  ],
+  [
+   "Mengerti",
+   "DOM berubah (-1916 byte)"
+  ]
+ ]
+}

@@ -1393,6 +1393,32 @@ hanya berpedoman pada rekaman `docs/live-capture/aktivitas/*`.
   - `node scripts/banding-live.mjs [rute...]` -> banding **LANGSUNG** live-now vs replika
     (kelas+teks `<main>`, LCS). Bukti & laporan di `docs/live-capture/live-now/`
     (`analisis-live.md`, `laporan-banding.md`, `TEMUAN.md`, `_analisis.json`).
+  - `node scripts/uji-replika-edge.mjs [rute...] [--headless] [--max=N] [--ulang]` -> uji klik semua
+    tombol di Edge (39 rute member). Hasil: `docs/uji-replika-edge/{README,RINGKASAN}.md` + `shots/`.
+  - `node scripts/uji-ulang-diam.mjs` -> uji ulang tombol yang 'tanpa perubahan' (snapshot lebih luas).
+  - `node scripts/ringkas-uji.mjs` / `node scripts/buat-ringkasan.mjs` -> ringkasan agregat.
+
+## 7ab. Sesi lanjutan 25 (2026-12-07/08) - UJI KLIK SEMUA TOMBOL REPLIKA DI EDGE
+- Harness baru: `scripts/uji-replika-edge.mjs` — buka Edge (headful), login otomatis
+  (fetch `/api/auth/callback/credentials`, akun demo), lalu untuk **39 halaman** dasbor member:
+  screenshot, daftar elemen unik (button/a/[role=button]/[role=menuitem]/select/summary),
+  klik **satu per satu** dan catat fungsinya (pindah halaman / dialog / popover / toast / DOM berubah).
+  Skrip tahan-gagal + **resumable**: hasil per rute di `docs/uji-replika-edge/_hasil/<slug>.json`,
+  `protocolTimeout` 600s, tiap operasi dibungkus batas waktu (`batas()`), aksi berisiko dilewati (`RUSAK`).
+- Verifikasi login diperbaiki: cek halaman memuat 'Keluar' + jumlah kredit -> `login masang: true · 5 kredit`.
+- Pass-2 `scripts/uji-ulang-diam.mjs`: uji ulang HANYA tombol yang tadinya 'tanpa perubahan'
+  dengan snapshot lebih luas (ikut perubahan di luar `<main>`: menu akun, laci asisten, panel portal,
+  kelas tema di `<html>`). Hasil: **230 tombol tambahan** terdeteksi benar-benar berfungsi.
+- Hasil akhir (39 halaman, 2243 elemen): **2062 bereaksi**, 136 tanpa perubahan terlihat,
+  45 dilewati (berisiko). Rincian reaksi: 1294 navigasi, 365 DOM/status berubah, 90 toast,
+  35 popover, 35 menu/panel, 1 dialog, 101 tautan keluar, 31 memicu proses berat (AI >40 dtk),
+  75 UI kondisional (muncul lewat interaksi lain), 18 tertutup/berubah state, 17 disabled.
+- Laporan: `docs/uji-replika-edge/README.md` (detail per tombol) + `RINGKASAN.md` (rekap per halaman) +
+  `shots/*.png` (39 screenshot) + `galat-konsol.txt` + `ringkas.txt`.
+  Skrip pendukung: `scripts/ringkas-uji.mjs`, `scripts/buat-ringkasan.mjs`.
+- Catatan temuan: tombol nav halaman sendiri (mis. 'Cek Plagiasi', 'Billing') yang diklik di halamannya
+  memang tak berubah (sudah di halaman itu); 'Terang/Gelap' & 'Cek Plagiasi 🔥 HOT' hanya ada saat menu
+  tertentu terbuka (UI kondisional); 'Tampilkan menu' = kontrol sidebar.
 
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.

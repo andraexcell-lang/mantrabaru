@@ -1,0 +1,175 @@
+{
+ "rute": "/dashboard/member/tuton",
+ "info": {
+  "title": "Tuton UT | Mantra Riset",
+  "judul": [
+   "Tuton UT",
+   "Mata kuliah",
+   "Identitas di sampul BJT"
+  ]
+ },
+ "jumlahUnik": 40,
+ "diuji": 40,
+ "baris": [
+  [
+   "Tampilkan menu",
+   "DOM berubah (-2191 byte)"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Cek Plagiasi",
+   "elemen ada tapi tidak bisa diklik (tertutup/berubah state)"
+  ],
+  [
+   "Cek Drillbit",
+   "pindah halaman → /dashboard/member/drillbit"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pesan (toast): Buka menu browser → “Tambahkan ke layar utama”."
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Notifikasi",
+   "membuka menu/popover"
+  ],
+  [
+   "Menu akun",
+   "membuka menu/dialog/panel"
+  ],
+  [
+   "Buat proyek skripsi di sini",
+   "pindah halaman → /dashboard/member/proyek-baru?jenis=skripsi"
+  ],
+  [
+   "Buat & tempel soal",
+   "pesan (toast): Proyek Tuton dibuat."
+  ],
+  [
+   "Buka asisten",
+   "DOM berubah (+1194 byte)"
+  ],
+  [
+   "Tutup",
+   "DOM berubah (-2225 byte)"
+  ],
+  [
+   "Mengerti",
+   "DOM berubah (-1916 byte)"
+  ]
+ ]
+}

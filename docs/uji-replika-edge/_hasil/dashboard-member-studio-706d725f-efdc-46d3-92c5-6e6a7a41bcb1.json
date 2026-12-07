@@ -1,0 +1,496 @@
+{
+ "rute": "/dashboard/member/studio/706d725f-efdc-46d3-92c5-6e6a7a41bcb1",
+ "info": {
+  "title": "Studio | Mantra Riset",
+  "judul": [
+   "PENGARUH MOTIVASI KERJA DAN BUDAYA ORGANISASI TERHADAP KINERJA PEGAWAI DINAS PENDIDIKAN KOTA MALANG",
+   "KATA PENGANTAR",
+   "LEMBAR PERSETUJUAN",
+   "LEMBAR PENGESAHAN"
+  ]
+ },
+ "jumlahUnik": 139,
+ "diuji": 120,
+ "baris": [
+  [
+   "Tampilkan menu",
+   "DOM berubah (-2191 byte)"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Cek Plagiasi",
+   "pindah halaman → /dashboard/member/turnitin"
+  ],
+  [
+   "Cek Drillbit",
+   "pindah halaman → /dashboard/member/drillbit"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pesan (toast): Buka menu browser → “Tambahkan ke layar utama”."
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Bab I Pendahuluan",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Bab II Tinjauan Pustaka",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Bab III Metodologi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Bab IV Hasil Penelitian dan Pembahasan",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Bab V Penutup",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Lampiran",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Daftar Pustaka 62",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Tambah Sitasi GRATIS",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Tambahkan artikel PDF milikmu sendiri sebagai referensi (maksimal 20)",
+   "pindah halaman → /dashboard/member/impor"
+  ],
+  [
+   "Sisipkan sub-bab baru ke bab mana pun — atau susun bab & sub-bab mengi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Prediksi Soal Sidang Daftar pertanyaan & jawaban dalam bentuk teks. In",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Catatan revisi per bab dalam bentuk PDF",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Buka naskah ini di editor Word (salinan Word milik proyek — heading, d",
+   "pindah halaman → /dashboard/member/studio/706d725f-efdc-46d3-92c5-6e6a7a41bcb1/word"
+  ],
+  [
+   "Unduh Word",
+   "pindah halaman → /api/studio/706d725f-efdc-46d3-92c5-6e6a7a41bcb1/docx"
+  ],
+  [
+   "Buka hasil generate di editor Word (ribbon, klik kanan Tambah Sitasi/P",
+   "pindah halaman → /dashboard/member/studio/706d725f-efdc-46d3-92c5-6e6a7a41bcb1/word"
+  ],
+  [
+   "Hubungkan Mendeley supaya referensi proyek otomatis masuk ke pustakamu",
+   "pindah halaman → /dashboard/member/impor"
+  ],
+  [
+   "Cek Plagiasi",
+   "pindah halaman → /dashboard/member/turnitin"
+  ],
+  [
+   "Format penomoran sub-bab",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Berapa studi yang dibahas di \"Penelitian Terdahulu\". Berlaku saat sub-",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Rapikan tujuan, hipotesis, kerangka konsep & Bab III agar sesuai rumus",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Atur jumlah rumusan masalah dan jumlah referensi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Selengkapnya",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Generate Ulang Bab Ini",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Tambah Sub-bab",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Perdalam sub-bab ini — gratis sekali per bab, berikutnya 1 kredit. Isi",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Ringkas sub-bab ini — gratis sekali per bab, berikutnya 1 kredit. Judu",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Penjelasan: bagian-bagian sub-bab ini dan fungsinya, dengan bahasa sed",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Hapus sub-bab",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Lihat bukti kutipan",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Tambah data awal",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Tulis ulang Latar Belakang",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Sembunyikan saran",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Ubah bagan",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Sudah saya isi",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Unduh referensi yang dikutip di daftar ini (.ris) — tinggal impor ke M",
+   "pindah halaman → /dashboard/member/impor"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.56709/mesman.v5i2.1144"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.51505/ijaemr.2026.11335"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.33751/jssah.v3i3.9949"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.46799/jss.v5i3.818"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.60036/jbm.690"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.30738/md.v8i2.18059"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.24843/bse.2025.v30.i02.p06"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.26593/jab.v21i2.10703.67-79"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.47191/jefms/v4-i7-16"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.55927/ajabm.v2i3.5721"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.55681/jige.v5i2.2666"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.54371/jms.v4i1.814"
+  ],
+  [
+   "Cari buku ini di Google untuk memastikan sumbernya",
+   "tautan keluar → https://www.google.com/search?q=%22Research%20Design%3A%20Pendekatan%20Metode%20Kualitatif%2C%20Kuantitatif%2C%20dan%20Campuran%22%20Creswell%2C%20John%20W.%202021"
+  ],
+  [
+   "Cari buku ini di Google untuk memastikan sumbernya",
+   "tautan keluar → https://www.google.com/search?q=%22Memahami%20Teori-Teori%20Yang%20Membahas%20Motivasi%20Kerja%22%20Danang%20Sunyoto%2C%20%2C%20C.B.L.D.M.%2C%20Wagiman%202023"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.51878/manajerial.v1i1.227"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.36418/jurnalsostech.v3i2.640"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.47353/ijema.v1i3.40"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.57178/paradoks.v7i4.987"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.24127/jm.v17i2.1170"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.57235/qistina.v4i2.7102"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.37476/akmen.v20i3.4410"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.47191/ijsshr/v6-i10-40"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.55314/tsg.v3i1.234"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.47709/jumansi.v5i1.2203"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.29407/y03w4758"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.53866/jimi.v5i1.696"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.56975/ijsdr.v10i6.303567"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.61502/jemes.v3.i2.141"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.37476/akmen.v21i2.4881"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.36985/zjxdsr52"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.32529/jim.v9i2.4348"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.24127/simplex.v3i2.3203"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.47505/ijrss.2022.v3.2.1"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.52970/grdis.v2i1.211"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.52353/ama.v16i2.546"
+  ],
+  [
+   "Cari buku ini di Google untuk memastikan sumbernya",
+   "tautan keluar → https://www.google.com/search?q=%22Manajemen%20Kinerja%3A%20Teori%20dan%20Praktik%22%20Moko%2C%20Wahdiyat%2C%20Basuki%2C%20Ananto%2C%20%26%20Risanto%2C%20Yusuf%202021"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.58468/ijmeba.v1i1.6"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.47686/bbm.v9i2.418"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.59165/oikonomia.v2i2.83"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.71364/g95m4y80"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.23887/pjmb.v6i2.45972"
+  ],
+  [
+   "Cari buku ini di Google untuk memastikan sumbernya",
+   "tautan keluar → https://www.google.com/search?q=%22Motivasi%20Kerja%22%20Nurhayati%2C%20Ai%2C%20%26%20IPP%202024"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.24252/attawazun.v4i3.51268"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.36312/ej.v7i1.4683"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.37849/mici.v6i2.415"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.47191/jefms/v8-i9-38"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.24843/ejmunud.2025.v14.i12.p02"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.36418/syntax-literate.v9i3.15280"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.18502/kss.v9i28.17293"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.55606/jubima.v4i3.4532"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.58812/wsbm.v4i01.2731"
+  ]
+ ]
+}

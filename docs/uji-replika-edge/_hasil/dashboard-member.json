@@ -1,0 +1,270 @@
+{
+ "rute": "/dashboard/member",
+ "info": {
+  "title": "Mantra Riset — Dari skripsi sampai artikel jurnal — lebih cepat, kredibel, sesuai standar akademik. | Mantra Riset",
+  "judul": [
+   "Mulai buat karya",
+   "Proyek terakhir"
+  ]
+ },
+ "jumlahUnik": 64,
+ "diuji": 64,
+ "baris": [
+  [
+   "Sembunyikan menu",
+   "DOM berubah (-2191 byte)"
+  ],
+  [
+   "Dashboard",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Cek Plagiasi 🔥 HOT",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Cek Drillbit",
+   "pindah halaman → /dashboard/member/drillbit"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pesan (toast): Buka menu browser → “Tambahkan ke layar utama”."
+  ],
+  [
+   "Terang",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Gelap",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Tutup",
+   "pesan (toast): Panduan install ditutup."
+  ],
+  [
+   "Install sekarang",
+   "pesan (toast): Buka menu browser lalu pilih \"Install app\" / \"Tambahkan ke layar utama\"."
+  ],
+  [
+   "Proyek Baru",
+   "pindah halaman → /dashboard/member/proyek-baru"
+  ],
+  [
+   "Notifikasi",
+   "membuka menu/popover"
+  ],
+  [
+   "Menu akun",
+   "membuka menu/dialog/panel"
+  ],
+  [
+   "Buka asisten",
+   "DOM berubah (-1032 byte)"
+  ],
+  [
+   "Buka Proyek",
+   "pindah halaman → /dashboard/member/studio/8ee249b2-1f79-447c-afc6-97d503e85a24"
+  ],
+  [
+   "Paket & Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Tambah Kredit",
+   "DOM berubah (+1248 byte)"
+  ],
+  [
+   "Grup WA",
+   "tautan keluar → https://chat.whatsapp.com/FuAdLyKq7hL7inJGUEBvHU"
+  ],
+  [
+   "Pilih jenis karya sesuai kebutuhanmu",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Skripsi S1 · Bab 1–5 lengkap",
+   "pindah halaman → /dashboard/member/proyek-baru?jenis=skripsi"
+  ],
+  [
+   "Tesis S2 · Analisis mendalam",
+   "pindah halaman → /dashboard/member/proyek-baru?jenis=tesis"
+  ],
+  [
+   "Disertasi S3 · Kebaruan penelitian",
+   "pindah halaman → /dashboard/member/proyek-baru?jenis=disertasi"
+  ],
+  [
+   "Artikel Sinta Jurnal terakreditasi",
+   "pindah halaman → /dashboard/member/artikel-sinta"
+  ],
+  [
+   "Q Artikel Scopus Jurnal internasional",
+   "pindah halaman → /dashboard/member/artikel-scopus"
+  ],
+  [
+   "Karil UT Artikel Karya Ilmiah UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Pedoman Kampus Lihat struktur bab & format penulisan sesuai pedoman ka",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Semua",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Skripsi",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Artikel",
+   "DOM berubah (+92 byte)"
+  ],
+  [
+   "PENGARUH BUDAYA KERJA DIGITAL DAN BEBAN KERJA BERLEBIH TERHADAP KINERJ",
+   "pindah halaman → /dashboard/member/studio/8ee249b2-1f79-447c-afc6-97d503e85a24"
+  ],
+  [
+   "Hapus proyek",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai",
+   "pindah halaman → /dashboard/member/studio/706d725f-efdc-46d3-92c5-6e6a7a41bcb1"
+  ],
+  [
+   "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai",
+   "pindah halaman → /dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816"
+  ],
+  [
+   "PENGARUH MOTIVASI KERJA DAN DISIPLIN KERJA TERHADAP KINERJA PEGAWAI DI",
+   "pindah halaman → /dashboard/member/studio/c79e4bc0-4b43-4d3d-b0f2-41977e9c9f6c"
+  ],
+  [
+   "Chat admin via WhatsApp",
+   "tautan keluar → https://wa.me/6285624948716?text=Halo%20Admin%20Mantra%20Riset%2C%20saya%20ingin%20bertanya."
+  ],
+  [
+   "Tutup tombol WhatsApp",
+   "DOM berubah (-2190 byte)"
+  ],
+  [
+   "Mengerti",
+   "DOM berubah (-1916 byte)"
+  ]
+ ]
+}

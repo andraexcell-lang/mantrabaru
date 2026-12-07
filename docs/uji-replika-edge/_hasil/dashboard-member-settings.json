@@ -1,0 +1,233 @@
+{
+ "rute": "/dashboard/member/settings",
+ "info": {
+  "title": "Pengaturan | Mantra Riset",
+  "judul": [
+   "Pengaturan"
+  ]
+ },
+ "jumlahUnik": 55,
+ "diuji": 55,
+ "baris": [
+  [
+   "Sembunyikan menu",
+   "DOM berubah (-2191 byte)"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Cek Plagiasi 🔥 HOT",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Cek Drillbit",
+   "pindah halaman → /dashboard/member/drillbit"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pesan (toast): Buka menu browser → “Tambahkan ke layar utama”."
+  ],
+  [
+   "Terang",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Gelap",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Notifikasi",
+   "membuka menu/popover"
+  ],
+  [
+   "Menu akun",
+   "membuka menu/dialog/panel"
+  ],
+  [
+   "Ganti foto profil",
+   "DOM berubah (-1032 byte)"
+  ],
+  [
+   "Unggah foto (JPG/PNG, maks 8 MB)",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "— S1 S2 S3",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Simpan Perubahan",
+   "pesan (toast): Profil diperbarui."
+  ],
+  [
+   "Tampilkan password",
+   "DOM berubah (-4 byte)"
+  ],
+  [
+   "Simpan Password",
+   "pesan (toast): Password baru minimal 8 karakter."
+  ],
+  [
+   "Aktifkan",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Atur",
+   "DOM berubah (-10 byte)"
+  ],
+  [
+   "Tutup",
+   "DOM berubah (-1927 byte)"
+  ],
+  [
+   "Install sekarang",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Per sub-bab Sub-bab langsung tampil utuh begitu selesai — paling cepat",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Kata per kata Diketik seperti AI menulis langsung. Lebih menarik untuk",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Keluar dari akun",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Hapus Akun Saya",
+   "nonaktif (disabled)"
+  ],
+  [
+   "Buat kunci",
+   "pesan (toast): Kunci API dibuat. Salin sekarang — hanya ditampilkan sekali."
+  ],
+  [
+   "Cabut kunci",
+   "pesan (toast): Kunci dicabut."
+  ],
+  [
+   "Buka asisten",
+   "DOM berubah (+2225 byte)"
+  ],
+  [
+   "Mengerti",
+   "DOM berubah (-1916 byte)"
+  ]
+ ]
+}

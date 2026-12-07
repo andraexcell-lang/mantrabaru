@@ -1,0 +1,496 @@
+{
+ "rute": "/dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816",
+ "info": {
+  "title": "Studio | Mantra Riset",
+  "judul": [
+   "PENGARUH MOTIVASI KERJA DAN BUDAYA ORGANISASI TERHADAP KINERJA PEGAWAI DINAS PENDIDIKAN KOTA MEDAN",
+   "KATA PENGANTAR",
+   "LEMBAR PERSETUJUAN",
+   "LEMBAR PENGESAHAN"
+  ]
+ },
+ "jumlahUnik": 142,
+ "diuji": 120,
+ "baris": [
+  [
+   "Tampilkan menu",
+   "DOM berubah (-2191 byte)"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Cek Plagiasi",
+   "pindah halaman → /dashboard/member/turnitin"
+  ],
+  [
+   "Cek Drillbit",
+   "pindah halaman → /dashboard/member/drillbit"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pesan (toast): Buka menu browser → “Tambahkan ke layar utama”."
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Bab I Pendahuluan",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Bab II Tinjauan Pustaka",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Bab III Metodologi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Bab IV Hasil Penelitian dan Pembahasan",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Bab V Penutup",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Lampiran",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Daftar Pustaka 62",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Tambah Sitasi GRATIS",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Tambahkan artikel PDF milikmu sendiri sebagai referensi (maksimal 20)",
+   "pindah halaman → /dashboard/member/impor"
+  ],
+  [
+   "Sisipkan sub-bab baru ke bab mana pun — atau susun bab & sub-bab mengi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Prediksi Soal Sidang Daftar pertanyaan & jawaban dalam bentuk teks. In",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Catatan revisi per bab dalam bentuk PDF",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Buka naskah ini di editor Word (salinan Word milik proyek — heading, d",
+   "pindah halaman → /dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816/word"
+  ],
+  [
+   "Unduh Word",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Buka hasil generate di editor Word (ribbon, klik kanan Tambah Sitasi/P",
+   "pindah halaman → /dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816/word"
+  ],
+  [
+   "Hubungkan Mendeley supaya referensi proyek otomatis masuk ke pustakamu",
+   "pindah halaman → /dashboard/member/impor"
+  ],
+  [
+   "Cek Plagiasi",
+   "pindah halaman → /dashboard/member/turnitin"
+  ],
+  [
+   "Format penomoran sub-bab",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Berapa studi yang dibahas di \"Penelitian Terdahulu\". Berlaku saat sub-",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Rapikan tujuan, hipotesis, kerangka konsep & Bab III agar sesuai rumus",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Atur jumlah rumusan masalah dan jumlah referensi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Selengkapnya",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Susun ulang abstrak dari isi naskah terbaru (mis. sesudah Bab IV/V diu",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Generate Ulang Bab Ini",
+   "klik memicu proses berat (tidak selesai ≤40 dtk)"
+  ],
+  [
+   "Tambah Sub-bab",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Buat PPT 📊",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Buat Pertanyaan Sidang 🎤",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Perdalam sub-bab ini — gratis sekali per bab, berikutnya 1 kredit. Isi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Ringkas sub-bab ini — gratis sekali per bab, berikutnya 1 kredit. Judu",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Penjelasan: bagian-bagian sub-bab ini dan fungsinya, dengan bahasa sed",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Hapus sub-bab",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Lihat bukti kutipan",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Tambah data awal",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Tulis ulang Latar Belakang",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Sembunyikan saran",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Ubah bagan",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Sudah saya isi",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Unduh referensi yang dikutip di daftar ini (.ris) — tinggal impor ke M",
+   "pindah halaman → /dashboard/member/impor"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.56403/bejam.v3i2.211"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.60036/jbm.690"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.30738/md.v8i2.18059"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.31004/jerkin.v4i1.1755"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.24843/bse.2025.v30.i02.p06"
+  ],
+  [
+   "Cari buku ini di Google untuk memastikan sumbernya",
+   "tautan keluar → https://www.google.com/search?q=%22Prosedur%20Penelitian%3A%20Suatu%20Pendekatan%20Praktik%22%20Arikunto%2C%20Suharsimi%202019"
+  ],
+  [
+   "Cari buku ini di Google untuk memastikan sumbernya",
+   "tautan keluar → https://www.google.com/search?q=%22Armstrong's%20Handbook%20of%20Human%20Resource%20Management%20Practice%22%20Armstrong%2C%20Michael%202017"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.55681/jige.v5i2.2666"
+  ],
+  [
+   "Cari buku ini di Google untuk memastikan sumbernya",
+   "tautan keluar → https://www.google.com/search?q=%22Research%20Design%3A%20Pendekatan%20Kualitatif%2C%20Kuantitatif%2C%20dan%20Campuran%22%20Creswell%2C%20John%20W.%202017"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.35794/emba.1.3.2013.1907"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.33373/dms.v12i2.5824"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.51878/manajerial.v1i1.227"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.58777/rbm.v1i1.22"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.36418/jurnalsostech.v3i2.640"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.47353/ijema.v1i3.40"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.57178/paradoks.v7i4.987"
+  ],
+  [
+   "Cari buku ini di Google untuk memastikan sumbernya",
+   "tautan keluar → https://www.google.com/search?q=%22Organizations%3A%20Behavior%2C%20Structure%2C%20Processes%22%20Gibson%2C%20James%20L.%2C%20Ivancevich%2C%20John%20M.%2C%20Donnelly%2C%20James%20H.%20Jr.%2C%20Konopaske%2C%20Robert%202012"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.37476/akmen.v20i3.4410"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.47191/ijsshr/v6-i10-40"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.55927/ijcs.v1i9.10538"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.36232/jppadap.v3i2.5808"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.47709/jumansi.v5i1.2203"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.29407/y03w4758"
+  ],
+  [
+   "Cari buku ini di Google untuk memastikan sumbernya",
+   "tautan keluar → https://www.google.com/search?q=%22Cultures%20and%20Organizations%3A%20Software%20of%20the%20Mind%22%20Hofstede%2C%20Geert%2C%20Hofstede%2C%20Gert%20Jan%2C%20Minkov%2C%20Michael%202010"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.56975/ijsdr.v10i6.303567"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.37476/akmen.v21i2.4881"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.36985/zjxdsr52"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.35965/jbm.v7i1.5183"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.32529/jim.v9i2.4348"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.61404/mutiara.v3i3.421"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.24127/simplex.v3i2.3203"
+  ],
+  [
+   "Cari buku ini di Google untuk memastikan sumbernya",
+   "tautan keluar → https://www.google.com/search?q=%22Human%20Resource%20Management%22%20Mathis%2C%20Robert%20L.%2C%20Jackson%2C%20John%20H.%202011"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.60036/jbm.v1i2.18"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.47191/ijcsrr/v5-i12-49"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.37531/biemr.v4i1.1555"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.59165/oikonomia.v2i2.83"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.23887/pjmb.v6i2.45972"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.36733/emas.v6i2.11323"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.31004/jn.v10i1.52356"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.60076/ijeam.v2i2.1415"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.47191/jefms/v8-i9-38"
+  ],
+  [
+   "Cari buku ini di Google untuk memastikan sumbernya",
+   "tautan keluar → https://www.google.com/search?q=%22Organizational%20Behavior%20(Global%20Edition)%22%20Robbins%2C%20Stephen%20P.%202017"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.18502/kss.v9i28.17293"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.55606/jubima.v4i3.4532"
+  ],
+  [
+   "Cari buku ini di Google untuk memastikan sumbernya",
+   "tautan keluar → https://www.google.com/search?q=%22Organizational%20Culture%20and%20Leadership%22%20Schein%2C%20Edgar%20H.%202010"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.31004/koloni.v5i3.1261"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.61715/jmeb.v2i1.77"
+  ],
+  [
+   "DOI",
+   "tautan keluar → https://doi.org/10.58812/wsbm.v4i01.2731"
+  ]
+ ]
+}

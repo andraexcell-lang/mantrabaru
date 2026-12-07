@@ -1,0 +1,288 @@
+{
+ "rute": "/dashboard/member/ppt",
+ "info": {
+  "title": "Generate PPT | Mantra Riset",
+  "judul": [
+   "Generate PPT",
+   "Jenis presentasi",
+   "Tema warna",
+   "Sumber materi"
+  ]
+ },
+ "jumlahUnik": 68,
+ "diuji": 68,
+ "baris": [
+  [
+   "Sembunyikan menu",
+   "DOM berubah (+2191 byte)"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Cek Plagiasi 🔥 HOT",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Cek Drillbit",
+   "pindah halaman → /dashboard/member/drillbit"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pesan (toast): Buka menu browser → “Tambahkan ke layar utama”."
+  ],
+  [
+   "Terang",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Gelap",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Notifikasi",
+   "membuka menu/popover"
+  ],
+  [
+   "Menu akun",
+   "membuka menu/dialog/panel"
+  ],
+  [
+   "Seminar Proposal 10–15 slide Fokus pada latar belakang, gap, teori, da",
+   "DOM berubah (-1031 byte)"
+  ],
+  [
+   "Seminar Hasil 12–18 slide Fokus pada hasil, pembahasan, kesimpulan, da",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Sempro Pro",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Navy Emas",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Biru Pro",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Biru Langit",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Indigo",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Ungu Royal",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Magenta",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Pink Rose",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Merah",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Maroon",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Oranye Hangat",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Kuning Emas",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Coklat Kopi",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Hijau Army",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Hijau Daun",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Hijau Emerald",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Teal Modern",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Toska",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Abu Slate",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Hitam Emas",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Warna sendiri Pilih warna apa pun, misalnya warna kampusmu.",
+   "DOM berubah (-420 byte)"
+  ],
+  [
+   "Unggah file",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Dari Studio Skripsi",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Generate PPT",
+   "nonaktif (disabled)"
+  ],
+  [
+   "Unduh",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Unduh",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Buka asisten",
+   "DOM berubah (+2225 byte)"
+  ],
+  [
+   "Tutup",
+   "DOM berubah (-2225 byte)"
+  ],
+  [
+   "Mengerti",
+   "DOM berubah (-1916 byte)"
+  ]
+ ]
+}

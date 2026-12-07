@@ -1,0 +1,237 @@
+{
+ "rute": "/dashboard/member/sidang",
+ "info": {
+  "title": "Simulasi Sidang | Mantra Riset",
+  "judul": [
+   "Simulasi Sidang"
+  ]
+ },
+ "jumlahUnik": 56,
+ "diuji": 56,
+ "baris": [
+  [
+   "Tampilkan menu",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Cek Plagiasi",
+   "elemen ada tapi tidak bisa diklik (tertutup/berubah state)"
+  ],
+  [
+   "Cek Drillbit",
+   "pindah halaman → /dashboard/member/drillbit"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pesan (toast): Buka menu browser → “Tambahkan ke layar utama”."
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Notifikasi",
+   "membuka menu/popover"
+  ],
+  [
+   "Menu akun",
+   "membuka menu/dialog/panel"
+  ],
+  [
+   "Dari proyek Studio",
+   "DOM berubah (-1031 byte)"
+  ],
+  [
+   "Unggah berkas",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "PENGARUH BUDAYA KERJA DIGITAL DAN BEBAN KERJA BERLEBIH TERHADAP KINERJ",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Unggah lewat Impor",
+   "pindah halaman → /dashboard/member/impor"
+  ],
+  [
+   "Seminar Proposal Menguji Bab I–III: urgensi, teori, dan rancangan meto",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Seminar Hasil Menguji sampai Bab IV–V: temuan, pembahasan, dan simpula",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "🇮🇩 Bahasa Indonesia",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "🇬🇧 English",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Dr. Sarah Wijaya, M.Pd. Dosen metodologi — teliti & sistematis Suara w",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Dr. Bima Pratama, M.M. Dosen praktisi — logika & relevansi Suara pria",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Jenderal (Purn.) Surya Wibawa, M.Si. Gaya militer — komando, to the po",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Prof. Rendra Mahardika, M.A. Sang orator — retoris & menjebak 🎙️ Suar",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Ramah Gaya pembimbing — tetap menguji, nada suportif.",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Kritis Tegas, tidak mudah puas, mencari kelemahan penelitian.",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "🔥 Killer Galak, nada tinggi, tak ramah, membongkar tiap celah. Siap m",
+   "DOM berubah (+15 byte)"
+  ],
+  [
+   "15 menit 15 kredit",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "30 menit 25 kredit",
+   "DOM berubah (status/kelas aktif berubah)"
+  ],
+  [
+   "Mulai Simulasi Sidang",
+   "pesan (toast): Kredit tidak cukup. Dibutuhkan 25 kredit, saldo Anda 5."
+  ],
+  [
+   "Buka asisten",
+   "DOM berubah (+2225 byte)"
+  ],
+  [
+   "Tutup",
+   "DOM berubah (-2225 byte)"
+  ],
+  [
+   "Mengerti",
+   "DOM berubah (-1916 byte)"
+  ]
+ ]
+}

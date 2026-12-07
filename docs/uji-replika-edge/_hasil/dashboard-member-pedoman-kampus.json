@@ -1,0 +1,495 @@
+{
+ "rute": "/dashboard/member/pedoman-kampus",
+ "info": {
+  "title": "Pedoman Kampus | Mantra Riset",
+  "judul": [
+   "Pilih pedoman kampus untuk mengerjakan skripsi, tesis, dan disertasi",
+   "Kampus teratas",
+   "Semua kampus (137)"
+  ]
+ },
+ "jumlahUnik": 175,
+ "diuji": 120,
+ "baris": [
+  [
+   "Tampilkan menu",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Cek Plagiasi",
+   "elemen ada tapi tidak bisa diklik (tertutup/berubah state)"
+  ],
+  [
+   "Cek Drillbit",
+   "pindah halaman → /dashboard/member/drillbit"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pesan (toast): Buka menu browser → “Tambahkan ke layar utama”."
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Notifikasi",
+   "membuka menu/popover"
+  ],
+  [
+   "Menu akun",
+   "membuka menu/dialog/panel"
+  ],
+  [
+   "Universitas Pamulang Tangerang Selatan",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unpam"
+  ],
+  [
+   "Universitas Terbuka Tangerang Selatan",
+   "pindah halaman → /dashboard/member/pedoman-kampus/ut"
+  ],
+  [
+   "Universitas Negeri Yogyakarta Yogyakarta",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uny"
+  ],
+  [
+   "Universitas Pelita Bangsa Cikarang, Bekasi",
+   "pindah halaman → /dashboard/member/pedoman-kampus/pelitabangsa"
+  ],
+  [
+   "Universitas Negeri Makassar Makassar",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unm"
+  ],
+  [
+   "Universitas Negeri Surabaya Surabaya",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unesa"
+  ],
+  [
+   "Universitas Negeri Padang Padang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unp"
+  ],
+  [
+   "Universitas Negeri Medan Medan",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unimed"
+  ],
+  [
+   "Universitas Pendidikan Indonesia Bandung",
+   "pindah halaman → /dashboard/member/pedoman-kampus/upi"
+  ],
+  [
+   "Universitas Brawijaya Malang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/ub"
+  ],
+  [
+   "Universitas Negeri Semarang Semarang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unnes"
+  ],
+  [
+   "Universitas Hasanuddin Makassar",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unhas"
+  ],
+  [
+   "Institut Agama Islam Negeri Pontianak Pontianak Pedoman belum tersedia",
+   "pindah halaman → /dashboard/member/pedoman-kampus/iainptk"
+  ],
+  [
+   "Institut Pertanian Bogor Bogor",
+   "pindah halaman → /dashboard/member/pedoman-kampus/ipb"
+  ],
+  [
+   "Institut Seni Indonesia Bali Denpasar Pedoman belum tersedia",
+   "pindah halaman → /dashboard/member/pedoman-kampus/isibali"
+  ],
+  [
+   "Institut Teknologi Bandung Bandung",
+   "pindah halaman → /dashboard/member/pedoman-kampus/itb"
+  ],
+  [
+   "Institut Teknologi Nasional Bandung Bandung Pedoman belum tersedia",
+   "pindah halaman → /dashboard/member/pedoman-kampus/itenas"
+  ],
+  [
+   "Institut Teknologi Sepuluh Nopember Surabaya",
+   "pindah halaman → /dashboard/member/pedoman-kampus/its"
+  ],
+  [
+   "Universitas Ahmad Dahlan Yogyakarta",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uad"
+  ],
+  [
+   "Universitas Airlangga Surabaya",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unair"
+  ],
+  [
+   "Universitas AMIKOM Yogyakarta Yogyakarta",
+   "pindah halaman → /dashboard/member/pedoman-kampus/amikom"
+  ],
+  [
+   "Universitas Andalas Padang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unand"
+  ],
+  [
+   "Universitas Atma Jaya Yogyakarta Yogyakarta",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uajy"
+  ],
+  [
+   "Universitas Bengkulu Bengkulu",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unib"
+  ],
+  [
+   "Universitas Bina Nusantara Jakarta",
+   "pindah halaman → /dashboard/member/pedoman-kampus/binus"
+  ],
+  [
+   "Universitas Bina Sarana Informatika Jakarta",
+   "pindah halaman → /dashboard/member/pedoman-kampus/ubsi"
+  ],
+  [
+   "Universitas Borneo Tarakan Tarakan",
+   "pindah halaman → /dashboard/member/pedoman-kampus/ubt"
+  ],
+  [
+   "Universitas Budi Luhur Jakarta Pedoman belum tersedia",
+   "pindah halaman → /dashboard/member/pedoman-kampus/budiluhur"
+  ],
+  [
+   "Universitas Dian Nuswantoro Semarang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/udinus"
+  ],
+  [
+   "Universitas Diponegoro Semarang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/undip"
+  ],
+  [
+   "Universitas Esa Unggul Jakarta Pedoman belum tersedia",
+   "pindah halaman → /dashboard/member/pedoman-kampus/esaunggul"
+  ],
+  [
+   "Universitas Gadjah Mada Yogyakarta",
+   "pindah halaman → /dashboard/member/pedoman-kampus/ugm"
+  ],
+  [
+   "Universitas Gunadarma Depok",
+   "pindah halaman → /dashboard/member/pedoman-kampus/gunadarma"
+  ],
+  [
+   "Universitas Halu Oleo Kendari Pedoman belum tersedia",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uho"
+  ],
+  [
+   "Universitas Indonesia Depok",
+   "pindah halaman → /dashboard/member/pedoman-kampus/ui"
+  ],
+  [
+   "Universitas Indraprasta PGRI Jakarta Pedoman belum tersedia",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unindra"
+  ],
+  [
+   "Universitas Islam Bandung Bandung",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unisba"
+  ],
+  [
+   "Universitas Islam Indonesia Yogyakarta",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uii"
+  ],
+  [
+   "Universitas Islam Malang Malang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unisma"
+  ],
+  [
+   "Universitas Islam Negeri Alauddin Makassar Makassar/Gowa",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uinalauddin"
+  ],
+  [
+   "Universitas Islam Negeri Ar-Raniry Banda Aceh",
+   "pindah halaman → /dashboard/member/pedoman-kampus/arraniry"
+  ],
+  [
+   "Universitas Islam Negeri Imam Bonjol Padang Padang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uinib"
+  ],
+  [
+   "Universitas Islam Negeri Maulana Malik Ibrahim Malang Malang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uinmalang"
+  ],
+  [
+   "Universitas Islam Negeri Raden Fatah Palembang Palembang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/radenfatah"
+  ],
+  [
+   "Universitas Islam Negeri Raden Intan Lampung Bandar Lampung Pedoman be",
+   "pindah halaman → /dashboard/member/pedoman-kampus/radenintan"
+  ],
+  [
+   "Universitas Islam Negeri Raden Mas Said Surakarta Surakarta",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uinsaid"
+  ],
+  [
+   "Universitas Islam Negeri Salatiga Salatiga Pedoman belum tersedia",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uinsalatiga"
+  ],
+  [
+   "Universitas Islam Negeri Sayyid Ali Rahmatullah Tulungagung Tulungagun",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uinsatu"
+  ],
+  [
+   "Universitas Islam Negeri Siber Syekh Nurjati Cirebon Cirebon",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uinssc"
+  ],
+  [
+   "Universitas Islam Negeri Sultan Syarif Kasim Riau Pekanbaru",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uinsuska"
+  ],
+  [
+   "Universitas Islam Negeri Sunan Ampel Surabaya Surabaya Pedoman belum t",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uinsa"
+  ],
+  [
+   "Universitas Islam Negeri Sunan Gunung Djati Bandung Bandung",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uinsgd"
+  ],
+  [
+   "Universitas Islam Negeri Sunan Kalijaga Yogyakarta Yogyakarta",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uinsuka"
+  ],
+  [
+   "Universitas Islam Negeri Sunan Kudus Kudus",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uinsuku"
+  ],
+  [
+   "Universitas Islam Negeri Syarif Hidayatullah Jakarta Tangerang Selatan",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uinjkt"
+  ],
+  [
+   "Universitas Islam Negeri Walisongo Semarang Semarang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/walisongo"
+  ],
+  [
+   "Universitas Islam Riau Pekanbaru",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uir"
+  ],
+  [
+   "Universitas Islam Sultan Agung Semarang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unissula"
+  ],
+  [
+   "Universitas Jambi Jambi",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unja"
+  ],
+  [
+   "Universitas Jember Jember",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unej"
+  ],
+  [
+   "Universitas Jenderal Achmad Yani Cimahi",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unjani"
+  ],
+  [
+   "Universitas Jenderal Soedirman Purwokerto",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unsoed"
+  ],
+  [
+   "Universitas Katolik Parahyangan Bandung",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unpar"
+  ],
+  [
+   "Universitas Katolik Soegijapranata Semarang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unika"
+  ],
+  [
+   "Universitas Katolik Widya Mandala Surabaya Surabaya",
+   "pindah halaman → /dashboard/member/pedoman-kampus/ukwms"
+  ],
+  [
+   "Universitas Komputer Indonesia Bandung",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unikom"
+  ],
+  [
+   "Universitas Kristen Duta Wacana Yogyakarta",
+   "pindah halaman → /dashboard/member/pedoman-kampus/ukdw"
+  ],
+  [
+   "Universitas Kristen Petra Surabaya",
+   "pindah halaman → /dashboard/member/pedoman-kampus/petra"
+  ],
+  [
+   "Universitas Kristen Satya Wacana Salatiga Pedoman belum tersedia",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uksw"
+  ],
+  [
+   "Universitas Lambung Mangkurat Banjarmasin",
+   "pindah halaman → /dashboard/member/pedoman-kampus/ulm"
+  ],
+  [
+   "Universitas Lampung Bandar Lampung",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unila"
+  ],
+  [
+   "Universitas Lancang Kuning Pekanbaru",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unilak"
+  ],
+  [
+   "Universitas Malikussaleh Lhokseumawe",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unimal"
+  ],
+  [
+   "Universitas Maritim Raja Ali Haji Tanjungpinang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/umrah"
+  ],
+  [
+   "Universitas Mataram Mataram",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unram"
+  ],
+  [
+   "Universitas Medan Area Medan",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uma"
+  ],
+  [
+   "Universitas Mercu Buana Jakarta",
+   "pindah halaman → /dashboard/member/pedoman-kampus/mercubuana"
+  ],
+  [
+   "Universitas Muhammadiyah Jakarta Jakarta/Tangerang Selatan",
+   "pindah halaman → /dashboard/member/pedoman-kampus/umj"
+  ],
+  [
+   "Universitas Muhammadiyah Kalimantan Timur Samarinda",
+   "pindah halaman → /dashboard/member/pedoman-kampus/umkt"
+  ],
+  [
+   "Universitas Muhammadiyah Makassar Makassar",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unismuh"
+  ],
+  [
+   "Universitas Muhammadiyah Malang Malang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/umm"
+  ],
+  [
+   "Universitas Muhammadiyah Prof. Dr. Hamka Jakarta",
+   "pindah halaman → /dashboard/member/pedoman-kampus/uhamka"
+  ],
+  [
+   "Universitas Muhammadiyah Purwokerto Purwokerto Pedoman belum tersedia",
+   "pindah halaman → /dashboard/member/pedoman-kampus/ump"
+  ],
+  [
+   "Universitas Muhammadiyah Purworejo Purworejo",
+   "pindah halaman → /dashboard/member/pedoman-kampus/umpwr"
+  ],
+  [
+   "Universitas Muhammadiyah Semarang Semarang",
+   "pindah halaman → /dashboard/member/pedoman-kampus/unimus"
+  ]
+ ]
+}

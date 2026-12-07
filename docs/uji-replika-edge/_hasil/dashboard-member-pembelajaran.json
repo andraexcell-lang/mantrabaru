@@ -1,0 +1,243 @@
+{
+ "rute": "/dashboard/member/pembelajaran",
+ "info": {
+  "title": "Pembelajaran | Mantra Riset",
+  "judul": [
+   "Belajar Nyusun Skripsi, Tesis, dan Artikel Step by Step",
+   "Pilih jalur belajar",
+   "Ebook Gratis"
+  ]
+ },
+ "jumlahUnik": 57,
+ "diuji": 57,
+ "baris": [
+  [
+   "Sembunyikan menu",
+   "DOM berubah (+2184 byte)"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "pindah halaman → /dashboard/member/asisten"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Cek Plagiasi 🔥 HOT",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Cek Drillbit",
+   "pindah halaman → /dashboard/member/drillbit"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pesan (toast): Buka menu browser → “Tambahkan ke layar utama”."
+  ],
+  [
+   "Terang",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Gelap",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Notifikasi",
+   "membuka menu/popover"
+  ],
+  [
+   "Menu akun",
+   "membuka menu/dialog/panel"
+  ],
+  [
+   "Video Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran & Ebook",
+   "DOM berubah (-1031 byte)"
+  ],
+  [
+   "Mulai dari Skripsi",
+   "DOM berubah (+4911 byte)"
+  ],
+  [
+   "Unduh Ebook Gratis",
+   "pesan (toast): Menyiapkan ebook… unduhan akan dimulai."
+  ],
+  [
+   "S1 Skripsi Dari cari masalah sampai sidang, dibahas step by step. 11 b",
+   "DOM berubah (+4911 byte)"
+  ],
+  [
+   "S2 Tesis Materi tesis S2: cari gap dan novelty, susun teori dan metode",
+   "DOM berubah (-1729 byte)"
+  ],
+  [
+   "S3 Disertasi Panduan ringkas menyusun disertasi S3, dari mencari novel",
+   "DOM berubah (+11 byte)"
+  ],
+  [
+   "Jurnal Artikel Jurnal Cara menulis artikel jurnal dan mengubah skripsi",
+   "DOM berubah (-6 byte)"
+  ],
+  [
+   "Semua Ragam Metode Pahami dulu delapan metode penelitian yang paling s",
+   "DOM berubah (+350 byte)"
+  ],
+  [
+   "D3–S1 Karya Ilmiah Lain Makalah, proposal, laporan PKL, Karil UT, esai",
+   "DOM berubah (+16 byte)"
+  ],
+  [
+   "Ebook Panduan Skripsi Bab 1–3 (versi asli mimin) 1,2 MB · 31 halaman",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Ebook Panduan Skripsi 79 materi · PDF",
+   "pesan (toast): Menyiapkan ebook… unduhan akan dimulai."
+  ],
+  [
+   "Ebook Panduan Tesis 32 materi · PDF",
+   "pesan (toast): Menyiapkan ebook… unduhan akan dimulai."
+  ],
+  [
+   "Ebook Panduan Disertasi 34 materi · PDF",
+   "pesan (toast): Menyiapkan ebook… unduhan akan dimulai."
+  ],
+  [
+   "Ebook Panduan Artikel Jurnal 29 materi · PDF",
+   "pesan (toast): Menyiapkan ebook… unduhan akan dimulai."
+  ],
+  [
+   "Ebook Panduan Ragam Metode 37 materi · PDF",
+   "pesan (toast): Menyiapkan ebook… unduhan akan dimulai."
+  ],
+  [
+   "Ebook Panduan Karya Ilmiah Lain 32 materi · PDF",
+   "pesan (toast): Menyiapkan ebook… unduhan akan dimulai."
+  ],
+  [
+   "Buka asisten",
+   "DOM berubah (+2225 byte)"
+  ],
+  [
+   "Tutup",
+   "DOM berubah (-2225 byte)"
+  ],
+  [
+   "Mengerti",
+   "DOM berubah (-1916 byte)"
+  ]
+ ]
+}

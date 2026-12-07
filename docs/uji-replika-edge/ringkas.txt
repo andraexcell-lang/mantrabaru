@@ -1,0 +1,461 @@
+rute | unik | diuji | pindah | dialog | popover | toast | dom | berat | hilang | tertutup | disabled | luar | lewat | diam
+/dashboard/member/affiliate | 39 | 39 | 28 | 0 | 1 | 2 | 3 | 0 | 0 | 1 | 0 | 0 | 1 | 2
+/dashboard/member/artikel-scopus | 42 | 42 | 31 | 0 | 1 | 1 | 4 | 0 | 3 | 0 | 0 | 0 | 1 | 0
+/dashboard/member/artikel-sinta/baru | 71 | 71 | 30 | 0 | 1 | 10 | 23 | 0 | 0 | 1 | 2 | 0 | 1 | 2
+/dashboard/member/artikel-sinta | 42 | 42 | 31 | 0 | 1 | 1 | 4 | 0 | 3 | 0 | 0 | 0 | 1 | 0
+/dashboard/member/asisten | 52 | 52 | 28 | 0 | 1 | 1 | 15 | 0 | 3 | 0 | 1 | 0 | 1 | 1
+/dashboard/member/billing | 54 | 54 | 30 | 1 | 1 | 1 | 14 | 0 | 2 | 1 | 0 | 0 | 1 | 2
+/dashboard/member/brainstorming | 65 | 65 | 28 | 0 | 1 | 1 | 28 | 0 | 0 | 1 | 1 | 0 | 1 | 3
+/dashboard/member/cari-ebook | 44 | 44 | 28 | 0 | 1 | 2 | 6 | 0 | 3 | 0 | 0 | 0 | 1 | 2
+/dashboard/member/citation | 44 | 44 | 28 | 0 | 1 | 3 | 5 | 0 | 0 | 1 | 1 | 0 | 1 | 3
+/dashboard/member/custom | 69 | 69 | 28 | 0 | 1 | 5 | 20 | 1 | 4 | 1 | 3 | 0 | 2 | 3
+/dashboard/member/dosen-ai | 39 | 39 | 29 | 0 | 1 | 1 | 3 | 0 | 0 | 1 | 0 | 0 | 1 | 2
+/dashboard/member/drillbit | 42 | 42 | 28 | 0 | 1 | 1 | 5 | 0 | 0 | 1 | 1 | 0 | 1 | 3
+/dashboard/member/karil | 41 | 41 | 29 | 0 | 1 | 1 | 4 | 0 | 3 | 0 | 0 | 0 | 1 | 1
+/dashboard/member/kelayakan-judul | 39 | 39 | 28 | 0 | 1 | 1 | 4 | 0 | 0 | 1 | 1 | 0 | 1 | 1
+/dashboard/member/komunitas | 129 | 120 | 41 | 0 | 1 | 8 | 53 | 0 | 12 | 2 | 0 | 0 | 1 | 1
+/dashboard/member/kredit | 42 | 42 | 30 | 0 | 1 | 1 | 4 | 0 | 3 | 0 | 0 | 0 | 1 | 1
+/dashboard/member/novelty | 40 | 40 | 28 | 0 | 1 | 1 | 6 | 0 | 0 | 1 | 0 | 0 | 1 | 1
+/dashboard/member/olah-data | 47 | 47 | 28 | 0 | 1 | 8 | 4 | 0 | 3 | 0 | 0 | 0 | 1 | 1
+/dashboard/member/parafrase | 47 | 47 | 28 | 0 | 1 | 1 | 7 | 0 | 3 | 0 | 2 | 0 | 1 | 3
+/dashboard/member/pedoman-kampus | 175 | 120 | 113 | 0 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 2
+/dashboard/member/pembelajaran | 57 | 57 | 29 | 0 | 1 | 8 | 12 | 0 | 3 | 0 | 0 | 0 | 1 | 2
+/dashboard/member/penulisan | 41 | 41 | 28 | 0 | 1 | 1 | 6 | 0 | 1 | 1 | 0 | 0 | 1 | 1
+/dashboard/member/ppt | 68 | 68 | 28 | 0 | 1 | 1 | 27 | 0 | 3 | 0 | 1 | 0 | 1 | 5
+/dashboard/member/proyek-baru | 74 | 74 | 31 | 0 | 1 | 3 | 29 | 0 | 3 | 0 | 0 | 0 | 1 | 5
+/dashboard/member/proyek | 54 | 54 | 40 | 0 | 1 | 1 | 6 | 0 | 0 | 1 | 0 | 0 | 2 | 2
+/dashboard/member/rapihkan | 39 | 39 | 28 | 0 | 1 | 1 | 4 | 0 | 0 | 1 | 0 | 0 | 1 | 2
+/dashboard/member/revisi | 45 | 45 | 28 | 0 | 1 | 1 | 7 | 0 | 3 | 0 | 2 | 0 | 1 | 1
+/dashboard/member/settings | 55 | 55 | 28 | 0 | 1 | 5 | 8 | 0 | 4 | 0 | 1 | 0 | 2 | 5
+/dashboard/member/sidang | 56 | 56 | 29 | 0 | 1 | 2 | 16 | 0 | 0 | 1 | 0 | 0 | 1 | 5
+/dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816 | 142 | 120 | 42 | 0 | 0 | 1 | 1 | 2 | 0 | 0 | 0 | 48 | 2 | 24
+/dashboard/member/studio/706d725f-efdc-46d3-92c5-6e6a7a41bcb1 | 139 | 120 | 42 | 0 | 0 | 1 | 1 | 11 | 0 | 0 | 0 | 51 | 2 | 12
+/dashboard/member/studio/8ee249b2-1f79-447c-afc6-97d503e85a24 | 68 | 68 | 42 | 0 | 0 | 1 | 1 | 6 | 0 | 0 | 0 | 0 | 1 | 17
+/dashboard/member/studio/c79e4bc0-4b43-4d3d-b0f2-41977e9c9f6c | 68 | 68 | 41 | 0 | 0 | 1 | 1 | 11 | 0 | 0 | 0 | 0 | 1 | 13
+/dashboard/member/turnitin | 44 | 44 | 29 | 0 | 1 | 1 | 6 | 0 | 3 | 0 | 1 | 0 | 1 | 1
+/dashboard/member/tuton | 40 | 40 | 30 | 0 | 1 | 2 | 4 | 0 | 0 | 1 | 0 | 0 | 1 | 0
+/dashboard/member/tutorial | 42 | 42 | 28 | 0 | 1 | 1 | 5 | 0 | 4 | 0 | 0 | 0 | 1 | 1
+/dashboard/member/verifikasi-referensi | 41 | 41 | 28 | 0 | 1 | 1 | 5 | 0 | 3 | 0 | 0 | 0 | 1 | 1
+/dashboard/member/word | 48 | 48 | 28 | 0 | 1 | 4 | 7 | 0 | 3 | 0 | 0 | 0 | 1 | 3
+/dashboard/member | 64 | 64 | 43 | 0 | 1 | 3 | 7 | 0 | 3 | 0 | 0 | 2 | 2 | 2
+TOTAL | - | - | 1294 | 1 | 35 | 90 | 365 | 31 | 75 | 18 | 17 | 101 | 45 | 136
+
+=== TOMBOL YANG TIDAK BEREAKSI / PERLU PERHATIAN ===
+
+## /dashboard/member/affiliate (3)
+  - Tampilkan menu :: tidak ada perubahan terlihat
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - Affiliate :: tidak ada perubahan terlihat
+
+## /dashboard/member/artikel-scopus (3)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+
+## /dashboard/member/artikel-sinta/baru (3)
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - Kuantitatif Survei/angket, uji pengaruh atau hubungan :: tidak ada perubahan terlihat
+  - Mengerti :: tidak ada perubahan terlihat
+
+## /dashboard/member/artikel-sinta (3)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+
+## /dashboard/member/asisten (4)
+  - AI Mantra Riset :: tidak ada perubahan terlihat
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+
+## /dashboard/member/billing (5)
+  - Tampilkan menu :: tidak ada perubahan terlihat
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - Billing :: tidak ada perubahan terlihat
+  - Populer 3 BULAN Rp 299.000 / 3 bulan 300 + 65 bonus kredit ≈ 13 skrips :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Populer 3 BULAN Rp 450.000 / 3 bulan 450 + 75 bonus kredit ≈ 19 skrips :: elemen tidak ada di DOM saat diklik (UI kondisional)
+
+## /dashboard/member/brainstorming (4)
+  - Tampilkan menu :: tidak ada perubahan terlihat
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - Brainstorming Judul :: tidak ada perubahan terlihat
+  - Skripsi :: tidak ada perubahan terlihat
+
+## /dashboard/member/cari-ebook (5)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Cari Ebook :: tidak ada perubahan terlihat
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Semua bahasa Indonesia Inggris :: tidak ada perubahan terlihat
+
+## /dashboard/member/citation (4)
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - Cari Artikel :: tidak ada perubahan terlihat
+  - Semua bahasa Indonesia Inggris :: tidak ada perubahan terlihat
+  - Semua indeks Sinta (Indonesia) Scopus (internasional) Acak :: tidak ada perubahan terlihat
+
+## /dashboard/member/custom (9)
+  - Tampilkan menu :: tidak ada perubahan terlihat
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - Lanjutkan Skripsi :: tidak ada perubahan terlihat
+  - Mulai baru :: klik memicu proses berat (tidak selesai ≤40 dtk)
+  - ✓ Umum :: tidak ada perubahan terlihat
+  - Turunkan :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Tambah sub-sub-bab :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Tambah sub-bab :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Sarankan AI :: elemen tidak ada di DOM saat diklik (UI kondisional)
+
+## /dashboard/member/dosen-ai (3)
+  - Tampilkan menu :: tidak ada perubahan terlihat
+  - Tanya Dosen AI :: tidak ada perubahan terlihat
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+
+## /dashboard/member/drillbit (4)
+  - Tampilkan menu :: tidak ada perubahan terlihat
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - Cek Drillbit :: tidak ada perubahan terlihat
+  - Perbarui :: tidak ada perubahan terlihat
+
+## /dashboard/member/karil (4)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Karil UT :: tidak ada perubahan terlihat
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+
+## /dashboard/member/kelayakan-judul (2)
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - Kelayakan Judul :: tidak ada perubahan terlihat
+
+## /dashboard/member/komunitas (15)
+  - Tampilkan menu :: tidak ada perubahan terlihat
+  - Grup Diskusi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - MO Metodologi & Olah Data 5 Des Fonny Lambaihang: hallo kaka bantu say :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - KK Kesehatan & Keperawatan 5 Des Dosen AI Mantra Riset: Kalau yang kam :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - BS Bahasa, Sastra & Seni 5 Des Dosen AI Mantra Riset: Tidak otomatis s :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - EB Ekonomi & Bisnis 4 Des Ayu Wulandari: per 1 hari kak :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - AS Agama & Studi Islam 4 Des Dosen AI Mantra Riset: Belum ada fitur kh :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - H Hukum 4 Des Golif Wardawati: 📷 Ini emang lama kah kak? biasanya 5 m :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - PK Pendidikan & Keguruan 4 Des Mawar: menu cek turnitin dimana yah kak :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - TK Teknik & Komputer 2 Des Bayu Aji: ka mau nanya dong cara edit sampu :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - SP Sosial, Politik & Komunikasi 2 Des Yosie Apriana: Oke kak :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - MP MIPA, Pertanian & Lingkungan 1 Des Dosen AI Mantra Riset: Kak Nur S :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - P Psikologi 30 Nov Permana Agung: aku :: elemen tidak ada di DOM saat diklik (UI kondisional)
+
+## /dashboard/member/kredit (4)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Riwayat Kredit :: tidak ada perubahan terlihat
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+
+## /dashboard/member/novelty (2)
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - Temukan Novelty :: tidak ada perubahan terlihat
+
+## /dashboard/member/olah-data (4)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Olah Data :: tidak ada perubahan terlihat
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+
+## /dashboard/member/parafrase (6)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Parafrase :: tidak ada perubahan terlihat
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Tempel teks :: tidak ada perubahan terlihat
+  - Parafrase :: tidak ada perubahan terlihat
+
+## /dashboard/member/pedoman-kampus (3)
+  - Tampilkan menu :: tidak ada perubahan terlihat
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - Pedoman Kampus :: tidak ada perubahan terlihat
+
+## /dashboard/member/pembelajaran (5)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Pembelajaran :: tidak ada perubahan terlihat
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Ebook Panduan Skripsi Bab 1–3 (versi asli mimin) 1,2 MB · 31 halaman :: tidak ada perubahan terlihat
+
+## /dashboard/member/penulisan (3)
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - AI Writer :: tidak ada perubahan terlihat
+  - Buat Dokumen Pertama :: elemen tidak ada di DOM saat diklik (UI kondisional)
+
+## /dashboard/member/ppt (8)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Generate PPT :: tidak ada perubahan terlihat
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Sempro Pro :: tidak ada perubahan terlihat
+  - Unggah file :: tidak ada perubahan terlihat
+  - Unduh :: tidak ada perubahan terlihat
+  - Unduh :: tidak ada perubahan terlihat
+
+## /dashboard/member/proyek-baru (8)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Kualitatif :: tidak ada perubahan terlihat
+  - APA 7th :: tidak ada perubahan terlihat
+  - Ubah Judul & penelitian :: tidak ada perubahan terlihat
+  - Ubah Identitas & kampus :: tidak ada perubahan terlihat
+  - Ubah Referensi & sitasi :: tidak ada perubahan terlihat
+
+## /dashboard/member/proyek (3)
+  - Tampilkan menu :: tidak ada perubahan terlihat
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - Proyek Penelitian :: tidak ada perubahan terlihat
+
+## /dashboard/member/rapihkan (3)
+  - Tampilkan menu :: tidak ada perubahan terlihat
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - Rapihkan Dokumen :: tidak ada perubahan terlihat
+
+## /dashboard/member/revisi (4)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Lab Revisi :: tidak ada perubahan terlihat
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+
+## /dashboard/member/settings (9)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Pengaturan :: tidak ada perubahan terlihat
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Unggah foto (JPG/PNG, maks 8 MB) :: tidak ada perubahan terlihat
+  - — S1 S2 S3 :: tidak ada perubahan terlihat
+  - Aktifkan :: tidak ada perubahan terlihat
+  - Install sekarang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Per sub-bab Sub-bab langsung tampil utuh begitu selesai — paling cepat :: tidak ada perubahan terlihat
+
+## /dashboard/member/sidang (6)
+  - Tampilkan menu :: tidak ada perubahan terlihat
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+  - Simulasi Sidang :: tidak ada perubahan terlihat
+  - PENGARUH BUDAYA KERJA DIGITAL DAN BEBAN KERJA BERLEBIH TERHADAP KINERJ :: tidak ada perubahan terlihat
+  - 🇮🇩 Bahasa Indonesia :: tidak ada perubahan terlihat
+  - Dr. Sarah Wijaya, M.Pd. Dosen metodologi — teliti & sistematis Suara w :: tidak ada perubahan terlihat
+
+## /dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816 (26)
+  - Bab I Pendahuluan :: tidak ada perubahan terlihat
+  - Bab II Tinjauan Pustaka :: tidak ada perubahan terlihat
+  - Bab III Metodologi :: tidak ada perubahan terlihat
+  - Bab IV Hasil Penelitian dan Pembahasan :: tidak ada perubahan terlihat
+  - Bab V Penutup :: tidak ada perubahan terlihat
+  - Lampiran :: tidak ada perubahan terlihat
+  - Sisipkan sub-bab baru ke bab mana pun — atau susun bab & sub-bab mengi :: tidak ada perubahan terlihat
+  - Unduh Word :: tidak ada perubahan terlihat
+  - Format penomoran sub-bab :: tidak ada perubahan terlihat
+  - Berapa studi yang dibahas di "Penelitian Terdahulu". Berlaku saat sub- :: tidak ada perubahan terlihat
+  - Rapikan tujuan, hipotesis, kerangka konsep & Bab III agar sesuai rumus :: tidak ada perubahan terlihat
+  - Atur jumlah rumusan masalah dan jumlah referensi :: tidak ada perubahan terlihat
+  - Selengkapnya :: tidak ada perubahan terlihat
+  - Susun ulang abstrak dari isi naskah terbaru (mis. sesudah Bab IV/V diu :: klik memicu proses berat (tidak selesai ≤40 dtk)
+
+## /dashboard/member/studio/706d725f-efdc-46d3-92c5-6e6a7a41bcb1 (23)
+  - Bab I Pendahuluan :: tidak ada perubahan terlihat
+  - Bab II Tinjauan Pustaka :: tidak ada perubahan terlihat
+  - Bab III Metodologi :: tidak ada perubahan terlihat
+  - Bab IV Hasil Penelitian dan Pembahasan :: tidak ada perubahan terlihat
+  - Bab V Penutup :: tidak ada perubahan terlihat
+  - Lampiran :: tidak ada perubahan terlihat
+  - Sisipkan sub-bab baru ke bab mana pun — atau susun bab & sub-bab mengi :: tidak ada perubahan terlihat
+  - Format penomoran sub-bab :: tidak ada perubahan terlihat
+  - Berapa studi yang dibahas di "Penelitian Terdahulu". Berlaku saat sub- :: tidak ada perubahan terlihat
+  - Rapikan tujuan, hipotesis, kerangka konsep & Bab III agar sesuai rumus :: tidak ada perubahan terlihat
+  - Atur jumlah rumusan masalah dan jumlah referensi :: tidak ada perubahan terlihat
+  - Selengkapnya :: tidak ada perubahan terlihat
+  - Generate Ulang Bab Ini :: klik memicu proses berat (tidak selesai ≤40 dtk)
+  - Tambah Sub-bab :: klik memicu proses berat (tidak selesai ≤40 dtk)
+
+## /dashboard/member/studio/8ee249b2-1f79-447c-afc6-97d503e85a24 (23)
+  - Bab I Pendahuluan :: tidak ada perubahan terlihat
+  - Bab II Tinjauan Pustaka :: tidak ada perubahan terlihat
+  - Bab III Metodologi :: tidak ada perubahan terlihat
+  - Bab IV Hasil Penelitian dan Pembahasan :: tidak ada perubahan terlihat
+  - Bab V Penutup :: tidak ada perubahan terlihat
+  - Lampiran :: tidak ada perubahan terlihat
+  - Sisipkan sub-bab baru ke bab mana pun — atau susun bab & sub-bab mengi :: tidak ada perubahan terlihat
+  - Format penomoran sub-bab :: tidak ada perubahan terlihat
+  - Berapa studi yang dibahas di "Penelitian Terdahulu". Berlaku saat sub- :: tidak ada perubahan terlihat
+  - Rapikan tujuan, hipotesis, kerangka konsep & Bab III agar sesuai rumus :: tidak ada perubahan terlihat
+  - Atur jumlah rumusan masalah dan jumlah referensi :: tidak ada perubahan terlihat
+  - Selengkapnya :: tidak ada perubahan terlihat
+  - Mulai Generate :: tidak ada perubahan terlihat
+  - Generate Lampiran :: tidak ada perubahan terlihat
+
+## /dashboard/member/studio/c79e4bc0-4b43-4d3d-b0f2-41977e9c9f6c (24)
+  - Bab I Pendahuluan :: tidak ada perubahan terlihat
+  - Bab II Tinjauan Pustaka :: tidak ada perubahan terlihat
+  - Bab III Metodologi :: tidak ada perubahan terlihat
+  - Bab IV Hasil Penelitian dan Pembahasan :: tidak ada perubahan terlihat
+  - Bab V Penutup :: tidak ada perubahan terlihat
+  - Lampiran :: tidak ada perubahan terlihat
+  - Sisipkan sub-bab baru ke bab mana pun — atau susun bab & sub-bab mengi :: tidak ada perubahan terlihat
+  - Format penomoran sub-bab :: tidak ada perubahan terlihat
+  - Berapa studi yang dibahas di "Penelitian Terdahulu". Berlaku saat sub- :: tidak ada perubahan terlihat
+  - Rapikan tujuan, hipotesis, kerangka konsep & Bab III agar sesuai rumus :: tidak ada perubahan terlihat
+  - Atur jumlah rumusan masalah dan jumlah referensi :: tidak ada perubahan terlihat
+  - Selengkapnya :: tidak ada perubahan terlihat
+  - Mulai Generate :: klik memicu proses berat (tidak selesai ≤40 dtk)
+  - Generate Lampiran :: klik memicu proses berat (tidak selesai ≤40 dtk)
+
+## /dashboard/member/turnitin (4)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Perbarui :: tidak ada perubahan terlihat
+
+## /dashboard/member/tuton (1)
+  - Cek Plagiasi :: elemen ada tapi tidak bisa diklik (tertutup/berubah state)
+
+## /dashboard/member/tutorial (5)
+  - Grup Diskusi - 1 orang sedang online di Grup Diskusi :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Tutorial :: tidak ada perubahan terlihat
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+
+## /dashboard/member/verifikasi-referensi (4)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Verifikasi Referensi :: tidak ada perubahan terlihat
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+
+## /dashboard/member/word (6)
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Mantra Word :: tidak ada perubahan terlihat
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Dokumen :: tidak ada perubahan terlihat
+  - Urutkan :: tidak ada perubahan terlihat
+
+## /dashboard/member (5)
+  - Dashboard :: tidak ada perubahan terlihat
+  - Cek Plagiasi 🔥 HOT :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Terang :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Gelap :: elemen tidak ada di DOM saat diklik (UI kondisional)
+  - Semua :: tidak ada perubahan terlihat
+
+=== TOAST/PESAN (contoh fungsi) ===
+## /dashboard/member/affiliate
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+  pesan (toast): Akun affiliate aktif.
+## /dashboard/member/artikel-scopus
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/artikel-sinta/baru
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+  pesan (toast): Menampilkan 6 artikel contoh.
+  pesan (toast): Sortir tahun minimum: 2026.
+  pesan (toast): Referensi dari: Utama Internasional.
+  pesan (toast): Gaya sitasi: Harvard.
+  pesan (toast): Bahasa penulisan: en.
+  pesan (toast): Target 30 referensi.
+  pesan (toast): Sumber artikel ditambahkan — lengkapi identitasnya.
+## /dashboard/member/artikel-sinta
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/asisten
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/billing
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/brainstorming
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/cari-ebook
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+  pesan (toast): Isi topik, judul buku, atau nama penulis dulu.
+## /dashboard/member/citation
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+  pesan (toast): Isi topik atau judul artikel dulu.
+  pesan (toast): Hanya artikel ber-DOI yang ditampilkan.
+## /dashboard/member/custom
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+  pesan (toast): Sortir tahun minimum: 2026.
+  pesan (toast): Referensi dari: Utama Indonesia.
+  pesan (toast): Gaya sitasi: Harvard.
+  pesan (toast): Bahasa penulisan: Inggris.
+## /dashboard/member/dosen-ai
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/drillbit
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/karil
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/kelayakan-judul
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/komunitas
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+  pesan (toast): Notifikasi HP diaktifkan.
+  pesan (toast): Pengaturan notifikasi HP dibuka.
+  pesan (toast): Mode pesan langsung dibuka.
+  pesan (toast): Kotak cari pesan dibuka.
+  pesan (toast): 0 pesan berisi pertanyaan disorot.
+  pesan (toast): Pesan disematkan: Dosen AI Mantra Riset: Fitur AI Writer sudah diganti dengan Ma
+  pesan (toast): Semua pesan terbaru sudah ditampilkan.
+## /dashboard/member/kredit
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/novelty
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/olah-data
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+  pesan (toast): Membuka Transkripsi Audio/Video…
+  pesan (toast): Membuka Olah Data SPSS…
+  pesan (toast): Membuka Olah Data SmartPLS…
+  pesan (toast): Membuka Olah Data EViews…
+  pesan (toast): Membuka Analisis Kualitatif…
+  pesan (toast): Membuka Analisis Dokumen…
+  pesan (toast): Membuka Analisis Visual Video…
+## /dashboard/member/parafrase
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/pedoman-kampus
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/pembelajaran
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+  pesan (toast): Menyiapkan ebook… unduhan akan dimulai.
+## /dashboard/member/penulisan
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/ppt
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/proyek-baru
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+  pesan (toast): Belum ada data proyek sebelumnya. Isi dulu — isian ini otomatis tersimpan.
+  pesan (toast): Isi judul penelitian dulu.
+## /dashboard/member/proyek
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/rapihkan
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/revisi
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/settings
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+  pesan (toast): Profil diperbarui.
+  pesan (toast): Password baru minimal 8 karakter.
+  pesan (toast): Kunci API dibuat. Salin sekarang — hanya ditampilkan sekali.
+  pesan (toast): Kunci dicabut.
+## /dashboard/member/sidang
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+  pesan (toast): Kredit tidak cukup. Dibutuhkan 25 kredit, saldo Anda 5.
+## /dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/studio/706d725f-efdc-46d3-92c5-6e6a7a41bcb1
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/studio/8ee249b2-1f79-447c-afc6-97d503e85a24
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/studio/c79e4bc0-4b43-4d3d-b0f2-41977e9c9f6c
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/turnitin
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/tuton
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+  pesan (toast): Proyek Tuton dibuat.
+## /dashboard/member/tutorial
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/verifikasi-referensi
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+## /dashboard/member/word
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+  pesan (toast): Fitur ini belum tersedia di replika.
+## /dashboard/member
+  pesan (toast): Buka menu browser → “Tambahkan ke layar utama”.
+  pesan (toast): Panduan install ditutup.
+  pesan (toast): Buka menu browser lalu pilih "Install app" / "Tambahkan ke layar utama".

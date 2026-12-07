@@ -1,0 +1,221 @@
+{
+ "rute": "/dashboard/member/asisten",
+ "info": {
+  "title": "AI Mantra Riset | Mantra Riset",
+  "judul": [
+   "Apa yang ingin kamu kerjakan?"
+  ]
+ },
+ "jumlahUnik": 52,
+ "diuji": 52,
+ "baris": [
+  [
+   "Sembunyikan menu",
+   "DOM berubah (-2191 byte)"
+  ],
+  [
+   "Dashboard",
+   "pindah halaman → /dashboard/member"
+  ],
+  [
+   "AI Mantra Riset",
+   "tidak ada perubahan terlihat"
+  ],
+  [
+   "Grup Diskusi",
+   "pindah halaman → /dashboard/member/komunitas"
+  ],
+  [
+   "Tanya Dosen AI",
+   "pindah halaman → /dashboard/member/dosen-ai"
+  ],
+  [
+   "Cek Plagiasi 🔥 HOT",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Cek Drillbit",
+   "pindah halaman → /dashboard/member/drillbit"
+  ],
+  [
+   "Proyek Penelitian",
+   "pindah halaman → /dashboard/member/proyek"
+  ],
+  [
+   "Pedoman Kampus",
+   "pindah halaman → /dashboard/member/pedoman-kampus"
+  ],
+  [
+   "Brainstorming Judul",
+   "pindah halaman → /dashboard/member/brainstorming"
+  ],
+  [
+   "Kelayakan Judul",
+   "pindah halaman → /dashboard/member/kelayakan-judul"
+  ],
+  [
+   "Temukan Novelty",
+   "pindah halaman → /dashboard/member/novelty"
+  ],
+  [
+   "Cari Artikel",
+   "pindah halaman → /dashboard/member/citation"
+  ],
+  [
+   "Cari Ebook",
+   "pindah halaman → /dashboard/member/cari-ebook"
+  ],
+  [
+   "Olah Data",
+   "pindah halaman → /dashboard/member/olah-data"
+  ],
+  [
+   "Generate PPT",
+   "pindah halaman → /dashboard/member/ppt"
+  ],
+  [
+   "Lanjutkan Skripsi",
+   "pindah halaman → /dashboard/member/custom"
+  ],
+  [
+   "Simulasi Sidang",
+   "pindah halaman → /dashboard/member/sidang"
+  ],
+  [
+   "Verifikasi Referensi",
+   "pindah halaman → /dashboard/member/verifikasi-referensi"
+  ],
+  [
+   "Lab Revisi",
+   "pindah halaman → /dashboard/member/revisi"
+  ],
+  [
+   "Rapihkan Dokumen",
+   "pindah halaman → /dashboard/member/rapihkan"
+  ],
+  [
+   "Parafrase",
+   "pindah halaman → /dashboard/member/parafrase"
+  ],
+  [
+   "AI Writer",
+   "pindah halaman → /dashboard/member/penulisan"
+  ],
+  [
+   "Mantra Word",
+   "pindah halaman → /dashboard/member/word"
+  ],
+  [
+   "Karil UT",
+   "pindah halaman → /dashboard/member/karil"
+  ],
+  [
+   "Tutorial",
+   "pindah halaman → /dashboard/member/tutorial"
+  ],
+  [
+   "Pembelajaran",
+   "pindah halaman → /dashboard/member/pembelajaran"
+  ],
+  [
+   "Riwayat Kredit",
+   "pindah halaman → /dashboard/member/kredit"
+  ],
+  [
+   "Billing",
+   "pindah halaman → /dashboard/member/billing"
+  ],
+  [
+   "Affiliate",
+   "pindah halaman → /dashboard/member/affiliate"
+  ],
+  [
+   "Pengaturan",
+   "pindah halaman → /dashboard/member/settings"
+  ],
+  [
+   "Install App Mantra Riset",
+   "pesan (toast): Buka menu browser → “Tambahkan ke layar utama”."
+  ],
+  [
+   "Terang",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Gelap",
+   "elemen tidak ada di DOM saat diklik (UI kondisional)"
+  ],
+  [
+   "Keluar",
+   "DILEWATI (aksi berisiko: hapus/keluar/bayar)"
+  ],
+  [
+   "Notifikasi",
+   "membuka menu/popover"
+  ],
+  [
+   "Menu akun",
+   "membuka menu/dialog/panel"
+  ],
+  [
+   "Riwayat",
+   "DOM berubah (+847 byte)"
+  ],
+  [
+   "Kirim",
+   "nonaktif (disabled)"
+  ],
+  [
+   "/judul Buatkan 10 judul dari tema & metode",
+   "DOM berubah (-5 byte)"
+  ],
+  [
+   "/skripsi Mulai skripsi dari judul yang sudah kamu punya",
+   "DOM berubah (+2 byte)"
+  ],
+  [
+   "/tesis Mulai tesis dari judul yang sudah kamu punya",
+   "DOM berubah (-2 byte)"
+  ],
+  [
+   "/disertasi Mulai disertasi dari judul yang sudah kamu punya",
+   "DOM berubah (+4 byte)"
+  ],
+  [
+   "/sinta Mulai artikel jurnal Sinta dari judulmu",
+   "DOM berubah (-4 byte)"
+  ],
+  [
+   "/scopus Mulai artikel jurnal Scopus (Bahasa Inggris)",
+   "DOM berubah (+1 byte)"
+  ],
+  [
+   "/parafrase Parafrase teks langsung di chat (biaya dihitung meter)",
+   "DOM berubah (+3 byte)"
+  ],
+  [
+   "/ppt Unggah skripsi/proposal → jadi PPT, diunduh dari chat",
+   "DOM berubah (-6 byte)"
+  ],
+  [
+   "/cari artikel Cari artikel jurnal: tahun, indeks, asal",
+   "DOM berubah (+9 byte)"
+  ],
+  [
+   "/kelayakan judul Nilai kelayakan judulmu: skor, kekuatan, celah — grat",
+   "DOM berubah (+3 byte)"
+  ],
+  [
+   "Buka asisten",
+   "DOM berubah (+1194 byte)"
+  ],
+  [
+   "Tutup",
+   "DOM berubah (-2225 byte)"
+  ],
+  [
+   "Mengerti",
+   "DOM berubah (-1916 byte)"
+  ]
+ ]
+}
