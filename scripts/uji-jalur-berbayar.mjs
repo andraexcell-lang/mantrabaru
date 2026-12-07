@@ -2,12 +2,14 @@
 // login -> Proyek Baru -> Studio -> generate Bab I -> pastikan kredit terpotong 6.
 // Pakai: node scripts/uji-jalur-berbayar.mjs
 import { readFileSync } from 'node:fs';
+import { idAksi } from './lib-aksi.mjs';
 const BASE = process.env.BASE || 'http://localhost:3000';
 const EMAIL = process.env.EMAIL || 'dedibusro5@gmail.com';
 const PASS = process.env.PASS || '321penelitianku';
 
-const A_BUAT = '40b2ec415c45665903bda3276d0c99af1355571095';   // buatProyekAction
-const A_GEN_BAB = '401db680b5b70f26b0916ccef42c5359f7069c10be'; // generateBabAction
+// ID server action dibaca dari hasil build (berubah tiap build) — lihat scripts/lib-aksi.mjs
+const A_BUAT = idAksi('buatProyekAction');
+const A_GEN_BAB = idAksi('generateBabAction');
 
 let cookie = '';
 function setCookie(res) {

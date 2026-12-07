@@ -1,10 +1,12 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import Ikon from '@/components/Ikon';
 import { BTN, BTN_BASE, BTN_OUT } from '@/lib/kelas';
 import { rp, tanggal } from '@/lib/ui';
 import { toast } from '@/components/Toaster';
+import { createQrisCheckoutAction, getQrisStatusAction, batalkanTransaksiAction } from '@/server/actions/billing';
 
 /* Tombol outline ber-ukuran teks `text-sm` (persis live): BTN memiliki `text-sm`,
    BTN_OUT tidak. Turunkan dari BTN agar urutan kelas tetap sama. */
@@ -50,7 +52,7 @@ const FITUR_PROFESOR = [
   'Cek Turnitin (plagiarisme)',
 ];
 
-function Kartu({ p, grup, terpilih, onPilih, fitur, terkunci }) {
+function Kartu({ p, grup, terpilih, onPilih, onBeli, fitur, terkunci }) {
   return (
     <div
       role="button"
@@ -95,7 +97,7 @@ function Kartu({ p, grup, terpilih, onPilih, fitur, terkunci }) {
       <div className="mt-5">
         <button
           type="button"
-          onClick={(e) => { e.stopPropagation(); onPilih(grup, p.kunci); }}
+          onClick={(e) => { e.stopPropagation(); onPilih(grup, p.kunci); if (onBeli) onBeli(grup, p.kunci); }}
           className={`${terpilih ? BTN : BTN_OUT_SM} h-11 px-5 py-2 w-full`}
         >{`Pilih ${p.durasi}`}</button>
       </div>
@@ -113,12 +115,82 @@ export default function BillingLive({
   kedaluwarsa = true,
 }) {
   const [pilih, setPilih] = useState({ mahasiswa: '3bulan', profesor: '3bulan' });
+  const [trx, setTrx] = useState(null);
+  const [status, setStatus] = useState('menunggu');
+  const [muat, setMuat] = useState(false);
+  const router = useRouter();
   const saldo = kredit?.saldo ?? 0;
   const total = kredit?.total ?? 0;
   const pct = total > 0 ? (saldo / total) * 100 : 0;
 
   const pilihPaket = (grup, kunci) => setPilih((prev) => ({ ...prev, [grup]: kunci }));
   const jenis = (t) => (t?.paketId || '').split('_')[1] || 'bulanan';
+
+  /* Checkout QRIS nyata: membuat transaksi (order MR-…), menampilkan QR, lalu
+     polling status. Modal hanya ada di runtime (state), tidak ada di SSR —
+     DOM hasil rekaman tetap identik. */
+  const bukaCheckout = async (payload) => {
+    if (muat) return;
+    setMuat(true);
+    try {
+      const r = await createQrisCheckoutAction(payload);
+      if (!r?.ok) {
+        toast(r?.error || 'Gagal membuat transaksi.', 'error');
+        return;
+      }
+      setStatus('menunggu');
+      setTrx(r.transaksi);
+    } catch {
+      toast('Gagal membuat transaksi.', 'error');
+    } finally {
+      setMuat(false);
+    }
+  };
+  const beli = (paketId) => bukaCheckout({ paketId });
+  const beliTopup = (topupId) => bukaCheckout({ topupId });
+  const beliKartu = (grup, kunci) => beli(`${grup}_${kunci}`);
+
+  useEffect(() => {
+    if (!trx || status !== 'menunggu') return undefined;
+    const timer = setInterval(async () => {
+      try {
+        const r = await getQrisStatusAction({ orderId: trx.orderId });
+        if (r?.ok && r.status !== 'menunggu') {
+          setStatus(r.status);
+          if (r.status === 'berhasil') {
+            toast('Pembayaran berhasil — paket & kredit sudah aktif.', 'ok');
+            router.refresh();
+          }
+        }
+      } catch { /* diamkan, coba lagi pada tick berikutnya */ }
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [trx, status, router]);
+
+  const simulasi = async () => {
+    if (!trx) return;
+    const r = await getQrisStatusAction({ orderId: trx.orderId, simulate: true });
+    if (r?.ok) {
+      setStatus(r.status);
+      toast('Pembayaran berhasil — paket & kredit sudah aktif.', 'ok');
+      router.refresh();
+    } else {
+      toast(r?.error || 'Gagal memeriksa pembayaran.', 'error');
+    }
+  };
+
+  const batal = async () => {
+    if (!trx) return;
+    await batalkanTransaksiAction({ orderId: trx.orderId });
+    setTrx(null);
+    setStatus('menunggu');
+    toast('Transaksi dibatalkan.', 'info');
+  };
+
+  const tutupTrx = () => {
+    setTrx(null);
+    setStatus('menunggu');
+  };
 
   return (
     <div className="mx-auto w-full max-w-[1340px] space-y-5">
@@ -157,7 +229,7 @@ export default function BillingLive({
               </div>
             </div>
             <div className="shrink-0">
-              <button type="button" onClick={() => toast('Top-up 50 kredit + 15 hari — Rp 29.000', 'ok')} className={`${BTN_BASE} bg-brand-blue text-white hover:bg-brand-blue/90 h-9 px-4 text-[13px]`}>
+              <button type="button" disabled={muat} onClick={() => beliTopup('topup_kecil')} className={`${BTN_BASE} bg-brand-blue text-white hover:bg-brand-blue/90 h-9 px-4 text-[13px]`}>
                 <Ikon nama="plus" className="size-4" />Top-up {50} kredit + {15} hari — {rp(29000)}
               </button>
               <p className="mt-1.5 max-w-[16rem] text-[11px] leading-snug text-muted-fg">Kredit top-up <b>ditambahkan</b> ke sisa kredit kamu (tidak menghanguskannya) dan berlaku sampai masa aktif paket berakhir.</p>
@@ -174,7 +246,7 @@ export default function BillingLive({
                 <p className="mt-0.5 text-xs text-muted-fg">Kredit yang tersisa <b>tidak hangus</b> — masa aktifnya saja yang perlu dihidupkan lagi, dihitung {30} hari dari sekarang. {' '}Bisa dipakai berulang, maksimal {6}× per akun (sisa {6}×).</p>
               </div>
             </div>
-            <button type="button" onClick={() => toast('Perpanjang 30 hari — Rp 15.000', 'ok')} className={`${BTN_OUT} h-9 px-4 text-[13px]`}>
+            <button type="button" disabled={muat} onClick={() => beliTopup('perpanjang')} className={`${BTN_OUT} h-9 px-4 text-[13px]`}>
               <Ikon nama="calendar-plus" className="size-4" />Perpanjang {30} hari — {rp(15000)}
             </button>
           </div>
@@ -191,7 +263,7 @@ export default function BillingLive({
             </div>
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
               {PAKET_MAHASISWA.map((p) => (
-                <Kartu key={p.kunci} p={p} grup="mahasiswa" terpilih={pilih.mahasiswa === p.kunci} onPilih={pilihPaket} fitur={FITUR_MAHASISWA} terkunci={KUNCI_MAHASISWA} />
+                <Kartu key={p.kunci} p={p} grup="mahasiswa" terpilih={pilih.mahasiswa === p.kunci} onPilih={pilihPaket} onBeli={beliKartu} fitur={FITUR_MAHASISWA} terkunci={KUNCI_MAHASISWA} />
               ))}
             </div>
           </div>
@@ -203,7 +275,7 @@ export default function BillingLive({
             </div>
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
               {PAKET_PROFESOR.map((p) => (
-                <Kartu key={p.kunci} p={p} grup="profesor" terpilih={pilih.profesor === p.kunci} onPilih={pilihPaket} fitur={FITUR_PROFESOR} terkunci={null} />
+                <Kartu key={p.kunci} p={p} grup="profesor" terpilih={pilih.profesor === p.kunci} onPilih={pilihPaket} onBeli={beliKartu} fitur={FITUR_PROFESOR} terkunci={null} />
               ))}
             </div>
           </div>
@@ -255,6 +327,53 @@ export default function BillingLive({
         </div>
         <p className="mt-3 text-right text-xs text-muted">Ada masalah dengan pembayaran?{' '}<a href="/dashboard/member/billing/peninjauan" className="font-medium text-brand-blue underline underline-offset-2">Ajukan peninjauan</a></p>
       </div>
+
+      {trx && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/50 p-4" role="dialog" aria-modal="true" aria-label="Pembayaran QRIS">
+          <div className="w-full max-w-md rounded-card border-kotak border-line bg-card p-6 shadow-soft">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2 className="font-heading text-lg text-brand-dark">Pembayaran QRIS</h2>
+                <p className="mt-1 text-xs text-muted">{trx.detail} · {trx.orderId}</p>
+              </div>
+              <button type="button" onClick={tutupTrx} aria-label="Tutup" className="inline-flex size-8 items-center justify-center rounded-lg text-muted hover:bg-secondary">
+                <Ikon nama="x" className="size-4" />
+              </button>
+            </div>
+
+            {status === 'berhasil' ? (
+              <div className="mt-6 rounded-xl border border-success/30 bg-success/5 p-5 text-center">
+                <Ikon nama="circle-check" className="mx-auto size-10 fill-success text-white" />
+                <p className="mt-3 font-heading text-lg text-brand-dark">Pembayaran berhasil</p>
+                <p className="mt-1 text-sm text-muted-fg">Paket dan kreditmu sudah aktif. Halaman akan diperbarui otomatis.</p>
+                <button type="button" onClick={tutupTrx} className={`${BTN} h-11 px-5 w-full mt-4`}>Selesai</button>
+              </div>
+            ) : status === 'dibatalkan' ? (
+              <div className="mt-6 rounded-xl border border-line bg-secondary p-5 text-center">
+                <p className="font-heading text-lg text-brand-dark">Transaksi dibatalkan</p>
+                <button type="button" onClick={tutupTrx} className={`${BTN} h-11 px-5 w-full mt-4`}>Tutup</button>
+              </div>
+            ) : (
+              <>
+                <div className="mt-5 flex flex-col items-center rounded-xl border border-line-kuat bg-white p-4">
+                  <img src={trx.qr} alt={`QRIS ${trx.orderId}`} width={220} height={220} className="size-[220px]" />
+                  <p className="mt-3 text-xs text-muted">Berlaku 30 menit · {trx.kadaluarsa ? new Date(trx.kadaluarsa).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : ''} WIB</p>
+                </div>
+                <div className="mt-4 space-y-1 rounded-xl bg-secondary p-4 text-sm">
+                  <div className="flex items-center justify-between"><span className="text-muted-fg">Nominal</span><span className="font-semibold text-brand-dark">{rp(trx.nominal)}</span></div>
+                  <div className="flex items-center justify-between"><span className="text-muted-fg">Kode unik</span><span className="text-brand-dark">{trx.kodeUnik}</span></div>
+                  <div className="flex items-center justify-between"><span className="text-muted-fg">Status</span><span className="text-brand-blue capitalize">{status}</span></div>
+                </div>
+                <p className="mt-3 text-xs leading-snug text-muted-fg">Scan QR dengan aplikasi bank/e-wallet apa pun. Paket aktif otomatis setelah pembayaran terkonfirmasi.</p>
+                <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                  <button type="button" onClick={simulasi} className={`${BTN} h-11 px-5 w-full`}>Simulasikan bayar</button>
+                  <button type="button" onClick={batal} className={`${BTN_OUT_SM} h-11 px-5 w-full`}>Batalkan</button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

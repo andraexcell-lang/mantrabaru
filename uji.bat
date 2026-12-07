@@ -45,6 +45,18 @@ echo.
 echo ### Uji akun admin (bebas langganan ^& bebas kredit) ###
 call node scripts\uji-admin.mjs
 echo.
+echo ### Audit jalur (rute vs capture vs tautan) ###
+call node scripts\cek-jalur.mjs
+echo.
+echo ### Klik NYATA semua tombol halaman publik (36/36) ###
+call node scripts\uji-publik-klik.mjs
+echo.
+echo ==================================================
+echo    CATATAN: uji di atas MEMBUAT proyek/kredit uji.
+echo    Sebelum "cek-halaman", jalankan:
+echo      node scripts\bersih-uji.mjs
+echo      node scripts\set-kredit.mjs dedibusro5@gmail.com 5
+echo      lalu restart server (matikan :3000, "npm run start")
 echo ==================================================
 echo    Selesai. Periksa baris "GAGAL" bila ada.
 echo ==================================================

@@ -817,6 +817,91 @@ di `useEffect` — pola sama seperti §7n. Kelas di HTML rekaman ikut ter-genera
 - Blok `<style>` pnd-scope panduan (13,7 KB) ternyata ada **di dalam `<main>`** live → ikut terekam, sehingga
   gaya panduan persis live tanpa perlu CSS tambahan. Font `var(--font-jakarta)` disediakan `src/app/live-font.css`.
 
+## 7q. Sesi lanjutan 15 (2026-12-07) — AUDIT PENUH: kesesuaian jalur + semua fitur bisa dijalankan
+
+### 1) Audit jalur (`scripts/cek-jalur.mjs`) — 0 masalah
+- INVENTARIS: **76 rute** (69 statis, 7 dinamis).
+- CAPTURE LIVE: **196 rute unik** dari 202 berkas capture (8 dikecualikan: `wa-admin.html`, `mobile__*`,
+  `debug-*`, `_*`).
+- Rute statis TANPA capture live (11, sengaja): `/coba/artikel-scopus`, `/coba/artikel-sinta`,
+  `/coba/cek-referensi`, `/dashboard`, `/dashboard/member/karil/baru`, `/dashboard/member/studio`,
+  `/hubungkan`, `/login`, `/onboarding`, `/register`, `/tautan-verifikasi`.
+- Capture TANPA rute di `src/app`: **0**.
+- CRAWL TAUTAN: **348 tautan unik**, 356 halaman dikunjungi (batas 1200) → **0 tautan rusak**;
+  3 redirect `/wa-admin` → `wa.me` (memang begitu di live).
+- Pemetaan capture `/asisten` sudah benar (tidak lagi muncul di daftar "tanpa capture").
+- HASIL: **`=== RINGKASAN: 0 masalah jalur ditemukan ===`**
+
+### 2) Audit klik nyata halaman publik (`scripts/uji-publik-klik.mjs`) — 36/36 bereaksi
+Menguji setiap tombol TERLIHAT di `/coba`, `/coba/skripsi`, `/panduan`, `/asisten`, `/reset-password`,
+`/reset-password?token=uji123`, `/word-addin` dengan metrik yang tidak bisa dibohongi:
+**hash `document.documentElement.outerHTML` + `documentElement.className` + jumlah toast/popover/dialog**.
+- Hasil akhir: **36 tombol terlihat bereaksi · 1 sudah-aktif · 5 dilewati** (item menu mobile yang tertutup), exit 0.
+- Rincian: `/coba` 0 tombol; `/coba/skripsi` 17; `/panduan` 7 (Terang, Gelap, Install App, 3× Download,
+  Tutup WhatsApp); `/asisten` 10 (semua perintah `/cari artikel`, `/kelayakan judul`, `/judul`, `/skripsi`,
+  `/tesis`, `/disertasi`, `/sinta`, `/scopus`, `/parafrase`, `/ppt`); `/reset-password?token` 2
+  (Tampilkan password); `/word-addin` 1 (Hubungkan akun).
+- Catatan penting (3 iterasi perbaikan harness):
+  1. Metrik `body.innerHTML.length` **buta** terhadap chip yang menukar kelas (AKTIF 48 char == MATI 48 char),
+     kelas `dark` di `<html>`, dan tombol tersembunyi menu mobile → diganti hash DOM penuh + `className` + toast.
+  2. Headless Edge tetap menembakkan `beforeinstallprompt`, sehingga `pasangPwa()` masuk cabang `prompt()`
+     lalu menggantung di `await userChoice` (toast tak pernah dipanggil). **Artifact headless, bukan bug produk**
+     (dibuktikan 3 probe: listener `click` capture terpasang, `preventDefault` benar, Toaster sehat saat
+     `mr-toast` di-dispatch langsung). Harness memblokir listener `beforeinstallprompt` agar jalur fallback
+     toast teramati — produk TIDAK diubah.
+  3. Klik pertama di `/asisten` memindah halaman → harness reload per tombol; toast menumpuk menutupi bubble
+     WhatsApp → fallback `b.click()` via `evaluate` bila click native gagal.
+
+### 3) Temuan fitur & keputusan
+- **Pembayaran QRIS (DIPERBAIKI sesi ini).** Dulu tombol Top-up / Perpanjang / "Pilih {durasi}" di
+  `BillingLive.jsx` hanya memanggil `toast(...)`; logika QRIS nyata (`createQrisCheckoutAction`,
+  `getQrisStatusAction`, `batalkanTransaksiAction`) hanya dijangkau `BillingClient.jsx` yang **kode mati**.
+  Sekarang `BillingLive` tersambung penuh: klik tombol → transaksi `MR-YYYYMMDD-NNNN` + QR data-URL →
+  modal runtime (polling 5 detik) → "Simulasikan bayar" mengaktifkan langganan + menambah kredit →
+  "Batalkan" menutup transaksi. **DOM SSR tidak berubah** (modal hanya ada saat `state.trx` terisi) —
+  dibuktikan cek-halaman billing tetap identik di mode `<main>` maupun `--body`.
+  Uji baru: `scripts/uji-billing-qris.mjs` → **17/17 lulus**.
+- **Saldo & langganan setelah uji:** uji ini MENULIS (transaksi, kredit, langganan). Pemulihannya:
+  `copy .data\db.sebelum-qris.json .data\db.json` → `node scripts/set-kredit.mjs dedibusro5@gmail.com 5`
+  → restart server.
+- `src/components/BillingClient.jsx` dan `src/components/BerandaMember.jsx` = **kode mati** (tidak diimpor
+  siapa pun). `BillingClient` dibiarkan sebagai referensi alur QRIS; `BerandaMember` memuat teks admin
+  ("Paket Admin"/"Bebas kredit") yang tidak pernah tampil. Kandidat pembersihan berikutnya.
+- `/blog/[slug]` replika membalas **200** sedangkan live **404** (hanya lewat URL manual; `/blog` empty
+  state sudah identik). Dibiarkan: tidak ada tautan menuju slug tak dikenal.
+- Halaman `/dashboard/member/kredit` (statis/rekaman) menampilkan "Kredit menipis" juga untuk admin —
+  sama seperti capture; live pun direkam saat saldo menipis.
+- 13 URL aset gambar 404 di semua halaman (kosmetik, aset belum ada):
+  `/testimoni/{11 nama}.webp` + `/_next/image?url=%2Ffounders%2F{taufik,bihar}.png`.
+- `pageerror "Cannot set properties of undefined (setting '_env')"` muncul di semua halaman (termasuk
+  `/faq`): berasal dari skrip live yang ikut terekam, bukan regresi replika.
+
+### 4) Perintah baru sesi ini
+- `node scripts/uji-publik-klik.mjs` — klik nyata semua tombol halaman publik (butuh server).
+- `node scripts/uji-billing-qris.mjs` — uji alur QRIS billing (MENULIS data; pulihkan setelahnya).
+- `node scripts/bersih-uji.mjs [YYYY-MM-DD]` — hapus proyek hasil uji (default: dibuat hari ini).
+- `node scripts/set-kredit.mjs <email> <saldo>` — set saldo kredit akun uji.
+- `node scripts/lib-aksi.mjs` — `idAksi('namaAksi')` memetakan ID server action dari hasil build
+  (ID berubah tiap build; **jangan** menulis ID keras di skrip uji).
+
+### 5) URUTAN WAJIB saat menjalankan uji yang MENULIS
+1. `npm run build` (bila kode berubah) → restart `npm run start`.
+2. Jalankan uji tulis: `uji-jalur-berbayar`, `uji-admin`, `uji-proyek-baru`, `uji-coba-skripsi`, `uji-billing-qris`.
+3. `node scripts/bersih-uji.mjs` (hapus proyek uji) + `node scripts/set-kredit.mjs dedibusro5@gmail.com 5`.
+4. **Restart server** (db di-cache di `globalThis.__MR_DB`). Bila menjalankan `uji-billing-qris`,
+   pulihkan juga transaksi/langganan: `copy /y .data\db.sebelum-qris.json .data\db.json`.
+5. `node scripts/cek-halaman.mjs` → **202 identik / 0 beda**; `--body` → **192 identik / 10 beda** (dikenal).
+
+### 6) Angka suite terbaru (semua exit 0)
+- `cek-halaman` **202/202 identik** · `cek-halaman --body` **192/202** (10 = halaman presence, dikenal)
+- `smoke` **90/90** · `smoke-api` semua endpoint tulis lulus · `cek-jalur` **0 masalah** (76 rute, 202 capture,
+  348 tautan/356 halaman)
+- `uji-publik-klik` **36/36** · `uji-klik-tombol` **21 lulus / 0 gagal** · `uji-sisa` **15 lulus / 0 gagal**
+- `uji-coba-skripsi` **9/9** · `uji-admin` **13/13** · `uji-jalur-berbayar` **LULUS** (6 kredit/bab)
+- `uji-billing-qris` **17/17** (modal QR, order MR-, kredit +50, batalkan)
+- `cek-alat`, `cek-studio` 6/6, `cek-form`, `cek-beranda`, `cek-pedoman`, `cek-isi`, `cek-layout-live`,
+  `cek-docx-alat`, `cek-apung` 3/3, `cek-artefak`, `cek-impor`, `cek-impor-lib` — semua LULUS/OK.
+
 ## 8. Rencana lanjutan (TODO)
 - [x] **SAMPAI (2026-12-07): 202/202 capture identik di mode `<main>`** dan **192/202 identik di mode
       `--body`** (sisa 10 = halaman presence, lihat §7k butir 2). Artinya seluruh halaman yang dulu
@@ -875,6 +960,12 @@ di `useEffect` — pola sama seperti §7n. Kelas di HTML rekaman ikut ter-genera
   - `node scripts/uji-sisa.mjs` → uji nav bawah PWA + toolbar seleksi teks Studio
   - `node scripts/cek-jalur.mjs` → audit semua rute/URL: rute statis vs capture, crawl 343 tautan (0 rusak),
     rute dinamis (id nyata vs id palsu), rute API → "0 masalah jalur ditemukan"
+  - `node scripts/uji-publik-klik.mjs` → klik NYATA semua tombol terlihat di 7 halaman publik
+    (hash DOM + kelas `<html>` + toast/popover/dialog) → "36/36 bereaksi"
+  - `node scripts/uji-billing-qris.mjs` → alur QRIS billing (modal, order MR-, simulasi bayar, batalkan).
+    MENULIS data: backup `.data/db.json` dulu, pulihkan + restart setelahnya.
+  - `node scripts/bersih-uji.mjs [YYYY-MM-DD]` → hapus proyek hasil uji (default: dibuat hari ini)
+  - `node scripts/set-kredit.mjs <email> <saldo>` → set saldo kredit akun uji (mis. `5` agar `--body` tetap 192/10)
   - `node scripts/audit-tombol.mjs` → daftar `<button>` tanpa handler (audit statis, over-report untuk pola `*Aksi`)
   - `node scripts/live/_setpresence.mjs 60` → isi presence 60 detik (untuk menguji indikator "N online")
 - **Re-capture halaman live → rekaman + capture uji:**

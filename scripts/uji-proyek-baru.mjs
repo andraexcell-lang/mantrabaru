@@ -4,9 +4,10 @@ const BASE = process.env.BASE || 'http://localhost:3000';
 const EMAIL = process.env.EMAIL || 'andraexcell@gmail.com';
 const PASS = process.env.PASS || '321palembang';
 
-// id server action (dari .next/static/chunks ... createServerReference)
-const A_BUAT = '40b2ec415c45665903bda3276d0c99af1355571095';   // buatProyekAction
-const A_GEN_BAB = '401db680b5b70f26b0916ccef42c5359f7069c10be'; // generateBabAction
+// id server action dibaca dari hasil build (lihat scripts/lib-aksi.mjs)
+import { idAksi } from './lib-aksi.mjs';
+const A_BUAT = idAksi('buatProyekAction');
+const A_GEN_BAB = idAksi('generateBabAction');
 
 let cookie = '';
 function setCookie(res) {

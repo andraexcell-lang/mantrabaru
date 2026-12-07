@@ -28,14 +28,24 @@ const catat = (nama, ok, info = '') => {
 };
 
 // 1. Halaman publik
-const publik = ['/', '/coba', '/coba/skripsi', '/coba/tesis', '/coba/disertasi', '/coba/artikel-sinta',
+const publik = ['/', '/coba', '/coba/skripsi', '/coba/artikel-sinta',
   '/coba/artikel-scopus', '/coba/cek-referensi', '/paket', '/harga', '/fitur', '/asisten', '/tentang', '/faq',
-  '/blog', '/blog/cara-menentukan-judul-skripsi', '/kontak', '/syarat', '/privasi', '/refund', '/panduan',
-  '/plugin-word', '/word-addin', '/wa-admin', '/hubungkan', '/register', '/daftar', '/login', '/lupa-password',
+  '/blog', '/kontak', '/syarat', '/privasi', '/refund', '/panduan',
+  '/plugin-word', '/word-addin', '/register', '/daftar', '/login', '/lupa-password',
   '/reset-password', '/tautan-verifikasi', '/manifest.webmanifest', '/sw.js', '/offline.html', '/icon.svg'];
 for (const p of publik) {
   const r = await req(p);
   catat(`publik ${p}`, r.status === 200, `HTTP ${r.status}`);
+}
+// rute yang MEMANG mengalihkan (menyamai live-now, lihat WORKLOG §7o)
+for (const [p, harus] of [['/wa-admin', 302], ['/hubungkan', 307]]) {
+  const r = await req(p);
+  catat(`alih ${p}`, r.status === harus, `HTTP ${r.status} -> ${r.lokasi || '-'}`);
+}
+// rute lama yang di live-now sudah 404 (tidak boleh hidup lagi)
+for (const p of ['/coba/tesis', '/coba/disertasi']) {
+  const r = await req(p);
+  catat(`404 ${p}`, r.status === 404, `HTTP ${r.status}`);
 }
 
 // 2. Login

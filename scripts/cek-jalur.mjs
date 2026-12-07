@@ -80,7 +80,8 @@ const ruteCapture = new Set(namaCapture.map((n) => {
   let rute = '/' + n.replace(/__/g, '/');
   if (n === 'beranda') rute = '/';
   if (n === 'login' || n === 'register') rute = '/dashboard/member';
-  if (n === 'asisten') rute = '/dashboard/member/asisten';
+  // 'asisten' = halaman pemasaran /asisten (capture lama diganti); capture dasbor kini
+  // terpisah sebagai 'dashboard__member__asisten' -> pemetaan otomatis di bawah sudah benar.
   return rute;
 }).filter(Boolean));
 // pola dinamis -> regex
