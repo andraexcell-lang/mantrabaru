@@ -45,6 +45,9 @@ echo.
 echo ### Uji akun admin (bebas langganan ^& bebas kredit) ###
 call node scripts\uji-admin.mjs
 echo.
+echo ### Uji panel admin replika (admin 200 / member redirect) ###
+call node scripts\uji-panel-admin.mjs
+echo.
 echo ### Audit jalur (rute vs capture vs tautan) ###
 call node scripts\cek-jalur.mjs
 echo.

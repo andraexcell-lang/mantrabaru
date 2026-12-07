@@ -1089,6 +1089,59 @@ Menebak isi/rute panel admin akan **melanggar prinsip "jangan mengubah kode berd
 - Setelah material masuk: rekam → simpan `<main>` ke `public/rekaman/halaman/` → buat rute ber-guard →
   ulangi seluruh uji (202/0, 192/10, smoke 90/90, cek-jalur 0, uji-admin 13/13).
 
+## 7w. Sesi lanjutan 20 (2026-12-07) — PANEL ADMIN REPLIKA (dibangun sendiri, sesuai kebutuhan dashboard user)
+
+Status: **SELESAI & terverifikasi.** Live tidak mengekspos UI admin ke member (§7r), dan kita tidak
+punya kredensial admin live. Atas instruksi user, panel admin **dibangun sendiri di replika** memakai
+akun replika admin `andraexcell@gmail.com / 321palembang`.
+
+### 1) Arsitektur & keputusan
+- Rute di bawah `/dashboard/admin/**` → otomatis dibungkus `src/app/dashboard/layout.js` (DashShell
+  member) sehingga **DOM halaman member/rekaman TIDAK berubah** (uji `cek-halaman` tetap 202/0).
+- Gerbang peran di `src/app/dashboard/admin/layout.js`: tanpa sesi → `/login?callbackUrl=/dashboard/admin`;
+  role ≠ admin → **307 `/dashboard/member`** (sama perilaku dengan live); admin → tampil panel.
+- Rute statis `/dashboard/admin` **menang** atas catch-all `src/app/dashboard/[...rest]` (§7u), jadi
+  `/dashboard/admin/*` sampai ke panel; member tetap dialihkan ke member (dicek di layout admin).
+- Aksi memakai **Server Actions** (`'use server'` di `src/server/actions/admin.js`) via `<form
+  action={fn}>` + `revalidatePath` — tanpa mesin `$ACTION_ID_` rekaman. Semua aksi ber-guard
+  `wajibAdmin()` dan menulis ke `getDb()`/`saveDb()` nyata.
+- Komponen: `AdminShell` (header gradient + badge ADMIN + nav 11 tab horizontal, active via
+  `usePathname`), `AdminUi` (`StatCard`/`Judul`/`Badge`/`Kosong`). Nav admin **terpisah** dari sidebar
+  member; tidak menyentuh `DashShell`.
+
+### 2) 11 halaman + aksi (semua ter-build & 200 sebagai admin)
+| Halaman | Aksi |
+|---|---|
+| `/dashboard/admin` (Ringkasan) | 8 kartu statistik + daftar transaksi/pengguna/proyek terbaru |
+| `/pengguna` | `adminUbahRole`, `adminSetKredit`, `adminHapusUser` (akun sendiri tak bisa dihapus) |
+| `/proyek` | `adminHapusProyek`, filter q, progres dari `progresProyek` |
+| `/transaksi` | `adminUbahTransaksi` (berhasil/menunggu/gagal/refund) |
+| `/kredit` | riwayat ledger + filter per pengguna (300 entri terbaru) |
+| `/langganan` | `adminUbahLangganan` (paket dari `PAKET`, aktif, tanggal berakhir) |
+| `/voucher` | `adminTambahVoucher`, `adminHapusVoucher` (`db.voucher` runtime) |
+| `/institusi` | grup `users.universitas` + `adminVerifikasiInstitusi` (toggle) |
+| `/komunitas` | grup + pesan, `adminHapusPesan` (moderasi) + filter grup |
+| `/afiliasi` | tabel `db.affiliate` + `adminCairkanAfiliasi` |
+| `/pengaturan` | `adminSimpanInfo` (Info Update) + ringkasan isi DB |
+
+### 3) Verifikasi (semua HIJAU)
+- **Uji baru `scripts/uji-panel-admin.mjs` → 17/17**: login admin 307; 11 rute admin → **200** +
+  memuat "Panel Admin"; ringkasan memuat kartu statistik; login member 307; `/dashboard/admin`,
+  `/pengguna`, `/pengaturan` sebagai member → **307 `/dashboard/member`**.
+- **Aksi nyata diuji**: `POST` form Tambah Voucher (Server Action, progressive-enhancement) → 200,
+  voucher `UJIADMIN99` masuk `.data/db.json` (persen 25) lalu dibersihkan → kembali 0 (server
+  di-restart agar cache `globalThis.__MR_DB` sinkron dengan berkas).
+- **Baseline tak berubah**: `cek-halaman` **202/0**; `--body` **192/10** (10 = halaman presence, §7k);
+  `smoke` **90/90**; `uji-admin` **13/13**; `cek-jalur` **0 masalah** (89 rute: 81 statis, 8 dinamis;
+  11 rute `/dashboard/admin*` muncul di "statis TANPA capture live" — hanya laporan, bukan masalah).
+- `npm run build` → **✓ Compiled successfully in 27.0s**, 11 rute admin terdaftar (`ƒ`).
+
+### 4) Berkas
+- **BARU**: `src/server/actions/admin.js`, `src/components/AdminShell.jsx`, `src/components/AdminUi.jsx`,
+  `src/app/dashboard/admin/layout.js`, dan 11 `page.js` (ringkasan, pengguna, proyek, transaksi, kredit,
+  langganan, voucher, institusi, komunitas, afiliasi, pengaturan), `scripts/uji-panel-admin.mjs`.
+- **TIDAK diubah**: `DashShell.jsx`, seluruh halaman rekaman/member, `src/app/dashboard/layout.js`.
+
 ## 8. Rencana lanjutan (TODO)
 - [x] **SAMPAI (2026-12-07): 202/202 capture identik di mode `<main>`** dan **192/202 identik di mode
       `--body`** (sisa 10 = halaman presence, lihat §7k butir 2). Artinya seluruh halaman yang dulu
@@ -1151,6 +1204,8 @@ Menebak isi/rute panel admin akan **melanggar prinsip "jangan mengubah kode berd
     (hash DOM + kelas `<html>` + toast/popover/dialog) → "36/36 bereaksi"
   - `node scripts/uji-billing-qris.mjs` → alur QRIS billing (modal, order MR-, simulasi bayar, batalkan).
     MENULIS data: backup `.data/db.json` dulu, pulihkan + restart setelahnya.
+  - `node scripts/uji-panel-admin.mjs` → uji panel admin replika: login admin → 11 rute `/dashboard/admin*` 200;
+    login member → 307 `/dashboard/member` (17/17, baca-saja).
   - `node scripts/bersih-uji.mjs [YYYY-MM-DD]` → hapus proyek hasil uji (default: dibuat hari ini)
   - `node scripts/set-kredit.mjs <email> <saldo>` → set saldo kredit akun uji (mis. `5` agar `--body` tetap 192/10)
   - `node scripts/audit-tombol.mjs` → daftar `<button>` tanpa handler (audit statis, over-report untuk pola `*Aksi`)
