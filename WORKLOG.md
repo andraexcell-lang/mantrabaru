@@ -1033,6 +1033,52 @@ Mengeksekusi persetujuan user ("ya silakan") atas dua tawaran hasil audit §7t.
   (menampilkan judul proyek) berubah → cek-halaman BEDA. Bersihkan dengan
   `node scripts\bersih-uji.mjs` lalu **restart server** (db di-cache di `globalThis.__MR_DB`).
 
+## 7v. Sesi lanjutan 19 (2026-12-07) — harness rekam/enumerasi PANEL ADMIN live (siap jalan)
+
+Status: **alat siap, menunggu material**. Panel admin live belum bisa dirakit karena audit §7r
+membuktikan sesi **member** tidak melihat UI admin sama sekali (semua `/dashboard/admin*`, `/admin`,
+`/panel`, `/superadmin`, … → 307 ke `/dashboard/member` atau 404; tak ada jejak admin di chunk JS).
+Menebak isi/rute panel admin akan **melanggar prinsip "jangan mengubah kode berdasarkan tebakan"**.
+
+### 1) Alat baru: `scripts/rekam-admin-live.mjs`
+- Login live via Edge **headful** (Turnstile lolos) memakai kredensial admin → ambil cookie sesi.
+- Menyisir **26 calon rute admin** + **crawl BFS** semua tautan internal `/dashboard` (maks 400).
+- Menilai tiap rute: **200 / redirect / 404**; halaman yang tampak admin (skor penanda menu
+  Pengguna/Transaksi/Moderasi/Pencairan/Kelola/Institusi/Voucher/Kupon/Langganan/Komunitas ≥ 2
+  atau path ber-`/admin|panel|manage|backend|superadmin|owner`) **direkam** jadi:
+  - `docs/live-capture/admin-<slug>.html` (HTML penuh → bahan uji)
+  - `public/rekaman/halaman/admin-<slug>.html` (potongan `<main>` bersih → siap di-inject pola rekaman)
+  - ringkasan + `docs/live-capture/_admin-scan.json`.
+- **Guard kredensial**: tanpa `ADMIN_EMAIL`/`ADMIN_PASS` (atau `admin-live.txt`) skrip berhenti dengan
+  pesan jelas — tidak pernah menebak. Mode `--rencana` mencetak 26 calon rute tanpa buka browser.
+- Cara pakai:
+  ```
+  ADMIN_EMAIL=admin@... ADMIN_PASS=... node scripts\rekam-admin-live.mjs
+  :: atau  admin-live.txt (baris 1 email, baris 2 sandi) lalu:
+  node scripts\rekam-admin-live.mjs
+  :: cek daftar calon rute:
+  node scripts\rekam-admin-live.mjs --rencana
+  ```
+
+### 2) Diverifikasi
+- `node --check scripts\rekam-admin-live.mjs` → SYNTAX_OK; `--rencana` mencetak 26 rute; tanpa
+  kredensial → keluar dengan pesan "KREDENSIAL ADMIN BELUM ADA".
+
+### 3) Re-verifikasi baseline (semua hijau, tidak ada regresi)
+- `cek-halaman`: **202 identik / 0 beda**. `cek-halaman --body`: **192 identik / 10 beda**.
+- `smoke`: **90/90**. `cek-jalur`: **0 masalah** (78 rute: 70 statis, 8 dinamis). `uji-admin`: **13/13**.
+- Sesudah `uji-admin` + `smoke` (membuat proyek uji): `bersih-uji` (7→6 proyek) + `set-kredit
+  dedibusro5@gmail.com 5` + **restart server** → angka di atas kembali identik.
+
+### 4) Yang masih ditunggu dari user (agar panel admin bisa dirakit nyata)
+- **Opsi 1**: kredensial **admin live** yang valid → jalankan `rekam-admin-live.mjs` → dapat rekaman
+  asli → rakit rute `/dashboard/admin/**` ber-**role guard** (admin lihat panel; non-admin tetap
+  307 → `/dashboard/member` supaya perilaku member = live).
+- **Opsi 2**: screenshot/rekaman **menu admin** → rakit tampilan tanpa akun (tetap via pola rekaman,
+  bukan tebakan).
+- Setelah material masuk: rekam → simpan `<main>` ke `public/rekaman/halaman/` → buat rute ber-guard →
+  ulangi seluruh uji (202/0, 192/10, smoke 90/90, cek-jalur 0, uji-admin 13/13).
+
 ## 8. Rencana lanjutan (TODO)
 - [x] **SAMPAI (2026-12-07): 202/202 capture identik di mode `<main>`** dan **192/202 identik di mode
       `--body`** (sisa 10 = halaman presence, lihat §7k butir 2). Artinya seluruh halaman yang dulu
