@@ -1419,6 +1419,9 @@ hanya berpedoman pada rekaman `docs/live-capture/aktivitas/*`.
 - Catatan temuan: tombol nav halaman sendiri (mis. 'Cek Plagiasi', 'Billing') yang diklik di halamannya
   memang tak berubah (sudah di halaman itu); 'Terang/Gelap' & 'Cek Plagiasi 🔥 HOT' hanya ada saat menu
   tertentu terbuka (UI kondisional); 'Tampilkan menu' = kontrol sidebar.
+- Catatan git: screenshot PNG 3,6 MB gagal di-push (HTTP 408, koneksi unggah lambat). Solusi:
+  kompres jadi JPEG (`scripts/kompres-shots.mjs`, 0,64 MB) dan push bertahap 8 berkas per commit
+  (`scripts/push-shots.ps1`). Simpan gambar ke `.jpg` ke depan.
 
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
