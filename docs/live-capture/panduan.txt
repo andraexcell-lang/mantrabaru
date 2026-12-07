@@ -1,0 +1,513 @@
+Mantra Riset
+Fitur
+Cari Artikel
+Harga
+Tentang
+FAQ
+Install App
+Masuk
+Daftar Gratis
+PANDUAN PENGGUNA
+Cara Memakai Mantra Riset
+
+Panduan lengkap tiap fitur — lengkap dengan gambaran tampilan halaman, dari brainstorming judul, menulis Bab 1–5 dengan AI, cek plagiasi, sampai ekspor ke Word.
+
+MULAI
+Langkah Pertama
+Mengenal Dashboard
+Memahami Kredit
+MENULIS KARYA
+Temukan Novelty
+Brainstorming Judul
+Studio Skripsi (Bab 1–5)
+Lanjutkan Skripsi
+Kerangka Berpikir
+Artikel Sinta / Scopus
+REFERENSI & MUTU
+Cari Artikel
+Cek Kutipan & Gaya Sitasi
+Cek Plagiasi
+Parafrase
+Lab Revisi
+AI Writer
+Mantra Word
+EKSTRA
+Olah Data & Analisis Dokumen
+Simulasi Sidang
+Generate PPT
+Bimbingan Mentor
+Ekspor Word
+AKUN
+Paket, Kredit & Upgrade
+Affiliate
+Pengaturan & Keamanan
+BANTUAN
+Tanya Jawab
+LANGKAH PERTAMA
+Dari daftar sampai draf pertama
+
+Empat langkah singkat untuk mulai. Tidak perlu jago menulis prompt — kamu cukup mengisi data, sistem yang menyusun perintah ke AI.
+
+Daftar / Masuk
+Buat akun (email atau Google) lalu lengkapi onboarding.
+Pilih paket
+Ambil paket agar dapat kredit untuk generate.
+Buat proyek
+Isi judul, jenis, metode, dan data penelitianmu.
+Generate
+Jalankan per bab, tinjau, terima, lalu ekspor ke Word.
+Mengenal Dashboard
+Halaman utama setelah kamu masuk
+
+Setelah login, kamu masuk ke dashboard. Di kiri ada menu semua fitur, dan di tengah ada ringkasan: sisa kredit, proyek yang sedang berjalan, dan tombol untuk mulai.
+
+mantrariset.com/dashboard
+Mantra Riset
+Ringkasan
+Proyek
+Cari Artikel
+Cek Plagiasi
+Parafrase
+Billing
+Halo, Selamat datang 👋
+SISA KREDIT
+1.240
+PROYEK AKTIF
+3
++ Proyek Baru
+Gambaran dashboard: menu fitur di kiri, ringkasan kredit & proyek di tengah.
+Memahami Kredit
+Berlaku untuk semua fitur AI
+
+Hampir semua fitur AI memakai kredit. Setiap paket memberi sejumlah kredit; tiap kali generate bab atau memakai fitur, kredit berkurang otomatis.
+
+Sisa kredit selalu terlihat di dashboard & halaman Billing.
+Skripsi: 6 kredit per bab, bab penutup 2, lampiran 1 — Bab 1–5 lengkap 27 kredit. Tesis & disertasi +1 kredit per bab; artikel jurnal 13 kredit.
+Kalau kredit habis di tengah jalan, muncul jendela berlangganan / top-up — pekerjaanmu tidak hilang.
+Paket tahunan bisa dapat bonus kredit harian saat kredit menipis.
+Tips: Cek biaya kredit tiap fitur di halaman Billing sebelum menjalankan generate besar.
+01
+MENULIS KARYA
+Temukan Novelty
+Menu: Penelitian → Temukan Novelty
+APA INI?
+
+Mencari celah penelitian dari ribuan artikel jurnal sebelum kamu menetapkan judul. Sistem membaca abstrak artikel nyata pada topikmu, lalu memetakan teori yang dipakai, populasi yang diteliti, metode yang lazim, serta moderator/mediator yang sudah maupun belum pernah diuji.
+
+KENAPA BERGUNA
+
+Pertanyaan pertama penguji hampir selalu sama: “apa kebaruan penelitianmu?”. Dengan peta ini kamu bisa menjawabnya berdasarkan hitungan nyata — misalnya “dari 220 artikel yang dianalisis, tidak satu pun menguji variabel X sebagai moderator” — bukan berdasarkan dugaan.
+
+CARA PAKAI
+Masukkan topik penelitian (belum perlu judul final).
+Tunggu proses pemetaan berjalan — ada batang progres; umumnya kurang dari satu menit.
+Baca peta teori, populasi, metode, dan celahnya.
+Klik Buat proyek dari ini — judul, populasi, dan variabelnya langsung mengalir ke form proyek baru.
+Yang dibaca hanya artikel jurnal yang sudah terbit publik. Skripsi maupun tesis pengguna lain tidak pernah ikut dianalisis.
+Butuh kredit
+Brainstorming Judul
+Menu: Brainstorming Judul
+APA INI?
+
+Bingung mau meneliti apa? Fitur ini membantumu menemukan ide judul yang layak diteliti, lengkap dengan variabel dan arah penelitiannya.
+
+CARA PAKAI
+Isi bidang/jurusan, topik yang kamu minati, dan (opsional) metode.
+Klik hasilkan — sistem memberi beberapa opsi judul + gambaran variabelnya.
+Pilih yang cocok, lalu lanjut membuat proyek dari judul itu.
+mantrariset.com/brainstorming
+Cari Ide Judul
+Bidang: Manajemen Keuangan
+✨ Hasilkan
+Pilih judul ini →
+Gambaran: masukkan bidang & minat → daftar judul yang bisa langsung dipilih.
+Gratis 3× per akun
+Berikutnya 1 kredit
+Studio Skripsi — Menulis Bab 1–5
+Menu: Proyek → buka proyek → Studio
+APA INI?
+
+Ini fitur utama. Studio menuliskan draf skripsi/tesis/disertasimu per sub-bab memakai AI, dengan referensi jurnal nyata dan struktur bab yang benar.
+
+CARA PAKAI
+Buat proyek: isi judul, jenis, metode, variabel, dan data lapangan.
+Pilih Tahap Pengerjaan — Proposal (Bab I–III) bila kamu belum penelitian, atau Skripsi Penuh (Bab I–V) bila datamu sudah ada.
+Buka Studio — daftar bab & sub-bab sudah tersusun otomatis.
+Klik Generate pada bab. Proses jalan di latar belakang (persentase naik).
+Tinjau tiap sub-bab, edit manual, lalu tandai Terima.
+Ulangi untuk bab berikutnya → lanjut Ekspor Word.
+TAHAP PROPOSAL & MELANJUTKANNYA
+
+Pada tahap Proposal, Bab IV–V digembok dan tombol unduh memberi file proposal (Bab I–III saja) — siap untuk seminar proposal, tanpa bab kosong di daftar isi.
+
+Selesai penelitian? Klik Lanjutkan ke Bab IV–V di Studio. Bab IV–V terbuka di proyek yang sama, dan Bab I–III yang sudah kamu kerjakan langsung dipakai sebagai acuan — populasi, sampel, variabel, dan uji statistiknya diambil dari Bab III milikmu. Tidak perlu membuat proyek baru atau mengunggah ulang apa pun.
+
+mantrariset.com/studio/proyek-saya
+Studio — Pengaruh Literasi Keuangan…
+⬇ Ekspor
+Progres keseluruhan 60%
+Bab I — Pendahuluan
+✓ Diterima
+Bab II — Landasan Teori
+Draf AI
+Bab IV — Hasil & Pembahasan
+▶ Generate
+Gambaran Studio: tiap bab punya status (Diterima / Draf) dan tombol Generate.
+Butuh kredit (per bab)
+Berjalan di latar belakang
+Penting: Generate butuh waktu karena AI mengambil referensi & menulis mendalam. Jika progres berhenti lama, muat ulang halaman — hasil yang sudah jadi tidak hilang.
+Tips: Isi data penelitian selengkap mungkin (populasi, variabel, lokasi) agar hasilnya nyambung dengan penelitianmu.
+Lanjutkan Skripsi
+Menu: Lanjutkan Skripsi
+APA INI?
+
+Untuk kamu yang skripsinya sudah berjalan dan dikerjakan di luar sistem ini — proposal yang sudah di-ACC pembimbing, misalnya. Unggah filenya, lalu bab yang belum selesai ditulis di sini mengikuti apa yang sudah kamu tetapkan sendiri. Berhenti di Bab I, II, atau III — semuanya bisa dilanjutkan.
+
+CARA PAKAI
+Unggah skripsimu (PDF/Word). Syaratnya cuma satu: Bab I sudah selesai.
+Klik Baca skripsi — sistem menilai tiap bab. Bab yang punya isi lengkap ditandai Selesai dan dipakai apa adanya, dengan judul sub-bab persis seperti punyamu. Bab yang baru berisi 1 sub-bab atau masih kosong ditandai Belum selesai.
+Susun sendiri bab yang belum selesai — nama bab, sub-bab, sampai sub-sub-babnya. Boleh sampai Bab 6 / 7.
+Generate — populasi, sampel, variabel, dan uji statistik diambil persis dari metodologi milikmu, bukan ditetapkan ulang oleh AI.
+
+Penilaiannya bisa kamu ubah: bab yang dinilai selesai padahal baru kerangka tinggal ditandai "belum selesai", dan sebaliknya bab yang ringkas tapi memang sudah final bisa kamu pakai lewat "pakai punyaku saja". Tulisanmu tidak pernah dibuang tanpa sepengetahuanmu.
+
+Di halaman generate kamu langsung melihat bab yang sedang ditulis; bab dari filemu disembunyikan agar tak perlu digulir ulang — tetap utuh dan tetap ikut saat Unduh Word.
+
+mantrariset.com/dashboard/member/custom
+Lanjutkan Skripsi
+⬆ Unggah skripsimu yang sedang berjalan
+✓ Bab I — Pendahuluan
+selesai
+✓ Bab II — Kajian Pustaka
+selesai
+▾ Bab III — Metode Penelitian
+belum selesai
+Gambaran: bab yang sudah selesai tercentang dari filemu; sisanya dikerjakan di sini.
+Semua paket
+Kerangka Berpikir & Kerangka Konsep
+Muncul saat generate Bab II
+APA INI?
+
+Bagan alur penelitianmu — dibuatkan otomatis sebagai gambar (bukan tabel), lalu disisipkan ke dokumen dan ikut terdaftar di Daftar Gambar saat diunduh ke Word.
+
+TIGA CARA MEMPEROLEHNYA
+Otomatis — sistem menyusun bagannya dari judul & variabel penelitianmu.
+Buat sendiri — kanvas seperti draw.io: susun kotak, tulis teksnya, tarik panah sesukamu. Ada tombol Sarankan AI bila ingin usulan awal.
+Unggah contoh — kirim foto/gambar kerangka berpikir dari mana pun (boleh beda topik); yang diambil hanya strukturnya, lalu diisi ulang dengan variabel penelitianmu.
+Foto dari kamera ponsel otomatis diperkecil di peramban sebelum diunggah, jadi berkas besar tetap terkirim.
+Artikel Sinta / Scopus
+Menu: Artikel Sinta / Artikel Scopus
+APA INI?
+
+Mengubah penelitianmu menjadi artikel jurnal berformat IMRAD, siap disubmit ke jurnal terindeks Sinta atau Scopus.
+
+CARA PAKAI
+Pilih menu Artikel Sinta atau Scopus.
+Isi judul/topik dan (opsional) target indeks jurnal.
+Generate — hasilnya tersusun sebagai artikel jurnal.
+Tinjau, edit, lalu ekspor.
+KHUSUS ARTIKEL REVIEW (SLR/PRISMA)
+
+Bila judulmu berupa Systematic Literature Review, sistem menyusun protokolnya lebih dulu (pertanyaan penelitian, kata kunci, kriteria inklusi/eksklusi), lalu mencari artikel sungguhan untuk kamu kurasi sendiri sebelum dianalisis.
+
+Pencarian berjalan dua bahasa. Kata kunci Indonesia dan Inggris sama-sama dikirim, sehingga jurnal nasional terakreditasi SINTA ikut terjaring — bukan hanya jurnal berbahasa Inggris. Isi kolom Kata Kunci (Indonesia) dengan sungguh-sungguh: kolom itulah yang menemukan jurnal SINTA.
+Tingkat akreditasi bisa dipilih (Scopus Q1–Q4 dan/atau SINTA S1–S4). Jurnal tanpa akreditasi dan SINTA S5–S6 otomatis ditolak.
+Angka PRISMA-nya dihitung, bukan dikarang. Jumlah artikel teridentifikasi, duplikat, yang disaring, dan yang akhirnya dianalisis berasal dari proses pencarian yang benar-benar terjadi — jadi bisa kamu pertanggungjawabkan saat ditanya penguji.
+Dari mana artikelnya diambil? Penelusuran dijalankan ke basis data jurnal ilmiah internasional yang terbuka dan menghimpun metadata DOI terdaftar, DOAJ, PubMed, repositori kampus, serta penerbit. Status akreditasi tiap jurnal diverifikasi ke direktori jurnal SINTA (12.034 jurnal, tier S1–S6) dan daftar jurnal Scopus beserta kuartilnya, dicocokkan lewat ISSN. Jadi label “SINTA S2” atau “Scopus Q1” pada tiap artikel adalah hasil pencocokan, bukan tebakan.
+Hasil pencarian terasa sedikit? Longgarkan string pencarian Boolean-nya (kurangi frasa yang di-AND bertumpuk), lebarkan rentang tahun, atau tambah kata kunci Indonesia yang lebih umum — lalu jalankan Cari Literatur lagi.
+Butuh kredit
+Paket lanjutan
+02
+REFERENSI & MUTU TULISAN
+Cari Artikel (Referensi)
+Menu: Cari Artikel
+APA INI?
+
+Mesin pencari jurnal ilmiah (basis data jurnal internasional, indeks DOI, katalog Sinta/Scopus). Simpan referensi, ekspor ke Mendeley/Zotero, atau mulai proyek dari daftar referensi.
+
+mantrariset.com/citation
+🔍 literasi keuangan mahasiswa
+Cari
+Sinta
+2020–2025
+Bahasa Indonesia
+＋ Simpan
+＋ Simpan
+Gambaran: cari → saring (tahun/indeks/bahasa) → simpan atau ekspor RIS/Excel.
+CARA PAKAI
+Ketik kata kunci topikmu, lalu saring (tahun, bahasa, indeks).
+Simpan artikel relevan ke koleksimu.
+Ekspor sebagai RIS (Mendeley/Zotero) atau Excel.
+Tips: Untuk topik lokal Indonesia, jurnal nasional (Sinta) sering lebih relevan daripada jurnal internasional.
+Cek Kutipan & Gaya Sitasi
+Di Studio: tombol Cek Sitasi · pilih gaya saat buat proyek
+APA INI?
+
+Memastikan setiap kutipan benar-benar didukung isi artikel yang dirujuk, dan menampilkan kalimat pendukung + halamannya. Gaya sitasi dipilih saat membuat proyek.
+
+GAYA SITASI YANG DIDUKUNG
+GAYA	KETERANGAN
+APA 7th	Paling umum di Indonesia (default)
+Harvard	Nama-tahun
+IEEE / Vancouver	Bernomor (teknik & kedokteran)
+MLA 9th	Humaniora
+Chicago	Nama-tahun
+Chicago Fullnote	Model catatan kaki (footnote) di bawah halaman
+Turabian (Footnote)	Varian Chicago untuk tugas akhir; sitasi berbentuk catatan kaki
+Tips: Jalankan Cek Sitasi sebelum menyerahkan draf. Bila ada kutipan kurang didukung, fitur ini menyarankan referensi pengganti yang lebih pas.
+Cek Plagiasi
+Menu: Cek Plagiasi
+APA INI?
+
+Mengirim naskah untuk dicek tingkat kemiripannya (plagiarisme) secara manual oleh admin pemeriksa Mantra Riset, lalu kamu menerima skor beserta laporan PDF-nya.
+
+mantrariset.com/turnitin
+⬆ Unggah file (Word / PDF)
+12%
+Hasil Kemiripan: 12%
+⬇ Unduh Laporan
+Gambaran: unggah dokumen → skor kemiripan + laporan PDF.
+CARA PAKAI
+Unggah file yang ingin diperiksa — .docx, .doc, atau .pdf, maksimal 10 MB (file .pdf/.docx di atas 10 MB sampai 50 MB dikompres otomatis: gambarnya diperkecil, teksnya tidak berubah) — atau pilih proyek Studio-mu (sistem membuatkan .docx-nya). Centang Kecualikan Daftar Pustaka/Kutipan bila perlu.
+Klik Kirim untuk diperiksa. Naskahmu masuk antrean tim pemeriksa Mantra Riset dan tampil di Riwayat sebagai Menunggu pemeriksaan, lalu Sedang diperiksa.
+Hasil dikirim paling lambat 1×24 jam. Kamu mendapat notifikasi dan email begitu hasilnya siap — tak perlu menunggu di halaman.
+Lihat skor kemiripan dan catatan pemeriksa, lalu unduh laporan PDF-nya (disimpan 60 hari).
+45 kredit / file
+Maks 10 MB
+Hasil ≤ 1×24 jam
+File lebih dari 10 MB? Kirim saja — sistem mengompresnya otomatis (gambar diperkecil, teks tidak berubah) sampai di bawah 10 MB. Bila tetap terlalu besar, kredit tidak terpotong; biasanya karena banyak gambar atau halaman hasil scan (lampiran surat izin, foto) yang memang tidak ikut terbaca alat cek. Kecilkan sendiri: di Word pilih gambar → Format Gambar → Kompres Gambar (150 ppi, semua gambar), atau buang lampiran scan.
+Tips: Bila kemiripan tinggi, gunakan Parafrase pada bagian bermasalah lalu cek ulang. Kredit dipotong saat naskah dikirim dan dikembalikan otomatis bila admin menolak naskahnya (mis. PDF hasil pindai) atau kamu membatalkan sebelum naskah diambil pemeriksa.
+Parafrase
+Menu: Parafrase
+APA INI?
+
+Menulis ulang teks agar lebih orisinal tanpa mengubah makna — berguna menurunkan kemiripan plagiasi & merapikan bahasa.
+
+CARA PAKAI
+Tempel teks atau unggah dokumen.
+Jalankan — hasil muncul (sebagian mengalir real-time).
+Salin hasil yang sudah diperbaiki.
+Butuh kredit
+Lab Revisi
+Menu: Lab Revisi
+APA INI?
+
+Tempat kamu merevisi tulisan sesuai arahan — misalnya masukan dosen pembimbing. Cukup tulis apa yang ingin diubah, AI merevisi bagian itu.
+
+mantrariset.com/revisi
+TEKS ASLI
+INSTRUKSI REVISIMU
+“Perjelas rumusan masalah & tambahkan data pendukung”
+hasil revisi muncul di bawah
+✎ Revisi Sekarang
+Gambaran: tempel teks → tulis instruksi → AI merevisi sesuai maumu.
+CARA PAKAI
+Tempel/unggah bagian yang mau direvisi.
+Tulis instruksi — mis. "perjelas rumusan", "buat lebih ringkas".
+Jalankan; tinjau hasil, lalu pakai bila sesuai.
+Butuh kredit
+Tips: Instruksi spesifik memberi hasil terbaik — sebutkan apa yang salah dan seperti apa yang kamu mau.
+AI Writer
+Menu: AI Writer
+APA INI?
+
+Asisten menulis untuk kebutuhan cepat — menyusun paragraf, merapikan kalimat, menambah sitasi, atau membuat kutipan/edit teks di luar alur Studio.
+
+CARA PAKAI
+Masukkan konteks/teks yang ingin diolah.
+Jalankan dan gunakan hasilnya (blok teks untuk Tambah Sitasi).
+Unduh sebagai Word (atau RIS untuk daftar rujukan) bila perlu.
+Butuh kredit
+Mantra Word
+Menu: Mantra Word
+APA INI?
+
+Editor dokumen ala Microsoft Word di peramban. Buat dari templat, impor .docx, atau Scan Word; klik kanan pada teks untuk Tambah Sitasi, Parafrase, Tinjau, dan Bukti Kutipan; panel Mantra AI menyunting isi & format dengan perintah biasa.
+
+CARA PAKAI
+{/* Dulu tertulis "Ekspor ke PDF/Word". Penulisan AI tak pernah punya ekspor PDF — tombolnya hanya Unduh Word & Unduh RIS. Menjanjikan yang tak ada membuat pengguna mencarinya. */}
+Buka menu Mantra Word, lalu buat dokumen baru, impor .docx, Hasil generate proyek dibuka lewat tombol "Mode Word" di Studio (salinan Word milik proyek; tekan "Perbarui dari Studio" bila bab di-generate ulang).
+Blok teks lalu klik kanan untuk Tambah Sitasi / Parafrase / Tinjau / Bukti Kutipan, atau tulis perintah di panel Mantra AI.
+Dokumen tersimpan otomatis; unduh .docx kapan saja. Dokumen AI Writer lama bisa dipindah dari halaman Mantra Word.
+Butuh kredit
+03
+EKSTRA & EKSPOR
+Olah Data & Analisis Dokumen
+Menu: Olah Data
+APA INI?
+
+Mengolah data penelitianmu sendiri: hasil kuesioner, transkrip wawancara, rekaman audio, sampai dokumen panjang seperti buku, novel, atau artikel.
+
+YANG BISA DIKERJAKAN
+Data kuantitatif — uji statistik beserta pembacaan hasilnya.
+Data kualitatif — koding, penyusunan tema, dan kutipan pendukung dari data aslimu.
+Transkrip audio/video — rekaman wawancara diubah jadi teks, lalu bisa langsung dianalisis.
+Analisis dokumen — PDF/DOCX dipecah per halaman asli, sehingga kutipan tetap bisa ditelusuri ke halamannya.
+Kutipan wawancara di Bab IV dijaga tetap verbatim dari datamu — sistem memeriksanya, bukan mengarang kalimat informan.
+Butuh kredit
+Simulasi Sidang
+Menu: Simulasi Sidang
+APA INI?
+
+Latihan sidang seperti panggilan telepon — penguji AI bersuara membaca naskahmu, bertanya, lalu menggali jawabanmu seperti penguji sungguhan.
+
+CARA PAKAI
+Pilih proyek yang akan disidangkan.
+Pilih karakter penguji & gaya bertanyanya.
+Mulai sesi — jawab dengan suara, sebagaimana sidang asli.
+Setelah selesai, baca rapor penilaianmu.
+Rapornya menilai enam aspek — penguasaan materi, metodologi, kemampuan menjawab, dan lainnya — lengkap dengan bagian yang perlu kamu perkuat sebelum sidang sesungguhnya.
+Butuh kredit
+Generate PPT
+Menu: Generate PPT
+APA INI?
+
+Membuat slide presentasi (sidang/seminar) otomatis dari isi penelitianmu — siap diunduh sebagai file PowerPoint (.pptx).
+
+CARA PAKAI
+Pilih proyek/isi yang ingin dijadikan slide.
+Jalankan generate PPT.
+Unduh .pptx, sesuaikan di PowerPoint/Canva.
+Butuh kredit
+Bimbingan Mentor
+Menu: Bimbingan Mentor
+APA INI?
+
+Butuh bantuan manusia? Kamu bisa memesan sesi dengan mentor untuk diskusi, konsultasi metode, atau review tulisan.
+
+CARA PAKAI
+Lihat mentor & slot yang tersedia.
+Pilih jadwal, lalu bayar booking.
+Setelah terkonfirmasi, ikuti sesi sesuai waktu.
+Bayar per sesi
+Ekspor ke Word
+Di dalam proyek: tombol Ekspor
+APA INI?
+
+Mengunduh karyamu sebagai file Word (.docx) yang rapi — daftar isi, penomoran, daftar pustaka otomatis, dan rumus matematika sebagai persamaan Word asli.
+
+Pratinjau dokumen — skripsi.docx
+BAB I — PENDAHULUAN
+¹ Sugiyono, Metode Penelitian, 2023, hlm. 41.
+DAFTAR PUSTAKA
+⬇ Ekspor Word
+Gambaran hasil ekspor: bab rapi, footnote (bila gaya Chicago Fullnote), & daftar pustaka otomatis.
+YANG TERBENTUK OTOMATIS
+Daftar Pustaka — hanya referensi yang benar-benar dikutip.
+Footnote — bila memilih gaya Chicago Fullnote, kutipan jadi catatan kaki.
+Struktur bab, penomoran & format mengikuti jenis penelitianmu (standar baku Bab I–V).
+Tips: Terima dulu sub-bab yang sudah pas — hanya bagian "diterima/diedit" yang masuk ke dokumen.
+04
+AKUN, PAKET & KEAMANAN
+Paket, Kredit & Upgrade
+Menu: Billing
+APA INI?
+
+Pusat kendali langgananmu: lihat sisa kredit, beli paket, top-up kredit, atau upgrade ke paket lebih tinggi (bayar selisih saja).
+
+mantrariset.com/billing
+Mahasiswa
+Rp —
+Pilih
+Profesor ★
+Rp —
+Pilih
+University
+Rp —
+Pilih
+Bayar via QRIS — aktif otomatis
+▣ QRIS
+Gambaran: pilih paket → bayar QRIS → paket & kredit aktif otomatis.
+CARA PAKAI
+Buka Billing untuk lihat paket & sisa kredit.
+Pilih beli paket, top-up, atau upgrade.
+Bayar lewat QRIS (scan dari e-wallet/m-banking) — aktif otomatis setelah lunas.
+Klaim bonus kredit bila tombolnya tersedia.
+Pembayaran aman: Semua via QRIS resmi. Bila kredit belum masuk beberapa menit setelah lunas, hubungi admin lewat tombol WhatsApp.
+Affiliate (Ajak Teman)
+Menu: Affiliate
+APA INI?
+
+Dapatkan komisi dengan mengajak teman memakai Mantra Riset lewat link referralmu.
+
+CARA PAKAI
+Salin link referral dari menu Affiliate.
+Bagikan; saat teman daftar & membeli, kamu dapat komisi.
+Ajukan penarikan saldo bila sudah mencapai minimum.
+Pengaturan & Keamanan Akun
+Menu: Pengaturan
+APA INI?
+
+Mengelola profil, mengganti kata sandi, dan menjaga keamanan akun.
+
+Ubah nama/profil dan foto.
+Ganti kata sandi; bila lupa, pakai Lupa Password di halaman login (link reset dikirim ke email).
+Aktifkan verifikasi tambahan bila tersedia; keluarkan sesi lama demi keamanan.
+Tips keamanan: Jangan bagikan akunmu. Semua karyamu tersimpan aman — login dari perangkat mana pun tetap bisa mengaksesnya.
+05
+TANYA JAWAB
+GENERATE BERHENTI DI PERSEN KECIL / HASIL BELUM MUNCUL
+
+Proses jalan di latar belakang dan kadang butuh waktu. Muat ulang halaman setelah beberapa saat — hasil yang sudah jadi tidak hilang. Bila lama sekali, jalankan lagi bab tersebut.
+
+HALAMAN ERROR / TAMPILAN ANEH
+
+Muat ulang (Ctrl/Cmd + R) atau buka lewat mode penyamaran. Bila menetap, hubungi admin lewat tombol WhatsApp di dashboard.
+
+SUDAH BAYAR TAPI PAKET BELUM AKTIF
+
+Aktivasi otomatis setelah pembayaran terkonfirmasi (biasanya cepat). Bila lewat beberapa menit belum masuk, hubungi admin dengan bukti bayar & email akunmu.
+
+DAFTAR PUSTAKA KOSONG / REFERENSI SEDIKIT
+
+Untuk topik sangat lokal/niche, referensi online bisa terbatas. Lengkapi lewat Cari Artikel, atau generate ulang bab terkait.
+
+YANG MUNCUL HANYA JURNAL INTERNASIONAL, JURNAL NASIONAL TIDAK ADA
+
+Pencarian mengikuti kata kunci yang kamu isi. Pastikan kolom Kata Kunci (Indonesia) terisi dan memakai istilah yang benar-benar dipakai jurnal nasional — dari kolom itulah jurnal SINTA ditemukan. Periksa juga tingkat akreditasi yang kamu centang: bila hanya Q1–Q4 (Scopus) yang dipilih, jurnal SINTA memang tidak akan ikut.
+
+FILE UNTUK CEK PLAGIASI DITOLAK KARENA TERLALU BESAR
+
+Batas alat pemeriksa 10 MB. File .pdf/.docx sampai 50 MB dikompres otomatis; bila tetap ditolak, file itu berisi terlalu banyak gambar atau lampiran hasil scan — kompres gambarnya di Word (Format Gambar → Kompres Gambar, 150 ppi) atau buang lampiran scan, lalu kirim ulang. File .doc lama di atas 10 MB perlu disimpan ulang sebagai .docx dulu.
+
+HASIL AI PERLU DISESUAIKAN
+
+Wajar — AI membuat draf. Gunakan Lab Revisi untuk menyempurnakan, edit manual di Studio, dan selalu periksa akhir sebelum diserahkan.
+
+Mantra Riset — panduan pengguna. Butuh bantuan? Hubungi admin lewat tombol WhatsApp di dashboard.
+Mantra Riset
+
+Platform AI untuk mahasiswa S1–S3 dan peneliti. Susun skripsi, tesis, disertasi, hingga artikel jurnal (SINTA & Scopus) secara otomatis — lengkap dengan referensi jurnal valid, verifikasi sitasi yang bisa diklik, parafrase anti-plagiasi, dan ekspor Word/PPT.
+
+Kontak Support
+Komplek Bojong Malaka Indah Blok G7 No. 15, Bojong Malaka, Baleendah, Kabupaten Bandung, Jawa Barat
+official@mantrariset.com
+WhatsApp Admin
+
+Download aplikasi
+
+Download untuk
+Komputer
+Download untuk
+Android
+Download untuk
+iPhone & iPad
+Produk
+Fitur
+Cari Artikel Jurnal
+Coba Dasbor Tanpa Daftar
+Plugin Word
+Harga
+FAQ
+Perusahaan
+Tentang
+Kontak
+Blog
+Legal
+Syarat & Ketentuan
+Kebijakan Privasi
+Kebijakan Refund
+
+© 2026 Mantra Riset. Seluruh hak cipta dilindungi.
+
+Dibuat untuk mahasiswa Indonesia.

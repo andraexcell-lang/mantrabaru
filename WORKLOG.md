@@ -752,11 +752,79 @@ Setelah 70 detik tanpa denyut, angka kembali 187/10.
 - **DIHAPUS**: `src/app/(marketing)/wa-admin/page.js`, `src/app/(marketing)/coba/tesis/`,
   `src/app/(marketing)/coba/disertasi/`.
 
+## 7p. Sesi lanjutan 14 (2026-12-07) — re-capture penuh 6 halaman publik (tampilan + teks = live-now)
+
+Sisa dari §7o butir 4: `/coba`, `/coba/skripsi`, `/panduan`, `/asisten`, `/reset-password`, `/word-addin`
+masih **desain lama**. Sesi ini menyamakannya dengan live-now memakai pola baru **"rekaman halaman"**.
+
+### 1) Pola "rekaman halaman" (keputusan)
+HTML live disimpan byte-apa-adanya ke `public/rekaman/halaman/<slug>.html`, lalu halaman Next.js cukup
+meng-inject-nya: `<div dangerouslySetInnerHTML={{ __html: bacaRekamanHalaman(slug) }} />`.
+`<div>` tanpa `class` tidak menambah kelas/teks pada uji `cek-halaman.mjs`, jadi kesamaan tetap terjaga.
+Interaktivitas tetap lewat komponen client `*Aksi` yang `return null` (SSR null) + memasang listener DOM
+di `useEffect` — pola sama seperti §7n. Kelas di HTML rekaman ikut ter-generate CSS karena
+`tailwind.config.js` `content` sudah mencakup `./public/rekaman/**/*.html`.
+
+- **Perekam**: `scripts/rekam-halaman.mjs` (baru). Mode `main` (isi `<main>` saja) atau `body` (seluruh
+  isi `<body>`); pembersih `bersihkan()` membuang `<script>`, `<noscript>`, `<div hidden>` (hanya atribut
+  `hidden`, bukan kelas `overflow-hidden`), `<section aria-label="Notifications…">`, `<template>`.
+  Flag `--masuk` (login headful live lalu pindahkan cookie ke fetch biasa) dan `--browser` (login headful
+  lalu ambil `page.content()` — wajib untuk halaman ber-chrome pemasaran agar nav terhidrasi = capture).
+- **Tangkap gambar+teks**: `scripts/live/tangkap-live.mjs` (baru) → `nama=/rute …` → `<nama>.png`
+  (fullPage) + `<nama>.txt` (innerText) di `docs/live-capture/`.
+- **Route group baru `(polos)`** (`src/app/(polos)/layout.js`): tanpa chrome pemasaran, untuk halaman yang
+  di live juga tanpa SiteNav/Footer (`/coba`, `/coba/skripsi`, `/asisten`, `/reset-password`, `/word-addin`).
+  Next.js mengizinkan dua route group dengan segmen `coba` berbeda (build sukses 11/11).
+- `/panduan` **tetap di `(marketing)`** karena live memakai chrome pemasaran → cukup inject isi `<main>`
+  (kelas main live = `flex-1`, sama dengan layout pemasaran).
+
+### 2) Berkas per halaman
+- `/coba`: `(polos)/coba/page.js` inject rekaman `coba` (9.818 B) — tanpa Aksi (6 kartu saja, semua tautan).
+- `/coba/skripsi`: `(polos)/coba/skripsi/page.js` + `CobaAksi.jsx` — chip jenis (Skripsi S1/Tesis S2/Disertasi S3),
+  10 chip metode, multi-toggle sumber referensi (Umum/Sinta/Scopus, min 1), label unggah logo menampilkan
+  nama berkas, `?jenis=` memilih chip, submit → `POST /api/coba/skripsi/create` → `window.location.href = redirect`.
+- `/asisten`: `(polos)/asisten/page.js` + `AsistenCariAksi.jsx` — mengetik mengaktifkan tombol Kirim (SSR live
+  `disabled`), Enter/kirim membuka alat: `/cari artikel` → `/coba/artikel-sinta`, `/kelayakan judul` →
+  `/dashboard/member/kelayakan-judul`, perintah khusus member → toast + `/login`, topik bebas → `/coba/artikel-sinta`.
+- `/reset-password`: `(polos)/reset-password/page.js` dua keadaan — tanpa `?token` → rekaman kartu
+  "Tautan tidak valid"; dengan token → rekaman form + `ResetAksi.jsx` (tombol mata ubah tipe sandi, tombol
+  simpan `disabled` sampai ≥8 & konfirmasi sama, submit → `POST /api/auth/reset-password`).
+- `/word-addin`: `(polos)/word-addin/page.js` + `WordAddinAksi.jsx` — tombol "Hubungkan akun" → `/hubungkan`.
+- `/panduan`: `(marketing)/panduan/page.js` ditulis ulang (hapus `PANDUAN_SEKSI` desain lama) → inject rekaman.
+- **BARU**: `src/lib/rekaman.js` (`bacaRekamanHalaman(slug)`), 7 berkas `public/rekaman/halaman/*.html`,
+  `docs/live-capture/{coba,coba__skripsi,panduan,reset-password,word-addin}.{html,png,txt}`;
+  `asisten.{html,png,txt}` **ditimpa** capture `/asisten` pemasaran (dulu salinan capture dasbor).
+- **DIHAPUS**: `(marketing)/{coba,coba/skripsi,asisten,reset-password,word-addin}/page.js` (desain lama).
+- `scripts/cek-halaman.mjs`: hapus 1 baris alias `if (name === 'asisten') route = '/dashboard/member/asisten';`
+  (capture `asisten.html` kini benar-benar halaman `/asisten`).
+
+### 3) Hasil uji (semua HIJAU, setelah rebuild)
+- `node scripts/cek-halaman.mjs` → **202 identik / 0 beda** (dari 202 berkas capture).
+- `node scripts/cek-halaman.mjs --body` → **192 identik / 10 beda** (10 = halaman presence, sama seperti §7k).
+- `node scripts/uji-klik-tombol.mjs` → **21 lulus / 0 gagal**.
+- `node scripts/uji-sisa.mjs` → **15 lulus / 0 gagal**.
+- `node scripts/cek-jalur.mjs` → **"0 masalah jalur ditemukan"**.
+- Uji fungsi 6 halaman (puppeteer, login replika): `/coba` 6 kartu + H1 "Mau buat apa hari ini?";
+  `/coba/skripsi` submit kosong → toast "Isi judul penelitian terlebih dahulu.", lengkap → `/coba/proyek/<id>`;
+  `/asisten` tombol Kirim `disabled` true→false, kirim → `/coba/artikel-sinta`; `/reset-password?token=…`
+  tombol simpan & mata berfungsi, tanpa token → "Tautan tidak valid…"; `/word-addin` → `/hubungkan`;
+  `/panduan` H1 "Cara Memakai Mantra Riset" + 28 tautan. Build `Compiled successfully` + `(11/11)`.
+
+### 4) Catatan
+- Kelas `note` (4×) dan `mock-cap` di `panduan.html` ternyata **memang tak punya CSS** di live juga
+  (`.note` tidak ada di blok `<style>` live maupun replika; `.mock-cap` ada di `<style>` yang ikut terekam) —
+  jadi replika identik dengan live, bukan kehilangan gaya.
+- Blok `<style>` pnd-scope panduan (13,7 KB) ternyata ada **di dalam `<main>`** live → ikut terekam, sehingga
+  gaya panduan persis live tanpa perlu CSS tambahan. Font `var(--font-jakarta)` disediakan `src/app/live-font.css`.
+
 ## 8. Rencana lanjutan (TODO)
-- [x] **SAMPAI (2026-12-07): 197/197 capture identik di mode `<main>`** dan **187/197 identik di mode
-      `--body`** (sisa 10 = halaman presence, lihat §7k butir 2). Artinya seluruh 53 halaman yang dulu
+- [x] **SAMPAI (2026-12-07): 202/202 capture identik di mode `<main>`** dan **192/202 identik di mode
+      `--body`** (sisa 10 = halaman presence, lihat §7k butir 2). Artinya seluruh halaman yang dulu
       beda sudah disamakan; mulai sekarang tugasnya *menjaga* angka ini
       (`node scripts/cek-halaman.mjs` dan `node scripts/cek-halaman.mjs --body`) setiap kali ada perubahan.
+- [x] **6 halaman publik di-re-capture penuh = live-now** (§7p): `/coba`, `/coba/skripsi`, `/panduan`,
+      `/asisten`, `/reset-password`, `/word-addin` memakai pola "rekaman halaman" (`public/rekaman/halaman/`)
+      + route group `(polos)` + komponen `*Aksi`. Sisa: —
 - [x] **Mode uji `<body>`** (`--body`) + `htmlLimitedBots: /.*/` agar `<title>` di `<head>` (§7k butir 1).
 - [x] **Presence SSR** "N online" + alat `scripts/live/_setpresence.mjs` (§7k butir 2).
 - [x] **Gerbang langganan per-proyek** (modal "Masa langganan berakhir") byte-identik live (§7k butir 3).
@@ -800,8 +868,8 @@ Setelah 70 detik tanpa denyut, angka kembali 187/10.
 - Dev: `npm run dev` → http://localhost:3000
 - Produksi: `npm run build` lalu `npm run start`
 - Uji "sama persis dengan live" (server harus jalan):
-  - `node scripts/cek-halaman.mjs` → 197/197 identik (subtree `<main>`)
-  - `node scripts/cek-halaman.mjs --body` → 187/197 identik (seluruh `<body>`; lihat §7k)
+  - `node scripts/cek-halaman.mjs` → 202/202 identik (subtree `<main>`)
+  - `node scripts/cek-halaman.mjs --body` → 192/202 identik (seluruh `<body>`; lihat §7k)
   - `node scripts/cek-halaman.mjs --hanya=nama1,nama2` → uji capture tertentu saja
   - `node scripts/uji-klik-tombol.mjs` → uji KLIK nyata 21 kontrol (Custom, Artikel Sinta, Parafrase, Novelty, Penulisan, Asisten, Pengaturan)
   - `node scripts/uji-sisa.mjs` → uji nav bawah PWA + toolbar seleksi teks Studio
@@ -809,6 +877,14 @@ Setelah 70 detik tanpa denyut, angka kembali 187/10.
     rute dinamis (id nyata vs id palsu), rute API → "0 masalah jalur ditemukan"
   - `node scripts/audit-tombol.mjs` → daftar `<button>` tanpa handler (audit statis, over-report untuk pola `*Aksi`)
   - `node scripts/live/_setpresence.mjs 60` → isi presence 60 detik (untuk menguji indikator "N online")
+- **Re-capture halaman live → rekaman + capture uji:**
+  - `node scripts/rekam-halaman.mjs [nama] [--masuk|--browser]` → rekam HTML live ke
+    `public/rekaman/halaman/<slug>.html` (+ `docs/live-capture/<nama>.html` bila `capture` aktif).
+    `nama` = coba | coba__skripsi | panduan | asisten | reset-password | reset-password-token | word-addin;
+    tanpa `nama` = semua. `--masuk` login headful live lalu pakai cookie; `--browser` login headful +
+    `page.content()` (wajib untuk halaman ber-chrome pemasaran, mis. `panduan`).
+  - `node scripts/live/tangkap-live.mjs nama=/rute [nama2=/rute2 …]` → `<nama>.png` (fullPage) + `<nama>.txt`
+    (innerText) di `docs/live-capture/`.
 
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.

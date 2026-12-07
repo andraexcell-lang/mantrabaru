@@ -1,12 +1,9 @@
 MantraRiset
 Dashboard
 AI Mantra Riset
-Grup Diskusi
-Tanya Dosen AI
 Cek Plagiasi
 🔥
 HOT
-Cek Drillbit
 
 PENELITIAN
 
@@ -34,6 +31,8 @@ Karil UT
 
 PENDAMPINGAN
 
+Grup Diskusi
+Tanya Dosen AI
 Tutorial
 Pembelajaran
 

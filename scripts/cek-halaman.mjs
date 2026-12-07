@@ -63,7 +63,7 @@ for (const f of files) {
     // alias: capture ini dibuat saat sesi sudah login, jadi halamannya = dashboard member
     if (name === 'login' || name === 'register') route = '/dashboard/member';
     // alias: /asisten di live = halaman asisten di dalam dasbor (capture memakai chrome dasbor)
-    if (name === 'asisten') route = '/dashboard/member/asisten';
+    
     // alias: klik tautan unduhan tidak berpindah halaman -> sama dengan studio proyek c79e4bc0
     if (name === 'unduh__MantraRisetWordSetup.exe') route = '/dashboard/member/studio/c79e4bc0-4b43-4d3d-b0f2-41977e9c9f6c';
   }

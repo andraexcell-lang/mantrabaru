@@ -1,0 +1,740 @@
+<div class="pnd-scope">
+<style>
+  /* Branding disamakan dgn aplikasi (tailwind.config): brand.blue #2563EB, accent #F59E0B,
+     surface #EEF3FC, ink #0F172A, font Plus Jakarta Sans. Situs light-only. */
+  .pnd-scope {
+    --bg: #eef3fc; --surface: #ffffff; --surface-2: #f4f7fc; --surface-3: #e7eef8;
+    --ink: #0f172a; --muted: #475569; --faint: #94a3b8;
+    --brand: #2563eb; --brand-soft: #1e56d6; --brand-tint: #e4edfd;
+    --accent: #f59e0b; --accent-soft: #fbe2b4; --accent-tint: #fdf1dc;
+    --line: #e2e8f0; --line-soft: #eef2f7;
+    --good: #16a34a; --good-bg: #e4f5ea;
+    --shadow: 0 1px 2px rgba(37,99,235,.05), 0 6px 22px rgba(15,23,42,.06);
+    --shadow-lg: 0 4px 12px rgba(15,23,42,.07), 0 18px 50px rgba(37,99,235,.12);
+    --radius: 16px;
+    --serif: var(--font-jakarta), system-ui, sans-serif;
+    --sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .pnd-scope h1, .pnd-scope h2, .pnd-scope .feat-head h3,
+  .pnd-scope .mb-title, .pnd-scope .grp-head { font-weight: 800; letter-spacing: -.015em; }
+
+  .pnd-scope * { box-sizing: border-box; }
+  .pnd-scope a { color: var(--brand-soft); text-decoration: none; }
+  .pnd-scope a:hover { text-decoration: underline; }
+  .pnd-scope :focus-visible { outline: 2px solid var(--brand-soft); outline-offset: 2px; border-radius: 4px; }
+  .pnd-scope .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+  .pnd-scope .top { background:
+      radial-gradient(120% 160% at 95% -10%, rgba(245,158,11,.30), transparent 50%),
+      linear-gradient(120deg, #2563eb 0%, #1d4ed8 100%);
+    color: #fff; border-bottom: 3px solid var(--accent); }
+  .pnd-scope .top-inner { padding-top: 44px; padding-bottom: 48px; }
+  .pnd-scope .badge-eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #fcd34d; font-weight: 700; }
+  .pnd-scope .top h1 { font-weight: 800; color: #ffffff; font-size: clamp(30px, 4.8vw, 48px); line-height: 1.06; margin: 12px 0 14px; text-wrap: balance; letter-spacing: -.02em; }
+  .pnd-scope .top p.lede { margin: 0; max-width: 60ch; color: #eaf1ff; font-size: 17px; }
+
+  .pnd-scope .layout { display: grid; grid-template-columns: 244px 1fr; gap: 40px; align-items: start; padding-top: 34px; padding-bottom: 80px; }
+  .pnd-scope nav.toc { position: sticky; top: 18px; font-size: 14px; max-height: calc(100vh - 36px); overflow-y: auto; }
+  .pnd-scope nav.toc .grp { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 700; color: var(--faint); margin: 18px 0 7px; }
+  .pnd-scope nav.toc .grp:first-child { margin-top: 0; }
+  .pnd-scope nav.toc a { display: block; color: var(--muted); padding: 5px 10px; border-left: 2px solid var(--line); border-radius: 0 6px 6px 0; }
+  .pnd-scope nav.toc a:hover { color: var(--ink); background: var(--surface-2); text-decoration: none; border-left-color: var(--brand-soft); }
+  .pnd-scope main { min-width: 0; }
+
+  .pnd-scope .intro { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; box-shadow: var(--shadow); margin-bottom: 26px; }
+  .pnd-scope .steps-quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 12px; margin-top: 18px; counter-reset: qs; }
+  .pnd-scope .steps-quick div { position: relative; background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: 10px; padding: 14px 14px 14px 42px; font-size: 14px; color: var(--muted); }
+  .pnd-scope .steps-quick div::before { counter-increment: qs; content: counter(qs); position: absolute; left: 12px; top: 13px; width: 22px; height: 22px; background: var(--brand); color: #fff; border-radius: 50%; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+  .pnd-scope .steps-quick strong { color: var(--ink); display: block; margin-bottom: 2px; }
+
+  .pnd-scope section.feature { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 28px 26px; box-shadow: var(--shadow); margin-bottom: 20px; scroll-margin-top: 18px; }
+  .pnd-scope .feat-head { display: flex; gap: 14px; align-items: center; margin-bottom: 4px; }
+  .pnd-scope .feat-icon { flex: none; width: 42px; height: 42px; border-radius: 11px; background: var(--brand-tint); color: var(--brand); display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--brand) 18%, transparent); }
+  .pnd-scope .feat-icon svg { width: 22px; height: 22px; }
+  .pnd-scope .feat-head h3 { font-family: var(--serif); font-size: 22px; font-weight: 700; margin: 0; color: var(--ink); letter-spacing: -.01em; line-height: 1.15; }
+  .pnd-scope .route { font-size: 12.5px; color: var(--faint); margin-top: 3px; }
+  .pnd-scope .route code { background: var(--surface-2); border: 1px solid var(--line-soft); padding: 1px 7px; border-radius: 6px; color: var(--brand-soft); font-size: 12px; }
+  .pnd-scope .feature h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin: 18px 0 8px; font-weight: 700; }
+  .pnd-scope .feature p { margin: 0 0 10px; color: var(--ink); }
+  .pnd-scope .feature > ul { margin: 0; padding-left: 20px; color: var(--ink); }
+  .pnd-scope .feature > ul li { margin-bottom: 7px; }
+  .pnd-scope .feature ol { counter-reset: st; list-style: none; padding-left: 0; margin: 0; }
+  .pnd-scope .feature ol > li { position: relative; padding-left: 34px; margin-bottom: 10px; color: var(--ink); }
+  .pnd-scope .feature ol > li::before { counter-increment: st; content: counter(st); position: absolute; left: 0; top: -1px; width: 23px; height: 23px; background: var(--accent-tint); color: var(--accent); border-radius: 7px; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+
+  .pnd-scope .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pnd-scope .tag { font-size: 12px; padding: 4px 11px; border-radius: 999px; font-weight: 600; border: 1px solid var(--line); color: var(--muted); background: var(--surface-2); display:inline-flex; gap:5px; align-items:center; }
+  .pnd-scope .tag.credit { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-tint); }
+  .pnd-scope .tag.plan { color: var(--brand-soft); border-color: color-mix(in srgb, var(--brand-soft) 35%, transparent); background: var(--brand-tint); }
+  .pnd-scope .tag.good { color: var(--good); border-color: color-mix(in srgb, var(--good) 40%, transparent); background: var(--good-bg); }
+
+  .pnd-scope .callout { border-left: 3px solid var(--accent); background: var(--surface-2); padding: 12px 16px; border-radius: 0 10px 10px 0; font-size: 14.5px; color: var(--muted); margin: 14px 0 2px; }
+  .pnd-scope .callout.tip { border-left-color: var(--good); }
+  .pnd-scope .callout strong { color: var(--ink); }
+
+  .pnd-scope .grp-head { font-family: var(--serif); font-size: 15px; letter-spacing: .02em; color: var(--muted); text-transform: uppercase; font-weight: 700; margin: 34px 2px 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
+  .pnd-scope .grp-head span.n { color: var(--accent); font-size: 13px; }
+
+  .pnd-scope table.mini { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 6px; }
+  .pnd-scope table.mini th, .pnd-scope table.mini td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line-soft); }
+  .pnd-scope table.mini th { color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .pnd-scope table.mini td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .pnd-scope .scroll-x { overflow-x: auto; }
+  .pnd-scope .foot { color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line); padding: 24px 0 60px; text-align: center; }
+
+  .pnd-scope .mock { border: 1px solid var(--line); border-radius: 13px; overflow: hidden; box-shadow: var(--shadow-lg); background: var(--surface-2); margin: 16px 0 4px; }
+  .pnd-scope .mock-cap { font-size: 12px; color: var(--faint); text-align: center; margin: 8px 0 16px; font-style: italic; }
+  .pnd-scope .mock-bar { display: flex; align-items: center; gap: 7px; padding: 9px 13px; background: var(--surface-3); border-bottom: 1px solid var(--line); }
+  .pnd-scope .mock-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: inline-block; }
+  .pnd-scope .mock-bar i:nth-child(1){ background:#e0736b; } .pnd-scope .mock-bar i:nth-child(2){ background:#e6b95c; } .pnd-scope .mock-bar i:nth-child(3){ background:#7bbf7e; }
+  .pnd-scope .mock-url { margin-left: 8px; flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; font-size: 11px; color: var(--faint); padding: 3px 10px; }
+  .pnd-scope .mock-app { display: grid; grid-template-columns: 132px 1fr; min-height: 210px; }
+  .pnd-scope .mock-rail { background: var(--surface); border-right: 1px solid var(--line); padding: 12px 9px; display: flex; flex-direction: column; gap: 4px; }
+  .pnd-scope .mock-rail .brand { font-family: var(--serif); font-weight: 700; color: var(--brand); font-size: 13px; padding: 2px 8px 8px; }
+  .pnd-scope .mr-item { font-size: 11.5px; color: var(--muted); padding: 6px 9px; border-radius: 7px; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .pnd-scope .mr-item.on { background: var(--brand-tint); color: var(--brand); font-weight: 600; }
+  .pnd-scope .mr-item .dot { width: 6px; height: 6px; border-radius: 2px; background: currentColor; opacity: .55; flex:none; }
+  .pnd-scope .mock-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 11px; background: var(--surface-2); }
+  .pnd-scope .mock-body.plain { display:block; }
+  .pnd-scope .mb-title { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--ink); }
+  .pnd-scope .mb-sub { font-size: 11.5px; color: var(--faint); margin-top: -6px; }
+
+  .pnd-scope .m-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 13px; }
+  .pnd-scope .m-row { display: flex; align-items: center; gap: 10px; }
+  .pnd-scope .m-between { justify-content: space-between; }
+  .pnd-scope .m-line { height: 8px; border-radius: 5px; background: var(--surface-3); }
+  .pnd-scope .m-line.dk { background: color-mix(in srgb, var(--muted) 26%, transparent); }
+  .pnd-scope .m-btn { background: var(--brand); color: #fff; font-size: 11.5px; font-weight: 700; padding: 6px 13px; border-radius: 7px; display: inline-flex; gap:6px; align-items:center; white-space: nowrap; }
+  .pnd-scope .m-btn.blue { background: var(--brand); }
+  .pnd-scope .m-btn.ghost { background: transparent; color: var(--brand); border: 1px solid color-mix(in srgb, var(--brand) 40%, transparent); }
+  .pnd-scope .m-pill { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .pnd-scope .m-pill.ok { background: var(--good-bg); color: var(--good); }
+  .pnd-scope .m-pill.draft { background: var(--accent-tint); color: var(--accent); }
+  .pnd-scope .m-pill.wait { background: var(--surface-3); color: var(--faint); }
+  .pnd-scope .m-prog { height: 8px; background: var(--surface-3); border-radius: 999px; overflow: hidden; }
+  .pnd-scope .m-prog > span { display: block; height: 100%; background: linear-gradient(90deg, var(--brand), var(--brand-soft)); }
+  .pnd-scope .m-input { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; color: var(--faint); }
+  .pnd-scope .m-chip { font-size: 10.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--surface); white-space: nowrap; }
+  .pnd-scope .m-chip.on { background: var(--brand-tint); color: var(--brand); border-color: transparent; font-weight:600; }
+  .pnd-scope .m-gauge { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; flex: none; background: conic-gradient(var(--good) 0 12%, var(--surface-3) 12% 100%); }
+  .pnd-scope .m-gauge > b { width: 46px; height: 46px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--good); }
+  .pnd-scope .m-doc { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 0 0 1px var(--line-soft); }
+  .pnd-scope .m-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pnd-scope .m-grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+  .pnd-scope .m-plan { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 11px; display:flex; flex-direction:column; gap:7px; }
+  .pnd-scope .m-plan.hot { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .pnd-scope .m-plan .pn { font-weight: 700; font-size: 12px; color: var(--ink); }
+  .pnd-scope .m-plan .pp { font-family: var(--serif); font-weight: 700; color: var(--brand); font-size: 15px; }
+
+  @media (max-width: 860px) {
+    .pnd-scope .layout { grid-template-columns: 1fr; gap: 8px; }
+    .pnd-scope nav.toc { position: static; max-height: none; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--surface); columns: 2; }
+    .pnd-scope .mock-app { grid-template-columns: 92px 1fr; }
+    .pnd-scope .mr-item { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="badge-eyebrow">Panduan Pengguna</div>
+    <h1>Cara Memakai Mantra Riset</h1>
+    <p class="lede">Panduan lengkap tiap fitur — lengkap dengan <strong>gambaran tampilan halaman</strong>, dari brainstorming judul, menulis Bab 1–5 dengan AI, cek plagiasi, sampai ekspor ke Word.</p>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Daftar isi">
+    <div class="grp">Mulai</div>
+    <a href="#mulai">Langkah Pertama</a>
+    <a href="#dashboard">Mengenal Dashboard</a>
+    <a href="#kredit">Memahami Kredit</a>
+    <div class="grp">Menulis Karya</div>
+    <a href="#novelty">Temukan Novelty</a>
+    <a href="#brainstorming">Brainstorming Judul</a>
+    <a href="#studio">Studio Skripsi (Bab 1–5)</a>
+    <a href="#custom">Lanjutkan Skripsi</a>
+    <a href="#kerangka">Kerangka Berpikir</a>
+    <a href="#artikel">Artikel Sinta / Scopus</a>
+    <div class="grp">Referensi &amp; Mutu</div>
+    <a href="#cari-artikel">Cari Artikel</a>
+    <a href="#sitasi">Cek Kutipan &amp; Gaya Sitasi</a>
+    <a href="#turnitin">Cek Plagiasi</a>
+    <a href="#parafrase">Parafrase</a>
+    <a href="#revisi">Lab Revisi</a>
+    <a href="#ai-writer">AI Writer</a>
+    <a href="#penulisan">Mantra Word</a>
+    <div class="grp">Ekstra</div>
+    <a href="#olah-data">Olah Data &amp; Analisis Dokumen</a>
+    <a href="#sidang">Simulasi Sidang</a>
+    <a href="#ppt">Generate PPT</a>
+    <a href="#mentor">Bimbingan Mentor</a>
+    <a href="#ekspor">Ekspor Word</a>
+    <div class="grp">Akun</div>
+    <a href="#billing">Paket, Kredit &amp; Upgrade</a>
+    <a href="#affiliate">Affiliate</a>
+    <a href="#akun">Pengaturan &amp; Keamanan</a>
+    <div class="grp">Bantuan</div>
+    <a href="#faq">Tanya Jawab</a>
+  </nav>
+
+  <main>
+    <div class="intro" id="mulai">
+      <div class="badge-eyebrow" style="color:var(--accent)">Langkah Pertama</div>
+      <h2 style="font-family:var(--serif);margin:6px 0 2px;font-size:26px;">Dari daftar sampai draf pertama</h2>
+      <p style="color:var(--muted);margin:6px 0 0;">Empat langkah singkat untuk mulai. Tidak perlu jago menulis prompt — kamu cukup mengisi data, sistem yang menyusun perintah ke AI.</p>
+      <div class="steps-quick">
+        <div><strong>Daftar / Masuk</strong>Buat akun (email atau Google) lalu lengkapi onboarding.</div>
+        <div><strong>Pilih paket</strong>Ambil paket agar dapat kredit untuk generate.</div>
+        <div><strong>Buat proyek</strong>Isi judul, jenis, metode, dan data penelitianmu.</div>
+        <div><strong>Generate</strong>Jalankan per bab, tinjau, terima, lalu ekspor ke Word.</div>
+      </div>
+    </div>
+
+    <section class="feature" id="dashboard">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg></span>
+        <div><h3>Mengenal Dashboard</h3><div class="route">Halaman utama setelah kamu masuk</div></div>
+      </div>
+      <p>Setelah login, kamu masuk ke dashboard. Di <strong>kiri ada menu</strong> semua fitur, dan di tengah ada ringkasan: sisa kredit, proyek yang sedang berjalan, dan tombol untuk mulai.</p>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">mantrariset.com/dashboard</span></div>
+        <div class="mock-app">
+          <div class="mock-rail">
+            <div class="brand">Mantra Riset</div>
+            <div class="mr-item on"><span class="dot"></span>Ringkasan</div>
+            <div class="mr-item"><span class="dot"></span>Proyek</div>
+            <div class="mr-item"><span class="dot"></span>Cari Artikel</div>
+            <div class="mr-item"><span class="dot"></span>Cek Plagiasi</div>
+            <div class="mr-item"><span class="dot"></span>Parafrase</div>
+            <div class="mr-item"><span class="dot"></span>Billing</div>
+          </div>
+          <div class="mock-body">
+            <div class="mb-title">Halo, Selamat datang 👋</div>
+            <div class="m-grid2">
+              <div class="m-card" style="display:flex;flex-direction:column;gap:8px;">
+                <span style="font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;">Sisa Kredit</span>
+                <span style="font-family:var(--serif);font-weight:800;font-size:22px;color:var(--accent);">1.240</span>
+              </div>
+              <div class="m-card" style="display:flex;flex-direction:column;gap:8px;justify-content:center;">
+                <span style="font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;">Proyek Aktif</span>
+                <div class="m-row m-between"><span class="m-line" style="width:60%"></span><span class="m-pill ok">3</span></div>
+              </div>
+            </div>
+            <div class="m-card m-row m-between">
+              <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+                <span class="m-line dk" style="width:48%"></span><span class="m-line" style="width:70%"></span>
+              </div>
+              <span class="m-btn blue">+ Proyek Baru</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mock-cap">Gambaran dashboard: menu fitur di kiri, ringkasan kredit &amp; proyek di tengah.</div>
+    </section>
+
+    <section class="feature" id="kredit">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+        <div><h3>Memahami Kredit</h3><div class="route">Berlaku untuk semua fitur AI</div></div>
+      </div>
+      <p>Hampir semua fitur AI memakai <strong>kredit</strong>. Setiap paket memberi sejumlah kredit; tiap kali generate bab atau memakai fitur, kredit berkurang otomatis.</p>
+      <ul>
+        <li>Sisa kredit selalu terlihat di dashboard &amp; halaman <strong>Billing</strong>.</li>
+        <li>Skripsi: <strong>6 kredit per bab</strong>, bab penutup 2, lampiran 1 — Bab 1–5 lengkap 27 kredit. Tesis &amp; disertasi +1 kredit per bab; artikel jurnal 13 kredit.</li>
+        <li>Kalau kredit habis di tengah jalan, muncul jendela <strong>berlangganan / top-up</strong> — pekerjaanmu tidak hilang.</li>
+        <li>Paket tahunan bisa dapat <strong>bonus kredit harian</strong> saat kredit menipis.</li>
+      </ul>
+      <div class="callout tip"><strong>Tips:</strong> Cek biaya kredit tiap fitur di halaman Billing sebelum menjalankan generate besar.</div>
+    </section>
+
+    <div class="grp-head"><span class="n">01</span> Menulis Karya</div>
+
+    <section class="feature" id="novelty">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span>
+        <div><h3>Temukan Novelty</h3><div class="route">Menu: <code>Penelitian → Temukan Novelty</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Mencari <strong>celah penelitian</strong> dari ribuan artikel jurnal <em>sebelum</em> kamu menetapkan judul. Sistem membaca abstrak artikel nyata pada topikmu, lalu memetakan teori yang dipakai, populasi yang diteliti, metode yang lazim, serta moderator/mediator yang sudah maupun belum pernah diuji.</p>
+      <h4>Kenapa berguna</h4>
+      <p>Pertanyaan pertama penguji hampir selalu sama: <em>“apa kebaruan penelitianmu?”</em>. Dengan peta ini kamu bisa menjawabnya berdasarkan hitungan nyata — misalnya “dari 220 artikel yang dianalisis, tidak satu pun menguji variabel X sebagai moderator” — bukan berdasarkan dugaan.</p>
+      <h4>Cara pakai</h4>
+      <ol><li>Masukkan topik penelitian (belum perlu judul final).</li><li>Tunggu proses pemetaan berjalan — ada batang progres; umumnya kurang dari satu menit.</li><li>Baca peta teori, populasi, metode, dan celahnya.</li><li>Klik <strong>Buat proyek dari ini</strong> — judul, populasi, dan variabelnya langsung mengalir ke form proyek baru.</li></ol>
+      <div class="note">Yang dibaca hanya artikel jurnal yang <strong>sudah terbit publik</strong>. Skripsi maupun tesis pengguna lain tidak pernah ikut dianalisis.</div>
+      <div class="tag-row"><span class="tag credit">Butuh kredit</span></div>
+    </section>
+
+    <section class="feature" id="brainstorming">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 21h4"></path><path d="M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3Z"></path></svg></span>
+        <div><h3>Brainstorming Judul</h3><div class="route">Menu: <code>Brainstorming Judul</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Bingung mau meneliti apa? Fitur ini membantumu menemukan <strong>ide judul</strong> yang layak diteliti, lengkap dengan variabel dan arah penelitiannya.</p>
+      <h4>Cara pakai</h4>
+      <ol>
+        <li>Isi bidang/jurusan, topik yang kamu minati, dan (opsional) metode.</li>
+        <li>Klik hasilkan — sistem memberi beberapa opsi judul + gambaran variabelnya.</li>
+        <li>Pilih yang cocok, lalu lanjut membuat proyek dari judul itu.</li>
+      </ol>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">mantrariset.com/brainstorming</span></div>
+        <div class="mock-body plain" style="padding:18px 20px;">
+          <div class="mb-title" style="margin-bottom:10px;">Cari Ide Judul</div>
+          <div class="m-row" style="gap:8px;margin-bottom:12px;">
+            <span class="m-input" style="flex:1;">Bidang: Manajemen Keuangan</span>
+            <span class="m-btn">✨ Hasilkan</span>
+          </div>
+          <div class="m-card" style="margin-bottom:8px;display:flex;flex-direction:column;gap:6px;">
+            <span class="m-line dk" style="width:88%"></span><span class="m-line" style="width:55%"></span>
+            <span class="m-chip on" style="width:max-content;margin-top:2px;">Pilih judul ini →</span>
+          </div>
+          <div class="m-card" style="display:flex;flex-direction:column;gap:6px;">
+            <span class="m-line dk" style="width:76%"></span><span class="m-line" style="width:48%"></span>
+          </div>
+        </div>
+      </div>
+      <div class="mock-cap">Gambaran: masukkan bidang &amp; minat → daftar judul yang bisa langsung dipilih.</div>
+      <div class="tag-row"><span class="tag good">Gratis 3× per akun</span><span class="tag credit">Berikutnya 1 kredit</span></div>
+    </section>
+
+    <section class="feature" id="studio">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h9l5 5v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"></path><path d="M14 3v5h5M8 13h8M8 17h5"></path></svg></span>
+        <div><h3>Studio Skripsi — Menulis Bab 1–5</h3><div class="route">Menu: <code>Proyek</code> → buka proyek → <code>Studio</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Ini <strong>fitur utama</strong>. Studio menuliskan draf skripsi/tesis/disertasimu <strong>per sub-bab</strong> memakai AI, dengan referensi jurnal nyata dan struktur bab yang benar.</p>
+      <h4>Cara pakai</h4>
+      <ol>
+        <li>Buat proyek: isi <strong>judul, jenis, metode</strong>, variabel, dan data lapangan.</li>
+        <li>Pilih <strong>Tahap Pengerjaan</strong> — <em>Proposal (Bab I–III)</em> bila kamu belum penelitian, atau <em>Skripsi Penuh (Bab I–V)</em> bila datamu sudah ada.</li>
+        <li>Buka <strong>Studio</strong> — daftar bab &amp; sub-bab sudah tersusun otomatis.</li>
+        <li>Klik <strong>Generate</strong> pada bab. Proses jalan di latar belakang (persentase naik).</li>
+        <li>Tinjau tiap sub-bab, <strong>edit manual</strong>, lalu tandai <strong>Terima</strong>.</li>
+        <li>Ulangi untuk bab berikutnya → lanjut <strong>Ekspor Word</strong>.</li>
+      </ol>
+      <h4>Tahap Proposal &amp; melanjutkannya</h4>
+      <p>Pada tahap <strong>Proposal</strong>, Bab IV–V digembok dan tombol unduh memberi <strong>file proposal</strong> (Bab I–III saja) — siap untuk seminar proposal, tanpa bab kosong di daftar isi.</p>
+      <p>Selesai penelitian? Klik <strong>Lanjutkan ke Bab IV–V</strong> di Studio. Bab IV–V terbuka <strong>di proyek yang sama</strong>, dan Bab I–III yang sudah kamu kerjakan langsung dipakai sebagai acuan — populasi, sampel, variabel, dan uji statistiknya diambil dari Bab III milikmu. <strong>Tidak perlu membuat proyek baru atau mengunggah ulang apa pun.</strong></p>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">mantrariset.com/studio/proyek-saya</span></div>
+        <div class="mock-body plain" style="padding:16px 18px;">
+          <div class="m-row m-between" style="margin-bottom:4px;">
+            <div class="mb-title">Studio — Pengaruh Literasi Keuangan…</div>
+            <span class="m-btn ghost">⬇ Ekspor</span>
+          </div>
+          <div class="mb-sub" style="margin-bottom:12px;">Progres keseluruhan 60%</div>
+          <div class="m-prog" style="margin-bottom:14px;"><span style="width:60%"></span></div>
+          <div class="m-card m-row m-between" style="margin-bottom:8px;">
+            <span style="font-size:12px;font-weight:600;">Bab I — Pendahuluan</span><span class="m-pill ok">✓ Diterima</span>
+          </div>
+          <div class="m-card m-row m-between" style="margin-bottom:8px;">
+            <span style="font-size:12px;font-weight:600;">Bab II — Landasan Teori</span><span class="m-pill draft">Draf AI</span>
+          </div>
+          <div class="m-card m-row m-between">
+            <span style="font-size:12px;font-weight:600;color:var(--muted);">Bab IV — Hasil &amp; Pembahasan</span><span class="m-btn">▶ Generate</span>
+          </div>
+        </div>
+      </div>
+      <div class="mock-cap">Gambaran Studio: tiap bab punya status (Diterima / Draf) dan tombol Generate.</div>
+      <div class="tag-row"><span class="tag credit">Butuh kredit (per bab)</span><span class="tag">Berjalan di latar belakang</span></div>
+      <div class="callout"><strong>Penting:</strong> Generate butuh waktu karena AI mengambil referensi &amp; menulis mendalam. Jika progres berhenti lama, muat ulang halaman — hasil yang sudah jadi tidak hilang.</div>
+      <div class="callout tip"><strong>Tips:</strong> Isi data penelitian selengkap mungkin (populasi, variabel, lokasi) agar hasilnya nyambung dengan penelitianmu.</div>
+    </section>
+
+    <section class="feature" id="custom">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 8l9 5 9-5-9-5Z"></path><path d="M3 12l9 5 9-5M3 16l9 5 9-5"></path></svg></span>
+        <div><h3>Lanjutkan Skripsi</h3><div class="route">Menu: <code>Lanjutkan Skripsi</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Untuk kamu yang skripsinya <strong>sudah berjalan</strong> dan dikerjakan di luar sistem ini — proposal yang sudah di-ACC pembimbing, misalnya. Unggah filenya, lalu bab yang belum selesai ditulis di sini mengikuti apa yang sudah kamu tetapkan sendiri. Berhenti di Bab I, II, atau III — semuanya bisa dilanjutkan.</p>
+      <h4>Cara pakai</h4>
+      <ol>
+        <li>Unggah skripsimu (<strong>PDF/Word</strong>). Syaratnya cuma satu: <strong>Bab I sudah selesai</strong>.</li>
+        <li>Klik <strong>Baca skripsi</strong> — sistem menilai tiap bab. Bab yang punya isi lengkap ditandai <strong>Selesai</strong> dan dipakai apa adanya, dengan judul sub-bab persis seperti punyamu. Bab yang baru berisi 1 sub-bab atau masih kosong ditandai <strong>Belum selesai</strong>.</li>
+        <li>Susun sendiri bab yang belum selesai — nama bab, sub-bab, sampai sub-sub-babnya. Boleh sampai <strong>Bab 6 / 7</strong>.</li>
+        <li>Generate — populasi, sampel, variabel, dan uji statistik diambil <strong>persis</strong> dari metodologi milikmu, bukan ditetapkan ulang oleh AI.</li>
+      </ol>
+      <p>Penilaiannya bisa kamu ubah: bab yang dinilai selesai padahal baru kerangka tinggal ditandai <strong>"belum selesai"</strong>, dan sebaliknya bab yang ringkas tapi memang sudah final bisa kamu pakai lewat <strong>"pakai punyaku saja"</strong>. Tulisanmu tidak pernah dibuang tanpa sepengetahuanmu.</p>
+      <p>Di halaman generate kamu langsung melihat <strong>bab yang sedang ditulis</strong>; bab dari filemu disembunyikan agar tak perlu digulir ulang — tetap utuh dan tetap ikut saat Unduh Word.</p>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">mantrariset.com/dashboard/member/custom</span></div>
+        <div class="mock-body plain" style="padding:16px 18px;">
+          <div class="mb-title" style="margin-bottom:10px;">Lanjutkan Skripsi</div>
+          <div class="m-input" style="text-align:center;border-style:dashed;margin-bottom:9px;">⬆ Unggah skripsimu yang sedang berjalan</div>
+          <div class="m-card m-row m-between" style="margin-bottom:7px;"><span style="font-size:11.5px;">✓ Bab I — Pendahuluan</span><span class="m-chip">selesai</span></div>
+          <div class="m-card m-row m-between" style="margin-bottom:7px;"><span style="font-size:11.5px;">✓ Bab II — Kajian Pustaka</span><span class="m-chip">selesai</span></div>
+          <div class="m-card m-row m-between" style="margin-bottom:7px;background:var(--brand-tint);border-color:transparent;"><span style="font-size:11.5px;color:var(--brand);font-weight:600;">▾ Bab III — Metode Penelitian</span><span class="m-chip">belum selesai</span></div>
+        </div>
+      </div>
+      <div class="mock-cap">Gambaran: bab yang sudah selesai tercentang dari filemu; sisanya dikerjakan di sini.</div>
+      <div class="tag-row"><span class="tag good">Semua paket</span></div>
+    </section>
+
+    <section class="feature" id="kerangka">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="8.5" y="16" width="7" height="5" rx="1"></rect><path d="M6.5 8v4h11V8M12 12v4"></path></svg></span>
+        <div><h3>Kerangka Berpikir &amp; Kerangka Konsep</h3><div class="route">Muncul saat generate Bab II</div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Bagan alur penelitianmu — dibuatkan otomatis sebagai <strong>gambar</strong> (bukan tabel), lalu disisipkan ke dokumen dan ikut terdaftar di Daftar Gambar saat diunduh ke Word.</p>
+      <h4>Tiga cara memperolehnya</h4>
+      <ol>
+        <li><strong>Otomatis</strong> — sistem menyusun bagannya dari judul &amp; variabel penelitianmu.</li>
+        <li><strong>Buat sendiri</strong> — kanvas seperti draw.io: susun kotak, tulis teksnya, tarik panah sesukamu. Ada tombol <em>Sarankan AI</em> bila ingin usulan awal.</li>
+        <li><strong>Unggah contoh</strong> — kirim foto/gambar kerangka berpikir dari mana pun (boleh beda topik); yang diambil hanya <strong>strukturnya</strong>, lalu diisi ulang dengan variabel penelitianmu.</li>
+      </ol>
+      <div class="note">Foto dari kamera ponsel otomatis diperkecil di peramban sebelum diunggah, jadi berkas besar tetap terkirim.</div>
+    </section>
+
+    <section class="feature" id="artikel">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a1 1 0 0 1 1-1h9a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5Z"></path><path d="M16 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a2 2 0 0 1-2 2M7 8h6M7 12h6"></path></svg></span>
+        <div><h3>Artikel Sinta / Scopus</h3><div class="route">Menu: <code>Artikel Sinta</code> / <code>Artikel Scopus</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Mengubah penelitianmu menjadi <strong>artikel jurnal</strong> berformat IMRAD, siap disubmit ke jurnal terindeks <strong>Sinta</strong> atau <strong>Scopus</strong>.</p>
+      <h4>Cara pakai</h4>
+      <ol>
+        <li>Pilih menu Artikel Sinta atau Scopus.</li>
+        <li>Isi judul/topik dan (opsional) target indeks jurnal.</li>
+        <li>Generate — hasilnya tersusun sebagai artikel jurnal.</li>
+        <li>Tinjau, edit, lalu ekspor.</li>
+      </ol>
+      <h4>Khusus artikel review (SLR/PRISMA)</h4>
+      <p>Bila judulmu berupa <strong>Systematic Literature Review</strong>, sistem menyusun protokolnya lebih dulu (pertanyaan penelitian, kata kunci, kriteria inklusi/eksklusi), lalu <strong>mencari artikel sungguhan</strong> untuk kamu kurasi sendiri sebelum dianalisis.</p>
+      <ul>
+        <li><strong>Pencarian berjalan dua bahasa.</strong> Kata kunci Indonesia dan Inggris sama-sama dikirim, sehingga <strong>jurnal nasional terakreditasi SINTA ikut terjaring</strong> — bukan hanya jurnal berbahasa Inggris. Isi kolom <em>Kata Kunci (Indonesia)</em> dengan sungguh-sungguh: kolom itulah yang menemukan jurnal SINTA.</li>
+        <li><strong>Tingkat akreditasi bisa dipilih</strong> (Scopus Q1–Q4 dan/atau SINTA S1–S4). Jurnal tanpa akreditasi dan SINTA S5–S6 otomatis ditolak.</li>
+        <li><strong>Angka PRISMA-nya dihitung, bukan dikarang.</strong> Jumlah artikel teridentifikasi, duplikat, yang disaring, dan yang akhirnya dianalisis berasal dari proses pencarian yang benar-benar terjadi — jadi bisa kamu pertanggungjawabkan saat ditanya penguji.</li>
+      </ul>
+      <div class="callout"><strong>Dari mana artikelnya diambil?</strong> Penelusuran dijalankan ke <strong>basis data jurnal ilmiah internasional</strong> yang terbuka dan menghimpun metadata DOI terdaftar, DOAJ, PubMed, repositori kampus, serta penerbit. Status akreditasi tiap jurnal diverifikasi ke <strong>direktori jurnal SINTA</strong> (12.034 jurnal, tier S1–S6) dan <strong>daftar jurnal Scopus</strong> beserta kuartilnya, dicocokkan lewat ISSN. Jadi label “SINTA S2” atau “Scopus Q1” pada tiap artikel adalah hasil pencocokan, bukan tebakan.</div>
+      <div class="callout tip"><strong>Hasil pencarian terasa sedikit?</strong> Longgarkan string pencarian Boolean-nya (kurangi frasa yang di-AND bertumpuk), lebarkan rentang tahun, atau tambah kata kunci Indonesia yang lebih umum — lalu jalankan <strong>Cari Literatur</strong> lagi.</div>
+      <div class="tag-row"><span class="tag credit">Butuh kredit</span><span class="tag plan">Paket lanjutan</span></div>
+    </section>
+
+    <div class="grp-head"><span class="n">02</span> Referensi &amp; Mutu Tulisan</div>
+
+    <section class="feature" id="cari-artikel">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span>
+        <div><h3>Cari Artikel (Referensi)</h3><div class="route">Menu: <code>Cari Artikel</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Mesin pencari <strong>jurnal ilmiah</strong> (basis data jurnal internasional, indeks DOI, katalog Sinta/Scopus). Simpan referensi, ekspor ke Mendeley/Zotero, atau mulai proyek dari daftar referensi.</p>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">mantrariset.com/citation</span></div>
+        <div class="mock-body plain" style="padding:16px 18px;">
+          <div class="m-row" style="gap:8px;margin-bottom:10px;"><span class="m-input" style="flex:1;">🔍 literasi keuangan mahasiswa</span><span class="m-btn blue">Cari</span></div>
+          <div class="m-row" style="gap:6px;margin-bottom:12px;flex-wrap:wrap;"><span class="m-chip on">Sinta</span><span class="m-chip">2020–2025</span><span class="m-chip">Bahasa Indonesia</span></div>
+          <div class="m-card m-row m-between" style="margin-bottom:7px;">
+            <div style="display:flex;flex-direction:column;gap:5px;flex:1;"><span class="m-line dk" style="width:82%"></span><span class="m-line" style="width:45%"></span></div>
+            <span class="m-btn ghost">＋ Simpan</span>
+          </div>
+          <div class="m-card m-row m-between">
+            <div style="display:flex;flex-direction:column;gap:5px;flex:1;"><span class="m-line dk" style="width:70%"></span><span class="m-line" style="width:38%"></span></div>
+            <span class="m-btn ghost">＋ Simpan</span>
+          </div>
+        </div>
+      </div>
+      <div class="mock-cap">Gambaran: cari → saring (tahun/indeks/bahasa) → simpan atau ekspor RIS/Excel.</div>
+      <h4>Cara pakai</h4>
+      <ol>
+        <li>Ketik kata kunci topikmu, lalu saring (tahun, bahasa, indeks).</li>
+        <li>Simpan artikel relevan ke koleksimu.</li>
+        <li>Ekspor sebagai <strong>RIS</strong> (Mendeley/Zotero) atau <strong>Excel</strong>.</li>
+      </ol>
+      <div class="callout tip"><strong>Tips:</strong> Untuk topik lokal Indonesia, jurnal nasional (Sinta) sering lebih relevan daripada jurnal internasional.</div>
+    </section>
+
+    <section class="feature" id="sitasi">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7h4v6a4 4 0 0 1-4 4M13 7h4v6a4 4 0 0 1-4 4"></path></svg></span>
+        <div><h3>Cek Kutipan &amp; Gaya Sitasi</h3><div class="route">Di Studio: tombol <code>Cek Sitasi</code> · pilih gaya saat buat proyek</div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Memastikan setiap kutipan <strong>benar-benar didukung</strong> isi artikel yang dirujuk, dan menampilkan <strong>kalimat pendukung + halamannya</strong>. Gaya sitasi dipilih saat membuat proyek.</p>
+      <h4>Gaya sitasi yang didukung</h4>
+      <div class="scroll-x">
+        <table class="mini">
+          <tbody><tr><th>Gaya</th><th>Keterangan</th></tr>
+          <tr><td>APA 7th</td><td>Paling umum di Indonesia (default)</td></tr>
+          <tr><td>Harvard</td><td>Nama-tahun</td></tr>
+          <tr><td>IEEE / Vancouver</td><td>Bernomor (teknik &amp; kedokteran)</td></tr>
+          <tr><td>MLA 9th</td><td>Humaniora</td></tr>
+          <tr><td>Chicago</td><td>Nama-tahun</td></tr>
+          <tr><td>Chicago Fullnote</td><td>Model <strong>catatan kaki (footnote)</strong> di bawah halaman</td></tr>
+          <tr><td>Turabian (Footnote)</td><td>Varian Chicago untuk tugas akhir; sitasi berbentuk catatan kaki</td></tr>
+        </tbody></table>
+      </div>
+      <div class="callout tip"><strong>Tips:</strong> Jalankan <strong>Cek Sitasi</strong> sebelum menyerahkan draf. Bila ada kutipan kurang didukung, fitur ini menyarankan referensi pengganti yang lebih pas.</div>
+    </section>
+
+    <section class="feature" id="turnitin">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 5 6v5c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+        <div><h3>Cek Plagiasi</h3><div class="route">Menu: <code>Cek Plagiasi</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Mengirim naskah untuk dicek <strong>tingkat kemiripannya (plagiarisme)</strong> secara <strong>manual oleh admin pemeriksa Mantra Riset</strong>, lalu kamu menerima skor beserta laporan PDF-nya.</p>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">mantrariset.com/turnitin</span></div>
+        <div class="mock-body plain" style="padding:16px 18px;">
+          <div class="m-input" style="text-align:center;border-style:dashed;padding:16px;margin-bottom:12px;">⬆ Unggah file (Word / PDF)</div>
+          <div class="m-card m-row" style="gap:14px;">
+            <div class="m-gauge"><b>12%</b></div>
+            <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+              <span style="font-size:11.5px;font-weight:700;color:var(--ink);">Hasil Kemiripan: 12%</span>
+              <span class="m-line" style="width:80%"></span>
+              <div class="m-row" style="gap:6px;"><span class="m-btn ghost">⬇ Unduh Laporan</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mock-cap">Gambaran: unggah dokumen → skor kemiripan + laporan PDF.</div>
+      <h4>Cara pakai</h4>
+      <ol>
+        <li>Unggah file yang ingin diperiksa — <strong>.docx, .doc, atau .pdf, maksimal 10 MB</strong> (file .pdf/.docx di atas 10 MB sampai 50 MB <strong>dikompres otomatis</strong>: gambarnya diperkecil, teksnya tidak berubah) — atau pilih proyek Studio-mu (sistem membuatkan .docx-nya). Centang <em>Kecualikan Daftar Pustaka/Kutipan</em> bila perlu.</li>
+        <li>Klik <strong>Kirim untuk diperiksa</strong>. Naskahmu masuk antrean tim pemeriksa Mantra Riset dan tampil di Riwayat sebagai <em>Menunggu pemeriksaan</em>, lalu <em>Sedang diperiksa</em>.</li>
+        <li>Hasil dikirim <strong>paling lambat 1×24 jam</strong>. Kamu mendapat <strong>notifikasi dan email</strong> begitu hasilnya siap — tak perlu menunggu di halaman.</li>
+        <li>Lihat skor kemiripan dan catatan pemeriksa, lalu unduh laporan PDF-nya (disimpan 60 hari).</li>
+      </ol>
+      <div class="tag-row"><span class="tag credit">45 kredit / file</span><span class="tag">Maks 10 MB</span><span class="tag">Hasil ≤ 1×24 jam</span></div>
+      <div class="callout"><strong>File lebih dari 10 MB?</strong> Kirim saja — sistem <strong>mengompresnya otomatis</strong> (gambar diperkecil, teks tidak berubah) sampai di bawah 10 MB. Bila tetap terlalu besar, kredit tidak terpotong; biasanya karena banyak <strong>gambar</strong> atau <strong>halaman hasil scan</strong> (lampiran surat izin, foto) yang memang tidak ikut terbaca alat cek. Kecilkan sendiri: di Word pilih gambar → <em>Format Gambar → Kompres Gambar</em> (150 ppi, semua gambar), atau buang lampiran scan.</div>
+      <div class="callout tip"><strong>Tips:</strong> Bila kemiripan tinggi, gunakan <a href="#parafrase">Parafrase</a> pada bagian bermasalah lalu cek ulang. Kredit dipotong saat naskah dikirim dan <strong>dikembalikan otomatis</strong> bila admin menolak naskahnya (mis. PDF hasil pindai) atau kamu membatalkan sebelum naskah diambil pemeriksa.</div>
+    </section>
+
+    <section class="feature" id="parafrase">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M21 4v4h-4M3 20v-4h4"></path></svg></span>
+        <div><h3>Parafrase</h3><div class="route">Menu: <code>Parafrase</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Menulis ulang teks agar <strong>lebih orisinal</strong> tanpa mengubah makna — berguna menurunkan kemiripan plagiasi &amp; merapikan bahasa.</p>
+      <h4>Cara pakai</h4>
+      <ol><li>Tempel teks atau unggah dokumen.</li><li>Jalankan — hasil muncul (sebagian mengalir real-time).</li><li>Salin hasil yang sudah diperbaiki.</li></ol>
+      <div class="tag-row"><span class="tag credit">Butuh kredit</span></div>
+    </section>
+
+    <section class="feature" id="revisi">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4l10-10a2.8 2.8 0 0 0-4-4L4 16v4Z"></path><path d="M13.5 6.5l4 4"></path></svg></span>
+        <div><h3>Lab Revisi</h3><div class="route">Menu: <code>Lab Revisi</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Tempat kamu <strong>merevisi tulisan sesuai arahan</strong> — misalnya masukan dosen pembimbing. Cukup tulis apa yang ingin diubah, AI merevisi bagian itu.</p>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">mantrariset.com/revisi</span></div>
+        <div class="mock-body plain" style="padding:16px 18px;">
+          <span style="font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;">Teks asli</span>
+          <div class="m-card" style="margin:6px 0 12px;display:flex;flex-direction:column;gap:6px;"><span class="m-line" style="width:92%"></span><span class="m-line" style="width:78%"></span></div>
+          <span style="font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;">Instruksi revisimu</span>
+          <div class="m-input" style="margin:6px 0 12px;color:var(--ink);">“Perjelas rumusan masalah &amp; tambahkan data pendukung”</div>
+          <div class="m-row m-between"><span class="m-chip">hasil revisi muncul di bawah</span><span class="m-btn">✎ Revisi Sekarang</span></div>
+        </div>
+      </div>
+      <div class="mock-cap">Gambaran: tempel teks → tulis instruksi → AI merevisi sesuai maumu.</div>
+      <h4>Cara pakai</h4>
+      <ol>
+        <li>Tempel/unggah bagian yang mau direvisi.</li>
+        <li>Tulis <strong>instruksi</strong> — mis. "perjelas rumusan", "buat lebih ringkas".</li>
+        <li>Jalankan; tinjau hasil, lalu pakai bila sesuai.</li>
+      </ol>
+      <div class="tag-row"><span class="tag credit">Butuh kredit</span></div>
+      <div class="callout tip"><strong>Tips:</strong> Instruksi spesifik memberi hasil terbaik — sebutkan <em>apa</em> yang salah dan <em>seperti apa</em> yang kamu mau.</div>
+    </section>
+
+    <section class="feature" id="ai-writer">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"></path></svg></span>
+        <div><h3>AI Writer</h3><div class="route">Menu: <code>AI Writer</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Asisten menulis untuk kebutuhan cepat — menyusun paragraf, merapikan kalimat, menambah sitasi, atau membuat kutipan/edit teks di luar alur Studio.</p>
+      <h4>Cara pakai</h4>
+      <ol><li>Masukkan konteks/teks yang ingin diolah.</li><li>Jalankan dan gunakan hasilnya (blok teks untuk Tambah Sitasi).</li><li>Unduh sebagai Word (atau RIS untuk daftar rujukan) bila perlu.</li></ol>
+      <div class="tag-row"><span class="tag credit">Butuh kredit</span></div>
+    </section>
+
+    <section class="feature" id="penulisan">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"></path></svg></span>
+        <div><h3>Mantra Word</h3><div class="route">Menu: <code>Mantra Word</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Editor dokumen ala Microsoft Word di peramban. Buat dari templat, impor .docx, atau Scan Word; klik kanan pada teks untuk Tambah Sitasi, Parafrase, Tinjau, dan Bukti Kutipan; panel Mantra AI menyunting isi &amp; format dengan perintah biasa.</p>
+      <h4>Cara pakai</h4>
+      {/* Dulu tertulis "Ekspor ke PDF/Word". Penulisan AI tak pernah punya ekspor PDF — tombolnya
+          hanya Unduh Word &amp; Unduh RIS. Menjanjikan yang tak ada membuat pengguna mencarinya. */}
+      <ol><li>Buka menu Mantra Word, lalu buat dokumen baru, impor .docx, Hasil generate proyek dibuka lewat tombol "Mode Word" di Studio (salinan Word milik proyek; tekan "Perbarui dari Studio" bila bab di-generate ulang).</li><li>Blok teks lalu klik kanan untuk Tambah Sitasi / Parafrase / Tinjau / Bukti Kutipan, atau tulis perintah di panel Mantra AI.</li><li>Dokumen tersimpan otomatis; unduh .docx kapan saja. Dokumen AI Writer lama bisa dipindah dari halaman Mantra Word.</li></ol>
+      <div class="tag-row"><span class="tag credit">Butuh kredit</span></div>
+    </section>
+
+    <div class="grp-head"><span class="n">03</span> Ekstra &amp; Ekspor</div>
+
+    <section class="feature" id="olah-data">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5a1 1 0 0 1 1-1h9l5 5v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="M14 4v5h5M8 13h8M8 16h5"></path></svg></span>
+        <div><h3>Olah Data &amp; Analisis Dokumen</h3><div class="route">Menu: <code>Olah Data</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Mengolah data penelitianmu sendiri: hasil kuesioner, transkrip wawancara, rekaman audio, sampai dokumen panjang seperti buku, novel, atau artikel.</p>
+      <h4>Yang bisa dikerjakan</h4>
+      <ul>
+        <li><strong>Data kuantitatif</strong> — uji statistik beserta pembacaan hasilnya.</li>
+        <li><strong>Data kualitatif</strong> — koding, penyusunan tema, dan kutipan pendukung dari data aslimu.</li>
+        <li><strong>Transkrip audio/video</strong> — rekaman wawancara diubah jadi teks, lalu bisa langsung dianalisis.</li>
+        <li><strong>Analisis dokumen</strong> — PDF/DOCX dipecah per halaman asli, sehingga kutipan tetap bisa ditelusuri ke halamannya.</li>
+      </ul>
+      <div class="note">Kutipan wawancara di Bab IV dijaga tetap <strong>verbatim</strong> dari datamu — sistem memeriksanya, bukan mengarang kalimat informan.</div>
+      <div class="tag-row"><span class="tag credit">Butuh kredit</span></div>
+    </section>
+
+    <section class="feature" id="sidang">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z"></path><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></span>
+        <div><h3>Simulasi Sidang</h3><div class="route">Menu: <code>Simulasi Sidang</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Latihan sidang seperti panggilan telepon — penguji AI <strong>bersuara</strong> membaca naskahmu, bertanya, lalu menggali jawabanmu seperti penguji sungguhan.</p>
+      <h4>Cara pakai</h4>
+      <ol><li>Pilih proyek yang akan disidangkan.</li><li>Pilih karakter penguji &amp; gaya bertanyanya.</li><li>Mulai sesi — jawab dengan suara, sebagaimana sidang asli.</li><li>Setelah selesai, baca <strong>rapor</strong> penilaianmu.</li></ol>
+      <div class="note">Rapornya menilai enam aspek — penguasaan materi, metodologi, kemampuan menjawab, dan lainnya — lengkap dengan bagian yang perlu kamu perkuat sebelum sidang sesungguhnya.</div>
+      <div class="tag-row"><span class="tag credit">Butuh kredit</span></div>
+    </section>
+
+    <section class="feature" id="ppt">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1.5"></rect><path d="M12 16v4M8 20h8"></path></svg></span>
+        <div><h3>Generate PPT</h3><div class="route">Menu: <code>Generate PPT</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Membuat <strong>slide presentasi</strong> (sidang/seminar) otomatis dari isi penelitianmu — siap diunduh sebagai file PowerPoint (.pptx).</p>
+      <h4>Cara pakai</h4>
+      <ol><li>Pilih proyek/isi yang ingin dijadikan slide.</li><li>Jalankan generate PPT.</li><li>Unduh .pptx, sesuaikan di PowerPoint/Canva.</li></ol>
+      <div class="tag-row"><span class="tag credit">Butuh kredit</span></div>
+    </section>
+
+    <section class="feature" id="mentor">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>
+        <div><h3>Bimbingan Mentor</h3><div class="route">Menu: <code>Bimbingan Mentor</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Butuh bantuan manusia? Kamu bisa <strong>memesan sesi</strong> dengan mentor untuk diskusi, konsultasi metode, atau review tulisan.</p>
+      <h4>Cara pakai</h4>
+      <ol><li>Lihat mentor &amp; slot yang tersedia.</li><li>Pilih jadwal, lalu bayar booking.</li><li>Setelah terkonfirmasi, ikuti sesi sesuai waktu.</li></ol>
+      <div class="tag-row"><span class="tag">Bayar per sesi</span></div>
+    </section>
+
+    <section class="feature" id="ekspor">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4"></path><path d="M5 21h14"></path></svg></span>
+        <div><h3>Ekspor ke Word</h3><div class="route">Di dalam proyek: tombol <code>Ekspor</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Mengunduh karyamu sebagai file <strong>Word (.docx)</strong> yang rapi — daftar isi, penomoran, daftar pustaka otomatis, dan rumus matematika sebagai persamaan Word asli.</p>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">Pratinjau dokumen — skripsi.docx</span></div>
+        <div class="mock-body plain" style="padding:18px 20px;background:var(--surface-3);">
+          <div class="m-doc">
+            <span style="font-family:var(--serif);font-weight:700;text-align:center;font-size:13px;">BAB I — PENDAHULUAN</span>
+            <span class="m-line" style="width:100%"></span><span class="m-line" style="width:96%"></span><span class="m-line" style="width:88%"></span>
+            <span style="font-size:9.5px;color:var(--faint);border-top:1px solid var(--line);padding-top:6px;margin-top:2px;">¹ Sugiyono, <em>Metode Penelitian</em>, 2023, hlm. 41.</span>
+            <span style="font-family:var(--serif);font-weight:700;font-size:11px;margin-top:6px;">DAFTAR PUSTAKA</span>
+            <span class="m-line" style="width:80%"></span><span class="m-line" style="width:74%"></span>
+          </div>
+          <div style="text-align:right;margin-top:12px;"><span class="m-btn">⬇ Ekspor Word</span></div>
+        </div>
+      </div>
+      <div class="mock-cap">Gambaran hasil ekspor: bab rapi, footnote (bila gaya Chicago Fullnote), &amp; daftar pustaka otomatis.</div>
+      <h4>Yang terbentuk otomatis</h4>
+      <ul>
+        <li><strong>Daftar Pustaka</strong> — hanya referensi yang benar-benar dikutip.</li>
+        <li><strong>Footnote</strong> — bila memilih gaya <em>Chicago Fullnote</em>, kutipan jadi catatan kaki.</li>
+        <li>Struktur bab, penomoran &amp; format mengikuti jenis penelitianmu (standar baku Bab I–V).</li>
+      </ul>
+      <div class="callout tip"><strong>Tips:</strong> Terima dulu sub-bab yang sudah pas — hanya bagian "diterima/diedit" yang masuk ke dokumen.</div>
+    </section>
+
+    <div class="grp-head"><span class="n">04</span> Akun, Paket &amp; Keamanan</div>
+
+    <section class="feature" id="billing">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 10h18"></path></svg></span>
+        <div><h3>Paket, Kredit &amp; Upgrade</h3><div class="route">Menu: <code>Billing</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Pusat kendali langgananmu: lihat sisa kredit, beli paket, <strong>top-up kredit</strong>, atau <strong>upgrade</strong> ke paket lebih tinggi (bayar selisih saja).</p>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">mantrariset.com/billing</span></div>
+        <div class="mock-body plain" style="padding:16px 18px;">
+          <div class="m-grid3">
+            <div class="m-plan"><span class="pn">Mahasiswa</span><span class="pp">Rp —</span><span class="m-line" style="width:80%"></span><span class="m-btn ghost" style="justify-content:center;">Pilih</span></div>
+            <div class="m-plan hot"><span class="pn">Profesor ★</span><span class="pp">Rp —</span><span class="m-line" style="width:80%"></span><span class="m-btn" style="justify-content:center;">Pilih</span></div>
+            <div class="m-plan"><span class="pn">University</span><span class="pp">Rp —</span><span class="m-line" style="width:80%"></span><span class="m-btn ghost" style="justify-content:center;">Pilih</span></div>
+          </div>
+          <div class="m-card m-row m-between" style="margin-top:10px;"><span style="font-size:11.5px;">Bayar via QRIS — aktif otomatis</span><span class="m-pill ok">▣ QRIS</span></div>
+        </div>
+      </div>
+      <div class="mock-cap">Gambaran: pilih paket → bayar QRIS → paket &amp; kredit aktif otomatis.</div>
+      <h4>Cara pakai</h4>
+      <ol>
+        <li>Buka Billing untuk lihat paket &amp; sisa kredit.</li>
+        <li>Pilih beli paket, top-up, atau upgrade.</li>
+        <li>Bayar lewat <strong>QRIS</strong> (scan dari e-wallet/m-banking) — aktif otomatis setelah lunas.</li>
+        <li>Klaim <strong>bonus kredit</strong> bila tombolnya tersedia.</li>
+      </ol>
+      <div class="callout"><strong>Pembayaran aman:</strong> Semua via QRIS resmi. Bila kredit belum masuk beberapa menit setelah lunas, hubungi admin lewat tombol WhatsApp.</div>
+    </section>
+
+    <section class="feature" id="affiliate">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M17 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 4 6"></path></svg></span>
+        <div><h3>Affiliate (Ajak Teman)</h3><div class="route">Menu: <code>Affiliate</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Dapatkan <strong>komisi</strong> dengan mengajak teman memakai Mantra Riset lewat link referralmu.</p>
+      <h4>Cara pakai</h4>
+      <ol><li>Salin link referral dari menu Affiliate.</li><li>Bagikan; saat teman daftar &amp; membeli, kamu dapat komisi.</li><li>Ajukan penarikan saldo bila sudah mencapai minimum.</li></ol>
+    </section>
+
+    <section class="feature" id="akun">
+      <div class="feat-head">
+        <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7 19.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.7 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9.4A1.6 1.6 0 0 0 10.5 3V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9.4a1.6 1.6 0 0 0 1.5 1.1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.1Z"></path></svg></span>
+        <div><h3>Pengaturan &amp; Keamanan Akun</h3><div class="route">Menu: <code>Pengaturan</code></div></div>
+      </div>
+      <h4>Apa ini?</h4>
+      <p>Mengelola profil, mengganti kata sandi, dan menjaga keamanan akun.</p>
+      <ul>
+        <li>Ubah nama/profil dan foto.</li>
+        <li>Ganti kata sandi; bila lupa, pakai <strong>Lupa Password</strong> di halaman login (link reset dikirim ke email).</li>
+        <li>Aktifkan verifikasi tambahan bila tersedia; keluarkan sesi lama demi keamanan.</li>
+      </ul>
+      <div class="callout tip"><strong>Tips keamanan:</strong> Jangan bagikan akunmu. Semua karyamu tersimpan aman — login dari perangkat mana pun tetap bisa mengaksesnya.</div>
+    </section>
+
+    <div class="grp-head" id="faq"><span class="n">05</span> Tanya Jawab</div>
+    <section class="feature">
+      <h4>Generate berhenti di persen kecil / hasil belum muncul</h4>
+      <p>Proses jalan di latar belakang dan kadang butuh waktu. <strong>Muat ulang halaman</strong> setelah beberapa saat — hasil yang sudah jadi tidak hilang. Bila lama sekali, jalankan lagi bab tersebut.</p>
+      <h4>Halaman error / tampilan aneh</h4>
+      <p>Muat ulang (Ctrl/Cmd + R) atau buka lewat mode penyamaran. Bila menetap, hubungi admin lewat tombol WhatsApp di dashboard.</p>
+      <h4>Sudah bayar tapi paket belum aktif</h4>
+      <p>Aktivasi otomatis setelah pembayaran terkonfirmasi (biasanya cepat). Bila lewat beberapa menit belum masuk, hubungi admin dengan bukti bayar &amp; email akunmu.</p>
+      <h4>Daftar pustaka kosong / referensi sedikit</h4>
+      <p>Untuk topik sangat lokal/niche, referensi online bisa terbatas. Lengkapi lewat <a href="#cari-artikel">Cari Artikel</a>, atau generate ulang bab terkait.</p>
+      <h4>Yang muncul hanya jurnal internasional, jurnal nasional tidak ada</h4>
+      <p>Pencarian mengikuti kata kunci yang kamu isi. Pastikan kolom <strong>Kata Kunci (Indonesia)</strong> terisi dan memakai istilah yang benar-benar dipakai jurnal nasional — dari kolom itulah jurnal SINTA ditemukan. Periksa juga tingkat akreditasi yang kamu centang: bila hanya Q1–Q4 (Scopus) yang dipilih, jurnal SINTA memang tidak akan ikut.</p>
+      <h4>File untuk Cek Plagiasi ditolak karena terlalu besar</h4>
+      <p>Batas alat pemeriksa <strong>10 MB</strong>. File .pdf/.docx sampai 50 MB dikompres otomatis; bila tetap ditolak, file itu berisi terlalu banyak gambar atau lampiran hasil scan — kompres gambarnya di Word (<em>Format Gambar → Kompres Gambar</em>, 150 ppi) atau buang lampiran scan, lalu kirim ulang. File .doc lama di atas 10 MB perlu disimpan ulang sebagai .docx dulu.</p>
+      <h4>Hasil AI perlu disesuaikan</h4>
+      <p>Wajar — AI membuat <em>draf</em>. Gunakan <a href="#revisi">Lab Revisi</a> untuk menyempurnakan, edit manual di Studio, dan selalu periksa akhir sebelum diserahkan.</p>
+    </section>
+
+    <div class="foot">Mantra Riset — panduan pengguna. Butuh bantuan? Hubungi admin lewat tombol WhatsApp di dashboard.</div>
