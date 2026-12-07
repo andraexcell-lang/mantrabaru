@@ -1,0 +1,246 @@
+<div hidden="">
+    ikon: -   img: https://www.facebook.com/tr?id=1121882863702549&amp;ev=PageView&amp;noscript=1   teks: 
+<div class="flex min-h-dvh flex-col overflow-x-clip bg-surface lg:flex-row">
+    ikon: -   img: -   teks: @keyframes mr-api-nyala{0%,100%{transform:translateY(0) scale(1) rotate(-4deg);filter:drop
+<div class="mr-bilah-atas flex h-14 items-center justify-between border-b border-line bg-card px-4 lg:hidden">
+    ikon: -   img: -   teks: 
+<a class="group flex items-center gap-2 transition-opacity hover:opacity-90" href="/dashboard/member">
+    ikon: -   img: /logo-mantra.svg   teks: 
+<span class="font-heading font-bold tracking-tight text-brand-dark">Mantra Riset</span>
+    ikon: -   img: -   teks: 
+<div class="flex items-center gap-2">
+    ikon: -   img: -   teks: 
+<button type="button" aria-label="Install App Mantra Riset" title="Install App Mantra Riset" class="flex items-center gap-1 rounded-full bg-brand-blue
+    ikon: download   img: -   teks: 
+<span class="max-[399px]:sr-only">Install</span>
+    ikon: -   img: -   teks: 
+<a class="inline-flex items-center gap-1.5 rounded-chip px-3 py-1.5 text-xs font-semibold transition-colors bg-danger/10 text-danger hover:bg-danger/2
+    ikon: zap   img: -   teks: 5 kredit
+<button aria-label="Menu" class="relative p-1">
+    ikon: menu   img: -   teks: 
+<aside class="mr-laci fixed inset-y-0 left-0 z-40 w-[260px] flex-col overflow-x-hidden border-r border-line bg-card transition-[width,transform] durat
+    ikon: -   img: -   teks: 
+<div class="flex h-14 items-center border-b border-line gap-3 px-5">
+    ikon: -   img: -   teks: 
+<span class="flex items-center gap-3">
+    ikon: -   img: /logo-mantra.svg   teks: 
+<span class="whitespace-nowrap font-heading text-brand-dark">Mantra<span class="text-brand-blue">Riset</span>
+    ikon: -   img: -   teks: 
+<button aria-label="Sembunyikan menu" aria-expanded="true" title="Sembunyikan menu" class="ml-auto hidden size-8 shrink-0 items-center justify-center 
+    ikon: panel-left-close   img: -   teks: 
+<button type="button" aria-label="Tutup menu" class="ml-auto flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-fg transition-colo
+    ikon: x   img: -   teks: 
+<nav class="flex-1 space-y-1 overflow-y-auto overflow-x-hidden p-3">
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors bg-brand-blue/10 text-brand-blue" href="/dashboard/memb
+    ikon: house   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Dashboard</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: -   img: /logo-mantra.svg   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">AI Mantra Riset</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: -   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Grup Diskusi</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: message-circle-question   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Tanya Dosen AI</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary hover:text-brand-dark relative overf
+    ikon: -   img: -   teks: 
+<span aria-hidden="true" class="mr-api-kilau pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/70 to-tra
+    ikon: -   img: -   teks: 
+<span class="relative shrink-0">
+    ikon: shield-check   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Cek Plagiasi</span>
+    ikon: -   img: -   teks: 
+<span class="relative ml-auto flex shrink-0 items-center gap-1 whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">
+    ikon: -   img: -   teks: 
+<span aria-hidden="true" class="mr-api-ikon text-[16px] leading-none">🔥</span>
+    ikon: -   img: -   teks: 
+<span class="mr-api-lencana rounded-full px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white shadow-sm">HOT</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: shield-check   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Cek Drillbit</span>
+    ikon: -   img: -   teks: 
+<div class="pt-4 first:pt-0">
+    ikon: -   img: -   teks: 
+<p class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-muted whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-ou
+    ikon: -   img: -   teks: 
+<div class="space-y-1">
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: file-text   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Proyek Penelitian</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: landmark   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Pedoman Kampus</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: lightbulb   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Brainstorming Judul</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: award   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Kelayakan Judul</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: telescope   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Temukan Novelty</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: search   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Cari Artikel</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: book-open   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Cari Ebook</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: chart-column   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Olah Data</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: presentation   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Generate PPT</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: upload   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Lanjutkan Skripsi</span>
+    ikon: -   img: -   teks: 
+<div class="pt-4 first:pt-0">
+    ikon: -   img: -   teks: 
+<p class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-muted whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-ou
+    ikon: -   img: -   teks: 
+<div class="space-y-1">
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: gavel   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Simulasi Sidang</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: book-check   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Verifikasi Referensi</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: flask-conical   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Lab Revisi</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: wand-sparkles   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Rapihkan Dokumen</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: quote   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Parafrase</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: clipboard-list   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">AI Writer</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: file-pen-line   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Mantra Word</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: -   img: /ut/logo.png   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Karil UT</span>
+    ikon: -   img: -   teks: 
+<div class="pt-4 first:pt-0">
+    ikon: -   img: -   teks: 
+<p class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-muted whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-ou
+    ikon: -   img: -   teks: 
+<div class="space-y-1">
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: circle-play   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Tutorial</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: graduation-cap   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Pembelajaran</span>
+    ikon: -   img: -   teks: 
+<div class="pt-4 first:pt-0">
+    ikon: -   img: -   teks: 
+<p class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-muted whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-ou
+    ikon: -   img: -   teks: 
+<div class="space-y-1">
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: wallet   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Riwayat Kredit</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: credit-card   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Billing</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: gift   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Affiliate</span>
+    ikon: -   img: -   teks: 
+<a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark"
+    ikon: settings   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Pengaturan</span>
+    ikon: -   img: -   teks: 
+<div class="border-t border-line p-3">
+    ikon: -   img: -   teks: 
+<div class="mb-3 empty:hidden">
+    ikon: -   img: -   teks: 
+<button type="button" title="Install App Mantra Riset" class="group flex w-full items-center gap-2.5 rounded-xl bg-gradient-to-r from-brand-blue to-in
+    ikon: -   img: -   teks: 
+<span class="grid size-7 shrink-0 place-items-center rounded-lg bg-white/20">
+    ikon: download   img: -   teks: 
+<span class="min-w-0 leading-tight">Install App Mantra Riset<span class="block text-[11px] font-normal text-white/80">Buka cepat dari layar utama</spa
+    ikon: -   img: -   teks: 
+<div class="mb-3 px-1">
+    ikon: -   img: -   teks: 
+<div role="radiogroup" aria-label="Tema tampilan" class="inline-flex items-center gap-0.5 rounded-chip border border-line-kuat bg-surface p-0.5">
+    ikon: -   img: -   teks: 
+<button type="button" role="radio" aria-checked="true" title="Terang" class="flex items-center gap-1.5 rounded-chip px-2.5 py-1.5 text-xs font-semibol
+    ikon: sun   img: -   teks: 
+<span class="hidden sm:inline">Terang</span>
+    ikon: -   img: -   teks: 
+<button type="button" role="radio" aria-checked="false" title="Gelap" class="flex items-center gap-1.5 rounded-chip px-2.5 py-1.5 text-xs font-semibol
+    ikon: moon   img: -   teks: 
+<span class="hidden sm:inline">Gelap</span>
+    ikon: -   img: -   teks: 
+<p class="mb-2 truncate px-3 text-xs text-muted whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">dedi busro5</p>
+    ikon: -   img: -   teks: 
+<form action="" enctype="multipart/form-data" method="POST">
+    ikon: -   img: -   teks: 
+<button type="submit" title="Keluar" class="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-sm font-semibold text-muted-fg transition-color
+    ikon: log-out   img: -   teks: 
+<span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Keluar</span>
+    ikon: -   img: -   teks: 
+<div class="flex min-w-0 flex-1 flex-col">
+    ikon: -   img: -   teks: 
+<main class="X-MAIN">
+    ikon: -   img: -   teks: 
+<button title="Tanya tentang proyek &amp; akunmu" aria-label="Buka asisten" class="mr-apung fixed bottom-20 right-4 z-40 flex size-12 items-center jus
+    ikon: message-circle-question   img: -   teks: 
+<div class="mr-apung fixed bottom-5 right-5 z-40">
+    ikon: -   img: -   teks: 
+<a href="https://wa.me/6285624948716?text=Halo%20Admin%20Mantra%20Riset%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" aria-
+    ikon: -   img: -   teks: 
+<button type="button" aria-label="Tutup tombol WhatsApp" title="Tutup" class="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded
+    ikon: x   img: -   teks: 
+<div class="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
+    ikon: -   img: -   teks: 
+<div class="w-full max-w-lg overflow-hidden rounded-xl bg-card shadow-2xl">
+    ikon: -   img: -   teks: 
+<div class="flex items-start justify-between gap-2 border-b border-line p-5">
+    ikon: megaphone   img: -   teks: ✅ Pemeliharaan Selesai
+<button type="button" aria-label="Tutup" class="shrink-0 rounded p-1 text-muted hover:bg-secondary hover:text-brand-dark">
+    ikon: x   img: -   teks: 
+<div class="max-h-[70vh] space-y-4 overflow-y-auto p-5">
+    ikon: -   img: -   teks: 
+<p class="whitespace-pre-wrap text-sm leading-relaxed text-brand-dark">Halo Kak, pemeliharaan sistem Mantra Riset sudah selesai 🎉
+    ikon: -   img: -   teks: Kapasitas server kini sudah kami tingkatkan agar website lebih cepat dan stabil. Kakak sud
+<div class="flex justify-end border-t border-line p-4">
+    ikon: -   img: -   teks: 
+<button type="button" class="rounded-md bg-brand-blue px-4 py-2 text-sm font-semibold text-white hover:bg-brand-blue/90">Mengerti</button>
+    ikon: -   img: -   teks: 

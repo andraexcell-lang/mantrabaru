@@ -37,6 +37,11 @@ export default function RootLayout({ children }) {
         <link rel="apple-touch-icon" href="/icon-192.png" />
       </head>
       <body className="font-sans">
+        {/* PERSIS LIVE: <noscript> pixel Meta tepat setelah pembuka <body> */}
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img height="1" width="1" style={{ display: 'none' }} alt="" src="https://www.facebook.com/tr?id=1121882863702549&ev=PageView&noscript=1" />
+        </noscript>
         {children}
         <Toaster />
         <script

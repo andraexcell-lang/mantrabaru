@@ -1,67 +1,76 @@
 'use client';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import TemaToggle from './TemaToggle';
+import Ikon from './Ikon';
 
+// PERSIS LIVE: header chrome publik mantrariset.com.
 const MENU = [
   { href: '/fitur', label: 'Fitur' },
-  { href: '/paket', label: 'Paket' },
+  { href: '/asisten', label: 'Cari Artikel' },
   { href: '/harga', label: 'Harga' },
-  { href: '/asisten', label: 'Asisten AI' },
-  { href: '/panduan', label: 'Panduan' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/plugin-word', label: 'Plugin Word' },
+  { href: '/tentang', label: 'Tentang' },
+  { href: '/faq', label: 'FAQ' },
 ];
 
+const BASE = 'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans';
+const EKOR = 'transition-[background-color,color,border-color,transform] duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0';
+const BTN_DESK = `${BASE} font-medium ${EKOR}`;
+const BTN_MOB = `${BASE} text-sm font-medium ${EKOR}`;
+
 export default function SiteNav({ masuk = false, nama = '' }) {
-  const path = usePathname();
   const [buka, setBuka] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-surface/85 backdrop-blur">
-      <div className="container-x flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-blue text-lg font-black text-white">M</span>
-          <span className="h-title text-lg leading-none">
-            Mantra Riset
-            <span className="block text-[10px] font-semibold uppercase tracking-widest text-brand-blue">AI Penelitian</span>
-          </span>
+    <header className="mr-kaca sticky top-0 z-50 border-b border-line/50">
+      <div className="mx-auto w-full px-4 sm:px-6 lg:px-8 grid h-[52px] max-w-7xl grid-cols-[1fr_auto] items-center lg:grid-cols-[1fr_auto_1fr]">
+        <Link href="/" aria-label="Mantra Riset — Beranda" className="group flex items-center gap-2.5 transition-opacity hover:opacity-90 justify-self-start">
+          <img src="/logo-mantra.svg" alt="Mantra Riset" className="shrink-0 transition-transform duration-200 group-hover:scale-105 h-7 w-auto" />
+          <span className="font-heading font-bold tracking-tight text-brand-dark text-[1.0625rem]">Mantra Riset</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-8 lg:flex">
           {MENU.map((m) => (
-            <Link key={m.href} href={m.href}
-              className={`rounded-lg px-3 py-2 text-sm font-medium transition ${path === m.href ? 'bg-brand-light text-brand-blue dark:bg-blue-950' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}`}>
-              {m.label}
-            </Link>
+            <Link key={m.href} href={m.href} className="text-[13px] text-brand-dark/75 transition-colors hover:text-brand-dark">{m.label}</Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="hidden items-center gap-2 justify-self-end lg:flex">
           <TemaToggle />
-          {masuk ? (
-            <Link href="/dashboard/member" className="btn-primary btn-sm">{nama ? `Dasbor ${nama.split(' ')[0]}` : 'Dasbor'}</Link>
-          ) : (
-            <>
-              <Link href="/login" className="hidden btn-ghost btn-sm sm:inline-flex">Masuk</Link>
-              <Link href="/daftar" className="btn-primary btn-sm">Coba Gratis</Link>
-            </>
-          )}
-          <button className="rounded-lg border border-line p-2 lg:hidden" onClick={() => setBuka((v) => !v)} aria-label="Menu">
-            <span className="block h-0.5 w-5 bg-current" /><span className="mt-1 block h-0.5 w-5 bg-current" /><span className="mt-1 block h-0.5 w-5 bg-current" />
+          <button type="button" title="Install App Mantra Riset" className="inline-flex h-9 items-center gap-1.5 rounded-md border border-brand-blue/40 px-3 text-xs font-semibold text-brand-blue transition-colors hover:bg-brand-blue/5">
+            <Ikon nama="download" className="size-4" /> Install App
+          </button>
+          <Link href="/login" className={`${BTN_DESK} h-9 px-4 text-[13px] text-brand-dark/75 hover:bg-transparent hover:text-brand-dark`}>Masuk</Link>
+          <Link href="/register" className={`${BTN_DESK} bg-brand-blue text-white hover:bg-brand-blue/90 h-9 px-4 text-[13px]`}>Daftar Gratis</Link>
+        </div>
+
+        <div className="flex items-center gap-2 justify-self-end lg:hidden">
+          <button type="button" aria-label="Install App Mantra Riset" title="Install App Mantra Riset" className="flex items-center gap-1 rounded-full bg-brand-blue px-2.5 py-1.5 text-[11px] font-bold text-white shadow-sm active:scale-95">
+            <Ikon nama="download" className="size-3.5" />
+            <span className="max-[399px]:sr-only">Install</span>
+          </button>
+          <button aria-label="Buka menu" aria-expanded={buka} onClick={() => setBuka((v) => !v)} className="flex size-9 items-center justify-center rounded-full text-brand-dark transition-colors hover:bg-secondary">
+            <Ikon nama="menu" tebal={1.75} className="size-5" />
           </button>
         </div>
       </div>
-      {buka && (
-        <div className="border-t border-line bg-surface lg:hidden">
-          <div className="container-x grid gap-1 py-3">
-            {MENU.map((m) => (
-              <Link key={m.href} href={m.href} onClick={() => setBuka(false)} className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">{m.label}</Link>
-            ))}
-            <Link href="/login" onClick={() => setBuka(false)} className="rounded-lg px-3 py-2 text-sm font-semibold text-brand-blue">Masuk</Link>
+
+      <div className={`border-line/50 bg-surface/95 lg:hidden ${buka ? 'max-h-[80vh] overflow-y-auto' : 'max-h-0 overflow-hidden'} border-t-0`}>
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col py-3">
+          {MENU.map((m) => (
+            <Link key={m.href} href={m.href} onClick={() => setBuka(false)} className="border-b border-line/50 py-3.5 text-[1.0625rem] text-brand-dark transition-colors hover:text-brand-blue">{m.label}</Link>
+          ))}
+          <div className="mt-4 flex flex-col gap-2.5">
+            <div className="pb-1">
+              <TemaToggle label />
+            </div>
+            <button type="button" className="flex w-full items-center justify-center gap-2 rounded-md border border-brand-blue/40 bg-brand-blue/5 px-4 py-2 text-sm font-semibold text-brand-blue">
+              <Ikon nama="download" className="size-4" /> Install App Mantra Riset
+            </button>
+            <Link href="/login" className={`${BTN_MOB} border border-line-kuat bg-card text-brand-dark hover:bg-secondary h-11 px-5 py-2`}>Masuk</Link>
+            <Link href="/register" className={`${BTN_MOB} bg-brand-blue text-white hover:bg-brand-blue/90 h-11 px-5 py-2`}>Daftar Gratis</Link>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

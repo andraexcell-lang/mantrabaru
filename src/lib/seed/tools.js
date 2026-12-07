@@ -2,7 +2,8 @@
 export const GRUP_SIDEBAR = [
   { id: 'ai', label: '', item: ['dashboard', 'asisten', 'komunitas', 'dosen-ai', 'turnitin', 'drillbit'] },
   { id: 'riset', label: 'Penelitian', item: ['proyek', 'pedoman-kampus', 'brainstorming', 'kelayakan-judul', 'novelty', 'citation', 'cari-ebook', 'olah-data', 'ppt', 'custom'] },
-  { id: 'uji', label: 'Uji & Revisi', item: ['sidang', 'verifikasi-referensi', 'revisi', 'rapihkan', 'parafrase', 'penulisan', 'word', 'karil'] },
+  { id: 'uji', label: 'Uji & Revisi', item: ['sidang', 'verifikasi-referensi', 'revisi', 'rapihkan'] },
+  { id: 'uji-lanjut', label: '', item: ['parafrase', 'penulisan', 'word', 'karil'] },
   { id: 'damping', label: 'Pendampingan', item: ['tutorial', 'pembelajaran'] },
   { id: 'akun', label: 'Akun', item: ['kredit', 'billing', 'affiliate', 'settings'] },
 ];

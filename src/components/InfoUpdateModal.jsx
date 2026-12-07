@@ -10,12 +10,17 @@ function ambilIdYoutube(url = '') {
 }
 
 export default function InfoUpdateModal({ info }) {
-  const [buka, setBuka] = useState(false);
+  // PERSIS LIVE: modal ikut ter-render TERBUKA saat SSR (semua capture dashboard
+  // memuatnya terbuka), lalu ditutup di klien bila pengguna sudah pernah menutup
+  // versi ini (localStorage).
+  const [buka, setBuka] = useState(true);
 
   useEffect(() => {
     try {
-      if (info?.aktif && localStorage.getItem(KUNCI) !== String(info?.versi)) setBuka(true);
-    } catch {}
+      if (!info?.aktif || localStorage.getItem(KUNCI) === String(info?.versi)) setBuka(false);
+    } catch {
+      if (!info?.aktif) setBuka(false);
+    }
   }, [info?.aktif, info?.versi]);
 
   if (!info?.aktif || !buka) return null;

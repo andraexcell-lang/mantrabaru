@@ -25,6 +25,7 @@ module.exports = {
         sel: 'rgb(var(--sel) / <alpha-value>)',
         'sel-fg': 'rgb(var(--sel-fg) / <alpha-value>)',
         rail: 'rgb(var(--rail) / <alpha-value>)',
+        ring: 'rgb(var(--ring) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'Segoe UI', 'sans-serif'],
@@ -50,9 +51,16 @@ module.exports = {
       keyframes: {
         'fade-up': { '0%': { opacity: 0, transform: 'translateY(8px)' }, '100%': { opacity: 1, transform: 'none' } },
         pulse2: { '0%,100%': { opacity: 1 }, '50%': { opacity: .4 } },
+        'accordion-down': { from: { height: '0' }, to: { height: 'var(--radix-accordion-content-height)' } },
+        'accordion-up': { from: { height: 'var(--radix-accordion-content-height)' }, to: { height: '0' } },
       },
-      animation: { 'fade-up': 'fade-up .45s ease both', pulse2: 'pulse2 1.6s ease-in-out infinite' },
+      animation: {
+        'fade-up': 'fade-up .45s ease both',
+        pulse2: 'pulse2 1.6s ease-in-out infinite',
+        'accordion-down': 'accordion-down .2s ease-out',
+        'accordion-up': 'accordion-up .2s ease-out',
+      },
     },
   },
-  plugins: [],
+  plugins: [require('tailwindcss-animate')],
 };

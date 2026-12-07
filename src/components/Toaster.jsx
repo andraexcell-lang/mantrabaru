@@ -22,13 +22,18 @@ export default function Toaster() {
     ok: 'border-emerald-300 bg-emerald-50 dark:bg-emerald-950',
     error: 'border-red-300 bg-red-50 dark:bg-red-950',
   };
+  // PERSIS LIVE: landmark toaster shadcn — <section aria-label="Notifications alt+T" …> (kosong saat tak ada toast)
   return (
-    <div className="pointer-events-none fixed bottom-5 right-5 z-[100] flex w-[min(92vw,360px)] flex-col gap-2">
-      {items.map((t) => (
-        <div key={t.id} className={`pointer-events-auto animate-fade-up rounded-xl border px-4 py-3 text-sm shadow-soft ${warna[t.jenis] || warna.info}`}>
-          {t.pesan}
+    <section aria-label="Notifications alt+T" tabIndex={-1} aria-live="polite" aria-relevant="additions text" aria-atomic="false">
+      {items.length > 0 && (
+        <div className="pointer-events-none fixed bottom-5 right-5 z-[100] flex w-[min(92vw,360px)] flex-col gap-2">
+          {items.map((t) => (
+            <div key={t.id} className={`pointer-events-auto animate-fade-up rounded-xl border px-4 py-3 text-sm shadow-soft ${warna[t.jenis] || warna.info}`}>
+              {t.pesan}
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
+      )}
+    </section>
   );
 }

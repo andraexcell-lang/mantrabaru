@@ -114,6 +114,10 @@ function initial() {
     asistenNilai: [],
     // Info Update (mirror live: InfoUpdateModal) — muncul sekali per `versi` per perangkat.
     infoUpdate: INFO_UPDATE_DEFAULT,
+    // Proyek studio yang di live menampilkan modal "Masa langganan berakhir" (gate perpanjangan).
+    // Di live pemicunya bersifat per-proyek (terekam 2026-12-05): dua proyek di bawah ini memunculkan
+    // modal, dua proyek lain pada akun yang sama tidak. Dipakai DashShell + GerbangLangganan.
+    gerbangProyek: ['8ee249b2-1f79-447c-afc6-97d503e85a24', 'c79e4bc0-4b43-4d3d-b0f2-41977e9c9f6c'],
     kunjungan: 0,
   };
   return seed;

@@ -1,36 +1,17 @@
-import PageHero from '@/components/PageHero';
-import { KONTAK, STATISTIK } from '@/lib/seed/konten.js';
-import { Stat } from '@/components/Bits';
-
 export const metadata = { title: 'Tentang' };
 
-export default function TentangPage() {
+export default function Page() {
   return (
-    <>
-      <PageHero eyebrow="Tentang" judul="Membantu mahasiswa menyelesaikan penelitian dengan jujur" desc="Mantra Riset adalah alat bantu penulisan akademik. Bukan jasa pembuatan skripsi, tetapi rekan kerja yang mempercepat proses berpikir Anda." />
-      <div className="container-x space-y-12 py-12">
-        <div className="grid gap-4 sm:grid-cols-4">
-          {STATISTIK.map((s) => <div key={s.label} className="card-pad"><Stat {...s} /></div>)}
+    <section className="py-20">
+      <div className="mx-auto w-full px-4 sm:px-6 lg:px-8 max-w-3xl">
+        <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-brand-blue/10 text-brand-blue">Tentang Kami</span>
+        <h1 className="mt-4 text-4xl font-heading text-brand-dark md:text-5xl">Membantu mahasiswa Indonesia lulus tepat waktu</h1>
+        <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-fg">
+          <p>Mantra Riset lahir dari satu keyakinan sederhana: setiap mahasiswa berhak menyelesaikan skripsinya dengan percaya diri, tanpa tersesat di tengah kerumitan metodologi dan format kampus yang berbeda-beda.</p>
+          <p>Kami menggabungkan kecerdasan buatan dengan bimbingan mentor manusia. AI membantu menyusun struktur, menarik referensi ilmiah yang valid, dan menjaga konsistensi antar bab. Mentor, yaitu dosen dan profesor terverifikasi, hadir untuk memberi arahan yang tidak bisa digantikan mesin.</p>
+          <p>Prinsip kami: kamu tidak perlu jadi ahli prompt. Cukup isi data sederhana, dan sistem yang bekerja di balik layar, selalu menyesuaikan hasil dengan standar kampusmu.</p>
         </div>
-        <section className="grid gap-6 lg:grid-cols-3">
-          {[
-            ['Prinsip kami', 'Transparansi kredit, referensi yang bisa diverifikasi, dan draf yang selalu bisa Anda periksa. Tidak ada klaim berlebihan.'],
-            ['Cara kami bekerja', 'Metadata jurnal diambil dari sumber ber-DOI (Crossref, OpenAlex, DOAJ) dan direktori SINTA. Setiap kutipan dapat dicek ke sumber aslinya.'],
-            ['Batas yang kami pegang', 'AI menghasilkan draf, bukan karya akhir. Integritas akademik tetap milik Anda. Kami memblokir crawler AI agar data pengguna tidak dipakai melatih model lain.'],
-          ].map(([j, d]) => (
-            <div key={j} className="card-pad"><p className="h-title text-lg">{j}</p><p className="muted mt-2">{d}</p></div>
-          ))}
-        </section>
-        <section className="card-pad">
-          <h2 className="h-title text-xl">Kontak</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div><p className="muted text-xs">Umum</p><p className="font-semibold">{KONTAK.email}</p></div>
-            <div><p className="muted text-xs">Billing</p><p className="font-semibold">{KONTAK.billing}</p></div>
-            <div><p className="muted text-xs">Privasi</p><p className="font-semibold">{KONTAK.privasi}</p></div>
-            <div><p className="muted text-xs">Jam layanan</p><p className="font-semibold">{KONTAK.jam}</p></div>
-          </div>
-        </section>
       </div>
-    </>
+    </section>
   );
 }

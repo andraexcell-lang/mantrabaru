@@ -1,0 +1,186 @@
+<div hidden="">
+    ikon: -   img: https://www.facebook.com/tr?id=1121882863702549&amp;ev=PageView&amp;noscript=1   teks: 
+<div class="flex min-h-dvh flex-col">
+    ikon: -   img: -   teks: 
+<header class="mr-kaca sticky top-0 z-50 border-b border-line/50">
+    ikon: -   img: -   teks: 
+<div class="mx-auto w-full px-4 sm:px-6 lg:px-8 grid h-[52px] max-w-7xl grid-cols-[1fr_auto] items-center lg:grid-cols-[1fr_auto_1fr]">
+    ikon: -   img: -   teks: 
+<a class="group flex items-center gap-2.5 transition-opacity hover:opacity-90 justify-self-start" aria-label="Mantra Riset — Beranda" href="/">
+    ikon: -   img: /logo-mantra.svg   teks: 
+<span class="font-heading font-bold tracking-tight text-brand-dark text-[1.0625rem]">Mantra Riset</span>
+    ikon: -   img: -   teks: 
+<nav class="hidden items-center gap-8 lg:flex">
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-brand-dark/75 transition-colors hover:text-brand-dark" href="/fitur">Fitur</a>
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-brand-dark/75 transition-colors hover:text-brand-dark" href="/asisten">Cari Artikel</a>
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-brand-dark/75 transition-colors hover:text-brand-dark" href="/harga">Harga</a>
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-brand-dark/75 transition-colors hover:text-brand-dark" href="/tentang">Tentang</a>
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-brand-dark/75 transition-colors hover:text-brand-dark" href="/faq">FAQ</a>
+    ikon: -   img: -   teks: 
+<div class="hidden items-center gap-2 justify-self-end lg:flex">
+    ikon: -   img: -   teks: 
+<div role="radiogroup" aria-label="Tema tampilan" class="inline-flex items-center gap-0.5 rounded-chip border border-line-kuat bg-surface p-0.5">
+    ikon: -   img: -   teks: 
+<button type="button" role="radio" aria-checked="true" title="Terang" class="flex items-center gap-1.5 rounded-chip px-2.5 py-1.5 text-xs font-semibol
+    ikon: sun   img: -   teks: 
+<button type="button" role="radio" aria-checked="false" title="Gelap" class="flex items-center gap-1.5 rounded-chip px-2.5 py-1.5 text-xs font-semibol
+    ikon: moon   img: -   teks: 
+<button type="button" title="Install App Mantra Riset" class="inline-flex h-9 items-center gap-1.5 rounded-md border border-brand-blue/40 px-3 text-xs
+    ikon: download   img: -   teks: Install App
+<a class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans font-medium transition-[background-color,color,border
+    ikon: -   img: -   teks: 
+<a class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans font-medium transition-[background-color,color,border
+    ikon: -   img: -   teks: 
+<div class="flex items-center gap-2 justify-self-end lg:hidden">
+    ikon: -   img: -   teks: 
+<button type="button" aria-label="Install App Mantra Riset" title="Install App Mantra Riset" class="flex items-center gap-1 rounded-full bg-brand-blue
+    ikon: download   img: -   teks: 
+<span class="max-[399px]:sr-only">Install</span>
+    ikon: -   img: -   teks: 
+<button aria-label="Buka menu" aria-expanded="false" class="flex size-9 items-center justify-center rounded-full text-brand-dark transition-colors hov
+    ikon: menu   img: -   teks: 
+<div class="border-line/50 bg-surface/95 lg:hidden max-h-0 overflow-hidden border-t-0">
+    ikon: -   img: -   teks: 
+<div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col py-3">
+    ikon: -   img: -   teks: 
+<a class="border-b border-line/50 py-3.5 text-[1.0625rem] text-brand-dark transition-colors hover:text-brand-blue" href="/fitur">Fitur</a>
+    ikon: -   img: -   teks: 
+<a class="border-b border-line/50 py-3.5 text-[1.0625rem] text-brand-dark transition-colors hover:text-brand-blue" href="/asisten">Cari Artikel</a>
+    ikon: -   img: -   teks: 
+<a class="border-b border-line/50 py-3.5 text-[1.0625rem] text-brand-dark transition-colors hover:text-brand-blue" href="/harga">Harga</a>
+    ikon: -   img: -   teks: 
+<a class="border-b border-line/50 py-3.5 text-[1.0625rem] text-brand-dark transition-colors hover:text-brand-blue" href="/tentang">Tentang</a>
+    ikon: -   img: -   teks: 
+<a class="border-b border-line/50 py-3.5 text-[1.0625rem] text-brand-dark transition-colors hover:text-brand-blue" href="/faq">FAQ</a>
+    ikon: -   img: -   teks: 
+<div class="mt-4 flex flex-col gap-2.5">
+    ikon: -   img: -   teks: 
+<div class="pb-1">
+    ikon: -   img: -   teks: 
+<div role="radiogroup" aria-label="Tema tampilan" class="inline-flex items-center gap-0.5 rounded-chip border border-line-kuat bg-surface p-0.5">
+    ikon: -   img: -   teks: 
+<button type="button" role="radio" aria-checked="true" title="Terang" class="flex items-center gap-1.5 rounded-chip px-2.5 py-1.5 text-xs font-semibol
+    ikon: sun   img: -   teks: 
+<span class="hidden sm:inline">Terang</span>
+    ikon: -   img: -   teks: 
+<button type="button" role="radio" aria-checked="false" title="Gelap" class="flex items-center gap-1.5 rounded-chip px-2.5 py-1.5 text-xs font-semibol
+    ikon: moon   img: -   teks: 
+<span class="hidden sm:inline">Gelap</span>
+    ikon: -   img: -   teks: 
+<button type="button" class="flex w-full items-center justify-center gap-2 rounded-md border border-brand-blue/40 bg-brand-blue/5 px-4 py-2 text-sm fo
+    ikon: download   img: -   teks: Install App Mantra Riset
+<a class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans text-sm font-medium transition-[background-color,colo
+    ikon: -   img: -   teks: 
+<a class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans text-sm font-medium transition-[background-color,colo
+    ikon: -   img: -   teks: 
+<main class="X-MAIN">
+    ikon: -   img: -   teks: 
+<footer class="border-t border-line bg-surface">
+    ikon: -   img: -   teks: 
+<div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pb-8 pt-14">
+    ikon: -   img: -   teks: 
+<div class="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+    ikon: -   img: -   teks: 
+<div>
+    ikon: -   img: -   teks: 
+<a class="group flex items-center gap-2.5 transition-opacity hover:opacity-90" aria-label="Mantra Riset — Beranda" href="/">
+    ikon: -   img: /logo-mantra.svg   teks: 
+<span class="font-heading font-bold tracking-tight text-brand-dark text-[1.0625rem]">Mantra Riset</span>
+    ikon: -   img: -   teks: 
+<p class="mt-4 max-w-xs text-[13px] leading-relaxed text-muted-fg">Platform AI untuk mahasiswa S1–S3 dan peneliti. Susun skripsi, tesis, disertasi, hi
+    ikon: -   img: -   teks: 
+<div class="mt-6 max-w-xs">
+    ikon: -   img: -   teks: 
+<h4 class="text-xs font-semibold text-brand-dark">Kontak Support</h4>
+    ikon: map-pin   img: -   teks: 
+<span>Komplek Bojong Malaka Indah Blok G7 No. 15, Bojong Malaka, Baleendah, Kabupaten Bandung, Jawa Barat</span>
+    ikon: -   img: -   teks: 
+<a href="mailto:official@mantrariset.com" class="flex gap-2 transition-colors hover:text-brand-blue">
+    ikon: mail   img: -   teks: 
+<span>official@mantrariset.com</span>
+    ikon: -   img: -   teks: 
+<a href="/wa-admin?teks=Halo%20Admin%20Mantra%20Riset%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" class="flex gap-2 trans
+    ikon: message-circle   img: -   teks: 
+<span>WhatsApp Admin</span>
+    ikon: -   img: -   teks: 
+<p class="mt-6 text-xs font-semibold text-brand-dark">Download aplikasi</p>
+    ikon: -   img: -   teks: 
+<div class="flex flex-wrap items-center gap-3 mt-2 justify-start">
+    ikon: -   img: -   teks: 
+<button type="button" aria-label="Download untuk Komputer" class="inline-flex items-center border border-white/15 bg-[#0b0b0f] text-left text-white sh
+    ikon: laptop   img: -   teks: 
+<span class="leading-none">
+    ikon: -   img: -   teks: 
+<span class="block font-medium text-white/80 text-[9px]">Download untuk</span>
+    ikon: -   img: -   teks: 
+<span class="mt-0.5 block whitespace-nowrap font-semibold tracking-tight text-sm">Komputer</span>
+    ikon: -   img: -   teks: 
+<button type="button" aria-label="Download untuk Android" class="inline-flex items-center border border-white/15 bg-[#0b0b0f] text-left text-white sha
+    ikon: smartphone   img: -   teks: 
+<span class="leading-none">
+    ikon: -   img: -   teks: 
+<span class="block font-medium text-white/80 text-[9px]">Download untuk</span>
+    ikon: -   img: -   teks: 
+<span class="mt-0.5 block whitespace-nowrap font-semibold tracking-tight text-sm">Android</span>
+    ikon: -   img: -   teks: 
+<button type="button" aria-label="Download untuk iPhone &amp; iPad" class="inline-flex items-center border border-white/15 bg-[#0b0b0f] text-left text
+    ikon: tablet-smartphone   img: -   teks: 
+<span class="leading-none">
+    ikon: -   img: -   teks: 
+<span class="block font-medium text-white/80 text-[9px]">Download untuk</span>
+    ikon: -   img: -   teks: 
+<span class="mt-0.5 block whitespace-nowrap font-semibold tracking-tight text-sm">iPhone &amp; iPad</span>
+    ikon: -   img: -   teks: 
+<div>
+    ikon: -   img: -   teks: 
+<h4 class="text-xs font-semibold text-brand-dark">Produk</h4>
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/fitur">Fitur</a>
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/asisten">Cari Artikel Jur
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/dashboard/member">Coba Da
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/plugin-word">Plugin Word<
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/harga">Harga</a>
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/faq">FAQ</a>
+    ikon: -   img: -   teks: 
+<div>
+    ikon: -   img: -   teks: 
+<h4 class="text-xs font-semibold text-brand-dark">Perusahaan</h4>
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/tentang">Tentang</a>
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/kontak">Kontak</a>
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/blog">Blog</a>
+    ikon: -   img: -   teks: 
+<div>
+    ikon: -   img: -   teks: 
+<h4 class="text-xs font-semibold text-brand-dark">Legal</h4>
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/syarat">Syarat &amp; Kete
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/privasi">Kebijakan Privas
+    ikon: -   img: -   teks: 
+<a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/refund">Kebijakan Refund<
+    ikon: -   img: -   teks: 
+<div class="mt-12 flex flex-col items-start justify-between gap-2 border-t border-line pt-5 text-xs text-muted-fg sm:flex-row sm:items-center">
+    ikon: -   img: -   teks: 
+<p>© <!-- -->2026<!-- --> <!-- -->Mantra Riset<!-- -->. Seluruh hak cipta dilindungi.</p>
+    ikon: -   img: -   teks: 
+<p>Dibuat untuk mahasiswa Indonesia.</p>
+    ikon: -   img: -   teks: 
+<div class="mr-apung fixed bottom-5 right-5 z-40">
+    ikon: -   img: -   teks: 
+<a href="https://wa.me/6285624948716?text=Halo%20Admin%20Mantra%20Riset%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" aria-
+    ikon: -   img: -   teks: 
+<button type="button" aria-label="Tutup tombol WhatsApp" title="Tutup" class="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded
+    ikon: x   img: -   teks: 

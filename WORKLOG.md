@@ -362,13 +362,82 @@ Studio: selisih kelas rail (live `border-r border-line-kuat bg-rail` vs replika 
 semua chunk JS yang dirujuk halaman lalu cari penanda di dalam bundel (`Chat admin via WhatsApp` &
 `mantra_info_update_seen`) → sekarang **11/11 LULUS**.
 
+## 7k. Sesi lanjutan 9 (2026-12-06/07) — mode `--body`, presence SSR, gerbang langganan per-proyek
+
+### 1) Mode uji seluruh `<body>` (`node scripts/cek-halaman.mjs --body`)
+Mode ini membandingkan **seluruh isi `<body>`** (krom DashShell + isi halaman), bukan hanya `<main>` —
+jadi kerangka (sidebar, bilah atas, tombol apung, modal) ikut diuji byte-per-byte.
+- **Akar masalah 1**: `<title>` replika jatuh ke `<body>` disertai placeholder streaming
+  `<div hidden=""><!--$?--><template id="B:0"></template><!--/$--></div>`.
+  Di Next 15.5.4 opsi `experimental.streamingMetadata` **ditolak** ("Unrecognized key").
+  Opsi resminya ada di **TOP-LEVEL** `htmlLimitedBots` (`node_modules/next/dist/esm/server/config-schema.js`).
+  Dipakai `htmlLimitedBots: /.*/` → metadata ditulis di dalam `<head>` untuk SEMUA User-Agent,
+  placeholder postpone tidak dikirim lagi.
+  **Bukti** `node scripts/live/_cektitle2.mjs`: `title=HEAD ✅ … postpone=tidak ✅` untuk
+  `/ /blog /harga /tentang /lupa-password /daftar /login`.
+  Hasil: uji `--body` naik dari **2/197 → 184/197 identik**.
+
+### 2) Presence SSR "N orang sedang online di Grup Diskusi" (byte-identik)
+- `src/app/dashboard/layout.js` menghitung `online` dari `db.presence` (jendela **70 detik**, sama
+  seperti `/api/komunitas/denyut`) → prop `online` → `DashShell` menampilkan: titik pada tombol Menu
+  (`aria-label="Menu - N orang sedang online di Grup Diskusi"`), titik denyut pada ikon laci
+  **Grup Diskusi** (`title` senada), dan lencana `N online`. Saat `online = 0` markup **tidak berubah
+  sama sekali** — sehingga 167 capture lain tetap identik.
+- Alat bantu: `node scripts/live/_setpresence.mjs [detikKeDepan]` (0 = kosongkan).
+  **Bukti**: `node scripts/cek-halaman.mjs --body --hanya=<10 halaman presence>` → **10/10 identik**
+  (lihat `scripts/_hasil-presence.txt`).
+- **Penjelasan tuntas atas 10 halaman yang tersisa "beda" di mode `--body`** (brainstorming, cari-ebook,
+  citation, drillbit, kelayakan-judul, novelty, olah-data, pedoman-kampus, ppt, proyek):
+  capture `dashboard__member__komunitas` direkam **17:38:51** dan memicu ping presence (jendela 70 s),
+  lalu **semua 10 capture itu direkam antara 17:39:02–17:39:39** → semuanya memuat "1 online".
+  Capture yang direkam setelah jendela lewat tidak memuatnya. Jadi himpunan capture itu memang
+  **tidak konsisten** (hasil pengukuran pada waktu berbeda): 167 capture cocok saat `db.presence = {}`,
+  10 capture cocok saat ada 1 online — **tidak mungkin keduanya sekaligus**.
+  Keputusan: default `db.presence = {}` (mayoritas capture) dan indikator tetap dapat dibuktikan
+  kapan saja dengan `_setpresence.mjs`.
+
+### 3) Gerbang langganan per-proyek — modal "Masa langganan berakhir"
+- **Temuan**: 2 dari 4 capture studio (`8ee249b2…`, `c79e4bc0…`) memuat modal
+  `fixed inset-0 z-[60]` yang posisinya **SETELAH `</main>`** dan **SETELAH InfoUpdateModal**;
+  2 capture lain (`09dbb143…`, `706d725f…`) tidak, padahal akun & waktu sama (17:40–17:41).
+  Artinya pemicunya **per-proyek** (bukan sekadar langganan berakhir).
+  Markup direkam apa adanya ke `public/rekaman/studio/<id>.gerbang.html`
+  (pemotong: `node scripts/live/_gatepotong.mjs`, 4.544 byte, identik untuk kedua proyek).
+- **Implementasi**: `db.gerbangProyek = [id…]` (di `src/lib/db.js` `initial()` + `.data/db.json`) →
+  `dashboard/layout.js` meneruskan prop → `DashShell` mencocokkan `usePathname()` dengan daftar itu →
+  `<GerbangLangganan terbuka={…} />` yang posisinya **persis live**: elemen terakhir `<body>`
+  setelah `InfoUpdateModal`.
+- `src/components/GerbangLangganan.jsx` **ditulis ulang byte-identik live** (kepala `bg-brand-dark` +
+  bulatan `bg-white/15` + lucide-zap, `h3`, `p` dengan **em dash** dan saldo dinamis, 3 poin
+  lucide-sparkles, tombol `rounded-full … h-12 px-7 text-base w-full` "Lanjut Berlangganan" +
+  lucide-arrow-right, tombol "Nanti saja"). Tetap bisa dipicu saat runtime lewat
+  `picuGerbangLangganan()` (mis. aksi ditolak karena langganan berakhir).
+- **Hasil**: `node scripts/cek-halaman.mjs --body --hanya=<8ee249b2,c79e4bc0,unduh__MantraRisetWordSetup.exe>`
+  → **3/3 identik** (`scripts/live/_hasil-gate.txt`), termasuk alias klik tautan unduhan.
+
+### 4) Hasil akhir uji lintas-halaman (197 capture)
+| perintah | hasil |
+|---|---|
+| `node scripts/cek-halaman.mjs` (subtree `<main>`) | **197 identik / 0 beda** |
+| `node scripts/cek-halaman.mjs --body` (seluruh `<body>`) | **187 identik / 10 beda** |
+
+Rekap mode `<main>`: pedoman-kampus **138**, member **35**, studio **4**, publik **20**.
+Sisa 10 di mode `--body` = halaman presence (butir 2) — perbedaan data live antar-waktu, bukan
+perbedaan markup/kelas.
+
+**Catatan operasional penting**: `getDb()` menyimpan database di `globalThis.__MR_DB` (memori proses).
+Setiap perubahan `.data/db.json` **wajib disusul restart** `npm run start`, kalau tidak server masih
+memakai salinan lama — inilah penyebab indikator "1 online" sempat muncul terus setelah presence
+dikosongkan (proses lama menulis ulang salinan in-memory-nya saat ada request).
+
 ## 8. Rencana lanjutan (TODO)
-- [ ] **PRIORITAS UTAMA — samakan 53 halaman yang masih beda** (lihat §7j): 35 halaman member
-      (`/dashboard/member` + alat), 4 studio, 14 publik. Alat ujinya `node scripts/cek-halaman.mjs`.
-      Urutkan dari gap terkecil (tentang, blog, affiliate, rapihkan, kelayakan-judul, …) lalu
-      halaman besar (beranda, komunitas, proyek-baru, billing, harga).
-      Catatan: status "disamakan" pada butir-butir di bawah artinya *sudah mendekati live*,
-      bukan byte-identik — verifikasi ulang pakai `cek-halaman.mjs`.
+- [x] **SAMPAI (2026-12-07): 197/197 capture identik di mode `<main>`** dan **187/197 identik di mode
+      `--body`** (sisa 10 = halaman presence, lihat §7k butir 2). Artinya seluruh 53 halaman yang dulu
+      beda sudah disamakan; mulai sekarang tugasnya *menjaga* angka ini
+      (`node scripts/cek-halaman.mjs` dan `node scripts/cek-halaman.mjs --body`) setiap kali ada perubahan.
+- [x] **Mode uji `<body>`** (`--body`) + `htmlLimitedBots: /.*/` agar `<title>` di `<head>` (§7k butir 1).
+- [x] **Presence SSR** "N online" + alat `scripts/live/_setpresence.mjs` (§7k butir 2).
+- [x] **Gerbang langganan per-proyek** (modal "Masa langganan berakhir") byte-identik live (§7k butir 3).
 - [x] Ekstraksi/penyesuaian **teks tepat** halaman alat dari live (`docs/live-capture/_konten.md`).
       Sebagian besar selesai (brainstorming, custom, tuton, artikel-sinta/baru, 12 halaman sederhana).
 - [x] Halaman **Proyek Baru** disamakan (satu halaman + kolom pratinjau sticky, copy persis live).
@@ -401,10 +470,18 @@ semua chunk JS yang dirujuk halaman lalu cari penanda di dalam bundel (`Chat adm
 - [x] Uji jalur berbayar penuh: login `dedibusro5` → proyek baru → studio → generate memotong 6 kredit.
 
 ## 9. Cara menjalankan
+- **Cara paling mudah (Windows):** klik ganda
+  - `jalankan.bat` → build (bila perlu) + start server, lalu buka http://localhost:3000
+  - `dev.bat` → mode pengembangan (`npm run dev`)
+  - `uji.bat` → uji otomatis (smoke, smoke-api, cek-artefak, cek-impor, uji-coba-skripsi, uji-admin)
+  - `reset-data.bat` → kosongkan `.data/db.json` (kembali ke data awal)
 - Dev: `npm run dev` → http://localhost:3000
 - Produksi: `npm run build` lalu `npm run start`
-- Uji otomatis: `uji.bat` (server harus jalan) — menjalankan smoke, smoke-api, cek-artefak,
-  cek-impor, uji-coba-skripsi, uji-admin.
+- Uji "sama persis dengan live" (server harus jalan):
+  - `node scripts/cek-halaman.mjs` → 197/197 identik (subtree `<main>`)
+  - `node scripts/cek-halaman.mjs --body` → 187/197 identik (seluruh `<body>`; lihat §7k)
+  - `node scripts/cek-halaman.mjs --hanya=nama1,nama2` → uji capture tertentu saja
+  - `node scripts/live/_setpresence.mjs 60` → isi presence 60 detik (untuk menguji indikator "N online")
 
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.

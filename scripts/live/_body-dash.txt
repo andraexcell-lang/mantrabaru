@@ -1,0 +1,279 @@
+total baris 278
+   0 <div hidden="">
+   1 <!--$-->
+   2 <!--/$-->
+   3 </div>
+   4 <noscript>
+   5 <img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1121882863702549&amp;ev=PageView&amp;noscript=1"/>
+   6 </noscript>
+   7 <div class="flex min-h-dvh flex-col overflow-x-clip bg-surface lg:flex-row">
+   8 <style>
+   9 @keyframes mr-api-nyala{0%,100%{transform:translateY(0) scale(1) rotate(-4deg);filter:drop-shadow(0 0 2px rgba(255,122,0,.55))}
+  10 25%{transform:translateY(-1px) scale(1.14) rotate(4deg);filter:drop-shadow(0 0 6px rgba(255,88,0,.9))}
+  11 50%{transform:translateY(0) scale(.95) rotate(-2deg);filter:drop-shadow(0 0 3px rgba(255,170,0,.6))}
+  12 75%{transform:translateY(-1.5px) scale(1.09) rotate(3deg);filter:drop-shadow(0 0 7px rgba(255,64,0,.95))}}
+  13 @keyframes mr-api-kilau{0%{transform:translateX(-140%) skewX(-20deg)}55%,100%{transform:translateX(420%) skewX(-20deg)}}
+  14 @keyframes mr-api-denyut{0%,100%{box-shadow:0 0 0 0 rgba(255,106,0,0)}50%{box-shadow:0 0 0 3px rgba(255,106,0,.16),0 0 14px rgba(255,106,0,.18)}}
+  15 @keyframes mr-api-lencana{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  16 .mr-api-ikon{display:inline-block;transform-origin:50% 90%;animation:mr-api-nyala 1.3s ease-in-out infinite}
+  17 .mr-api-kilau{animation:mr-api-kilau 3.8s ease-in-out infinite}
+  18 .mr-api-menu{animation:mr-api-denyut 2.6s ease-in-out infinite}
+  19 .mr-api-lencana{background-image:linear-gradient(90deg,#ff7a00,#ff3d2e,#ffb000,#ff7a00);background-size:300% 100%;animation:mr-api-lencana 3s ease-in-out infinite}
+  20 @media (prefers-reduced-motion:reduce){.mr-api-ikon,.mr-api-kilau,.mr-api-menu,.mr-api-lencana{animation:none!important}.mr-api-kilau{display:none}}
+  21 </style>
+  22 <div class="mr-bilah-atas flex h-14 items-center justify-between border-b border-line bg-card px-4 lg:hidden">
+  23 <a class="group flex items-center gap-2 transition-opacity hover:opacity-90" href="/dashboard/member">
+  24 <img src="/logo-mantra.svg" alt="Mantra Riset" class="size-8 shrink-0">
+  25 <span class="font-heading font-bold tracking-tight text-brand-dark">Mantra Riset</span>
+  26 </a>
+  27 <div class="flex items-center gap-2">
+  28 <button type="button" aria-label="Install App Mantra Riset" title="Install App Mantra Riset" class="flex items-center gap-1 rounded-full bg-brand-blue px-2.5 py-1.5 text-[11px] font-bold text-white shadow-sm active:scale-95">
+  29 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download size-3.5"/>
+  30 <span class="max-[399px]:sr-only">Install</span>
+  31 </button>
+  32 <a class="inline-flex items-center gap-1.5 rounded-chip px-3 py-1.5 text-xs font-semibold transition-colors bg-danger/10 text-danger hover:bg-danger/20" title="Sisa kredit AI" href="/dashboard/member/billing">
+  33 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap size-3.5"/>5 kredit</a>
+  34 <button aria-label="Menu" class="relative p-1">
+  35 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu size-6"/>
+  36 </button>
+  37 </div>
+  38 </div>
+  39 <aside class="mr-laci fixed inset-y-0 left-0 z-40 w-[260px] flex-col overflow-x-hidden border-r border-line bg-card transition-[width,transform] duration-300 ease-in-out lg:sticky lg:top-0 lg:h-dvh lg:self-start lg:flex lg:translate-x-0 hidden -translate-x-full lg:w-[260px]">
+  40 <div class="flex h-14 items-center border-b border-line gap-3 px-5">
+  41 <span class="flex items-center gap-3">
+  42 <img src="/logo-mantra.svg" alt="Mantra Riset" class="size-9 shrink-0">
+  43 <span class="whitespace-nowrap font-heading text-brand-dark">Mantra<span class="text-brand-blue">Riset</span>
+  44 </span>
+  45 </span>
+  46 <button aria-label="Sembunyikan menu" aria-expanded="true" title="Sembunyikan menu" class="ml-auto hidden size-8 shrink-0 items-center justify-center rounded-lg text-muted-fg transition-colors hover:bg-secondary hover:text-brand-dark lg:flex">
+  47 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panel-left-close size-5"/>
+  48 </button>
+  49 <button type="button" aria-label="Tutup menu" class="ml-auto flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-fg transition-colors hover:bg-secondary hover:text-brand-dark lg:hidden">
+  50 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x size-5"/>
+  51 </button>
+  52 </div>
+  53 <nav class="flex-1 space-y-1 overflow-y-auto overflow-x-hidden p-3">
+  54 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors bg-brand-blue/10 text-brand-blue" href="/dashboard/member">
+  55 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house size-5 shrink-0"/>
+  56 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Dashboard</span>
+  57 </a>
+  58 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/asisten">
+  59 <img src="/logo-mantra.svg" alt="" class="size-5 shrink-0">
+  60 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">AI Mantra Riset</span>
+  61 </a>
+  62 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/komunitas">
+  63 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5 shrink-0" aria-hidden="true"/>
+  64 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Grup Diskusi</span>
+  65 </a>
+  66 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/dosen-ai">
+  67 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle-question size-5 shrink-0"/>
+  68 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Tanya Dosen AI</span>
+  69 </a>
+  70 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary hover:text-brand-dark relative overflow-hidden mr-api-menu bg-gradient-to-r from-orange-500/[0.09] via-amber-400/[0.05] to-transparent text-brand-dark ring-1 ring-orange-400/30" href="/dashboard/member/turnitin">
+  71 <span aria-hidden="true" class="mr-api-kilau pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/70 to-transparent dark:via-white/20">
+  72 </span>
+  73 <span class="relative shrink-0">
+  74 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check size-5 text-orange-500"/>
+  75 </span>
+  76 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Cek Plagiasi</span>
+  77 <span class="relative ml-auto flex shrink-0 items-center gap-1 whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">
+  78 <span aria-hidden="true" class="mr-api-ikon text-[16px] leading-none">🔥</span>
+  79 <span class="mr-api-lencana rounded-full px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white shadow-sm">HOT</span>
+  80 </span>
+  81 </a>
+  82 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/drillbit">
+  83 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check size-5 shrink-0"/>
+  84 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Cek Drillbit</span>
+  85 </a>
+  86 <div class="pt-4 first:pt-0">
+  87 <p class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-muted whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Penelitian</p>
+  88 <div class="space-y-1">
+  89 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/proyek">
+  90 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text size-5 shrink-0"/>
+  91 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Proyek Penelitian</span>
+  92 </a>
+  93 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/pedoman-kampus">
+  94 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-landmark size-5 shrink-0"/>
+  95 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Pedoman Kampus</span>
+  96 </a>
+  97 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/brainstorming">
+  98 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb size-5 shrink-0"/>
+  99 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Brainstorming Judul</span>
+ 100 </a>
+ 101 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/kelayakan-judul">
+ 102 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-award size-5 shrink-0"/>
+ 103 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Kelayakan Judul</span>
+ 104 </a>
+ 105 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/novelty">
+ 106 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-telescope size-5 shrink-0"/>
+ 107 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Temukan Novelty</span>
+ 108 </a>
+ 109 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/citation">
+ 110 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search size-5 shrink-0"/>
+ 111 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Cari Artikel</span>
+ 112 </a>
+ 113 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/cari-ebook">
+ 114 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open size-5 shrink-0"/>
+ 115 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Cari Ebook</span>
+ 116 </a>
+ 117 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/olah-data">
+ 118 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-column size-5 shrink-0"/>
+ 119 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Olah Data</span>
+ 120 </a>
+ 121 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/ppt">
+ 122 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-presentation size-5 shrink-0"/>
+ 123 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Generate PPT</span>
+ 124 </a>
+ 125 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/custom">
+ 126 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-upload size-5 shrink-0"/>
+ 127 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Lanjutkan Skripsi</span>
+ 128 </a>
+ 129 </div>
+ 130 </div>
+ 131 <div class="pt-4 first:pt-0">
+ 132 <p class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-muted whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Uji &amp; Revisi</p>
+ 133 <div class="space-y-1">
+ 134 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/sidang">
+ 135 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gavel size-5 shrink-0"/>
+ 136 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Simulasi Sidang</span>
+ 137 </a>
+ 138 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/verifikasi-referensi">
+ 139 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-check size-5 shrink-0"/>
+ 140 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Verifikasi Referensi</span>
+ 141 </a>
+ 142 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/revisi">
+ 143 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flask-conical size-5 shrink-0"/>
+ 144 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Lab Revisi</span>
+ 145 </a>
+ 146 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/rapihkan">
+ 147 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wand-sparkles size-5 shrink-0"/>
+ 148 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Rapihkan Dokumen</span>
+ 149 </a>
+ 150 </div>
+ 151 </div>
+ 152 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/parafrase">
+ 153 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-quote size-5 shrink-0"/>
+ 154 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Parafrase</span>
+ 155 </a>
+ 156 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/penulisan">
+ 157 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-list size-5 shrink-0"/>
+ 158 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">AI Writer</span>
+ 159 </a>
+ 160 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/word">
+ 161 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-pen-line size-5 shrink-0"/>
+ 162 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Mantra Word</span>
+ 163 </a>
+ 164 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/karil">
+ 165 <img src="/ut/logo.png" alt="" class="object-contain size-5 shrink-0">
+ 166 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Karil UT</span>
+ 167 </a>
+ 168 <div class="pt-4 first:pt-0">
+ 169 <p class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-muted whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Pendampingan</p>
+ 170 <div class="space-y-1">
+ 171 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/tutorial">
+ 172 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-play size-5 shrink-0"/>
+ 173 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Tutorial</span>
+ 174 </a>
+ 175 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/pembelajaran">
+ 176 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap size-5 shrink-0"/>
+ 177 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Pembelajaran</span>
+ 178 </a>
+ 179 </div>
+ 180 </div>
+ 181 <div class="pt-4 first:pt-0">
+ 182 <p class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-muted whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Akun</p>
+ 183 <div class="space-y-1">
+ 184 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/kredit">
+ 185 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wallet size-5 shrink-0"/>
+ 186 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Riwayat Kredit</span>
+ 187 </a>
+ 188 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/billing">
+ 189 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-credit-card size-5 shrink-0"/>
+ 190 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Billing</span>
+ 191 </a>
+ 192 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/affiliate">
+ 193 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gift size-5 shrink-0"/>
+ 194 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Affiliate</span>
+ 195 </a>
+ 196 <a class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors text-muted-fg hover:bg-secondary hover:text-brand-dark" href="/dashboard/member/settings">
+ 197 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings size-5 shrink-0"/>
+ 198 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Pengaturan</span>
+ 199 </a>
+ 200 </div>
+ 201 </div>
+ 202 </nav>
+ 203 <div class="border-t border-line p-3">
+ 204 <div class="mb-3 empty:hidden">
+ 205 <button type="button" title="Install App Mantra Riset" class="group flex w-full items-center gap-2.5 rounded-xl bg-gradient-to-r from-brand-blue to-indigo-500 px-3 py-2.5 text-left text-sm font-semibold text-white shadow-sm transition hover:brightness-110 active:scale-[0.99]">
+ 206 <span class="grid size-7 shrink-0 place-items-center rounded-lg bg-white/20">
+ 207 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download size-4"/>
+ 208 </span>
+ 209 <span class="min-w-0 leading-tight">Install App Mantra Riset<span class="block text-[11px] font-normal text-white/80">Buka cepat dari layar utama</span>
+ 210 </span>
+ 211 </button>
+ 212 </div>
+ 213 <div class="mb-3 px-1">
+ 214 <div role="radiogroup" aria-label="Tema tampilan" class="inline-flex items-center gap-0.5 rounded-chip border border-line-kuat bg-surface p-0.5">
+ 215 <button type="button" role="radio" aria-checked="true" title="Terang" class="flex items-center gap-1.5 rounded-chip px-2.5 py-1.5 text-xs font-semibold transition-colors bg-sel text-sel-fg">
+ 216 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun size-3.5 shrink-0"/>
+ 217 <span class="hidden sm:inline">Terang</span>
+ 218 </button>
+ 219 <button type="button" role="radio" aria-checked="false" title="Gelap" class="flex items-center gap-1.5 rounded-chip px-2.5 py-1.5 text-xs font-semibold transition-colors text-muted-fg hover:bg-card">
+ 220 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon size-3.5 shrink-0"/>
+ 221 <span class="hidden sm:inline">Gelap</span>
+ 222 </button>
+ 223 </div>
+ 224 </div>
+ 225 <p class="mb-2 truncate px-3 text-xs text-muted whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">dedi busro5</p>
+ 226 <form action="" enctype="multipart/form-data" method="POST">
+ 227 <input type="hidden" name="$ACTION_ID_00c8417e45c6ae1f043530971f26b011544bdb74a6">
+ 228 <button type="submit" title="Keluar" class="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-sm font-semibold text-muted-fg transition-colors hover:bg-danger/10 hover:text-danger">
+ 229 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out size-5 shrink-0"/>
+ 230 <span class="whitespace-nowrap transition-[opacity,transform] duration-200 ease-in-out">Keluar</span>
+ 231 </button>
+ 232 </form>
+ 233 </div>
+ 234 </aside>
+ 235 <div class="flex min-w-0 flex-1 flex-col">
+ 236 <main class="X-MAIN">
+ 237 </main>
+ 238 </div>
+ 239 <button title="Tanya tentang proyek &amp; akunmu" aria-label="Buka asisten" class="mr-apung fixed bottom-20 right-4 z-40 flex size-12 items-center justify-center rounded-full bg-brand-blue text-white shadow-lg transition hover:brightness-110 lg:bottom-24 lg:right-6">
+ 240 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle-question size-6"/>
+ 241 </button>
+ 242 <div class="mr-apung fixed bottom-5 right-5 z-40">
+ 243 <a href="https://wa.me/6285624948716?text=Halo%20Admin%20Mantra%20Riset%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" aria-label="Chat admin via WhatsApp" title="Chat admin via WhatsApp" class="flex size-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#1fbb57]">
+ 244 <svg viewBox="0 0 24 24" fill="currentColor" class="size-6" aria-hidden="true"/>
+ 245 </a>
+ 246 <button type="button" aria-label="Tutup tombol WhatsApp" title="Tutup" class="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full border border-line-kuat bg-card text-muted shadow transition-colors hover:bg-sel hover:text-sel-fg">
+ 247 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x size-3"/>
+ 248 </button>
+ 249 </div>
+ 250 <div class="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
+ 251 <div class="w-full max-w-lg overflow-hidden rounded-xl bg-card shadow-2xl">
+ 252 <div class="flex items-start justify-between gap-2 border-b border-line p-5">
+ 253 <h2 class="flex items-center gap-2 font-heading text-lg text-brand-dark">
+ 254 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-megaphone size-5 text-brand-blue"/> ✅ Pemeliharaan Selesai</h2>
+ 255 <button type="button" aria-label="Tutup" class="shrink-0 rounded p-1 text-muted hover:bg-secondary hover:text-brand-dark">
+ 256 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x size-5"/>
+ 257 </button>
+ 258 </div>
+ 259 <div class="max-h-[70vh] space-y-4 overflow-y-auto p-5">
+ 260 <p class="whitespace-pre-wrap text-sm leading-relaxed text-brand-dark">Halo Kak, pemeliharaan sistem Mantra Riset sudah selesai 🎉
+ 261 
+ 262 Kapasitas server kini sudah kami tingkatkan agar website lebih cepat dan stabil. Kakak sudah bisa kembali generate, mengunggah berkas, dan mengunduh naskah seperti biasa.
+ 263 
+ 264 Semua naskah, referensi, dan kredit Kakak tetap aman tersimpan. Bila ada proses yang sempat terhenti saat pemeliharaan, kabari kami ya — akan kami bantu periksa.
+ 265 
+ 266 Terima kasih atas kesabaran dan dukungannya, Kak 🙏</p>
+ 267 </div>
+ 268 <div class="flex justify-end border-t border-line p-4">
+ 269 <button type="button" class="rounded-md bg-brand-blue px-4 py-2 text-sm font-semibold text-white hover:bg-brand-blue/90">Mengerti</button>
+ 270 </div>
+ 271 </div>
+ 272 </div>
+ 273 </div>
+ 274 <section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false">
+ 275 </section>
+ 276 <next-route-announcer style="position: absolute;">
+ 277 </next-route-announcer>

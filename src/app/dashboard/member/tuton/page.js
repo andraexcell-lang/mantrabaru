@@ -1,33 +1,41 @@
-import ToolPage from '@/components/ToolPage';
+import { getCurrentUser } from '@/lib/auth';
+import Ikon from '@/components/Ikon';
+import TutonLive from '@/components/TutonLive';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Tuton UT' };
 
-export default function Page() {
+export default async function TutonPage() {
+  const user = await getCurrentUser();
   return (
-    <ToolPage
-      kind="tuton"
-      judul="Tuton UT"
-      desc="Tugas & Diskusi Tutorial Online Universitas Terbuka"
-      kredit={1}
-      aksi="Buat & tempel soal"
-      catatan="Halaman ini untuk Tugas & Diskusi tutorial online Universitas Terbuka — satu mata kuliah satu proyek. 3 kredit per Tugas, 1 per Diskusi."
-      extra={
-        <p className="muted mb-4 text-xs">
-          Langkah: 1) Tempel lembar soal 2) Tulis jawaban 3) Unduh BJT — berkas Word bersampul resmi, satu per item.
-        </p>
-      }
-      fields={[
-        { type: 'heading', label: 'Mata kuliah' },
-        { name: 'mk', label: 'Nama mata kuliah', required: true, placeholder: 'mis. Perilaku Organisasi' },
-        { name: 'kode', label: 'Kode mata kuliah', placeholder: 'mis. EKMA4158' },
-        { type: 'heading', label: 'Identitas di sampul BJT', sub: 'Tercetak di halaman depan Buku Jawaban Tugas. Bisa diubah nanti.' },
-        { name: 'nama', label: 'Nama lengkap', required: true },
-        { name: 'nim', label: 'NIM', required: true },
-        { name: 'upbjj', label: 'UPBJJ', placeholder: 'mis. 21 / Jakarta' },
-        { name: 'masa', label: 'Masa ujian', placeholder: 'mis. 2026.2' },
-        { name: 'soal', label: 'Lembar soal (Tugas / Diskusi)', type: 'textarea', required: true, rows: 6, placeholder: 'Tempel lembar soal apa adanya dari e-learning…' },
-      ]}
-    />
+    <div className="mx-auto max-w-3xl space-y-5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex items-start gap-3">
+          <img src="/ut/logo.png" alt="" width="44" height="44" aria-hidden="true" className="shrink-0 object-contain" />
+          <div>
+            <h1 className="font-heading text-xl text-brand-dark">Tuton UT</h1>
+            <p className="mt-0.5 text-sm text-muted-fg">Tugas &amp; Diskusi Tutorial Online Universitas Terbuka</p>
+          </div>
+        </div>
+      </div>
+      <ol className="grid gap-2 text-sm sm:grid-cols-3">
+        <li className="rounded-lg border border-line bg-card p-3">
+          <span className="text-xs font-bold text-brand-blue">Langkah {1}</span>
+          <p className="mt-0.5 font-semibold text-brand-dark">Tempel lembar soal</p>
+          <p className="text-xs text-muted-fg">Tugas atau Diskusi, apa adanya dari e-learning.</p>
+        </li>
+        <li className="rounded-lg border border-line bg-card p-3">
+          <span className="text-xs font-bold text-brand-blue">Langkah {2}</span>
+          <p className="mt-0.5 font-semibold text-brand-dark">Tulis jawaban</p>
+          <p className="text-xs text-muted-fg">3 kredit per Tugas, 1 per Diskusi.</p>
+        </li>
+        <li className="rounded-lg border border-line bg-card p-3">
+          <span className="text-xs font-bold text-brand-blue">Langkah {3}</span>
+          <p className="mt-0.5 font-semibold text-brand-dark">Unduh BJT</p>
+          <p className="text-xs text-muted-fg">Berkas Word bersampul resmi, satu per item.</p>
+        </li>
+      </ol>
+      <TutonLive nama={user?.nama || ''} nim={user?.nim || ''} />
+    </div>
   );
 }

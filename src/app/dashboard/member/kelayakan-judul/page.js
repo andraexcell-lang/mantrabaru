@@ -1,16 +1,16 @@
-import ToolPage from '@/components/ToolPage';
-import { TOOL_FORM } from '@/lib/seed/tools';
+import KelayakanLive from '@/components/KelayakanLive';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: "Kelayakan Judul" };
+export const metadata = { title: 'Kelayakan Judul' };
 
 export default function Page() {
   return (
-    <ToolPage
-      kind="kelayakan-judul"
-      judul="Kelayakan Judul"
-      desc="Tulis judul penelitianmu — dapatkan skor kelayakan, kekuatan, celah penelitian yang bisa digarap, dan saran penajamannya. Gratis, tanpa kredit."
-      kredit={TOOL_FORM["kelayakan-judul"].kredit}
-    />
+    <div className="mx-auto max-w-3xl space-y-4">
+      <div>
+        <h1 className="font-heading text-xl text-brand-dark">Kelayakan Judul</h1>
+        <p className="mt-1 text-sm text-muted-fg">Tulis judul penelitianmu — dapatkan skor kelayakan, kekuatan, celah penelitian yang bisa digarap, dan saran penajamannya. Gratis, tanpa kredit.</p>
+      </div>
+      <KelayakanLive />
+    </div>
   );
 }

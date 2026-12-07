@@ -5,14 +5,14 @@ import Ikon from './Ikon';
 const KUNCI = 'mr_wa_bubble_ditutup';
 
 export default function WhatsAppBubble({ nomor = '', text = '' }) {
-  const [terlihat, setTerlihat] = useState(false);
+  // PERSIS LIVE: tombol WhatsApp ikut ter-render saat SSR (live selalu menampilkannya),
+  // baru disembunyikan di klien bila pengguna pernah menutupnya (sessionStorage).
+  const [terlihat, setTerlihat] = useState(true);
 
   useEffect(() => {
     try {
-      if (sessionStorage.getItem(KUNCI) !== '1') setTerlihat(true);
-    } catch {
-      setTerlihat(true);
-    }
+      if (sessionStorage.getItem(KUNCI) === '1') setTerlihat(false);
+    } catch {}
   }, []);
 
   if (!nomor || !terlihat) return null;

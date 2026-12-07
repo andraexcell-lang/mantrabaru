@@ -1,0 +1,12 @@
+export const FAQ_LIVE = [
+  { q: 'Apakah saya perlu paham prompt AI untuk memakai Mantra Riset?', a: 'Tidak. Cukup isi data sederhana seperti judul, jurusan, dan kampus, lalu sistem yang menyusun prompt di balik layar. Kamu juga bisa memakai perintah pintas seperti /judul atau /skripsi langsung dari chat.' },
+  { q: 'Apakah hasilnya sesuai format kampus saya?', a: 'Ya. Hasil menyesuaikan pedoman kampus yang kamu unggah atau pilih, mulai dari sistematika bab, gaya sitasi, sampai aturan margin dan penomoran halaman.' },
+  { q: 'Dari mana referensi jurnalnya berasal? Apakah bisa dipertanggungjawabkan?', a: 'Metadata artikel diambil dari sumber ber-DOI (Crossref, OpenAlex, DOAJ) dan direktori SINTA. Setiap kutipan bisa kamu periksa lewat fitur Verifikasi Referensi beserta tautan ke sumber aslinya.' },
+  { q: 'Apakah AI menggantikan dosen pembimbing saya?', a: 'Tidak. Mantra Riset adalah alat bantu penulisan. Arahan akademik tetap milik dosen pembimbing, dan hasil generate adalah draf yang wajib kamu periksa dan sesuaikan.' },
+  { q: 'Bagaimana sistem kreditnya?', a: 'Kredit dipotong sesuai pekerjaan: sekali per bab untuk penulisan, dan per dokumen untuk cek plagiasi. Rincian biaya tampil sebelum kamu menekan tombol, dan kredit tidak hangus selama langganan aktif.' },
+  { q: 'Bisa dipakai untuk apa saja selain skripsi?', a: 'Bisa untuk tesis (S2), disertasi (S3), artikel jurnal SINTA & Scopus, Karil Universitas Terbuka, sampai menyusun proposal dan presentasi PPT.' },
+  { q: 'Apakah tulisannya akan terdeteksi plagiat atau AI?', a: 'Kami menyediakan alat parafrase, verifikasi sitasi, dan cek plagiasi untuk membantu menurunkan kemiripan. Tidak ada jaminan skor, karena hasilnya bergantung pada naskahmu.' },
+  { q: 'Data saya aman? Apakah tulisan saya bisa terbaca orang lain?', a: 'Dokumen disimpan terenkripsi dan hanya bisa diakses oleh akunmu. Kami memblokir crawler AI agar datamu tidak dipakai melatih model lain, dan laporan plagiasi dihapus otomatis setelah 60 hari.' },
+  { q: 'Apakah ada kebijakan refund?', a: 'Refund mengikuti kebijakan pada halaman Kebijakan Refund. Sesi bimbingan mentor tidak dapat dikembalikan, sedangkan pembatalan sebelum jadwal bisa dijadwalkan ulang.' },
+  { q: 'Bagaimana cara menghubungi tim Mantra Riset?', a: 'Kamu bisa memakai tombol WhatsApp Admin, mengirim email ke official@mantrariset.com, atau membuka halaman Kontak untuk kanal lainnya.' },
+];

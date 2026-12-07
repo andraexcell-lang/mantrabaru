@@ -1,0 +1,202 @@
+total baris 201
+   0 <div hidden="">
+   1 <!--$-->
+   2 <!--/$-->
+   3 </div>
+   4 <noscript>
+   5 <img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1121882863702549&amp;ev=PageView&amp;noscript=1"/>
+   6 </noscript>
+   7 <div class="flex min-h-dvh flex-col">
+   8 <header class="mr-kaca sticky top-0 z-50 border-b border-line/50">
+   9 <div class="mx-auto w-full px-4 sm:px-6 lg:px-8 grid h-[52px] max-w-7xl grid-cols-[1fr_auto] items-center lg:grid-cols-[1fr_auto_1fr]">
+  10 <a class="group flex items-center gap-2.5 transition-opacity hover:opacity-90 justify-self-start" aria-label="Mantra Riset — Beranda" href="/">
+  11 <img src="/logo-mantra.svg" alt="Mantra Riset" class="shrink-0 transition-transform duration-200 group-hover:scale-105 h-7 w-auto">
+  12 <span class="font-heading font-bold tracking-tight text-brand-dark text-[1.0625rem]">Mantra Riset</span>
+  13 </a>
+  14 <nav class="hidden items-center gap-8 lg:flex">
+  15 <a class="text-[13px] text-brand-dark/75 transition-colors hover:text-brand-dark" href="/fitur">Fitur</a>
+  16 <a class="text-[13px] text-brand-dark/75 transition-colors hover:text-brand-dark" href="/asisten">Cari Artikel</a>
+  17 <a class="text-[13px] text-brand-dark/75 transition-colors hover:text-brand-dark" href="/harga">Harga</a>
+  18 <a class="text-[13px] text-brand-dark/75 transition-colors hover:text-brand-dark" href="/tentang">Tentang</a>
+  19 <a class="text-[13px] text-brand-dark/75 transition-colors hover:text-brand-dark" href="/faq">FAQ</a>
+  20 </nav>
+  21 <div class="hidden items-center gap-2 justify-self-end lg:flex">
+  22 <div role="radiogroup" aria-label="Tema tampilan" class="inline-flex items-center gap-0.5 rounded-chip border border-line-kuat bg-surface p-0.5">
+  23 <button type="button" role="radio" aria-checked="true" title="Terang" class="flex items-center gap-1.5 rounded-chip px-2.5 py-1.5 text-xs font-semibold transition-colors bg-sel text-sel-fg">
+  24 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun size-3.5 shrink-0"/>
+  25 </button>
+  26 <button type="button" role="radio" aria-checked="false" title="Gelap" class="flex items-center gap-1.5 rounded-chip px-2.5 py-1.5 text-xs font-semibold transition-colors text-muted-fg hover:bg-card">
+  27 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon size-3.5 shrink-0"/>
+  28 </button>
+  29 </div>
+  30 <button type="button" title="Install App Mantra Riset" class="inline-flex h-9 items-center gap-1.5 rounded-md border border-brand-blue/40 px-3 text-xs font-semibold text-brand-blue transition-colors hover:bg-brand-blue/5">
+  31 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download size-4"/> Install App</button>
+  32 <a class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans font-medium transition-[background-color,color,border-color,transform] duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 h-9 px-4 text-[13px] text-brand-dark/75 hover:bg-transparent hover:text-brand-dark" href="/login">Masuk</a>
+  33 <a class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans font-medium transition-[background-color,color,border-color,transform] duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-brand-blue text-white hover:bg-brand-blue/90 h-9 px-4 text-[13px]" href="/register">Daftar Gratis</a>
+  34 </div>
+  35 <div class="flex items-center gap-2 justify-self-end lg:hidden">
+  36 <button type="button" aria-label="Install App Mantra Riset" title="Install App Mantra Riset" class="flex items-center gap-1 rounded-full bg-brand-blue px-2.5 py-1.5 text-[11px] font-bold text-white shadow-sm active:scale-95">
+  37 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download size-3.5"/>
+  38 <span class="max-[399px]:sr-only">Install</span>
+  39 </button>
+  40 <button aria-label="Buka menu" aria-expanded="false" class="flex size-9 items-center justify-center rounded-full text-brand-dark transition-colors hover:bg-secondary">
+  41 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu size-5"/>
+  42 </button>
+  43 </div>
+  44 </div>
+  45 <div class="border-line/50 bg-surface/95 lg:hidden max-h-0 overflow-hidden border-t-0">
+  46 <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col py-3">
+  47 <a class="border-b border-line/50 py-3.5 text-[1.0625rem] text-brand-dark transition-colors hover:text-brand-blue" href="/fitur">Fitur</a>
+  48 <a class="border-b border-line/50 py-3.5 text-[1.0625rem] text-brand-dark transition-colors hover:text-brand-blue" href="/asisten">Cari Artikel</a>
+  49 <a class="border-b border-line/50 py-3.5 text-[1.0625rem] text-brand-dark transition-colors hover:text-brand-blue" href="/harga">Harga</a>
+  50 <a class="border-b border-line/50 py-3.5 text-[1.0625rem] text-brand-dark transition-colors hover:text-brand-blue" href="/tentang">Tentang</a>
+  51 <a class="border-b border-line/50 py-3.5 text-[1.0625rem] text-brand-dark transition-colors hover:text-brand-blue" href="/faq">FAQ</a>
+  52 <div class="mt-4 flex flex-col gap-2.5">
+  53 <div class="pb-1">
+  54 <div role="radiogroup" aria-label="Tema tampilan" class="inline-flex items-center gap-0.5 rounded-chip border border-line-kuat bg-surface p-0.5">
+  55 <button type="button" role="radio" aria-checked="true" title="Terang" class="flex items-center gap-1.5 rounded-chip px-2.5 py-1.5 text-xs font-semibold transition-colors bg-sel text-sel-fg">
+  56 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun size-3.5 shrink-0"/>
+  57 <span class="hidden sm:inline">Terang</span>
+  58 </button>
+  59 <button type="button" role="radio" aria-checked="false" title="Gelap" class="flex items-center gap-1.5 rounded-chip px-2.5 py-1.5 text-xs font-semibold transition-colors text-muted-fg hover:bg-card">
+  60 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon size-3.5 shrink-0"/>
+  61 <span class="hidden sm:inline">Gelap</span>
+  62 </button>
+  63 </div>
+  64 </div>
+  65 <button type="button" class="flex w-full items-center justify-center gap-2 rounded-md border border-brand-blue/40 bg-brand-blue/5 px-4 py-2 text-sm font-semibold text-brand-blue">
+  66 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download size-4"/> Install App Mantra Riset</button>
+  67 <a class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans text-sm font-medium transition-[background-color,color,border-color,transform] duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border border-line-kuat bg-card text-brand-dark hover:bg-secondary h-11 px-5 py-2" href="/login">Masuk</a>
+  68 <a class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans text-sm font-medium transition-[background-color,color,border-color,transform] duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-brand-blue text-white hover:bg-brand-blue/90 h-11 px-5 py-2" href="/register">Daftar Gratis</a>
+  69 </div>
+  70 </div>
+  71 </div>
+  72 </header>
+  73 <main class="X-MAIN">
+  74 </main>
+  75 <footer class="border-t border-line bg-surface">
+  76 <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pb-8 pt-14">
+  77 <div class="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+  78 <div>
+  79 <a class="group flex items-center gap-2.5 transition-opacity hover:opacity-90" aria-label="Mantra Riset — Beranda" href="/">
+  80 <img src="/logo-mantra.svg" alt="Mantra Riset" class="shrink-0 transition-transform duration-200 group-hover:scale-105 h-7 w-auto">
+  81 <span class="font-heading font-bold tracking-tight text-brand-dark text-[1.0625rem]">Mantra Riset</span>
+  82 </a>
+  83 <p class="mt-4 max-w-xs text-[13px] leading-relaxed text-muted-fg">Platform AI untuk mahasiswa S1–S3 dan peneliti. Susun skripsi, tesis, disertasi, hingga artikel jurnal (SINTA &amp; Scopus) secara otomatis — lengkap dengan referensi jurnal valid, verifikasi sitasi yang bisa diklik, parafrase anti-plagiasi, dan ekspor Word/PPT.</p>
+  84 <div class="mt-6 max-w-xs">
+  85 <h4 class="text-xs font-semibold text-brand-dark">Kontak Support</h4>
+  86 <ul class="mt-3 space-y-2.5 text-[13px] text-muted-fg">
+  87 <li class="flex gap-2">
+  88 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin mt-0.5 size-4 shrink-0 text-muted-fg" aria-hidden="true"/>
+  89 <span>Komplek Bojong Malaka Indah Blok G7 No. 15, Bojong Malaka, Baleendah, Kabupaten Bandung, Jawa Barat</span>
+  90 </li>
+  91 <li>
+  92 <a href="mailto:official@mantrariset.com" class="flex gap-2 transition-colors hover:text-brand-blue">
+  93 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail mt-0.5 size-4 shrink-0 text-muted-fg" aria-hidden="true"/>
+  94 <span>official@mantrariset.com</span>
+  95 </a>
+  96 </li>
+  97 <li>
+  98 <a href="/wa-admin?teks=Halo%20Admin%20Mantra%20Riset%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" class="flex gap-2 transition-colors hover:text-brand-blue">
+  99 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle mt-0.5 size-4 shrink-0 text-muted-fg" aria-hidden="true"/>
+ 100 <span>WhatsApp Admin</span>
+ 101 </a>
+ 102 </li>
+ 103 </ul>
+ 104 </div>
+ 105 <p class="mt-6 text-xs font-semibold text-brand-dark">Download aplikasi</p>
+ 106 <div class="flex flex-wrap items-center gap-3 mt-2 justify-start">
+ 107 <button type="button" aria-label="Download untuk Komputer" class="inline-flex items-center border border-white/15 bg-[#0b0b0f] text-left text-white shadow-md transition hover:bg-black hover:shadow-lg active:scale-[0.98] dark:border-white/25 min-w-[9rem] gap-2 rounded-lg px-3 py-1.5">
+ 108 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-laptop shrink-0 size-5"/>
+ 109 <span class="leading-none">
+ 110 <span class="block font-medium text-white/80 text-[9px]">Download untuk</span>
+ 111 <span class="mt-0.5 block whitespace-nowrap font-semibold tracking-tight text-sm">Komputer</span>
+ 112 </span>
+ 113 </button>
+ 114 <button type="button" aria-label="Download untuk Android" class="inline-flex items-center border border-white/15 bg-[#0b0b0f] text-left text-white shadow-md transition hover:bg-black hover:shadow-lg active:scale-[0.98] dark:border-white/25 min-w-[9rem] gap-2 rounded-lg px-3 py-1.5">
+ 115 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone shrink-0 size-5"/>
+ 116 <span class="leading-none">
+ 117 <span class="block font-medium text-white/80 text-[9px]">Download untuk</span>
+ 118 <span class="mt-0.5 block whitespace-nowrap font-semibold tracking-tight text-sm">Android</span>
+ 119 </span>
+ 120 </button>
+ 121 <button type="button" aria-label="Download untuk iPhone &amp; iPad" class="inline-flex items-center border border-white/15 bg-[#0b0b0f] text-left text-white shadow-md transition hover:bg-black hover:shadow-lg active:scale-[0.98] dark:border-white/25 min-w-[9rem] gap-2 rounded-lg px-3 py-1.5">
+ 122 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tablet-smartphone shrink-0 size-5"/>
+ 123 <span class="leading-none">
+ 124 <span class="block font-medium text-white/80 text-[9px]">Download untuk</span>
+ 125 <span class="mt-0.5 block whitespace-nowrap font-semibold tracking-tight text-sm">iPhone &amp; iPad</span>
+ 126 </span>
+ 127 </button>
+ 128 </div>
+ 129 </div>
+ 130 <div>
+ 131 <h4 class="text-xs font-semibold text-brand-dark">Produk</h4>
+ 132 <ul class="mt-4 space-y-2.5">
+ 133 <li>
+ 134 <a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/fitur">Fitur</a>
+ 135 </li>
+ 136 <li>
+ 137 <a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/asisten">Cari Artikel Jurnal</a>
+ 138 </li>
+ 139 <li>
+ 140 <a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/dashboard/member">Coba Dasbor Tanpa Daftar</a>
+ 141 </li>
+ 142 <li>
+ 143 <a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/plugin-word">Plugin Word</a>
+ 144 </li>
+ 145 <li>
+ 146 <a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/harga">Harga</a>
+ 147 </li>
+ 148 <li>
+ 149 <a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/faq">FAQ</a>
+ 150 </li>
+ 151 </ul>
+ 152 </div>
+ 153 <div>
+ 154 <h4 class="text-xs font-semibold text-brand-dark">Perusahaan</h4>
+ 155 <ul class="mt-4 space-y-2.5">
+ 156 <li>
+ 157 <a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/tentang">Tentang</a>
+ 158 </li>
+ 159 <li>
+ 160 <a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/kontak">Kontak</a>
+ 161 </li>
+ 162 <li>
+ 163 <a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/blog">Blog</a>
+ 164 </li>
+ 165 </ul>
+ 166 </div>
+ 167 <div>
+ 168 <h4 class="text-xs font-semibold text-brand-dark">Legal</h4>
+ 169 <ul class="mt-4 space-y-2.5">
+ 170 <li>
+ 171 <a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/syarat">Syarat &amp; Ketentuan</a>
+ 172 </li>
+ 173 <li>
+ 174 <a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/privasi">Kebijakan Privasi</a>
+ 175 </li>
+ 176 <li>
+ 177 <a class="text-[13px] text-muted-fg transition-colors hover:text-brand-dark hover:underline hover:underline-offset-2" href="/refund">Kebijakan Refund</a>
+ 178 </li>
+ 179 </ul>
+ 180 </div>
+ 181 </div>
+ 182 <div class="mt-12 flex flex-col items-start justify-between gap-2 border-t border-line pt-5 text-xs text-muted-fg sm:flex-row sm:items-center">
+ 183 <p>© <!-- -->2026<!-- --> <!-- -->Mantra Riset<!-- -->. Seluruh hak cipta dilindungi.</p>
+ 184 <p>Dibuat untuk mahasiswa Indonesia.</p>
+ 185 </div>
+ 186 </div>
+ 187 </footer>
+ 188 <div class="mr-apung fixed bottom-5 right-5 z-40">
+ 189 <a href="https://wa.me/6285624948716?text=Halo%20Admin%20Mantra%20Riset%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" aria-label="Chat admin via WhatsApp" title="Chat admin via WhatsApp" class="flex size-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#1fbb57]">
+ 190 <svg viewBox="0 0 24 24" fill="currentColor" class="size-6" aria-hidden="true"/>
+ 191 </a>
+ 192 <button type="button" aria-label="Tutup tombol WhatsApp" title="Tutup" class="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full border border-line-kuat bg-card text-muted shadow transition-colors hover:bg-sel hover:text-sel-fg">
+ 193 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x size-3"/>
+ 194 </button>
+ 195 </div>
+ 196 </div>
+ 197 <section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false">
+ 198 </section>
+ 199 <next-route-announcer style="position: absolute;">
+ 200 </next-route-announcer>

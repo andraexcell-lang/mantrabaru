@@ -1,32 +1,37 @@
-import PageHero from '@/components/PageHero';
-import KontakForm from '@/components/KontakForm';
-import { KONTAK } from '@/lib/seed/konten.js';
+import Ikon from '@/components/Ikon';
 
 export const metadata = { title: 'Kontak' };
 
-export default function KontakPage() {
+const KARTU = [
+  { href: 'mailto:official@mantrariset.com', ikon: 'mail', judul: 'Email', ket: 'official@mantrariset.com' },
+  { href: '/wa-admin?teks=Halo%20Admin%20Mantra%20Riset%2C%20saya%20ingin%20bertanya.', ikon: 'message-circle', judul: 'WhatsApp', ket: 'Chat tim kami' },
+  { href: 'https://instagram.com/mantrariset', ikon: 'instagram', judul: 'Instagram', ket: '@mantrariset' },
+];
+
+export default function Page() {
   return (
-    <>
-      <PageHero eyebrow="Kontak" judul="Ada yang bisa kami bantu?" desc="Tim dukungan aktif Senin–Jumat, 09.00–17.00 WIB." />
-      <div className="container-x grid gap-8 py-12 lg:grid-cols-[1.4fr_1fr]">
-        <KontakForm />
-        <div className="space-y-4">
-          <div className="card-pad">
-            <p className="h-title text-lg">Email</p>
-            <ul className="muted mt-3 space-y-2">
-              <li>Umum: <strong>{KONTAK.email}</strong></li>
-              <li>Billing: <strong>{KONTAK.billing}</strong></li>
-              <li>Privasi: <strong>{KONTAK.privasi}</strong></li>
-            </ul>
-          </div>
-          <div className="card-pad">
-            <p className="h-title text-lg">WhatsApp & alamat</p>
-            <p className="muted mt-3">{KONTAK.wa}</p>
-            <p className="muted">{KONTAK.alamat}</p>
-            <p className="muted mt-2 text-xs">{KONTAK.jam}</p>
+    <section className="py-20">
+      <div className="mx-auto w-full px-4 sm:px-6 lg:px-8 max-w-3xl text-center">
+        <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-brand-blue/10 text-brand-blue">Kontak</span>
+        <h1 className="mt-4 text-4xl font-heading text-brand-dark md:text-5xl">Ada pertanyaan? Kami siap bantu</h1>
+        <p className="mt-4 text-lg text-muted-fg">Pilih kanal yang paling nyaman untukmu.</p>
+        <div className="mt-12 grid gap-6 sm:grid-cols-3">
+          {KARTU.map((k) => (
+            <a key={k.judul} href={k.href} target="_blank" rel="noopener noreferrer" className="rounded-card bg-card p-6 shadow-soft transition-all duration-300 hover:border-line-kuat">
+              <span className="mx-auto flex size-12 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue"><Ikon nama={k.ikon} className="size-6" /></span>
+              <h3 className="mt-4 font-heading text-brand-dark">{k.judul}</h3>
+              <p className="mt-1 text-sm text-muted-fg">{k.ket}</p>
+            </a>
+          ))}
+        </div>
+        <div className="mt-6 flex items-start justify-center gap-3 rounded-card bg-card p-6 text-left shadow-soft">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue"><Ikon nama="map-pin" className="size-6" /></span>
+          <div>
+            <h3 className="font-heading text-brand-dark">Alamat Usaha</h3>
+            <p className="mt-1 text-sm text-muted-fg">Komplek Bojong Malaka Indah Blok G7 No. 15, Bojong Malaka, Baleendah, Kabupaten Bandung, Jawa Barat</p>
           </div>
         </div>
       </div>
-    </>
+    </section>
   );
 }

@@ -18,6 +18,14 @@ const nextConfig = {
   poweredByHeader: false,
   images: { unoptimized: true },
   experimental: { serverActions: { bodySizeLimit: '25mb' } },
+  // PERSIS LIVE: metadata (title/meta) ditulis di dalam <head>, bukan di-streaming
+  // ke akhir <body> (semua 204 capture live punya <title> di <head>).
+  // Next 15 menyajikan metadata secara streaming (ke akhir <body>) untuk route
+  // DINAMIS pada UA non-bot. Opsi resmi `htmlLimitedBots` (RegExp) menentukan UA
+  // yang diperlakukan sebagai "HTML-limited bot": untuk UA yang cocok, metadata
+  // dirender bersama shell (di <head>) dan placeholder postpone tidak dikirim.
+  // Kita pakai regex cocok-semua agar SELURUH request identik dengan live.
+  htmlLimitedBots: /.*/,
   async headers() {
     return [
       {

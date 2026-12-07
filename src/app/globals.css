@@ -17,6 +17,7 @@
   --sel: 231 237 249;
   --sel-fg: 15 23 42;
   --rail: 199 214 239;
+  --ring: 37 99 235;
   color-scheme: light;
 }
 .dark {
@@ -34,6 +35,7 @@
   --sel: 15 23 42;
   --sel-fg: 255 255 255;
   --rail: 33 46 74;
+  --ring: 96 165 250;
   color-scheme: dark;
 }
 

@@ -1,3 +1,3 @@
-import Legal, { legalText } from '@/components/Legal';
+import Legal from '@/components/Legal';
 export const metadata = { title: 'Kebijakan Privasi' };
-export default function Page() { return <Legal judul="Kebijakan Privasi" teks={legalText('privasi')} />; }
+export default function Page() { return <Legal judul="Kebijakan Privasi" kunci="privasi" />; }
