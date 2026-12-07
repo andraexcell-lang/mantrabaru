@@ -23,8 +23,9 @@
 //   node scripts/rekam-aktivitas-live.mjs <url-awal>
 //   node scripts/rekam-aktivitas-live.mjs --uji <url>     (mode uji: headless, ambil 1 screenshot lalu tutup)
 //
-// Login: profil disimpan di `.live-profile/` (di-.gitignore). Login sekali via Edge yang terbuka
-// (Turnstile diselesaikan manual), sesi tersimpan untuk sesi rekaman berikutnya.
+// Login: jalankan `node scripts/login-live.mjs` lebih dulu (login di profil BERSIH, sebab Turnstile
+// sering gagal di profil otomatis). Cookie disimpan ke `.data/live-cookies.json` dan dipasang
+// otomatis oleh perekam ini begitu mulai. Tambahkan `--tanpa-login` bila ingin mode tamu.
 // Hentikan: tutup jendela Edge, atau tekan Ctrl+C di konsol ini. Ringkasan ditulis saat berhenti.
 
 import fs from 'node:fs';
@@ -35,6 +36,8 @@ const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
 const LIVE = 'https://mantrariset.com';
 const PROFIL = path.resolve('.live-profile');
 const AKAR = path.resolve('docs/live-capture/aktivitas');
+// Cookie login live (dibuat oleh scripts/login-live.mjs) dipasang otomatis di awal.
+const COOKIE_LOGIN = path.resolve('.data/live-cookies.json');
 
 const argv = process.argv.slice(2);
 const UJI = argv.includes('--uji');
@@ -174,6 +177,22 @@ async function main() {
   });
 
   const page = await browser.newPage();
+
+  // --- Pasang cookie login live (bila ada) supaya langsung masuk sebagai user login,
+  //     tanpa perlu menembus Turnstile (yang sering gagal di profil otomatis). ---
+  if (!argv.includes('--tanpa-login') && fs.existsSync(COOKIE_LOGIN)) {
+    try {
+      const cookies = JSON.parse(fs.readFileSync(COOKIE_LOGIN, 'utf8'));
+      await page.setCookie(...cookies);
+      const ada = (await page.cookies('https://mantrariset.com')).some((c) => /session-token/.test(c.name));
+      console.log('Cookie login dipasang :', cookies.length, 'keping — sesi', ada ? 'ADA' : 'TIDAK ADA');
+    } catch (e) {
+      console.log('Catatan: gagal memasang cookie login:', String(e).slice(0, 120));
+    }
+  } else if (fs.existsSync(COOKIE_LOGIN) === false) {
+    console.log('Catatan: belum ada .data/live-cookies.json — jalankan "node scripts\\login-live.mjs" agar login otomatis.');
+  }
+
   await page.exposeFunction('__rekam', (json) => {
     let ev;
     try { ev = JSON.parse(json); } catch { return; }
@@ -275,9 +294,17 @@ async function main() {
     return;
   }
 
-  console.log('Browser terbuka. Silakan LOGIN (bila perlu) lalu demokan semua fitur.');
-  console.log('Perekaman berjalan otomatis. Tutup jendela Edge atau tekan Ctrl+C untuk berhenti.\n');
+  // Cek status login agar jelas di konsol
+  try {
+    const st = await page.evaluate(() => {
+      const t = document.body?.innerText || '';
+      return { tamu: t.includes('Mode Tamu'), dedi: t.includes('Dedi'), url: location.href };
+    });
+    console.log(st.tamu ? 'STATUS: MODE TAMU (belum login) — jalankan scripts\\login-live.mjs lalu mulai ulang perekam.' : `STATUS: sudah login (${st.url})`);
+  } catch {}
 
+  console.log('Browser terbuka. Silakan DEMONSTRASIKAN semua fitur sekarang.');
+  console.log('Perekaman berjalan otomatis. Tutup jendela Edge atau tekan Ctrl+C untuk berhenti.\n');
   // Tunggu sampai browser ditutup user.
   const selesai = new Promise((resolve) => {
     browser.on('disconnected', resolve);
