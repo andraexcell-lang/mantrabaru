@@ -1250,7 +1250,69 @@ Dibuat alat perekam agar semua interaksi terekam rapi untuk dijadikan spesifikas
 - `node -e "...puppeteer.connect(browserURL dari .live-profile/DevToolsActivePort).then(b=>b.close())"`
   → perekam menulis `ringkasan-akhir.md` lalu berhenti. Tidak menyisakan proses `msedge` profil itu.
 
+## 7aa. Sesi lanjutan 24 (2026-12-07) - BANDING LANGSUNG live vs replika (analisis dulu ke live)
+
+Permintaan user: bandingkan, **tetapi analisis dulu langsung ke mantrariset.com**, jangan
+hanya berpedoman pada rekaman `docs/live-capture/aktivitas/*`.
+
+### 1) Alat banding langsung: `scripts/banding-live.mjs` (dirombak)
+- Ambil halaman **langsung dari https://mantrariset.com** pakai cookie sesi
+  (`.data/live-cookies.json`) lewat puppeteer-core + Edge, lalu bandingkan dengan replika
+  (SSR `localhost:3000`, login `/api/auth/callback/credentials`) memakai urutan `class` +
+  urutan simpul teks subtree `<main>` (LCS).
+- Robus: coba ulang bila `<main>` < ambang, tunggu `iframe[src*="documenteditor"]` di `/word`.
+- Keluaran di `docs/live-capture/live-now/`: `<slug>.html` (bukti live), `_analisis.json`
+  (ekstraksi terstruktur: judul/heading/tombol/tautan/form/iframe/teks), `analisis-live.md`,
+  `laporan-banding.md`, `TEMUAN.md` (interpretasi).
+
+### 2) Hasil (satu putaran, ~23:20 WIB)
+| Rute | Kelas | Teks |
+|---|---|---|
+| `/dashboard/member` | 221/221 (100%) | 58/69 (84%) |
+| `/dashboard/member/proyek` | 152/152 (100%) | 47/55 (85%) |
+| `/dashboard/member/olah-data` | 78/78 (100%) | 35/35 (100%) |
+| `/dashboard/member/brainstorming` | 151/151 (100%) | 55/55 (100%) |
+| `/dashboard/member/studio/09dbb143...` | 2267/2267 (100%) | 2102/2201 (96%) |
+| `/dashboard/member/studio/09dbb143.../word` | 0/40 (0%) | 0/14 (0%) |
+
+- **Struktur/kelas sudah 100% sama di 5 dari 6 rute** (temuan ini mengganti laporan lama
+  yang salah mencatat studio = 0 byte: penyebabnya capture timeout + `/word` tertangkap
+  saat masih "Membuka editor…").
+- **Perbedaan teks sisanya = DATA & PENGATURAN, bukan markup:**
+  - Dashboard/`/proyek`: daftar proyek live (Medan 7 Des, Pali 5 Des, Malang 30 Nov 60%,
+    Magelang 3 Nov) vs proyek contoh di `.data/db.json` replika. Judul/tanggal/% berubah
+    seiring aktivitas akun -> tidak bisa "disamakan permanen"; samakan `db.json` bila ingin
+    screenshot identik.
+  - Modal "Install App Mantra Riset": UI **kondisional** (prompt PWA), ada di capture
+    rekaman lama (karena itu `cek-halaman` tetap 100%) dan di replika, tak muncul di live
+    saat pengambilan -> bukan cacat.
+  - Studio: live memakai **penomoran "A. / 1. / a."** (`A. Latar Belakang`, `1. Motivasi
+    Kerja`, `a. Teori...`), replika contoh memakai desimal (`1.1`, `2.1.1`, `2.1.1.1`).
+    Sesuai §7z butir 7: user memilih gaya **huruf** saat demo -> beda **setelan proyek**,
+    bisa disamakan lewat data (bukan kode). Live juga tampil `Times New Roman 12 · spasi
+    1,5 · A4 4-3-3-3 cm`.
+
+### 3) GAP NYATA: `/studio/[id]/word` = editor ONLYOFFICE di iframe
+- Live **tidak** merender editor React; `<main>` = bilah chrome tipis (40 kelas) +
+  `<iframe>` ke `https://docs.mantrariset.com/10.0.0-.../web-apps/apps/documenteditor/main/index.html?...fileType=docx`.
+- Chrome live (kiri->kanan): `<- Studio` . judul proyek . `Tersimpan · versi 1 · <n> menit lalu`
+  . `A-` `100%` `A+` . `Mendeley` . `Perbarui dari Studio` . `Riwayat` . `Mantra AI · aktif`
+  . `Unduh` (.docx) . `Unduh bersih` . `Layar penuh`; area isi = loader "Membuka editor…" + iframe.
+- Replika merender `WordEditor` sendiri (toolbar B/I/U/... + Simpan + DOCX) -> 0% (beda
+  arsitektur). Rincian opsi penyamaan ada di `docs/live-capture/live-now/TEMUAN.md` butir 3.
+- Route ini **tidak** ada di berkas uji `cek-halaman.mjs`, jadi menyamakannya nanti tidak
+  mengubah hasil uji 202/202.
+
+### 4) Bukti tak ada regresi
+- `node scripts/cek-halaman.mjs` -> **202 identik, 0 beda/gagal** (dijalankan sesudah
+  perombakan alat; tidak ada perubahan kode halaman).
+
 ## 8. Rencana lanjutan (TODO)
+- [ ] **Banding langsung (7aa):** `node scripts/banding-live.mjs` siap; struktur 5/6 rute 100%.
+      Sisa: **samakan `/studio/[id]/word`** dengan live (tiru bilah chrome + isi di `iframe`;
+      live memakai editor ONLYOFFICE di `docs.mantrariset.com`). Lihat `docs/live-capture/live-now/TEMUAN.md`.
+- [ ] **Samakan data demo** `.data/db.json` dengan cuplikan live (judul & tanggal proyek +
+      `setelan.penomoran` gaya "A. / 1. / a.") bila ingin screenshot/teks banding identik.
 - [x] **SAMPAI (2026-12-07): 202/202 capture identik di mode `<main>`** dan **192/202 identik di mode
       `--body`** (sisa 10 = halaman presence, lihat §7k butir 2). Artinya seluruh halaman yang dulu
       beda sudah disamakan; mulai sekarang tugasnya *menjaga* angka ini
@@ -1328,6 +1390,9 @@ Dibuat alat perekam agar semua interaksi terekam rapi untuk dijadikan spesifikas
     `page.content()` (wajib untuk halaman ber-chrome pemasaran, mis. `panduan`).
   - `node scripts/live/tangkap-live.mjs nama=/rute [nama2=/rute2 …]` → `<nama>.png` (fullPage) + `<nama>.txt`
     (innerText) di `docs/live-capture/`.
+  - `node scripts/banding-live.mjs [rute...]` -> banding **LANGSUNG** live-now vs replika
+    (kelas+teks `<main>`, LCS). Bukti & laporan di `docs/live-capture/live-now/`
+    (`analisis-live.md`, `laporan-banding.md`, `TEMUAN.md`, `_analisis.json`).
 
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.

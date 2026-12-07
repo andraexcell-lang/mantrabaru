@@ -1,0 +1,1045 @@
+[
+  {
+    "route": "/dashboard/member",
+    "title": "Mantra Riset — Dari skripsi sampai artikel jurnal — lebih cepat, kredibel, sesuai standar akademik.",
+    "mainBytes": 35493,
+    "mainTeks": 69,
+    "headings": [
+      {
+        "level": 2,
+        "teks": "Mulai buat karya"
+      },
+      {
+        "level": 3,
+        "teks": "Skripsi"
+      },
+      {
+        "level": 3,
+        "teks": "Tesis"
+      },
+      {
+        "level": 3,
+        "teks": "Disertasi"
+      },
+      {
+        "level": 3,
+        "teks": "Artikel Sinta"
+      },
+      {
+        "level": 3,
+        "teks": "Artikel Scopus"
+      },
+      {
+        "level": 3,
+        "teks": "Karil UT"
+      },
+      {
+        "level": 2,
+        "teks": "Proyek terakhir"
+      }
+    ],
+    "tombol": [
+      "Notifikasi",
+      "Menu akun",
+      "Buka asisten",
+      "Hapus proyek"
+    ],
+    "tautan": [
+      {
+        "href": "/dashboard/member/proyek-baru",
+        "teks": "Proyek Baru"
+      },
+      {
+        "href": "/dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816",
+        "teks": "Buka Proyek"
+      },
+      {
+        "href": "/dashboard/member/billing",
+        "teks": "Paket & Billing"
+      },
+      {
+        "href": "https://chat.whatsapp.com/FuAdLyKq7hL7inJGUEBvHU",
+        "teks": "Grup WA"
+      },
+      {
+        "href": "/dashboard/member/proyek",
+        "teks": "Lihat semua Pilih jenis karya sesuai kebutuhanmu"
+      },
+      {
+        "href": "/dashboard/member/proyek-baru?jenis=skripsi",
+        "teks": "Skripsi S1 · Bab 1–5 lengkap"
+      },
+      {
+        "href": "/dashboard/member/proyek-baru?jenis=tesis",
+        "teks": "Tesis S2 · Analisis mendalam"
+      },
+      {
+        "href": "/dashboard/member/proyek-baru?jenis=disertasi",
+        "teks": "Disertasi S3 · Kebaruan penelitian"
+      },
+      {
+        "href": "/dashboard/member/artikel-sinta",
+        "teks": "Artikel Sinta Jurnal terakreditasi"
+      },
+      {
+        "href": "/dashboard/member/artikel-scopus",
+        "teks": "Q Artikel Scopus Jurnal internasional"
+      },
+      {
+        "href": "/dashboard/member/karil",
+        "teks": "Karil UT Artikel Karya Ilmiah UT"
+      },
+      {
+        "href": "/dashboard/member/pedoman-kampus",
+        "teks": "Pedoman Kampus Lihat struktur bab & format penulisan sesuai "
+      },
+      {
+        "href": "/dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816",
+        "teks": "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kiner"
+      },
+      {
+        "href": "/dashboard/member/studio/8ee249b2-1f79-447c-afc6-97d503e85a24",
+        "teks": "PENGARUH BUDAYA KERJA DIGITAL DAN BEBAN KERJA BERLEBIH TERHA"
+      },
+      {
+        "href": "/dashboard/member/studio/706d725f-efdc-46d3-92c5-6e6a7a41bcb1",
+        "teks": "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kiner"
+      },
+      {
+        "href": "/dashboard/member/studio/c79e4bc0-4b43-4d3d-b0f2-41977e9c9f6c",
+        "teks": "PENGARUH MOTIVASI KERJA DAN DISIPLIN KERJA TERHADAP KINERJA "
+      }
+    ],
+    "forms": [
+      {
+        "action": "",
+        "inputs": [
+          {
+            "tag": "input",
+            "name": "$ACTION_ID_00c8417e45c6ae1f043530971f26b011544bdb74a6",
+            "type": "hidden"
+          }
+        ]
+      }
+    ],
+    "iframes": [],
+    "teksContoh": [
+      "Proyek Baru",
+      "D",
+      "dedi busro5",
+      "Tanya AI, atau ketik / untuk mulai…",
+      "Tanya AI Mantra Riset, atau ketik / untuk mulai membuat proyek…",
+      "Terakhir dibuat",
+      "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan",
+      "5/5 bab · 100%",
+      "Diperbarui 7 Desember 2026",
+      "Buka Proyek",
+      "Paket Free",
+      "5 kredit tersisa",
+      "Paket & Billing",
+      "Tambah Kredit",
+      "Grup WA",
+      "Mulai buat karya",
+      "Lihat semua",
+      "Pilih jenis karya sesuai kebutuhanmu",
+      "Skripsi",
+      "S1 · Bab 1–5 lengkap",
+      "Tesis",
+      "S2 · Analisis mendalam",
+      "Disertasi",
+      "S3 · Kebaruan penelitian",
+      "Artikel Sinta",
+      "Jurnal terakreditasi",
+      "Q",
+      "Artikel Scopus",
+      "Jurnal internasional",
+      "Karil UT",
+      "Artikel Karya Ilmiah UT",
+      "Pedoman Kampus",
+      "Lihat struktur bab & format penulisan sesuai pedoman kampusmu, lalu buat proyek darinya.",
+      "Proyek terakhir",
+      "Semua",
+      "Skripsi",
+      "Artikel",
+      "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan",
+      "Skripsi",
+      "S1",
+      "Diperbarui",
+      "7 Desember 2026",
+      "5/5 bab · 100%",
+      "5/5 bab",
+      "100%",
+      "PENGARUH BUDAYA KERJA DIGITAL DAN BEBAN KERJA BERLEBIH TERHADAP KINERJA ASN MELALUI MOTIVASI KERJA DI SEKRETARIAT DAERAH KABUPATEN PALI",
+      "Skripsi",
+      "S1",
+      "Diperbarui",
+      "5 Desember 2026",
+      "0/5 bab · 0%",
+      "0/5 bab",
+      "0%",
+      "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Malang",
+      "Skripsi",
+      "S1",
+      "Diperbarui",
+      "30 November 2026",
+      "3/5 bab · 60%",
+      "3/5 bab"
+    ]
+  },
+  {
+    "route": "/dashboard/member/proyek",
+    "title": "Proyek Penelitian | Mantra Riset",
+    "mainBytes": 22920,
+    "mainTeks": 55,
+    "headings": [
+      {
+        "level": 1,
+        "teks": "Proyek Penelitian"
+      },
+      {
+        "level": 3,
+        "teks": "Buat Skripsi"
+      },
+      {
+        "level": 3,
+        "teks": "Buat Tesis"
+      },
+      {
+        "level": 3,
+        "teks": "Buat Disertasi"
+      },
+      {
+        "level": 3,
+        "teks": "Artikel Sinta"
+      },
+      {
+        "level": 3,
+        "teks": "Artikel Scopus"
+      },
+      {
+        "level": 3,
+        "teks": "Ubah Skripsi → Artikel"
+      },
+      {
+        "level": 3,
+        "teks": "Tuton UT"
+      },
+      {
+        "level": 3,
+        "teks": "Karil UT"
+      },
+      {
+        "level": 2,
+        "teks": "Proyek kamu"
+      }
+    ],
+    "tombol": [
+      "Hapus proyek"
+    ],
+    "tautan": [
+      {
+        "href": "/dashboard/member/proyek-baru?jenis=skripsi",
+        "teks": "Buat Skripsi S1 — Bab 1–5 lengkap"
+      },
+      {
+        "href": "/dashboard/member/proyek-baru?jenis=tesis",
+        "teks": "Buat Tesis S2 — analisis kritis"
+      },
+      {
+        "href": "/dashboard/member/proyek-baru?jenis=disertasi",
+        "teks": "Buat Disertasi S3 — novelty kuat"
+      },
+      {
+        "href": "/dashboard/member/artikel-sinta/baru",
+        "teks": "Artikel Sinta Jurnal terakreditasi"
+      },
+      {
+        "href": "/dashboard/member/artikel-sinta/baru?scopus=1",
+        "teks": "Q Artikel Scopus Jurnal internasional (Q1–Q4)"
+      },
+      {
+        "href": "/dashboard/member/artikel-sinta/baru?ubahSkripsi=1",
+        "teks": "Ubah Skripsi → Artikel Skripsi/tesis jadi artikel jurnal"
+      },
+      {
+        "href": "/dashboard/member/tuton",
+        "teks": "Tuton UT Tugas & Diskusi Tutorial Online"
+      },
+      {
+        "href": "/dashboard/member/karil",
+        "teks": "Karil UT Artikel Karya Ilmiah UT"
+      },
+      {
+        "href": "/dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816",
+        "teks": "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kiner"
+      },
+      {
+        "href": "/dashboard/member/studio/8ee249b2-1f79-447c-afc6-97d503e85a24",
+        "teks": "PENGARUH BUDAYA KERJA DIGITAL DAN BEBAN KERJA BERLEBIH TERHA"
+      },
+      {
+        "href": "/dashboard/member/studio/706d725f-efdc-46d3-92c5-6e6a7a41bcb1",
+        "teks": "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kiner"
+      },
+      {
+        "href": "/dashboard/member/studio/c79e4bc0-4b43-4d3d-b0f2-41977e9c9f6c",
+        "teks": "PENGARUH MOTIVASI KERJA DAN DISIPLIN KERJA TERHADAP KINERJA "
+      }
+    ],
+    "forms": [
+      {
+        "action": "",
+        "inputs": [
+          {
+            "tag": "input",
+            "name": "$ACTION_ID_00c8417e45c6ae1f043530971f26b011544bdb74a6",
+            "type": "hidden"
+          }
+        ]
+      }
+    ],
+    "iframes": [],
+    "teksContoh": [
+      "Proyek Penelitian",
+      "Buat skripsi, tesis, disertasi, atau artikel jurnal — semua di satu tempat.",
+      "Buat Skripsi",
+      "S1 — Bab 1–5 lengkap",
+      "Buat Tesis",
+      "S2 — analisis kritis",
+      "Buat Disertasi",
+      "S3 — novelty kuat",
+      "Artikel Sinta",
+      "Jurnal terakreditasi",
+      "Q",
+      "Artikel Scopus",
+      "Jurnal internasional (Q1–Q4)",
+      "Ubah Skripsi → Artikel",
+      "Skripsi/tesis jadi artikel jurnal",
+      "Tuton UT",
+      "Tugas & Diskusi Tutorial Online",
+      "Karil UT",
+      "Artikel Karya Ilmiah UT",
+      "Proyek kamu",
+      "Semua",
+      "Skripsi",
+      "Artikel",
+      "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan",
+      "Skripsi",
+      "S1",
+      "Diperbarui",
+      "7 Desember 2026",
+      "5/5 bab · 100%",
+      "5/5 bab",
+      "100%",
+      "PENGARUH BUDAYA KERJA DIGITAL DAN BEBAN KERJA BERLEBIH TERHADAP KINERJA ASN MELALUI MOTIVASI KERJA DI SEKRETARIAT DAERAH KABUPATEN PALI",
+      "Skripsi",
+      "S1",
+      "Diperbarui",
+      "5 Desember 2026",
+      "0/5 bab · 0%",
+      "0/5 bab",
+      "0%",
+      "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Malang",
+      "Skripsi",
+      "S1",
+      "Diperbarui",
+      "30 November 2026",
+      "3/5 bab · 60%",
+      "3/5 bab",
+      "60%",
+      "PENGARUH MOTIVASI KERJA DAN DISIPLIN KERJA TERHADAP KINERJA PEGAWAI DINAS PEDIDIKAN KOTA MAGELANG",
+      "Skripsi",
+      "S1",
+      "Diperbarui",
+      "3 November 2026",
+      "0/5 bab · 0%",
+      "0/5 bab",
+      "0%"
+    ]
+  },
+  {
+    "route": "/dashboard/member/olah-data",
+    "title": "Olah Data | Mantra Riset",
+    "mainBytes": 14591,
+    "mainTeks": 35,
+    "headings": [
+      {
+        "level": 1,
+        "teks": "Olah Data"
+      }
+    ],
+    "tombol": [],
+    "tautan": [],
+    "forms": [
+      {
+        "action": "",
+        "inputs": [
+          {
+            "tag": "input",
+            "name": "$ACTION_ID_00c8417e45c6ae1f043530971f26b011544bdb74a6",
+            "type": "hidden"
+          }
+        ]
+      }
+    ],
+    "iframes": [],
+    "teksContoh": [
+      "Olah Data",
+      "Pilih jenis olah data sesuai penelitianmu — hasilnya bisa langsung jadi data Bab IV.",
+      "Transkripsi Audio/Video",
+      "Kualitatif",
+      "Unggah audio",
+      "atau video",
+      "wawancara → transkrip otomatis dengan label pembicara & timestamp. Edit, unduh Word, atau lanjut ke Analisis Kualitatif untuk jadi data Bab IV.",
+      "1 kredit / 10 menit audio",
+      "Olah Data SPSS",
+      "Kuantitatif",
+      "Unggah Excel data mentah kuisioner → uji statistik otomatis (validitas, reliabilitas, asumsi klasik, regresi) dengan tabel gaya SPSS + interpretasi.",
+      "3 kredit / analisis",
+      "1 analisis tersimpan",
+      "Olah Data SmartPLS",
+      "PLS-SEM · Mediasi",
+      "Unggah Excel kuisioner → model persamaan struktural lengkap: outer loadings, reliabilitas & AVE, validitas diskriminan (HTMT), path coefficients + bootstrap, uji mediasi (VAF), R², f², Q², SRMR.",
+      "5 kredit / analisis",
+      "Olah Data EViews",
+      "Data Sekunder · Panel & Runtun Waktu",
+      "Unggah Excel data sekunder (BEI, BPS, laporan keuangan) → regresi data panel CEM/FEM/REM + uji Chow, Hausman, LM, uji stasioneritas ADF, asumsi klasik & uji hipotesis dengan tabel gaya EViews + interpretasi.",
+      "3 kredit / analisis",
+      "Analisis Kualitatif",
+      "Koding & Tema",
+      "Transkrip wawancara → open coding, kategorisasi, tema, matriks tema×informan (Miles & Huberman / Braun & Clarke) — kutipan diverifikasi verbatim.",
+      "1 kredit / 3 informan (min 2)",
+      "Analisis Dokumen",
+      "Buku · Novel · Artikel",
+      "Unggah PDF/Word (buku, novel, artikel) → analisis isi/tematik/naratif/wacana: koding, tema, kutipan + nomor halaman — verbatim, siap jadi Bab IV.",
+      "1 kredit / 3 segmen (min 2)",
+      "Analisis Visual Video",
+      "Film · Iklan · Semiotika",
+      "Unggah video → sistem ambil keyframe → analisis",
+      "visual",
+      "(semiotika, mise-en-scène): adegan kunci, makna/simbol, tema visual + narasi.",
+      "~4 kredit / video"
+    ]
+  },
+  {
+    "route": "/dashboard/member/brainstorming",
+    "title": "Brainstorming Judul | Mantra Riset",
+    "mainBytes": 20884,
+    "mainTeks": 55,
+    "headings": [
+      {
+        "level": 1,
+        "teks": "Brainstorming Judul"
+      },
+      {
+        "level": 2,
+        "teks": "Topik penelitian"
+      },
+      {
+        "level": 2,
+        "teks": "Jenis dan metode"
+      },
+      {
+        "level": 2,
+        "teks": "Pengaturan variabel"
+      }
+    ],
+    "tombol": [],
+    "tautan": [],
+    "forms": [
+      {
+        "action": "",
+        "inputs": [
+          {
+            "tag": "input",
+            "name": "$ACTION_ID_00c8417e45c6ae1f043530971f26b011544bdb74a6",
+            "type": "hidden"
+          }
+        ]
+      }
+    ],
+    "iframes": [],
+    "teksContoh": [
+      "Brainstorming Judul",
+      "Temukan 10 ide judul penelitian sesuai topik dan kebutuhanmu.",
+      "1",
+      "Topik penelitian",
+      "Mulai dari topik yang ingin kamu teliti.",
+      "Topik umum",
+      "Bahasa judul",
+      "Indonesia",
+      "Inggris (English)",
+      "Dipilih otomatis dari bahasa topikmu — klik untuk mengganti.",
+      "Bidang ilmu",
+      "Lokasi penelitian",
+      "Opsional",
+      "2",
+      "Jenis dan metode",
+      "Pilih jenis karya dan metode penelitian yang sesuai.",
+      "Jenis karya",
+      "Skripsi",
+      "Tesis",
+      "Disertasi",
+      "Artikel Sinta",
+      "Artikel Scopus",
+      "Review Literatur (SLR)",
+      "Judul terpilih akan diarahkan ke jenis karya ini.",
+      "Metode penelitian",
+      "Kualitatif",
+      "Kuantitatif",
+      "Kuantitatif (Data Sekunder)",
+      "Studi Pustaka",
+      "PTK",
+      "R&D",
+      "Mixed Method",
+      "Hukum Normatif",
+      "Hukum Empiris",
+      "Eksperimen/Rekayasa",
+      "Belum tahu",
+      "3",
+      "Pengaturan variabel",
+      "Atur jumlah variabel dan peran variabel tambahan jika ada.",
+      "Jumlah variabel bebas (X)",
+      "1 variabel",
+      "2 variabel",
+      "3 variabel",
+      "4 variabel",
+      "Setiap judul menyertakan 1 variabel terikat (Y).",
+      "Variabel tambahan",
+      "Opsional",
+      "Mediasi",
+      "Moderasi",
+      "Kontrol",
+      "Pilihan ini akan disertakan pada setiap judul.",
+      "Lengkapi topik untuk mulai membuat judul.",
+      "Gratis 3× cari judul — sisa 3×",
+      "Buat 10 Judul",
+      "Hasil judul akan muncul di sini setelah kamu generate."
+    ]
+  },
+  {
+    "route": "/dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816",
+    "title": "Studio | Mantra Riset",
+    "mainBytes": 872736,
+    "mainTeks": 2201,
+    "headings": [
+      {
+        "level": 1,
+        "teks": "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan"
+      },
+      {
+        "level": 2,
+        "teks": "Kata Pengantar"
+      },
+      {
+        "level": 2,
+        "teks": "Lembar Persetujuan"
+      },
+      {
+        "level": 2,
+        "teks": "Lembar Pengesahan"
+      },
+      {
+        "level": 2,
+        "teks": "Lembar Pernyataan Keaslian"
+      },
+      {
+        "level": 2,
+        "teks": "Abstrak"
+      },
+      {
+        "level": 2,
+        "teks": "Abstract"
+      },
+      {
+        "level": 3,
+        "teks": "Selamat! Penelitian Anda sudah selesai 🎓✨"
+      },
+      {
+        "level": 2,
+        "teks": "BAB I Pendahuluan"
+      },
+      {
+        "level": 3,
+        "teks": "A. Latar Belakang"
+      },
+      {
+        "level": 3,
+        "teks": "B. Identifikasi Masalah"
+      },
+      {
+        "level": 3,
+        "teks": "C. Rumusan Masalah"
+      },
+      {
+        "level": 3,
+        "teks": "D. Tujuan Penelitian"
+      },
+      {
+        "level": 3,
+        "teks": "E. Manfaat Penelitian"
+      },
+      {
+        "level": 3,
+        "teks": "F. Batasan Masalah"
+      },
+      {
+        "level": 3,
+        "teks": "G. Sistematika Penulisan"
+      },
+      {
+        "level": 2,
+        "teks": "BAB II Tinjauan Pustaka"
+      },
+      {
+        "level": 3,
+        "teks": "A. Landasan Teori"
+      },
+      {
+        "level": 3,
+        "teks": "B. Kerangka Teori"
+      },
+      {
+        "level": 3,
+        "teks": "C. Hubungan Antar Variabel"
+      },
+      {
+        "level": 3,
+        "teks": "D. Penelitian Terdahulu"
+      },
+      {
+        "level": 3,
+        "teks": "E. Kerangka Berpikir"
+      },
+      {
+        "level": 3,
+        "teks": "F. Hipotesis"
+      },
+      {
+        "level": 2,
+        "teks": "BAB III Metodologi"
+      },
+      {
+        "level": 3,
+        "teks": "A. Jenis & Desain Penelitian"
+      },
+      {
+        "level": 3,
+        "teks": "B. Populasi & Sampel"
+      },
+      {
+        "level": 3,
+        "teks": "C. Definisi Operasional"
+      },
+      {
+        "level": 3,
+        "teks": "D. Teknik Pengumpulan Data"
+      },
+      {
+        "level": 3,
+        "teks": "E. Teknik Analisis Data"
+      },
+      {
+        "level": 3,
+        "teks": "F. Jadwal Penelitian"
+      },
+      {
+        "level": 2,
+        "teks": "BAB IV Hasil Penelitian dan Pembahasan"
+      },
+      {
+        "level": 3,
+        "teks": "A. Gambaran Umum Objek Penelitian"
+      },
+      {
+        "level": 3,
+        "teks": "B. Hasil Penelitian"
+      },
+      {
+        "level": 3,
+        "teks": "C. Pembahasan"
+      },
+      {
+        "level": 3,
+        "teks": "D. Implikasi"
+      },
+      {
+        "level": 2,
+        "teks": "BAB V Penutup"
+      },
+      {
+        "level": 3,
+        "teks": "A. Simpulan"
+      },
+      {
+        "level": 3,
+        "teks": "B. Saran"
+      },
+      {
+        "level": 2,
+        "teks": "Daftar Pustaka"
+      },
+      {
+        "level": 2,
+        "teks": "Lampiran"
+      }
+    ],
+    "tombol": [
+      "Hapus sub-bab",
+      "Sembunyikan saran",
+      "Tambahkan artikel PDF milikmu sendiri sebagai referensi (maksimal 20)",
+      "Sisipkan sub-bab baru ke bab mana pun — atau susun bab & sub-bab mengikuti pedoman kampus",
+      "Catatan revisi per bab dalam bentuk PDF",
+      "Buat slide presentasi (.pptx) dari isi proyek ini",
+      "Deteksi sitasi palsu/yatim — GRATIS, tanpa kredit",
+      "Hubungkan Mendeley supaya referensi proyek otomatis masuk ke pustakamu",
+      "Cek Plagiasi",
+      "Rapikan tujuan, hipotesis, kerangka konsep & Bab III agar sesuai rumusan masalah terbaru",
+      "Atur jumlah rumusan masalah dan jumlah referensi",
+      "Susun ulang abstrak dari isi naskah terbaru (mis. sesudah Bab IV/V diubah). Gratis.",
+      "Perdalam sub-bab ini — gratis sekali per bab, berikutnya 1 kredit. Isi yang sudah ada tidak diubah, hanya ditambah",
+      "Ringkas sub-bab ini — gratis sekali per bab, berikutnya 1 kredit. Judul, tabel, dan angka tidak diubah",
+      "Penjelasan: bagian-bagian sub-bab ini dan fungsinya, dengan bahasa sederhana — gratis",
+      "Lihat bukti kutipan",
+      "Unduh referensi yang dikutip di daftar ini (.ris) — tinggal impor ke Mendeley/Zotero"
+    ],
+    "tautan": [
+      {
+        "href": "/dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816/word",
+        "teks": "Mode Word"
+      },
+      {
+        "href": "/dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816/word",
+        "teks": "Mode Word"
+      },
+      {
+        "href": "/syarat",
+        "teks": "Selengkapnya"
+      },
+      {
+        "href": "https://doi.org/10.56403/bejam.v3i2.211",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.60036/jbm.690",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.30738/md.v8i2.18059",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.31004/jerkin.v4i1.1755",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.24843/bse.2025.v30.i02.p06",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://www.google.com/search?q=%22Prosedur%20Penelitian%3A%20Suatu%20Pendekatan%20Praktik%22%20Arikunto%2C%20Suharsimi%202019",
+        "teks": "Cari buku"
+      },
+      {
+        "href": "https://www.google.com/search?q=%22Armstrong's%20Handbook%20of%20Human%20Resource%20Management%20Practice%22%20Armstrong%2C%20Michael%202017",
+        "teks": "Cari buku"
+      },
+      {
+        "href": "https://doi.org/10.55681/jige.v5i2.2666",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://www.google.com/search?q=%22Research%20Design%3A%20Pendekatan%20Kualitatif%2C%20Kuantitatif%2C%20dan%20Campuran%22%20Creswell%2C%20John%20W.%202017",
+        "teks": "Cari buku"
+      },
+      {
+        "href": "https://doi.org/10.35794/emba.1.3.2013.1907",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.33373/dms.v12i2.5824",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.51878/manajerial.v1i1.227",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.58777/rbm.v1i1.22",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.36418/jurnalsostech.v3i2.640",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.47353/ijema.v1i3.40",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.57178/paradoks.v7i4.987",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://www.google.com/search?q=%22Organizations%3A%20Behavior%2C%20Structure%2C%20Processes%22%20Gibson%2C%20James%20L.%2C%20Ivancevich%2C%20John%20M.%2C%20Donnelly%2C%20James%20H.%20Jr.%2C%20Konopaske%2C%20Robert%202012",
+        "teks": "Cari buku"
+      },
+      {
+        "href": "https://doi.org/10.37476/akmen.v20i3.4410",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.47191/ijsshr/v6-i10-40",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.55927/ijcs.v1i9.10538",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.36232/jppadap.v3i2.5808",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.47709/jumansi.v5i1.2203",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.29407/y03w4758",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://www.google.com/search?q=%22Cultures%20and%20Organizations%3A%20Software%20of%20the%20Mind%22%20Hofstede%2C%20Geert%2C%20Hofstede%2C%20Gert%20Jan%2C%20Minkov%2C%20Michael%202010",
+        "teks": "Cari buku"
+      },
+      {
+        "href": "https://doi.org/10.56975/ijsdr.v10i6.303567",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.37476/akmen.v21i2.4881",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.36985/zjxdsr52",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.35965/jbm.v7i1.5183",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.32529/jim.v9i2.4348",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.61404/mutiara.v3i3.421",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.24127/simplex.v3i2.3203",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://www.google.com/search?q=%22Human%20Resource%20Management%22%20Mathis%2C%20Robert%20L.%2C%20Jackson%2C%20John%20H.%202011",
+        "teks": "Cari buku"
+      },
+      {
+        "href": "https://doi.org/10.60036/jbm.v1i2.18",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.47191/ijcsrr/v5-i12-49",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.37531/biemr.v4i1.1555",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.59165/oikonomia.v2i2.83",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.23887/pjmb.v6i2.45972",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.36733/emas.v6i2.11323",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.31004/jn.v10i1.52356",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.60076/ijeam.v2i2.1415",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.47191/jefms/v8-i9-38",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://www.google.com/search?q=%22Organizational%20Behavior%20(Global%20Edition)%22%20Robbins%2C%20Stephen%20P.%202017",
+        "teks": "Cari buku"
+      },
+      {
+        "href": "https://doi.org/10.18502/kss.v9i28.17293",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.55606/jubima.v4i3.4532",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://www.google.com/search?q=%22Organizational%20Culture%20and%20Leadership%22%20Schein%2C%20Edgar%20H.%202010",
+        "teks": "Cari buku"
+      },
+      {
+        "href": "https://doi.org/10.31004/koloni.v5i3.1261",
+        "teks": "DOI"
+      },
+      {
+        "href": "https://doi.org/10.61715/jmeb.v2i1.77",
+        "teks": "DOI"
+      }
+    ],
+    "forms": [
+      {
+        "action": "",
+        "inputs": [
+          {
+            "tag": "input",
+            "name": "$ACTION_ID_00c8417e45c6ae1f043530971f26b011544bdb74a6",
+            "type": "hidden"
+          }
+        ]
+      }
+    ],
+    "iframes": [],
+    "teksContoh": [
+      "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan",
+      "SKRIPSI",
+      "5 dari 5 Bab",
+      "100% selesai",
+      "Bab I Pendahuluan",
+      "Bab II Tinjauan Pustaka",
+      "Bab III Metodologi",
+      "Bab IV Hasil Penelitian dan Pembahasan",
+      "Bab V Penutup",
+      "Lampiran",
+      "Daftar Pustaka",
+      "62",
+      "Lab Revisi",
+      "Tambah Sitasi",
+      "GRATIS",
+      "Unggah Artikel Sendiri",
+      "PDF dari pembimbing atau jurnal berlangganan — maks 20. Bisa juga menempel Daftar Pustaka naskahmu.",
+      "Tambah Sub-bab",
+      "Sisipkan sub-bab baru, atau ikuti pedoman kampus (PDF/Word).",
+      "Prediksi Soal Sidang",
+      "Daftar pertanyaan & jawaban dalam bentuk teks. Ingin berlatih bicara dengan penguji AI? Buka menu",
+      "Simulasi Sidang",
+      ".",
+      "Tinjau Hasil",
+      "5/5 Bab",
+      "100%",
+      "BAB 1 ✓",
+      "BAB 2 ✓",
+      "BAB 3 ✓",
+      "BAB 4 ✓",
+      "BAB 5 ✓",
+      "BAB 6 ✓",
+      "Pustaka (62)",
+      "Revisi",
+      "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan",
+      "· Times New Roman 12 · spasi 1,5 · A4 4-3-3-3 cm",
+      "Mode Word",
+      "Unggah Artikel",
+      "Tambah Sub-bab",
+      "Prediksi Soal",
+      "Tinjau",
+      "PPT",
+      "Cek Sitasi",
+      "Unduh Word",
+      "Mode Word",
+      "Mendeley",
+      "Cek Plagiasi",
+      "Nomor 1.1 / 1.1.1",
+      "Nomor A. / 1. / a.",
+      "Nomor 1.1 / 1.1.1 / a.",
+      "Tanpa nomor",
+      "Studi terdahulu: 3 (tabel 3 baris)",
+      "Studi terdahulu: 5 (tabel 5 baris)",
+      "Studi terdahulu: 8 (tabel 8 baris)",
+      "Studi terdahulu: 10 (bawaan)",
+      "Studi terdahulu: 15 (1 paragraf/studi)",
+      "Studi terdahulu: 20 (1 paragraf/studi)",
+      "Studi terdahulu: 25 (1 paragraf/studi)",
+      "Studi terdahulu: 30 (1 paragraf/studi)",
+      "Studi terdahulu: 35 (1 paragraf/studi)"
+    ]
+  },
+  {
+    "route": "/dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816/word",
+    "title": "Mode Word | Mantra Riset",
+    "mainBytes": 8678,
+    "mainTeks": 14,
+    "headings": [],
+    "tombol": [
+      "Perkecil tampilan editor",
+      "Perbesar tampilan editor",
+      "Unduh versi bersih",
+      "Perkecil ikon & menu editor",
+      "Perbesar ikon & menu editor",
+      "Kirim referensi proyek ini ke pustaka Mendeley-mu — sesudah itu bisa disitir lewat plugin Mendeley di editor",
+      "Salin isi Studio terbaru (sesudah generate ulang / Lab Revisi) ke salinan Word ini. Suntinganmu di Word tetap ada di Riwayat.",
+      "Riwayat versi salinan Word: unduh atau pulihkan",
+      "Sembunyikan panel Mantra AI (menu klik kanan Mantra AI ikut nonaktif). Editor dimuat ulang; dokumen sudah tersimpan.",
+      "Unduh versi bersih: semua tanda perubahan diterima, komentar & stabilo dari Mantra AI dihapus — siap diserahkan. Dokumen di sini tidak berubah. Tekan Ctrl+S dulu supaya suntingan terakhir ikut.",
+      "Layar penuh"
+    ],
+    "tautan": [
+      {
+        "href": "/dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816",
+        "teks": "Studio"
+      },
+      {
+        "href": "/api/mantra-word/a1524350-8ba9-4702-be44-fa6c95231b74/unduh",
+        "teks": "Unduh"
+      }
+    ],
+    "forms": [
+      {
+        "action": "",
+        "inputs": [
+          {
+            "tag": "input",
+            "name": "$ACTION_ID_00c8417e45c6ae1f043530971f26b011544bdb74a6",
+            "type": "hidden"
+          }
+        ]
+      }
+    ],
+    "iframes": [
+      "https://docs.mantrariset.com/10.0.0-dcf94e073f7515f37582453c6b9d7fc6/web-apps/apps/documenteditor/main/index.html?_dc=10.0.0-169&lang=id&customer=ONLYOFFICE&type=desktop&frameEditorId=mw-editor&isForm=false&compact=true&tabBackground=toolbar-ls&parentOrigin=https://mantrariset.com&uitheme=theme-classic-light&fileType=docx"
+    ],
+    "teksContoh": [
+      "Studio",
+      "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan",
+      "Tersimpan · versi 1 · 4 menit lalu",
+      "A−",
+      "100%",
+      "A+",
+      "Mendeley",
+      "Perbarui dari Studio",
+      "Riwayat",
+      "Mantra AI",
+      "· aktif",
+      "Unduh",
+      "Unduh bersih",
+      "Layar penuh"
+    ]
+  }
+]
