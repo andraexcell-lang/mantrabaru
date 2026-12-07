@@ -12,6 +12,8 @@ const KEEP_LIVE = new Set([
   '_rakit-font.mjs', '_rakit-css.mjs', '_cekcss.mjs', '_cek21.mjs', '_liveukur.mjs',
   '_ukur.mjs', '_sampel.mjs', '_scan.mjs', '_pngh.mjs', '_gagal.mjs', '_shot.mjs',
   '_css-urls.txt', '_mr.css',
+  // alat fidelity env/DB + ikon (dipertahankan, tercatat di WORKLOG §7m)
+  '_hapusikon.mjs', '_sinkrondb.mjs', '_unduhjs.mjs',
 ]);
 
 const LANGKAH = ['_bersih.mjs'];

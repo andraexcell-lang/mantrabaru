@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Ikon from './Ikon';
 import { tanyaAsistenPanelAction, nilaiAsistenAction, kirimKeluhanAction } from '@/server/actions/asisten';
@@ -30,6 +30,22 @@ export default function AsistenPanel() {
   const [kategori, setKategori] = useState('hasil');
   const [keluhanTeks, setKeluhanTeks] = useState('');
   const [tiket, setTiket] = useState(null);
+
+  // Kontrak dengan floating toolbar seleksi teks Studio: teks terpilih langsung
+  // masuk ke kotak tanya panel ini lalu panelnya dibuka.
+  useEffect(() => {
+    const onTanya = (e) => {
+      const isi = String(e?.detail?.teks || '').slice(0, 600);
+      if (!isi) return;
+      setMode('tanya');
+      setJawab(null);
+      setGalat(null);
+      setTeks(isi);
+      setBuka(true);
+    };
+    window.addEventListener('mr-tanya', onTanya);
+    return () => window.removeEventListener('mr-tanya', onTanya);
+  }, []);
 
   async function kirim() {
     const e = keluhanTeks.trim();

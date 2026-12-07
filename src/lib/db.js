@@ -93,9 +93,9 @@ function initial() {
     pedoman: PEDOMAN_AWAL,
     cekPlagiasi: CEK_AWAL,
     apiKeys: [
-      { id: 'ak1', userId, nama: 'Word Add-in — Laptop Dedi', kunci: 'mtr_qTD9NUFC7x2mK8pR4vN1sL6yB3wQ0aZ', dibuat: '2026-10-19T02:40:00.000Z', terakhir: '2026-12-01T13:22:00.000Z' },
-      { id: 'ak2', userId, nama: 'Word Add-in — PC Kampus', kunci: 'mtr_lSb10QzfA9nD3hJ7tU2cE5rG8kM4pX', dibuat: '2026-10-24T06:02:00.000Z', terakhir: '2026-11-18T08:15:00.000Z' },
-      { id: 'ak3', userId, nama: 'Plugin Uji Coba', kunci: 'mtr_4z4uK8-N1pQ6yT0vB5mC9dF3hJ7kL2s', dibuat: '2026-11-02T11:31:00.000Z', terakhir: null },
+      { id: 'ak1', userId, nama: 'Plugin Word', kunci: 'mtr_qTD9NUFC7x2mK8pR4vN1sL6yB3wQ0aZ', dibuat: '2026-10-05T02:40:00.000Z', terakhir: '2026-11-09T13:22:00.000Z' },
+      { id: 'ak2', userId, nama: 'Plugin Word', kunci: 'mtr_lSb10QzfA9nD3hJ7tU2cE5rG8kM4pX', dibuat: '2026-10-05T06:02:00.000Z', terakhir: '2026-10-05T08:15:00.000Z' },
+      { id: 'ak3', userId, nama: 'Plugin Word', kunci: 'mtr_4z4uK8-N1pQ6yT0vB5mC9dF3hJ7kL2s', dibuat: '2026-10-05T11:31:00.000Z', terakhir: '2026-10-12T09:20:00.000Z' },
     ],
     affiliate: {
       [userId]: { kode: 'DEDI10', klik: 42, pendaftar: 3, komisi: 47700, saldo: 47700, dicairkan: 0, persen: 10 },

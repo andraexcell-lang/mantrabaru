@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import StudioAksi from './StudioAksi';
+import StudioPilihTeks from './StudioPilihTeks';
 
 // Halaman Studio (editor naskah) direkam dari live supaya tampilannya sama persis:
 // seluruh isi <main> (sidebar studio + bilah alat + kanvas naskah + modal) disimpan
@@ -17,8 +18,9 @@ export function bacaRekamanStudio(id) {
 export default function StudioLive({ id, html }) {
   return (
     <div>
-      <div dangerouslySetInnerHTML={{ __html: html }} />
+      <div data-studio-naskah dangerouslySetInnerHTML={{ __html: html }} />
       <StudioAksi id={id} />
+      <StudioPilihTeks />
     </div>
   );
 }

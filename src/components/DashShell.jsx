@@ -9,6 +9,7 @@ import Ikon from './Ikon';
 import AsistenPanel from './AsistenPanel';
 import WhatsAppBubble from './WhatsAppBubble';
 import InfoUpdateModal from './InfoUpdateModal';
+import NavBawahAplikasi from './NavBawahAplikasi';
 
 // Keyframes panel (persis live: <style> adalah simpul teks PERTAMA di dalam wrapper).
 const CSS_MR_API = `
@@ -66,43 +67,9 @@ const KLS_GRUP = 'px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-
 // Tambahan saat laci dirapatkan (persis live): label disembunyikan.
 const KLS_SEMBUNYI = ' lg:pointer-events-none lg:-translate-x-1 lg:opacity-0';
 
-// Sebagian nama lucide BELUM ada di Ikon.jsx (fallback-nya <circle>), jadi isi svg-nya
-// disalin PERSIS dari live di sini — class svg tetap `lucide lucide-<nama> <kelas>`.
-const IKON_SVG = {
-  house: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>',
-  award: '<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle>',
-  telescope: '<path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"></path><path d="m13.56 11.747 4.332-.924"></path><path d="m16 21-3.105-6.21"></path><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"></path><path d="m6.158 8.633 1.114 4.456"></path><path d="m8 21 3.105-6.21"></path><circle cx="12" cy="13" r="2"></circle>',
-  'clipboard-list': '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path>',
-  wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>',
-  'credit-card': '<rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line>',
-  settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle>',
-  sun: '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>',
-  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>',
-  'log-out': '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line>',
-  'panel-left-close': '<rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="m16 15-3-3 3-3"></path>',
-};
-
-function IkonLaci({ nama, className }) {
-  if (IKON_SVG[nama]) {
-    return (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={`lucide lucide-${nama} ${className || ''}`.trim()}
-        aria-hidden="true"
-        dangerouslySetInnerHTML={{ __html: IKON_SVG[nama] }}
-      />
-    );
-  }
-  return <Ikon nama={nama} className={className} />;
-}
+// Semua ikon lucide (termasuk house, award, telescope, clipboard-list, wallet,
+// credit-card, settings, sun, moon, log-out, panel-left-close) kini tinggal di
+// src/components/Ikon.jsx — tidak ada lagi salinan svg inline di sini.
 
 // Ikon Grup Diskusi (bukan lucide, path verbatim dari live).
 function IkonKomunitas({ className }) {
@@ -150,7 +117,7 @@ function IkonItem({ nama }) {
     return <img src="/ut/logo.png" alt="" className="object-contain size-5 shrink-0" />;
   }
   if (nama === 'komunitas') return <IkonKomunitas className="size-5 shrink-0" />;
-  return <IkonLaci nama={IKON_LUCIDE[nama] || nama} className="size-5 shrink-0" />;
+  return <Ikon nama={IKON_LUCIDE[nama] || nama} className="size-5 shrink-0" />;
 }
 
 function ItemSidebar({ nama, path, onPilih, sempit, online = 0 }) {
@@ -282,7 +249,7 @@ export default function DashShell({ user, langganan, kredit, info, online = 0, g
               <span className="whitespace-nowrap font-heading text-brand-dark">Mantra<span className="text-brand-blue">Riset</span></span>
             </span>
             <button onClick={() => rapatkan(false)} aria-label="Sembunyikan menu" aria-expanded="true" title="Sembunyikan menu" className="ml-auto hidden size-8 shrink-0 items-center justify-center rounded-lg text-muted-fg transition-colors hover:bg-secondary hover:text-brand-dark lg:hidden">
-              <IkonLaci nama="panel-left-close" className="size-5" />
+              <Ikon nama="panel-left-close" className="size-5" />
             </button>
             <button type="button" onClick={tutupDrawer} aria-label="Tutup menu" className="ml-auto flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-fg transition-colors hover:bg-secondary hover:text-brand-dark lg:hidden">
               <Ikon nama="x" className="size-5" />
@@ -296,7 +263,7 @@ export default function DashShell({ user, langganan, kredit, info, online = 0, g
             <span className="whitespace-nowrap font-heading text-brand-dark">Mantra<span className="text-brand-blue">Riset</span></span>
           </span>
           <button onClick={() => rapatkan(!sempit)} aria-label="Sembunyikan menu" aria-expanded="true" title="Sembunyikan menu" className="ml-auto hidden size-8 shrink-0 items-center justify-center rounded-lg text-muted-fg transition-colors hover:bg-secondary hover:text-brand-dark lg:flex">
-            <IkonLaci nama="panel-left-close" className="size-5" />
+            <Ikon nama="panel-left-close" className="size-5" />
           </button>
           <button type="button" onClick={tutupDrawer} aria-label="Tutup menu" className="ml-auto flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-fg transition-colors hover:bg-secondary hover:text-brand-dark lg:hidden">
             <Ikon nama="x" className="size-5" />
@@ -336,11 +303,11 @@ export default function DashShell({ user, langganan, kredit, info, online = 0, g
           <div className="mb-3 px-1">
             <div role="radiogroup" aria-label="Tema tampilan" className="inline-flex items-center gap-0.5 rounded-chip border border-line-kuat bg-surface p-0.5">
               <button type="button" role="radio" aria-checked={!gelap} title="Terang" onClick={() => switchTema(false)} className={`flex items-center gap-1.5 rounded-chip px-2.5 py-1.5 text-xs font-semibold transition-colors ${!gelap ? 'bg-sel text-sel-fg' : 'text-muted-fg hover:bg-card'}`}>
-                <IkonLaci nama="sun" className="size-3.5 shrink-0" />
+                <Ikon nama="sun" className="size-3.5 shrink-0" />
                 <span className="hidden sm:inline">Terang</span>
               </button>
               <button type="button" role="radio" aria-checked={gelap} title="Gelap" onClick={() => switchTema(true)} className={`flex items-center gap-1.5 rounded-chip px-2.5 py-1.5 text-xs font-semibold transition-colors ${gelap ? 'bg-sel text-sel-fg' : 'text-muted-fg hover:bg-card'}`}>
-                <IkonLaci nama="moon" className="size-3.5 shrink-0" />
+                <Ikon nama="moon" className="size-3.5 shrink-0" />
                 <span className="hidden sm:inline">Gelap</span>
               </button>
             </div>
@@ -350,7 +317,7 @@ export default function DashShell({ user, langganan, kredit, info, online = 0, g
           <form onSubmit={(e) => { e.preventDefault(); keluar(); }} action="" encType="multipart/form-data" method="POST">
             <input type="hidden" name="$ACTION_ID_00c8417e45c6ae1f043530971f26b011544bdb74a6" />
             <button type="submit" title="Keluar" className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-sm font-semibold text-muted-fg transition-colors hover:bg-danger/10 hover:text-danger">
-              <IkonLaci nama="log-out" className="size-5 shrink-0" />
+              <Ikon nama="log-out" className="size-5 shrink-0" />
               <span className={sempit ? KLS_LABEL + KLS_SEMBUNYI : KLS_LABEL}>Keluar</span>
             </button>
           </form>
@@ -387,6 +354,8 @@ export default function DashShell({ user, langganan, kredit, info, online = 0, g
       <WhatsAppBubble nomor="6285624948716" text="Halo Admin Mantra Riset, saya ingin bertanya." />
       <InfoUpdateModal info={info} />
       <GerbangLangganan saldo={kredit?.saldo ?? 0} terbuka={gerbang} />
+      {/* Nav bawah: hanya tampil saat PWA terpasang (display-mode: standalone) */}
+      <NavBawahAplikasi />
     </div>
   );
 }

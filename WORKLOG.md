@@ -511,6 +511,86 @@ Metrik kesamaan resmi tetap uji DOM (`cek-halaman.mjs`).
   `scripts/live/_shot.mjs` (env `SHOT_HEADFUL/SHOT_VP/SHOT_HIDE_FIXED/SHOT_SCROLL_BAWAH`, versi info
   `1791392434119`).
 
+## 7m. Sesi lanjutan 11 (2026-12-07) — tiga sisa opsional (ikon, sinkron DB, NavBawahAplikasi + toolbar seleksi)
+
+Semua **opsional** (tidak mengubah kesamaan live yang sudah 197/197 `<main>` & 187/197 `--body`).
+
+### 1) 11 ikon lucide di `Ikon.jsx` (hapus workaround inline di `DashShell`)
+- Ditambahkan 11 ikon bergaya lucide ke peta `Ikon.jsx` (sebelum fallback lingkaran):
+  `house, award, telescope, clipboard-list, wallet, credit-card, settings, sun, moon, log-out,
+  panel-left-close` → total 111 ikon.
+- Blok salinan `IKON_SVG` + `IkonLaci` **workaround inline di `DashShell.jsx` DIHAPUS** (dihapus via
+  `scripts/live/_hapusikon.mjs`, 3304 byte); 6 pemakaian `IkonLaci` → `Ikon`. Kini `DashShell` murni
+  memakai `Ikon` (0 sisa `IkonLaci`/`IKON_SVG`) → tampilan tak berubah.
+
+### 2) Sinkron `.data/db.json` vs capture live
+- Seed `src/lib/db.js` (apiKeys) & `.data/db.json` disamakan dengan capture: **3 apiKeys semuanya
+  bernama "Plugin Word"** (dibuat 2026-10-05; `terakhir` masing-masing 2026-11-09 / 2026-10-05 / 2026-10-12).
+- `pushSetting['u-dedi'].proyek` → `true` (sebelumnya `false`).
+- Halaman Pengaturan sendiri sudah identik karena `PengaturanLive` memakai `KUNCI_AWAL` hardcoded
+  (`SettingsClient.jsx` = komponen mati), jadi ini murni menyamakan data.
+- **WAJIB restart server** setelah mengubah `.data/db.json` (karena `getDb()` menyimpan di
+  `globalThis.__MR_DB`).
+
+### 3) `NavBawahAplikasi` (PWA mobile) & floating toolbar seleksi teks Studio
+Bukti dari live: pada viewport 390×844 live **tidak** merender nav bawah (0 elemen fixed bawah,
+`<html>` tanpa kelas `mr-nav-bawah`) dan markupnya tidak ada di 53 chunk JS live → nav itu memang
+**khusus PWA terpasang**.
+- **`src/components/NavBawahAplikasi.jsx` (BARU, `'use client'`)** — nav bawah 5 pintasan (Dashboard, AI,
+  Proyek, Diskusi, Kredit). Hanya dirender bila PWA terpasang
+  (`matchMedia display-mode:standalone|fullscreen|minimal-ui`, `navigator.standalone`, atau `?pwa=1`
+  untuk uji). Saat aktif menambah kelas `<html>` `mr-nav-bawah mr-terpasang` → memakai CSS live
+  verbatim (padding body 4rem, `.mr-apung` naik, `.mr-laci` penuh). **SSR `null`** → browser biasa
+  tetap 100% sama dengan live.
+- **`src/components/StudioPilihTeks.jsx` (BARU, `'use client'`)** — toolbar melayang saat menyorot teks
+  di kanvas studio (`.mr-naskah`, atribut `[data-studio-naskah]`). **SSR `null`** → DOM statis tetap
+  identik. 3 aksi nyata:
+  - **Tanya AI** → dispatch `window` CustomEvent `'mr-tanya'`; `AsistenPanel` mendengarnya (di
+    `useEffect`) → mengisi kotak tanya & membuka panel mode "Tanya".
+  - **Sorot** → membungkus range dengan `<mark data-sorot>` (klik pada teks tersorot = lepas).
+  - **Salin** → `navigator.clipboard.writeText` + toast.
+  - Sembunyi saat scroll/Escape; setelah aksi `removeAllRanges()`.
+- **`AsistenPanel.jsx`**: ditambah `useEffect` pendengar `'mr-tanya'` (`slice(0,600)` sesuai `maxLength`
+  input) → set mode "tanya", isi `teks`, buka panel.
+- **`StudioLive.jsx`**: import `StudioPilihTeks`; kanvas dibungkus `[data-studio-naskah]`; komponen
+  dirender setelah `StudioAksi`. Tidak mengubah kelas/teks → uji DOM tetap identik.
+- **`DashShell.jsx`**: import `NavBawahAplikasi`, dirender setelah `GerbangLangganan`.
+
+### Perbaikan uji & hasil
+- **`scripts/uji-sisa.mjs`** (uji permanen): login via `fetch`, `localStorage` info-modal di-set sebelum
+  load, sembunyikan overlay `fixed z>=50` (modal gate Studio) sebelum berinteraksi, lalu uji nav PWA +
+  toolbar. **Hasil: 15 lulus / 0 gagal** — nav muncul hanya di `?pwa=1` (fixed, jarak 0, tinggi 64px,
+  `<html>` `mr-nav-bawah mr-terpasang`, body padding 64px, 5 pintasan) & **tidak** muncul di browser
+  biasa; toolbar tidak render sebelum seleksi, muncul setelah sorot (3 aksi: Tanya AI/Sorot/Salin,
+  posisi dalam layar), klik **Tanya AI** membuka panel & mengisi teks ("Tolong jelaskan bagian berikut…"),
+  toolbar tertutup setelah aksi, **Escape menutup toolbar**.
+  - Dua bug uji lama yang **bukan** bug fitur: (a) ada **2 tombol** ber-`aria-label="Buka asisten"`
+    (tombol apung asisten + tombol submit kotak cari di `BerandaMember`) → selector harus
+    `button.mr-apung[aria-label="Buka asisten"]`; (b) `placeholder` input panel memakai **elipsis** `…`
+    (`Tulis pertanyaanmu…`), bukan titik.
+  - **Bug Escape yang nyata (diperbaiki)**: `keydown` Escape menyetel `pos=null`, tetapi `keyup` tepat
+    sesudahnya memanggil `pilih()` lagi (seleksi masih aktif) → toolbar muncul kembali. FIX: saat Escape
+    juga `window.getSelection()?.removeAllRanges()`.
+- **`node scripts/cek-halaman.mjs`** → **197 identik / 0 beda** (`<main>`).
+- **`node scripts/cek-halaman.mjs --body`** → **187 identik / 10 beda** (10 = halaman presence, sama
+  seperti §7k; tidak ada regresi).
+
+### Catatan diagnostik
+- `Uncaught TypeError: Cannot set properties of undefined (setting '_env')` (dari chunk `main-*.js`)
+  muncul **juga di halaman publik `/`** → **pre-existing**, bukan akibat perubahan sesi ini; hidrasi
+  React tetap jalan (uji `mr-tanya` sukses).
+- `GET /pwa/ikon-192.png` → **404** (ikon manifest belum ada). Kosmetik, tidak memengaruhi tampilan/fungsi;
+  dicatat sebagai TODO.
+
+### Berkas (sesi ini)
+- **BARU**: `src/components/NavBawahAplikasi.jsx`, `src/components/StudioPilihTeks.jsx`,
+  `scripts/uji-sisa.mjs`, `scripts/live/_hapusikon.mjs`, `scripts/live/_sinkrondb.mjs`
+  (+ skrip diagnostik sekali pakai `scripts/live/_diagpanel*.mjs`, `_dumplive*.mjs`, `_ujitanya*.mjs`).
+- **UBAH**: `src/components/Ikon.jsx` (+11 ikon), `src/components/DashShell.jsx` (hapus workaround ikon,
+  tambah `NavBawahAplikasi`), `src/components/AsistenPanel.jsx` (listener `mr-tanya`),
+  `src/components/StudioLive.jsx` (`[data-studio-naskah]` + `StudioPilihTeks`), `src/lib/db.js` (seed
+  apiKeys "Plugin Word"), `.data/db.json` (apiKeys + `pushSetting.proyek`).
+
 ## 8. Rencana lanjutan (TODO)
 - [x] **SAMPAI (2026-12-07): 197/197 capture identik di mode `<main>`** dan **187/197 identik di mode
       `--body`** (sisa 10 = halaman presence, lihat §7k butir 2). Artinya seluruh 53 halaman yang dulu
