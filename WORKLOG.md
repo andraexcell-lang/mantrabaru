@@ -902,6 +902,137 @@ Menguji setiap tombol TERLIHAT di `/coba`, `/coba/skripsi`, `/panduan`, `/asiste
 - `cek-alat`, `cek-studio` 6/6, `cek-form`, `cek-beranda`, `cek-pedoman`, `cek-isi`, `cek-layout-live`,
   `cek-docx-alat`, `cek-apung` 3/3, `cek-artefak`, `cek-impor`, `cek-impor-lib` — semua LULUS/OK.
 
+## 7r. Sesi lanjutan 16 (2026-12-07) — ENUMERASI PANEL ADMIN LIVE (role admin mantrariset.com)
+
+### 1) Koreksi penting
+- Klaim sesi lalu "kredensial live tidak berlaku" **SALAH** untuk akun member. Diverifikasi ulang:
+  login live `dedibusro5@gmail.com / 321penelitianku` **BERHASIL** → `https://mantrariset.com/dashboard/member`
+  (cookie sesi live + UA tersimpan di `admin-live-kue.txt`). Yang gagal hanya akun admin replika
+  (`andraexcell@gmail.com / 321palembang` → live menjawab "Email atau kata sandi salah.").
+
+### 2) Hasil probe rute (sesi MEMBER live) — `scripts/_probe-admin-rute.mjs` dkk.
+- `member → /dashboard/admin` → **307 → /dashboard/member** (sama persis dengan path ngawur).
+- `anon → /dashboard/**` → **307 → /login?callbackUrl=…** (penjaga middleware).
+- `member → /dashboard/<apa saja yang bukan /member>` → **307 → /dashboard/member** (catch-all).
+  ⇒ **Status HTTP TIDAK bisa membedakan** rute admin yang benar-benar ada: `/dashboard/admin`,
+  `/dashboard/admin/zzzz-ngawur`, `/dashboard/admin-assets`, `/dashboard/zzz` semuanya 307 → member.
+- `/admin`, `/admin/pengguna`, `/panel`, `/kelola`, `/manage`, `/backend`, `/cp`, `/dasbor`,
+  `/superadmin`, `/admin-dashboard`, `/d/admin`, `/d/panel` → **404** (tidak ada). `/d` → **404** (anon & member).
+- `/dashboard/member/<apa saja>` yang tak dikenal → **404** (bukan redirect).
+
+### 3) Recon tanpa akses admin (semua NEGATIF)
+- Subdomain `admin./dashboard./panel./app./internal.mantrariset.com` → DNS gagal.
+- `/api/admin*`, `/api/users` → 404. Hanya `/api/health` (200 JSON: `db/redis/worker: ok`).
+- 27 chunk publik + 23 chunk halaman dashboard live diunduh & di-grep → **0 jejak** `dashboard/admin`/menu admin.
+- HTML `/dashboard/member` (124 KB): kata "admin" muncul **1×** = hanya teks tombol WA
+  ("Halo Admin Mantra Riset…"); label nav tidak ada di SSR (sidebar di-render klien).
+- ⇒ **Menu/isi panel admin tidak dapat dienumerasi tanpa login role admin yang valid.**
+
+### 4) Bandingkan dengan replika (celah yang ditemukan)
+- Replika `src/app/dashboard/` = `layout.js`, `page.js`, `member/` — **TIDAK ada `admin/`**.
+- Peran admin di replika HANYA memberi: saldo `∞`/`999999` (`DashShell`, `lib/kredit.js`) + bypass
+  kredit (ledger delta 0). Terverifikasi `scripts/uji-admin.mjs` (13/13). Tidak ada UI admin.
+- **Selisih alur vs live**: replika `member|admin → /dashboard/zzz-ngawur` & `/dashboard/admin` = **404**,
+  live = **307 → /dashboard/member**. (Live punya catch-all redirect untuk `/dashboard/<satu segmen tak dikenal>`.)
+  Root `/dashboard` sendiri sudah SAMA (307 → /dashboard/member).
+
+### 5) Keputusan & tindak lanjut
+- Tidak mengubah kode berdasarkan tebakan (aturan "sama persis" hanya boleh dari bukti live).
+- OPSI untuk user: (a) kirim kredensial ADMIN live yang valid → enumerasi penuh menu admin;
+  (b) kirim screenshot rekaman menu setelah login admin → replika di-rakit tanpa akses;
+  (c) tambahkan catch-all redirect `/dashboard/[section]` agar alur replika = live (perubahan kecil,
+  tidak menyentuh DOM statis → cek-halaman tetap hijau).
+- Skrip probe baru **TEMP** (belum di-commit): `_probe-admin-sub/-catchall/-konteks/-subdomain`,
+  `_probe-manifest`, `_probe-lokal-admin`, `_probe-menu-admin`, `_probe-dash-chunks`, `_probe-live-anon`,
+  `_probe-role-replika`, `_probe-admin-rute`.
+
+## 7s. TERTUNDA — keputusan panel admin (disimpan atas permintaan user, 2026-12-07)
+
+Belum dikerjakan, menunggu pilihan user. Tiga opsi:
+1. **Kirim kredensial ADMIN live yang valid** → enumerasi penuh menu + tiap halaman admin, lalu rakít replikanya persis.
+2. **Kirim screenshot/rekaman menu setelah login admin** → bangun replikanya tanpa perlu akun.
+3. **Samakan alur dulu** (tanpa bukti admin): tambah catch-all `/dashboard/[section]` agar redirect replika = live
+   — perubahan kecil, tidak menyentuh DOM statis, `cek-halaman` tetap **202/0**.
+
+Status: **DITUNDA** (user minta simpan dulu, lanjut ke audit fitur user).
+
+## 7t. Sesi lanjutan 17 (2026-12-07) — AUDIT FITUR LIVE: semua halaman & apa yang bisa dipakai user
+
+Alat baru (permanen): `scripts/audit-fitur-live.mjs [--anon] [maks]` — crawl live (cookie member opsional),
+catat judul/heading/tombol/input per halaman → `.tmp-fitur-live-{member,anon}.json` (gitignored).
+
+### 1) Cakupan crawl
+- Sesi MEMBER: **67 halaman** (sisa antre 0). Anonim: **34 halaman**. `gagal: 0`.
+- Rute member dipetakan: **37** (matriks akses di §2). Subhalaman `pedoman-kampus/*` = **254 kampus** (dilewati, dihitung 1 fitur).
+- Halaman publik: `/` `/harga` `/fitur` `/faq` `/blog` `/tentang` `/kontak` `/privasi` `/syarat` `/refund` `/panduan`
+  `/paket` `/paket/mahasiswa` `/paket/profesor` `/coba` `/coba/skripsi` `/coba/artikel-sinta` `/coba/artikel-scopus`
+  `/coba/cek-referensi` `/asisten` `/plugin-word` `/word-addin` `/unduh/MantraRisetWordSetup.exe`
+  `/daftar` `/login` `/lupa-password` `/reset-password` `/hubungkan`.
+
+### 2) Matriks akses (anon vs login member) — temuan
+- **7 halaman terbuka untuk ANONIM** (render shell tanpa data user, ada tombol "Masuk"):
+  `/dashboard/member`, `.../asisten`, `.../citation`, `.../penulisan`, `.../tutorial`, `.../kelayakan-judul`, `.../pembelajaran`.
+  Terverifikasi: `Cache-Control: private, no-store`, `cf-cache-status: DYNAMIC`, **0** jejak email/saldo → **bukan cache leak**.
+- 30 halaman lain → **307 → /login?callbackUrl=…** bila anonim.
+- `/asisten` (publik) → untuk member **307 → /dashboard/member/asisten**.
+- `/login`, `/register`, `/onboarding`, `/dashboard` → 307 bila sudah login.
+
+### 3) Temuan masalah live
+- **`/tautan-verifikasi` → 404** (anon & member). Replika punya rute ini → live tidak. (Divergensi, bukan bug kita.)
+- Tidak ada 404 lain di seluruh crawl (selain aset gambar yang memang ada).
+
+### 4) Cakupan replika vs live (rute)
+- **Semua rute live ADA di replika**, KECUALI `/dashboard/member/impor` (*Impor Skripsi*).
+- Replika punya ekstra: `/dashboard/member/drillbit`, `/dashboard/member/[alat]`, `/coba/proyek`.
+
+### 5) Perintah
+- `node scripts\audit-fitur-live.mjs 420` (sesi member) · `node scripts\audit-fitur-live.mjs --anon 400`
+
+## 7u. Sesi lanjutan 18 (2026-12-07) — halaman Impor Skripsi + guard catch-all /dashboard
+
+Mengeksekusi persetujuan user ("ya silakan") atas dua tawaran hasil audit §7t.
+
+### 1) Halaman baru `/dashboard/member/impor` (Impor Skripsi)
+- Pola **"rekaman halaman"**: `<main>` live direkam ke `public/rekaman/halaman/impor.html`
+  (6.395 char, bersih — tanpa nama/email/saldo akun) lalu di-inject via
+  `bacaRekamanHalaman('impor')`.
+- `src/app/dashboard/member/impor/page.js` (`force-dynamic`, `title: 'Impor Skripsi'`) +
+  komponen client `src/components/ImporAksi.jsx` (return `null`; listener DOM) yang membuat
+  interaktif: chip **Jenis** (Skripsi/Tesis/Disertasi), chip **Metode** (5 pilihan),
+  input berkas `.pdf/.docx` ≤15MB, mengaktifkan tombol **"Analisis File"** saat berkas dipilih,
+  lalu submit.
+- **Fungsional nyata** (bukan tombol mati): `src/app/api/impor/route.js` + `src/lib/impor.js` —
+  parser `.docx` asli (JSZip → `word/document.xml`, ambil `<w:t>` + gaya paragraf),
+  `.pdf` **upaya terbaik** (inflate stream + operator `Tj`/`TJ`), lalu teks dipetakan menjadi
+  bab dari penanda "BAB I/II/…", "1.1", dan gaya heading → **proyek nyata** (struktur
+  bab/sub-bab sama seperti `buatProyekAction`) → redirect ke `/dashboard/member/studio/<id>`.
+- Bukti: unggah draf `.docx` uji → `200 {ok, judul, jumlahBab:3, jumlahSub:4}` → studio `200`;
+  tanpa berkas → `400`; `.pdf` hasil pindai → pesan jelas (tak terbaca).
+- Kesetaraan tampilan: `<main>` replika **IDENTIK** dengan rekaman live (39 kelas / 35 teks).
+
+### 2) Guard catch-all `/dashboard` (samakan alur replika = live)
+- Perilaku live: `/dashboard/<apa pun kecuali "member">` (sedalam apa pun) → **307 `/dashboard/member`**;
+  `/dashboard/member/<tak dikenal>` → **404**.
+- Replika sebelumnya 404 untuk `/dashboard/admin*` (divergensi). Kini
+  `src/app/dashboard/[...rest]/page.js` (`force-dynamic`): bila segmen pertama `member` →
+  `notFound()`, selain itu `redirect('/dashboard/member')`. Rute statis
+  (`/dashboard/member/**`, `/dashboard/page.js`) tetap menang atas pola dinamis ini.
+- Bukti: `/dashboard`, `/dashboard/admin`, `/dashboard/admin/pengguna`, `/dashboard/zzz-ngawur`
+  → 307 → `/dashboard/member`; `/dashboard/member/zzz-ngawur` → 404.
+
+### 3) Verifikasi (semua hijau)
+- `cek-halaman`: **202 identik / 0** (dari 202 capture).
+- `cek-halaman --body`: **192 identik / 10** (10 = halaman presence, §7k).
+- `smoke`: **90/90**. `cek-jalur`: **0 masalah** (78 rute: 70 statis, 8 dinamis; +2 dari 76).
+- `uji-admin`: **13/13**.
+
+### 4) Bersih-bersih & catatan
+- Dihapus sebelum commit: `scripts/_probe-*.mjs`, `_cek-impor.mjs`, `_bersih-impor.mjs`,
+  `_ringkas-fitur.mjs`, `admin-live-kue.txt`, `.tmp-*`. `audit-fitur-live.mjs` dipertahankan (permanen).
+- **PENTING**: uji impor/`uji-admin` MEMBUAT proyek nyata → halaman dinamis `/dashboard/member/dosen-ai`
+  (menampilkan judul proyek) berubah → cek-halaman BEDA. Bersihkan dengan
+  `node scripts\bersih-uji.mjs` lalu **restart server** (db di-cache di `globalThis.__MR_DB`).
+
 ## 8. Rencana lanjutan (TODO)
 - [x] **SAMPAI (2026-12-07): 202/202 capture identik di mode `<main>`** dan **192/202 identik di mode
       `--body`** (sisa 10 = halaman presence, lihat §7k butir 2). Artinya seluruh halaman yang dulu
