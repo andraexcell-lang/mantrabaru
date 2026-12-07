@@ -1142,6 +1142,36 @@ akun replika admin `andraexcell@gmail.com / 321palembang`.
   langganan, voucher, institusi, komunitas, afiliasi, pengaturan), `scripts/uji-panel-admin.mjs`.
 - **TIDAK diubah**: `DashShell.jsx`, seluruh halaman rekaman/member, `src/app/dashboard/layout.js`.
 
+## 7x. Sesi lanjutan 21 (2026-12-07) — PEREKAM AKTIVITAS LIVE (user mendemokan fitur dashboard)
+
+Konteks: user akan menunjukkan langsung fitur-fitur di mantrariset.com agar replika disamakan.
+Dibuat alat perekam agar semua interaksi terekam rapi untuk dijadikan spesifikasi.
+
+### 1) Alat: `scripts/rekam-aktivitas-live.mjs` (+ `rekam-live.bat`)
+- **Profil permanen** `.live-profile/` (di-.gitignore): login live (Turnstile) cukup sekali, sesi
+  tersimpan untuk rekaman berikutnya. Edge headful (puppeteer-core, pola sama §7p/§7v).
+- **Direkam otomatis**: navigasi penuh, **rute SPA** (bungkus `history.pushState/replaceState` +
+  `popstate`/`hashchange` — penting karena dashboard Next.js tidak memicu `load`), **klik** (tag,
+  selector, teks, href, role), **input/change** (nilai disamakan; password `***`), **submit**,
+  **request/response xhr-fetch** (method, URL, status, body JSON ≤20 KB), **screenshot fullPage**,
+  **snapshot HTML penuh**, error konsol/pageerror.
+- **Keluaran** `docs/live-capture/aktivitas/<YYYYMMDD-HHMMSS>/`: `log.jsonl`, `net.jsonl`,
+  `html/`, `shots/`, `ringkasan-akhir.md` (rekap rute + aksi + endpoint API). Ditulis
+  append-serta-merta → aman walau proses dimatikan.
+- **Mode uji** `--uji <url>` (headless): buka halaman, klik 1 tautan, verifikasi tangkapan lalu tutup.
+
+### 2) Verifikasi alat (nyata ke live, read-only)
+- `--uji https://mantrariset.com/login`: **klik 1 tertangkap** (target `a` "MantraRiset" href `/`),
+  **5 navigasi**, **6 screenshot**, snapshot HTML + `ringkasan-akhir.md` benar (rute & endpoint API
+  terisi). Jadi alur klik → navigasi → snapshot terbukti jalan, termasuk rute SPA.
+- `.gitignore` ditambah `.live-profile/` dan `docs/live-capture/aktivitas/` (data rekaman besar,
+  cukup lokal di mesin ini).
+
+### 3) Cara pakai (untuk user)
+- Klik ganda **`rekam-live.bat`** (atau `node scripts/rekam-aktivitas-live.mjs`), Edge terbuka →
+  **login** → **tunjukkan semua fitur** → **tutup jendela Edge**. Hasil di `docs/live-capture/aktivitas/`.
+- Setelah sesi, agen membaca `log.jsonl`/`net.jsonl`/snapshot untuk menyamakan replika.
+
 ## 8. Rencana lanjutan (TODO)
 - [x] **SAMPAI (2026-12-07): 202/202 capture identik di mode `<main>`** dan **192/202 identik di mode
       `--body`** (sisa 10 = halaman presence, lihat §7k butir 2). Artinya seluruh halaman yang dulu
