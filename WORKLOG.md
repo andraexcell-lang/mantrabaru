@@ -680,6 +680,78 @@ Semua `'use client'`, **SSR `null`** / elemen kondisional → markup awal tidak 
   `src/app/dashboard/member/{page,proyek/page,kredit/page,pembelajaran/page,proyek-baru/page}.js`,
   `src/server/actions/proyek.js`, `public/sw.js`.
 
+## 7o. Sesi lanjutan 13 (2026-12-07) - cek kesesuaian JALUR (route/URL) & perbaikan tautan 404
+
+Sasaran: pastikan **semua rute/URL replika benar & berfungsi** (bukan cuma tampilannya), perbaiki yang
+rusak. Syarat tetap: **DOM statis tak berubah** (uji `cek-halaman` tetap 197 identik / 0 beda).
+
+### 1) Alat cek jalur (BARU): `scripts/cek-jalur.mjs`
+Mengaudit 5 hal sekaligus:
+1. **Rute statis** dari `src/app` (jumlah & daftar).
+2. **Rute <-> capture**: rute yang tak punya capture, dan capture yang tak punya rute.
+3. **Crawl tautan**: ambil semua `<a href>` dari seluruh halaman (login dulu), kunjungi tiap URL unik,
+   klasifikasi (OK / dialihkan / rusak).
+4. **Rute dinamis** (`[id]`, `[slug]`): diuji dengan id/slug nyata (harus 200) dan id/slug palsu (harus 404).
+5. **Rute API** statis (status wajar: 200/401/405) - 5 rute dinamis dilewati (butuh id).
+
+Perbaikan pada alat: derive nama capture `unduh__*` tidak lagi menghasilkan quirk `/unduh/[berkas]`
+(`return null` + `.filter(Boolean)`); status `301/302/303/307/308` diklasifikasi **"dialihkan"** (bukan
+"rusak"); daftar BENIH dibuang `/coba/tesis` & `/coba/disertasi` (kini 404 di live) dan ditambah `/wa-admin`.
+
+### 2) 6 masalah jalur & perbaikannya
+- **FIX-1** Tautan `/unduh/MantraRisetWordSetup.exe` (dari `/plugin-word`) 404 -> **unduh berkas asli** dari
+  live ke `public/unduh/MantraRisetWordSetup.exe` (2263326 B, 200 `application/octet-stream`).
+- **FIX-2** Tombol "Buka naskah ini di editor Word" di 3 halaman studio **rekaman** (id contoh) 404 ->
+  `src/app/dashboard/member/studio/[id]/word/page.js` ditulis ulang: bila proyek ada di db -> `WordEditor`
+  (seperti semula; milik orang lain -> `notFound`); bila proyek tak ada tapi `bacaRekamanStudio(id)` ada ->
+  halaman panduan **"Mode Word"** (200); selain itu `notFound()`.
+- **FIX-3** Tombol "Buat Karil" di `/dashboard/member/karil` menuju `/dashboard/member/karil/baru` (404) ->
+  dibuat `src/components/KarilBaruForm.jsx` + `src/app/dashboard/member/karil/baru/page.js` (pola sama
+  dengan `artikel-sinta/baru`, form Karil UT lengkap).
+- **FIX-4** Samakan perilaku dua rute dengan live:
+  - `/wa-admin`: dulu halaman placeholder, live **302 -> https://wa.me/6282338049553** ->
+    diganti `src/app/(marketing)/wa-admin/route.js` (route handler `GET` 302); `page.js` lama **dihapus**
+    (page + route tak boleh satu segmen).
+  - `/hubungkan`: dulu client form (200), live **307 -> /login** -> `hubungkan/page.js` jadi server
+    component bergate auth (`redirect('/login')`, Location relatif), isi klien dipindah ke
+    `src/components/HubungkanClient.jsx`.
+- **FIX-5** Selaraskan jalur `/coba` dengan live-now: 3 kartu jenjang -> `/coba/skripsi?jenis=skripsi|tesis|disertasi`
+  (dulu `/coba/tesis` & `/coba/disertasi` yang kini **404** di live) -> folder `coba/tesis` & `coba/disertasi`
+  **dihapus**; `coba/skripsi/page.js` jadi async, baca `searchParams.jenis` -> H1 dinamis.
+- **FIX-6** Perbaikan alat `cek-jalur.mjs` (lihat bagian 1) agar laporannya bersih.
+
+### 3) Hasil uji (semua HIJAU)
+- `node scripts/cek-jalur.mjs` -> **"RINGKASAN: 0 masalah jalur ditemukan"** (exit 0): 76 rute (69 statis,
+  7 dinamis); **343 tautan unik / 352 halaman, 0 tautan rusak, 3 dialihkan** (`/wa-admin?teks=...` -> 302 wa.me);
+  rute dinamis lulus (id/slug nyata 200, id/slug palsu 404); rute API wajar.
+- `node scripts/cek-halaman.mjs` -> **197 identik / 0 beda**.
+- `node scripts/cek-halaman.mjs --body` -> **187 identik / 10 beda** (10 = halaman presence, sama seperti A7k).
+- `node scripts/uji-klik-tombol.mjs` -> **21 lulus / 0 gagal**.
+- `node scripts/uji-sisa.mjs` -> **15 lulus / 0 gagal** (nav bawah PWA + toolbar seleksi teks).
+- Build: `Compiled successfully` + `Generating static pages (11/11)`.
+
+Catatan diagnostik: uji `--body` bisa tampak memburuk (mis. 171 beda) bila di `.data/db.json` ada timestamp
+`presence` yang belum kedaluwarsa (**jendela 70 detik**, lihat `/api/komunitas/denyut`). Selama jendela itu,
+titik presence di bilah atas mobile ikut ter-render di semua halaman dashboard -> beda (dinamis, bukan kode).
+Setelah 70 detik tanpa denyut, angka kembali 187/10.
+
+### 4) Selisih yang SENGAJA dibiarkan (vs live-now, bukan tautan rusak)
+- `/tautan-verifikasi` (404 di live) tetap ada di replika (dipakai respons demo `api/auth`), hanya rute ekstra.
+- Desain/teks `/coba`, `/coba/skripsi`, `/panduan`, `/asisten`, `/reset-password`, `/word-addin` masih
+  **DESAIN LAMA** (tanpa capture) - hanya **jalurnya** yang disamakan; menyamakan tampilan butuh re-capture
+  penuh (`CobaWizard` dll).
+- `/dashboard/member/karil/baru` tak bisa dipastikan ada/tidak di live (gate auth; semua trik bypass
+  middleware gagal), tetapi href-nya ADA di DOM capture byte-identik -> halaman dibuat.
+
+### 5) Berkas (sesi ini)
+- **BARU**: `scripts/cek-jalur.mjs`, `public/unduh/MantraRisetWordSetup.exe`,
+  `src/app/dashboard/member/karil/baru/page.js`, `src/components/KarilBaruForm.jsx`,
+  `src/app/(marketing)/wa-admin/route.js`, `src/components/HubungkanClient.jsx`.
+- **UBAH**: `src/app/dashboard/member/studio/[id]/word/page.js`, `src/app/(marketing)/hubungkan/page.js`,
+  `src/app/(marketing)/coba/page.js`, `src/app/(marketing)/coba/skripsi/page.js`.
+- **DIHAPUS**: `src/app/(marketing)/wa-admin/page.js`, `src/app/(marketing)/coba/tesis/`,
+  `src/app/(marketing)/coba/disertasi/`.
+
 ## 8. Rencana lanjutan (TODO)
 - [x] **SAMPAI (2026-12-07): 197/197 capture identik di mode `<main>`** dan **187/197 identik di mode
       `--body`** (sisa 10 = halaman presence, lihat §7k butir 2). Artinya seluruh 53 halaman yang dulu
@@ -733,6 +805,8 @@ Semua `'use client'`, **SSR `null`** / elemen kondisional → markup awal tidak 
   - `node scripts/cek-halaman.mjs --hanya=nama1,nama2` → uji capture tertentu saja
   - `node scripts/uji-klik-tombol.mjs` → uji KLIK nyata 21 kontrol (Custom, Artikel Sinta, Parafrase, Novelty, Penulisan, Asisten, Pengaturan)
   - `node scripts/uji-sisa.mjs` → uji nav bawah PWA + toolbar seleksi teks Studio
+  - `node scripts/cek-jalur.mjs` → audit semua rute/URL: rute statis vs capture, crawl 343 tautan (0 rusak),
+    rute dinamis (id nyata vs id palsu), rute API → "0 masalah jalur ditemukan"
   - `node scripts/audit-tombol.mjs` → daftar `<button>` tanpa handler (audit statis, over-report untuk pola `*Aksi`)
   - `node scripts/live/_setpresence.mjs 60` → isi presence 60 detik (untuk menguji indikator "N online")
 

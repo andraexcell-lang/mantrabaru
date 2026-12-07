@@ -7,16 +7,16 @@ export const metadata = {
 
 const JENIS = [
   {
-    href: '/coba/skripsi', ikon: '🎓', judul: 'Skripsi (S1)',
+    href: '/coba/skripsi?jenis=skripsi', ikon: '🎓', judul: 'Skripsi (S1)',
     desc: 'Buat Bab 1 skripsi lengkap dengan referensi jurnal — gratis, tanpa daftar.',
   },
   {
-    href: '/coba/tesis', ikon: '📘', judul: 'Tesis (S2)',
-    desc: 'Susun Bab 1 tesis dengan kedalaman teori dan kebaruan yang lebih tinggi.',
+    href: '/coba/skripsi?jenis=tesis', ikon: '📘', judul: 'Tesis (S2)',
+    desc: 'Bab 1 tesis dengan kedalaman analisis setingkat magister.',
   },
   {
-    href: '/coba/disertasi', ikon: '📕', judul: 'Disertasi (S3)',
-    desc: 'Bab 1 disertasi dengan penekanan kontribusi teoretis dan orisinalitas.',
+    href: '/coba/skripsi?jenis=disertasi', ikon: '📕', judul: 'Disertasi (S3)',
+    desc: 'Bab 1 disertasi dengan ketajaman & novelty setingkat doktoral.',
   },
   {
     href: '/coba/artikel-sinta', ikon: '📰', judul: 'Artikel Sinta',
