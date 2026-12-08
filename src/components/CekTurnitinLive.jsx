@@ -47,7 +47,7 @@ export default function CekTurnitinLive() {
         <dl className="grid grid-cols-3 divide-x divide-line rounded-xl border border-line bg-card text-center">
           <div className="px-3 py-3">
             <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted-fg">Biaya</dt>
-            <dd className="mt-0.5 text-sm font-bold text-brand-dark"><span className="whitespace-nowrap">Rp&nbsp;22.500</span><span className="font-normal text-muted-fg"> atau </span>{45} kredit</dd>
+            <dd className="mt-0.5 text-sm font-bold text-brand-dark"><span className="whitespace-nowrap">Rp&nbsp;21.900</span><span className="font-normal text-muted-fg"> atau </span>{45} kredit</dd>
           </div>
           <div className="px-3 py-3">
             <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted-fg">Waktu</dt>
@@ -99,7 +99,7 @@ export default function CekTurnitinLive() {
                 <label className="flex items-start gap-3 rounded-lg border p-3 transition-colors cursor-pointer border-brand-blue bg-brand-blue/5">
                   <input type="radio" className="mt-0.5 size-4 shrink-0 accent-brand-blue" name="cara-bayar-cek" defaultChecked />
                   <span className="min-w-0">
-                    <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-brand-dark"><Ikon nama="qr-code" className="size-3.5 text-brand-blue" />{' '}QRIS Rp&nbsp;22.500<span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">Lebih murah!</span></span>
+                    <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-brand-dark"><Ikon nama="qr-code" className="size-3.5 text-brand-blue" />{' '}QRIS Rp&nbsp;21.900<span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">Lebih murah!</span></span>
                     <span className="mt-0.5 block text-xs text-muted-fg">Bayar sekali lewat e-wallet / m-banking</span>
                   </span>
                 </label>
@@ -107,7 +107,7 @@ export default function CekTurnitinLive() {
                   <input type="radio" disabled className="mt-0.5 size-4 shrink-0 accent-brand-blue" name="cara-bayar-cek" />
                   <span className="min-w-0">
                     <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-brand-dark"><Ikon nama="coins" className="size-3.5 text-brand-blue" />{' '}45 kredit</span>
-                    <span className="mt-0.5 block text-xs text-muted-fg">Kredit tidak cukup (sisa 5)</span>
+                    <span className="mt-0.5 block text-xs text-muted-fg">Kredit tidak cukup (sisa 3)</span>
                   </span>
                 </label>
               </div>
@@ -115,7 +115,7 @@ export default function CekTurnitinLive() {
           </div>
           <div className="flex flex-col gap-3 border-t border-line bg-secondary/40 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p className="text-xs text-muted-fg">Naskah masuk antrean begitu pembayaran diterima. Bila tidak dapat diperiksa atau kamu membatalkan sebelum diproses, pembayaran diganti 45 kredit.</p>
-            <button type="button" disabled className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-blue px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-brand-blue/90 disabled:opacity-50"><Ikon nama="qr-code" className="size-4" /> Lanjut bayar QRIS · {'Rp\u00A022.500'}</button>
+            <button type="button" disabled className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-blue px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-brand-blue/90 disabled:opacity-50"><Ikon nama="qr-code" className="size-4" /> Lanjut bayar QRIS · {'Rp\u00A021.900'}</button>
           </div>
         </div>
         <section>

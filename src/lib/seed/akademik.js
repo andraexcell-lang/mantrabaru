@@ -109,7 +109,7 @@ export const LANGKAH_SIDANG = [
 export const SIDANG_KREDIT = { 15: 15, 30: 25 };
 
 export const TURNITIN_INFO = {
-  harga: 22500, kredit: 45, sla: '≤ 24 jam', maksMb: 50, simpanHari: 60,
+  harga: 21900, kredit: 45, sla: '≤ 24 jam', maksMb: 50, simpanHari: 60,
   persenAman: 30,
   syarat: [
     'Format .docx, .doc, atau .pdf',

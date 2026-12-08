@@ -7,8 +7,8 @@ import { mulaiSidangAction } from '@/server/actions/extra';
 
 // Data proyek dipakai apa adanya sesuai capture live (urutan & id persis).
 const PROYEK = [
-  { id: '8ee249b2-1f79-447c-afc6-97d503e85a24', judul: 'PENGARUH BUDAYA KERJA DIGITAL DAN BEBAN KERJA BERLEBIH TERHADAP KINERJA ASN MELALUI MOTIVASI KERJA DI SEKRETARIAT DAERAH KABUPATEN PALI' },
   { id: '09dbb143-751e-4d62-a514-618c1f349816', judul: 'Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan' },
+  { id: '8ee249b2-1f79-447c-afc6-97d503e85a24', judul: 'PENGARUH BUDAYA KERJA DIGITAL DAN BEBAN KERJA BERLEBIH TERHADAP KINERJA ASN MELALUI MOTIVASI KERJA DI SEKRETARIAT DAERAH KABUPATEN PALI' },
   { id: 'c79e4bc0-4b43-4d3d-b0f2-41977e9c9f6c', judul: 'PENGARUH MOTIVASI KERJA DAN DISIPLIN KERJA TERHADAP KINERJA PEGAWAI DINAS PEDIDIKAN KOTA MAGELANG' },
   { id: '706d725f-efdc-46d3-92c5-6e6a7a41bcb1', judul: 'Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Malang' },
 ];

@@ -124,7 +124,7 @@ export default function BillingLive({
   const pct = total > 0 ? (saldo / total) * 100 : 0;
 
   const pilihPaket = (grup, kunci) => setPilih((prev) => ({ ...prev, [grup]: kunci }));
-  const jenis = (t) => (t?.paketId || '').split('_')[1] || 'transaksi';
+  const jenis = (t) => (t?.paketId || '').split('_')[1] || 'Transaksi';
   const LABEL_STATUS = { menunggu: 'pending', pending: 'pending', berhasil: 'berhasil', sukses: 'berhasil', kadaluarsa: 'kadaluarsa', expired: 'kadaluarsa', gagal: 'gagal', dibatalkan: 'dibatalkan' };
   const KLS_STATUS = { pending: 'bg-accent/10 text-accent', berhasil: 'bg-success/10 text-success', kadaluarsa: 'bg-danger/10 text-danger', gagal: 'bg-danger/10 text-danger', dibatalkan: 'bg-secondary text-muted-fg' };
   const statusOf = (t) => LABEL_STATUS[t?.status] || t?.status || 'pending';

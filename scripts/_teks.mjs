@@ -1,0 +1,11 @@
+import fs from 'fs';
+const name = process.argv[2];
+const dec = (t) => t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
+const bersih = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, '');
+const mainOf = (h) => { const m = bersih(h).match(/<main\b[^>]*>([\s\S]*?)<\/main>/); return m ? m[1] : ''; };
+let h;
+const path = process.env.SRC || ('docs/live-capture/fresh/' + name + '.html');
+h = fs.readFileSync(path, 'utf8');
+const main = mainOf(h);
+const teks = main.replace(/<[^>]+>/g, '\u0001').split('\u0001').map((t) => dec(t).replace(/\s+/g, ' ').trim()).filter(Boolean);
+teks.forEach((t, i) => console.log(i + '| ' + t));

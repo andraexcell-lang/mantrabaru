@@ -1460,6 +1460,35 @@ tanggal komunitas (`7 Des` vs `5 Des`); harga turnitin (`Rp 21.900` vs `Rp 22.50
 Keterbatasan: **117 kampus** ber-`punyaPedoman` di index live belum punya halaman `[slug]` di replika
 (data tak tersedia; DNS `mantrariset.com` mati pada sesi ini). Perlu diambil saat internet tersedia.
 
+## 7ad. Sesi lanjutan 27 (2026-12-08) — SELESAIKAN SISA 14 BEDA (kini semua identik)
+
+User mencabut penundaan; **14 BEDA diselesaikan**. Hasil banding penuh (`scripts/_banding-fresh-all.mjs`):
+**199 identik | 0 beda | 2 CSR | 0 error** dari 201 halaman (naik dari 185 identik). Tiap halaman
+diverifikasi `bedaT=0` & `bedaK=0` via `scripts/_diff-sisa.mjs`.
+
+1. **`dashboard/member`** (beranda member) — reorder 4 kartu proyek urut "Diperbarui" desc:
+   Medan (7 Des, 5/5, 100%), PALI (5 Des, 0/5), Malang (30 Nov, 3/5 60%), MAGELANG (3 Nov, 0/5);
+   tanggal Medan 29 Nov→7 Des, "3 kredit tersisa". Skrip: `scripts/_fix-dashmember.mjs`.
+2. **`dashboard/member/proyek`** — reorder 4 `<li>` sama seperti beranda + tanggal Medan 29 Nov→7 Des.
+   Skrip: `scripts/_fix-proyek.mjs`.
+3. **`login` & `register`** — otomatis ikut beranda (cookie aktif → keduanya redirect ke `/dashboard/member`).
+4. **`dosen-ai`** — judul dipatok konstanta `JUDUL_DEMO` (proyek Medan); sebelumnya db-driven → salah (PALI).
+5. **`sidang`** — `SidangLive.jsx`: tukar urutan 2 entri `PROYEK` (Medan sebelum PALI) sesuai capture.
+6. **`affiliate`** — kode referral dipatok `'DEDIBUF09782'` di `page.js` (generator `/api/affiliate` acak → tak bisa direproduksi).
+7. **`billing`** — `BillingLive.jenis()` fallback `'transaksi'`→`'Transaksi'`; `page.js` pin 5 transaksi demo:
+   Rp 15.236 (pending) + 29.390/29.312/29.807 (kadaluarsa, 7 Des) + 159.903 (`bulanan`, 5 Okt, berhasil).
+8. **`turnitin`** — harga `Rp 22.500`→`21.900` (3 tempat) & `sisa 5`→`sisa 3` di `CekTurnitinLive.jsx`;
+   seed `src/lib/seed/akademik.js` `harga: 22500`→`21900`.
+9. **`komunitas`** — `page.js` render inner `<main>` live via `public/rekaman/halaman/komunitas.html`
+   (konten chat berubah tiap hari → pakai mekanisme rekaman, bukan JSX hardcoded).
+10. **4× `studio__[id]`** — tulis ulang `public/rekaman/studio/<id>.html` = INNER `<main>` dari
+    `docs/live-capture/fresh/dashboard__member__studio__<id>.html` (rekaman lama basi/lebih pendek).
+    Skrip regenerasi: `scripts/_tulis-rekaman.mjs`.
+
+Alat bantu baru: `scripts/_diff-sisa.mjs` (diff LCS per-halaman + login cookie), `scripts/_studio-sync.mjs`
+(banding rekaman vs capture fresh), `scripts/_teks.mjs` (cetak simpul teks `<main>` live).
+**2 CSR** tetap tak-banding: `asisten`, `dashboard__member__penulisan` (`<main>` live kosong pada SSR).
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.
