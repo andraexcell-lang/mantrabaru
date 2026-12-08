@@ -12,7 +12,8 @@ import { getCurrentUser } from '@/lib/auth';
 import { AI_DEFAULT, PENYEDIA, penyediaInfo, konfigDari, aiSiap, alasanBelumSiap, konfigPublik, ujiAi, daftarModel, jalurAi, konfigKunci, ringkasKunci } from '@/lib/ai-provider';
 import { catatLogAi, ringkasPemakaian } from '@/lib/ai-log';
 import { cariSemua, verifikasiDoi, gabungReferensi } from '@/lib/rag';
-import { tulisSubbabAi } from '@/lib/ai-naskah';
+import { tulisSubbabAi, tulisTugasAi } from '@/lib/ai-naskah';
+import { daftarTugasPrompt, pratinjauPrompt } from '@/lib/prompt-mesin';
 import { potongKredit } from '@/lib/kredit';
 import { biayaBab } from '@/lib/harga';
 
@@ -341,6 +342,53 @@ export async function tulisAiAction({ proyekId = '', bab = 1, subId = '', arahan
   revalidatePath(`/dashboard/member/studio/${proyekId}`);
   revalidatePath('/dashboard/member/kredit');
   return { ok: true, konten: r.konten, biaya, subId: s.id, status: 'draf', kata: r.kata, paragraf: r.paragraf, model: r.model, referensi: r.referensi };
+}
+
+// ---------- TUGAS AI LAIN (per jenis prompt — lihat src/lib/prompt-mesin.js) --
+// Dipakai panel alat bantu Studio: abstrak, kerangka, rumusan, hipotesis, tinjauan,
+// analisis, kata kunci, parafrase, ringkas, daftar pustaka, asisten.
+// Tugas "subbab" memakai tulisAiAction (menyimpan ke naskah + memotong kredit);
+// tugas lain TIDAK menyimpan ke naskah dan gratis.
+export async function tulisTugasAiAction({ proyekId = '', tugas = 'subbab', bab = 1, subId = '', arahan = '', data = {} } = {}) {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, error: 'Belum masuk.' };
+  const db = getDb();
+  const p = db.proyek.find((x) => x.id === proyekId && (x.userId === user.id || user.role === 'admin'));
+  if (!p) return { ok: false, error: 'Proyek tidak ditemukan.' };
+
+  const konfig = konfigDari(db);
+  if (!aiSiap(konfig) && !jalurAi(db).length) return { ok: false, error: alasanBelumSiap(konfig), code: 'AI_BELUM_SIAP' };
+
+  if (tugas === 'subbab') return tulisAiAction({ proyekId, bab, subId, arahan });
+
+  const b = p.bab.find((x) => String(x.nomor) === String(bab)) || p.bab[0];
+  const s = (subId ? b?.sub.find((x) => x.id === subId) : null) || b?.sub?.[0];
+  const isiNaskah = tugas === 'abstrak'
+    ? (b?.sub || []).filter((x) => x.konten).map((x) => String(x.konten).replace(/<[^>]*>/g, ' ')).join(' ').slice(0, 5000)
+    : data.isi;
+
+  const r = await tulisTugasAi({
+    db, proyek: p, tugas, bab: b?.nomor || 1, sub: s?.judul || '', arahan,
+    data: { ...data, isi: isiNaskah || data.isi },
+    pengguna: user.email, kredit: 0,
+  });
+  if (!r.ok) return { ok: false, error: r.galat, code: 'AI_GAGAL' };
+  saveDb();
+  return { ok: true, tugas: r.tugas, nama: r.nama, konten: r.konten, kata: r.kata, paragraf: r.paragraf, model: r.model, referensi: r.referensi, ms: r.ms };
+}
+
+// Daftar jenis prompt (untuk panel alat bantu di Studio & halaman admin).
+export async function daftarTugasAiAction() {
+  return { ok: true, tugas: daftarTugasPrompt() };
+}
+
+// Pratinjau struktur prompt per jenis tugas (halaman admin /dashboard/admin/prompt).
+export async function pratinjauPromptAiAction({ proyekId = '' } = {}) {
+  await wajibAdmin();
+  const db = getDb();
+  const daftar = pratinjauPrompt(db, proyekId);
+  const contoh = (db.proyek || []).map((p) => ({ id: p.id, judul: p.judul }));
+  return { ok: true, daftar, proyek: contoh };
 }
 
 // ---------- DAFTAR PENYEDIA (untuk select di halaman admin) -------------------

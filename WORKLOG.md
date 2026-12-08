@@ -1677,6 +1677,59 @@ Fallback berlaku di **tiga jalur**: streaming `src/app/api/ai/generate/route.js`
 ### 7) Sisa / catatan
 - Push Git tetap gagal: `Could not resolve host: github.com`, lalu `Failed to connect to github.com port 443 after 21083 ms` (DNS/port 443 jaringan ini memblokir GitHub; `nslookup` sendiri berhasil). Repository tetap **ahead 7 commit** — jalankan `push.bat` saat internet stabil. Commit sesi ini: `a088ebe`.
 
+## 7ai. Sesi lanjutan 32 (2026-12-08) — STRUKTUR PROMPT PER JENIS FITUR (BUKAN 1 PROMPT) + PANEL ALAT AI DI STUDIO
+
+**Pertanyaan user:** *"Bagaimana dengan struktur promptnya, apakah dari semua jenis fitur tersebut hanya 1 prompt?"*
+
+**Jawaban singkat:** Sebelumnya memang **hanya 1 pembangun prompt** untuk penulisan naskah (`sistemNaskah()` + `promptSubbab()` yang diparameteri per bab/sub-bab). Sesi ini dibangun **registry 13 prompt berbeda** — satu prompt khusus per jenis tugas. Fitur non-LLM (RAG/OpenAlex/Crossref/DOAJ, verifikasi DOI, ekspor Word/PPT) memang **tidak memakai prompt** karena itu API + aturan, bukan mesin bahasa.
+
+### 1) File baru: `src/lib/prompt-mesin.js` (registry prompt)
+- `PERAN` = 5 peran sistem: `naskah` (penulis akademik), `editor` (bahasa akademik), `metodolog` (dosen metodologi), `pustaka` (pustakawan APA 7th), `asisten` (asisten akademik).
+- `aturanDasar()` (anti-halusinasi, larangan mengarang sitasi/data, bahasa Indonesia akademik), `sistem(peran,keluaran)`, `konteksProyek(proyek,referensi)`.
+- `TUJUAN_BAB{1..5}` (tujuan tiap bab), `TUGAS` = **13 tugas**, `metaTugas()`, `daftarTugasPrompt()`, `susunPromptTugas()`, `pratinjauPrompt()`.
+
+| # | id | Nama | Peran | Kredit | Butuh data |
+|---|----|------|-------|--------|------------|
+| 1 | subbab | Naskah sub-bab | naskah | bab | – |
+| 2 | bab | Naskah satu bab utuh | naskah | bab | – |
+| 3 | kerangka | Kerangka/outline naskah | naskah | gratis | – |
+| 4 | abstrak | Abstrak 5-komponen | editor | gratis | ✔ |
+| 5 | rumusan | Rumusan masalah | metodolog | gratis | – |
+| 6 | hipotesis | Hipotesis penelitian | metodolog | gratis | – |
+| 7 | tinjauan | Matriks tinjauan pustaka | pustaka | gratis | – |
+| 8 | analisis | Rencana analisis data | metodolog | gratis | – |
+| 9 | kata-kunci | Kata kunci & judul alternatif | editor | gratis | – |
+| 10 | parafrase | Parafrase ilmiah | editor | gratis | ✔ |
+| 11 | ringkas | Ringkasan padat | editor | gratis | ✔ |
+| 12 | pustaka | Daftar pustaka APA 7 | pustaka | gratis | ✔ |
+| 13 | asisten | Tanya-jawab akademik | asisten | gratis | ✔ |
+
+### 2) Mesin AI multi-tugas
+- `src/lib/ai-naskah.js` — tambah `susunTugas()` + `tulisTugasAi()` (non-streaming per tugas, log jenis `tugas:<id>`); fungsi lama tetap.
+- `src/server/actions/ai.js` — tambah `tulisTugasAiAction` (tugas `subbab` didelegasikan ke `tulisAiAction` yang memotong kredit; tugas lain **gratis & tidak menyimpan** ke naskah), `daftarTugasAiAction`, `pratinjauPromptAiAction` (khusus admin).
+- `src/app/api/ai/generate/route.js` — terima `{tugas,data}`; META memuat `tugas`/`nama`; **hanya `subbab`** yang menyimpan ke naskah; biaya hanya `subbab`/`bab`; tugas tak dikenal → jatuh aman ke `subbab`.
+- `src/lib/prompt-naskah.js` — whitelist tag diperluas dengan `<h3>`/`<h4>` (dipakai "bab utuh" & "kerangka").
+
+### 3) UI: halaman admin + panel alat di Studio
+- **`/dashboard/admin/prompt`** ("Struktur Prompt AI") — 4 StatCard (Jenis Prompt, Tugas Berbayar, Alat Bantu Gratis, Butuh Lampiran Data) + tabel 13 tugas + 13 accordion `<details>` pratinjau *system prompt* & *prompt tugas*. Menu baru di `AdminShell.jsx` ("Struktur Prompt AI", ikon `layers`).
+- **`src/components/AlatAiPanel.jsx`** ("🧰 Alat AI") — pilih tugas + tombol Jalankan + textarea untuk tugas yang butuh teks (parafrase/ringkas/asisten) + hasil + Salin + "Masukkan ke editor". Disisipkan ke **`StudioEditor.jsx`** sebagai blok `<details>` di atas kanvas (`onSisipkan` → `editorRef.innerHTML`). Halaman Studio **CSR**, tidak ikut banding identitas.
+
+### 4) Hasil uji
+- `scripts/_uji-prompt.mjs` → **total tugas: 13 | system unik: 5 | prompt unik: 13** (semua prompt unik = true; 5 sistem berbagi aturan inti tapi peran & instruksi berbeda).
+- `scripts/_uji-tugas-stream.mjs` (E2E streaming `/api/ai/generate`) → tugas `kerangka` **200** (META `kunci:4, biaya:0, referensi:9`), `abstrak` **200**, tugas tak dikenal → `subbab`.
+- `scripts/_verifikasi-prompt.mjs` (Edge admin) → judul `Admin — Struktur Prompt AI`, **13 baris tabel**, **13 accordion**, 61 ikon SVG (tak ada ikon hilang). Screenshot: `docs/live-capture/admin-prompt.png`.
+- `scripts/_uji-alat-ai.mjs` (Edge, Studio) → pilih tugas `kata-kunci` → Jalankan → **hasil nyata** ("1. Lima Judul Alternatif …") tanpa galat. Screenshot: `docs/live-capture/alat-ai-studio.png`.
+- `scripts/_banding-fresh-all.mjs` → **identik 199 | beda 0 | CSR 2 | err 0** (identitas live tetap).
+- Ikon yang tidak ada di `Ikon.jsx` dipetakan: `paperclip→clipboard-paste`, `file-code→file-text`, `scroll-text→newspaper`, `table→clipboard-list`, dll. `autoComplete="new-password"` tetap dipertahankan.
+
+### 5) Kabar baik: fallback kunci SUDAH bekerja
+- `scripts/_uji-semua-kunci.mjs`: kunci **UTAMA** (`thk_live_Mkq…`) `:free` **429** ("kembali 13 Des 2026 14:00 UTC"), model berbayar **402 `balance_zero`**; **TOKEN HARBOR 2** & **TOKEN HARBOR 3** `:free` → **200** ("Siap! Ada yang bisa saya bantu?"). Jadi jalur fallback utama → cadangan **terbukti jalan** di produksi (dipakai juga saat uji Alat AI di atas).
+
+### 6) Sisa / catatan
+- **Cara lihat struktur prompt:** login admin → menu **Struktur Prompt AI** (atau `/dashboard/admin/prompt`) → tabel 13 prompt + buka accordion untuk melihat *system prompt* & *prompt tugas* apa adanya.
+- **Cara pakai Alat AI gratis:** buka Studio proyek → blok **🧰 Alat AI** → pilih tugas → Jalankan (gratis, tidak memotong kredit) → hasil bisa disalin atau dimasukkan ke editor.
+- Push Git ke `https://github.com/andraexcell-lang/mantrabaru` masih gagal (`github.com:443` tidak bisa dihubungi) → jalankan `push.bat` saat internet stabil.
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.

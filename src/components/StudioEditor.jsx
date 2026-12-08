@@ -9,6 +9,7 @@ import {
 } from '@/server/actions/proyek';
 import { toast } from '@/components/Toaster';
 import { picuGerbangLangganan } from '@/components/GerbangLangganan';
+import AlatAiPanel from '@/components/AlatAiPanel';
 
 const STATUS = {
   kosong: { label: 'Kosong', cls: 'badge-gray' },
@@ -436,6 +437,21 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
 
         {/* Kanvas naskah */}
         <div className="flex-1 bg-[#e3e6ea] px-2 py-3 sm:p-4 lg:p-8 dark:bg-slate-900">
+          {/* Alat AI (gratis) — prompt berbeda per tugas, lihat src/lib/prompt-mesin.js */}
+          <details className="mx-auto mb-3 max-w-3xl rounded-xl border border-line bg-card shadow-soft">
+            <summary className="cursor-pointer list-none px-3 py-2 text-sm font-semibold text-brand-dark">
+              🧰 Alat AI — 12 bantu tulis (gratis, tanpa memotong kredit)
+            </summary>
+            <div className="border-t border-line p-2">
+              <AlatAiPanel
+                proyekId={proyek.id}
+                bab={bab?.nomor || 1}
+                subId={sub?.id || ''}
+                onSisipkan={(konten) => { if (editorRef.current) editorRef.current.innerHTML = konten; }}
+              />
+            </div>
+          </details>
+
           {/* Antrean generate */}
           {antre && (
             <div className="mx-auto mb-3 max-w-3xl rounded-xl border border-brand-blue/40 bg-card p-3 shadow-soft">

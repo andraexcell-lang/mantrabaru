@@ -103,7 +103,9 @@ export function rapikanNaskahAi(teks = '') {
   let t = String(teks || '').trim();
   t = t.replace(/^```(?:html)?/i, '').replace(/```$/i, '').trim();
   t = t.replace(/<\/?(?:html|body|head|script|style)[^>]*>/gi, '');
-  t = t.replace(/<(?!\/?(?:p|em|strong|b|i|u|br|sup|sub)\b)[^>]*>/gi, '');
+  // Tag yang diizinkan editor: paragraf, tebal/miring/garis bawah, tanda baca ilmiah,
+  // dan sub-judul <h3>/<h4> (dipakai tugas "bab utuh" & "kerangka").
+  t = t.replace(/<(?!\/?(?:p|h3|h4|em|strong|b|i|u|br|sup|sub)\b)[^>]*>/gi, '');
 
   const adaParagraf = /<p[\s>]/i.test(t);
   if (!adaParagraf) {
