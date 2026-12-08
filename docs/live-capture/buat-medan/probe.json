@@ -1,0 +1,491 @@
+{
+ "judulRect": {
+  "x": 297,
+  "y": 235,
+  "w": 726,
+  "h": 80
+ },
+ "titik": {
+  "cx": 660,
+  "cy": 275
+ },
+ "covered": "div.flex items-start justify-between gap-2 border-b border-line p-5 | ✅ Pemeliharaan Selesai",
+ "buttons": [
+  {
+   "t": "Install",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "submit",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "submit",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Install App Mantra Riset Buka cepat dari",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Terang",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Gelap",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Keluar",
+   "type": "submit",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "submit",
+   "dis": false
+  },
+  {
+   "t": "D dedi busro5",
+   "type": "submit",
+   "dis": false
+  },
+  {
+   "t": "Skripsi (S1)",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Tesis (S2)",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Disertasi (S3)",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Ubah Skripsi → Artikel Membuka formulir ",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Kualitatif",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Kuantitatif",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Kuantitatif — Data Sekunder BPS, deret w",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Studi Pustaka Library Research",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "PTK Penelitian Tindakan Kelas",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "R&D",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Mixed Method",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Hukum Normatif",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Hukum Empiris",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Eksperimen / Rekayasa dataset, alat, lab",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Proposal (Bab I–III) Untuk seminar propo",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Skripsi Penuh (Bab I–V) Data penelitian ",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": true
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": true
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Tambah sub-bab",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Sarankan AI",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Reset bab ini",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Tambah Bab (mis. Bab 6 / 7)",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Pakai data proyek terakhir",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "APA 7th",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Harvard",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "IEEE",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Vancouver",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "MLA 9th",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Chicago",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Chicago Fullnote (Footnote)",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Turabian (Footnote)",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Umum",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Sinta",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Scopus",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Buat proyek",
+   "type": "submit",
+   "dis": false
+  },
+  {
+   "t": "Buat proyek",
+   "type": "submit",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "submit",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "",
+   "type": "button",
+   "dis": false
+  },
+  {
+   "t": "Mengerti",
+   "type": "button",
+   "dis": false
+  }
+ ],
+ "radios": [
+  {
+   "lab": "Tema tampilan",
+   "opsi": [
+    "Terang",
+    "Gelap"
+   ]
+  },
+  {
+   "lab": "Jenis penelitian",
+   "opsi": [
+    "Skripsi (S1)",
+    "Tesis (S2)",
+    "Disertasi (S3)",
+    "Ubah Skripsi → Artikel\nMembuka"
+   ]
+  },
+  {
+   "lab": "Metode penelitian",
+   "opsi": [
+    "Kualitatif",
+    "Kuantitatif",
+    "Kuantitatif — Data Sekunder\nBP",
+    "Studi Pustaka\nLibrary Research",
+    "PTK\nPenelitian Tindakan Kelas",
+    "R&D",
+    "Mixed Method",
+    "Hukum Normatif",
+    "Hukum Empiris",
+    "Eksperimen / Rekayasa\ndataset,"
+   ]
+  },
+  {
+   "lab": "Tahap pengerjaan",
+   "opsi": [
+    "Proposal (Bab I–III)\nUntuk sem",
+    "Skripsi Penuh (Bab I–V)\nData p"
+   ]
+  },
+  {
+   "lab": "Gaya sitasi",
+   "opsi": [
+    "APA 7th",
+    "Harvard",
+    "IEEE",
+    "Vancouver",
+    "MLA 9th",
+    "Chicago",
+    "Chicago Fullnote (Footnote)",
+    "Turabian (Footnote)"
+   ]
+  }
+ ],
+ "fixed": [
+  "aside.mr-laci fixed inset-y-0 left-0 z-40 w-[260px] flex-col overflow-x-hidden border- | MantraRiset\nDashboard\nAI Mantra Riset\nCe",
+  "div.sticky bottom-3 z-20 items-center justify-between gap-3 rounded-full border bord | Total — · sisa 3\n\nBuat proyek",
+  "aside.min-w-0 space-y-4 lg:sticky lg:top-5 | Pratinjau sampul\n\nmengikuti isianmu\n\nSKR",
+  "button.mr-apung fixed bottom-20 right-4 z-40 flex size-12 items-center justify-center r | ",
+  "div.mr-apung fixed bottom-5 right-5 z-40 | ",
+  "div.fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4 | ✅ Pemeliharaan Selesai\n\nHalo Kak, pemeli"
+ ]
+}

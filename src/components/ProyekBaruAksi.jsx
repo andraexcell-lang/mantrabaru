@@ -492,6 +492,15 @@ export default function ProyekBaruAksi() {
 
     const chipArtikel = inArtikel ? inArtikel.closest('div.rounded-card')?.querySelector('span.rounded-chip') : null;
 
+    // PETA TAHAP: grup radio "Tahap pengerjaan" hanya menampilkan sebagian TAHAP
+    // (Proposal, Skripsi Penuh) sehingga indeks grup != indeks TAHAP. Cocokkan labelnya.
+    function tahapAktif() {
+      const label = grupTahap ? grupTahap.label() : '';
+      const i = label ? TAHAP.findIndex((t) => t.nama === label) : -1;
+      if (i >= 0) return TAHAP[i];
+      return TAHAP[tahapIdx] || TAHAP[2];
+    }
+
     function baca() {
       return {
         judul: (inputJudul?.value || '').trim(),
@@ -503,7 +512,7 @@ export default function ProyekBaruAksi() {
         dataAwal: (taData?.value || '').trim(),
         jenis: grupJenis ? grupJenis.label() : 'Skripsi (S1)',
         metode: grupMetode ? grupMetode.label() : '',
-        tahap: TAHAP[tahapIdx] || TAHAP[2],
+        tahap: tahapAktif(),
         sitasi: dataSitasi[sitasiIdx] ? dataSitasi[sitasiIdx].label : 'APA 7th',
         tahun: selTahun ? selTahun.value || 'Semua' : 'Semua',
         asal: selAsal ? selAsal.value : 'all',

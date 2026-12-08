@@ -1492,6 +1492,35 @@ Alat bantu baru: `scripts/_diff-sisa.mjs` (diff LCS per-halaman + login cookie),
 **Push GitHub:** masih **gagal** (jaringan tidak stabil: DNS/port 443 reset). Commit lokal ada
 `1195303` & `7953cdc` menunggu push. Helper retry: `push.bat` (jalankan saat internet stabil).
 
+## 7ae. Sesi lanjutan 28 (2026-12-08) — BUAT PENELITIAN BARU DARI REPLIKA (Edge)
+
+Tujuan: buka Edge → login replika → buat proyek penelitian berjudul
+“Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan”.
+
+Hasil: **proyek jadi** — id `4551556e-554e-467e-aac9-1677ccb39ef1` (Metode **Kuantitatif**, tahap
+**Skripsi Penuh**, 5 bab / 23 sub-bab, kampus Universitas Negeri Medan / Manajemen Pendidikan).
+Edge dibiarkan **terbuka** (profil persisten `.data/edge-profil`, CDP port 9222) di halaman
+`/dashboard/member/studio/4551556e-…`. Bukti langkah: `docs/live-capture/buat-medan/1…5-*.png` + `hasil.json`.
+
+Alat baru:
+- `scripts/_buat-medan.mjs` — nyalakan Edge **detached** (profil sendiri, `--remote-debugging-port=9222`),
+  sambung `puppeteer.connect`, login via `fetch /api/auth/callback/credentials`, isi form
+  `/dashboard/member/proyek-baru` (`#judul/#kampus/#jur/#fak/#nim`), pilih radio **tepat satu** opsi
+  (cocokkan label), klik “Buat proyek”, tunggu redirect `studio/<id>`, screenshot tiap langkah.
+  Edge tetap terbuka karena diluncurkan `spawn(detached)` lalu `browser.disconnect()`.
+- `scripts/_hapus-proyek.mjs` — hapus proyek dari `.data/db.json` berdasarkan awalan id (untuk proyek uji).
+
+**BUG REPLIKA DITEMUKAN & DIPERBAIKI** (`src/components/ProyekBaruAksi.jsx`): grup radio
+“Tahap pengerjaan” hanya menampilkan 2 opsi (Proposal, Skripsi Penuh) sehingga `indeks grup` ≠
+`indeks TAHAP` → memilih “Skripsi Penuh” menyimpan `tahap: 'proposal'` (3 bab). Ditambah
+`tahapAktif()` yang mencocokkan **label** radio ke `TAHAP[].nama`, dan `baca().tahap` memakai fungsi itu.
+Sesudah perbaikan proyek tersimpan `tahap: 'penuh'` (5 bab). Identitas SSR halaman `proyek-baru`
+diverifikasi ulang: **beda-lcs TEKS 0 / KELAS 0** (perubahan hanya di logika klien).
+
+Catatan penting: halaman **daftar** `/dashboard/member` & `/dashboard/member/proyek` adalah **cermin
+statis** capture live, jadi proyek baru **tidak muncul** di daftar itu (tetap identik dengan live);
+proyek tetap bisa dibuka lewat URL `studio/<id>` dan muncul di editor studio.
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.
