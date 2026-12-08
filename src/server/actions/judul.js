@@ -5,6 +5,8 @@ import { getCurrentUser } from '@/lib/auth';
 import { brainstorm, nilaiKelayakan, petakanNovelty, generateSubbab } from '@/lib/ai';
 import { potongKredit, langgananAktif } from '@/lib/kredit';
 import { biayaBab } from '@/lib/harga';
+import { konfigDari, aiSiap } from '@/lib/ai-provider';
+import { tulisSubbabAi } from '@/lib/ai-naskah';
 
 export async function brainstormAction({ bidang = '', topik = '', jenjang = 'S1', jumlah = 5 } = {}) {
   const user = await getCurrentUser();
@@ -75,8 +77,19 @@ export async function generateSubbabAction({ proyekId = '', bab = 1, subId = '',
     try { potongKredit(user.id, biaya, `Generate ${b.judul} — ${s.judul}`); }
     catch (e) { return { ok: false, error: e.message, code: 'KREDIT_KURANG' }; }
   }
-  const konten = generateSubbab({ proyek: p, bab: b.nomor, sub: s.judul, arahan });
+  // Mesin AI sungguhan (bila admin sudah mengaktifkan penyedia) — jatuh ke template
+  // deterministik bila AI belum diatur atau gagal, supaya penulisan tidak pernah buntu.
+  const konfig = konfigDari(db);
+  let konten = '';
+  let sumber = 'template';
+  let infoAi = null;
+  if (aiSiap(konfig)) {
+    const r = await tulisSubbabAi({ db, proyek: p, bab: b.nomor, sub: s.judul, arahan, pengguna: user.email, kredit: biaya });
+    if (r.ok) { konten = r.konten; sumber = 'ai'; infoAi = r; }
+  }
+  if (!konten) konten = generateSubbab({ proyek: p, bab: b.nomor, sub: s.judul, arahan });
   s.konten = konten;
+  s.sumber = sumber;
   s.status = 'draf';
   s.dibuat = now();
   p.kreditTerpakai = (p.kreditTerpakai || 0) + biaya;
@@ -87,5 +100,5 @@ export async function generateSubbabAction({ proyekId = '', bab = 1, subId = '',
   saveDb();
   revalidatePath(`/dashboard/member/studio/${proyekId}`);
   revalidatePath('/dashboard/member/kredit');
-  return { ok: true, konten, biaya, subId: s.id, status: 'draf' };
+  return { ok: true, konten, biaya, subId: s.id, status: 'draf', sumber, kata: infoAi?.kata || 0, model: infoAi?.model || '', referensi: infoAi?.referensi || 0 };
 }

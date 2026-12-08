@@ -15,6 +15,7 @@ const MENU = [
   { href: '/dashboard/admin/komunitas', label: 'Komunitas', ikon: 'message-circle' },
   { href: '/dashboard/admin/afiliasi', label: 'Afiliasi', ikon: 'user-check' },
   { href: '/dashboard/admin/pengaturan', label: 'Pengaturan', ikon: 'settings' },
+  { href: '/dashboard/admin/ai', label: 'Mesin AI', ikon: 'sparkles' },
 ];
 
 export default function AdminShell({ user, children }) {

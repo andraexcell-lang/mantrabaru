@@ -5,6 +5,8 @@ import { getCurrentUser } from '@/lib/auth';
 import { potongKredit, langgananAktif } from '@/lib/kredit';
 import { biayaBab } from '@/lib/harga';
 import { generateSubbab } from '@/lib/ai';
+import { konfigDari, aiSiap } from '@/lib/ai-provider';
+import { tulisSubbabAi } from '@/lib/ai-naskah';
 
 // Struktur bab live: Bab I 7 sub-bab, Bab II–IV 5, Bab V 3, Lampiran.
 // Catatan: berkas ini 'use server' — hanya boleh mengekspor fungsi async, jadi ini TIDAK diekspor.
@@ -201,8 +203,17 @@ export async function generateBabAction({ proyekId = '', bab = 1, arahan = '' } 
   const biayaTotal = biayaBab(b.nomor);
   try { potongKredit(user.id, biayaTotal, `Generate ulang Bab ${b.nomor}`); }
   catch (e) { return { ok: false, error: e.message, code: 'KREDIT_KURANG' }; }
+  const konfig = konfigDari(db);
+  const pakaiAi = aiSiap(konfig);
+  let jumlahAi = 0;
   for (const s of targets) {
-    s.konten = generateSubbab({ proyek: p, bab: b.nomor, sub: s.judul, arahan });
+    let konten = '';
+    if (pakaiAi) {
+      const r = await tulisSubbabAi({ db, proyek: p, bab: b.nomor, sub: s.judul, arahan, pengguna: user.email, kredit: 0 });
+      if (r.ok) { konten = r.konten; s.sumber = 'ai'; jumlahAi += 1; }
+    }
+    if (!konten) { konten = generateSubbab({ proyek: p, bab: b.nomor, sub: s.judul, arahan }); s.sumber = 'template'; }
+    s.konten = konten;
     s.status = 'draf';
     s.dibuat = now();
   }
@@ -214,7 +225,7 @@ export async function generateBabAction({ proyekId = '', bab = 1, arahan = '' } 
   saveDb();
   revalidatePath(`/dashboard/member/studio/${proyekId}`);
   revalidatePath('/dashboard/member/kredit');
-  return { ok: true, biaya: biayaTotal, jumlah: targets.length };
+  return { ok: true, biaya: biayaTotal, jumlah: targets.length, mesin: jumlahAi ? 'ai' : 'template', jumlahAi };
 }
 
 export async function simpanKontenSubbabAction({ proyekId = '', bab = 1, subId = '', konten = '' } = {}) {

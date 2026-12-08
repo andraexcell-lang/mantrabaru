@@ -3,6 +3,7 @@ import { getCurrentUser } from '@/lib/auth';
 import { getDb } from '@/lib/db';
 import StudioEditor from '@/components/StudioEditor';
 import StudioLive, { bacaRekamanStudio } from '@/components/StudioLive';
+import { konfigDari, aiSiap, alasanBelumSiap } from '@/lib/ai-provider';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,5 +23,12 @@ export default async function StudioProyekPage({ params }) {
   if (rekaman) return <StudioLive id={id} html={rekaman} />;
 
   if (!proyek) notFound();
-  return <StudioEditor proyek={JSON.parse(JSON.stringify(proyek))} />;
+  const konfig = konfigDari(db);
+  return (
+    <StudioEditor
+      proyek={JSON.parse(JSON.stringify(proyek))}
+      aiAktif={aiSiap(konfig)}
+      aiAlasan={alasanBelumSiap(konfig)}
+    />
+  );
 }

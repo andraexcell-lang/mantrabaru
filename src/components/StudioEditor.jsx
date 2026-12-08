@@ -33,7 +33,10 @@ const studiLabel = (n) => {
   return `Studi terdahulu: ${n} (1 paragraf/studi)`;
 };
 
-export default function StudioEditor({ proyek }) {
+// Penanda protokol streaming dari /api/ai/generate.
+const MARK = { META: '[[MANTRA-META]]', SELESAI: '[[MANTRA-SELESAI]]', GALAT: '[[MANTRA-GALAT]]' };
+
+export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' }) {
   const router = useRouter();
   const awal = proyek.bab?.[0]?.sub?.[0]?.id || '';
   const [subId, setSubId] = useState(awal);
@@ -64,6 +67,10 @@ export default function StudioEditor({ proyek }) {
     if (antreRef.current) clearInterval(antreRef.current);
     setAntre({ persen: 100, teks: '✅ Draf selesai ditulis.' });
     setTimeout(() => setAntre(null), 1400);
+  }
+  function berhentiAntre() {
+    if (antreRef.current) clearInterval(antreRef.current);
+    setAntre(null);
   }
   function tutupDisclaimer() {
     try { localStorage.setItem('mr-disclaimer-ok', '1'); } catch {}
@@ -135,6 +142,70 @@ export default function StudioEditor({ proyek }) {
     if (!r.ok) { tanganiError(r); return; }
     toast(`Bab ${bab.nomor} dibuat ulang (${r.jumlah} sub-bab, −${r.biaya} kredit).`, 'ok');
     router.refresh();
+  }
+
+  // Menulis sub-bab memakai mesin AI sungguhan; jawaban mengalir per paragraf.
+  async function streamAi() {
+    if (!sub || !aiAktif) return;
+    setMuat('stream');
+    mulaiAntre();
+    let buf = '';
+    let isi = '';
+    const tulis = (html) => { if (editorRef.current) editorRef.current.innerHTML = html; };
+    try {
+      const res = await fetch('/api/ai/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ proyekId: proyek.id, bab: bab.nomor, subId: sub.id, arahan }),
+      });
+      if (!res.ok || !res.body) {
+        const j = await res.json().catch(() => ({}));
+        berhentiAntre();
+        setMuat('');
+        tanganiError({ ok: false, code: j.code, error: j.error || `Gagal menulis (${res.status}).` });
+        return;
+      }
+      const reader = res.body.getReader();
+      const dec = new TextDecoder();
+      let meta = null;
+      let selesai = null;
+      let galat = '';
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        if (!meta && buf.startsWith(MARK.META)) {
+          const nl = buf.indexOf('\n');
+          if (nl !== -1) { try { meta = JSON.parse(buf.slice(MARK.META.length, nl)); } catch {} buf = buf.slice(nl + 1); }
+        }
+        const iSelesai = meta ? buf.indexOf(MARK.SELESAI) : -1;
+        if (iSelesai !== -1) {
+          isi = buf.slice(0, iSelesai).replace(/\n$/, '');
+          try { selesai = JSON.parse(buf.slice(iSelesai + MARK.SELESAI.length)); } catch {}
+          buf = '';
+          break;
+        }
+        const iGalat = meta ? buf.indexOf(MARK.GALAT) : -1;
+        if (iGalat !== -1) {
+          isi = buf.slice(0, iGalat).replace(/\n$/, '');
+          galat = buf.slice(iGalat + MARK.GALAT.length).trim();
+          buf = '';
+          break;
+        }
+        if (meta) { isi = buf; tulis(isi); }
+      }
+      if (galat) { berhentiAntre(); setMuat(''); tanganiError({ ok: false, error: galat }); return; }
+      if (isi) tulis(isi);
+      selesaiAntre();
+      setMuat('');
+      const kata = selesai?.kata || 0;
+      toast(selesai?.biaya > 0 ? `Draf AI selesai (${kata} kata, −${selesai.biaya} kredit).` : `Draf AI selesai (${kata} kata).`, 'ok');
+      router.refresh();
+    } catch (e) {
+      berhentiAntre();
+      setMuat('');
+      toast('Gagal menulis: ' + String(e?.message || e), 'error');
+    }
   }
 
   async function aksiNaskah(mode) {
@@ -347,6 +418,11 @@ export default function StudioEditor({ proyek }) {
             <button className="btn-primary btn-sm" onClick={generate} disabled={muat === 'generate'}>
               {muat === 'generate' ? 'Membuat…' : `✨ Generate (−${sub?.kredit || 6} kredit)`}
             </button>
+            {aiAktif && (
+              <button className="btn-ghost btn-sm" onClick={streamAi} disabled={muat === 'stream'} title="Jawaban mengalir per paragraf (mesin AI sungguhan)">
+                {muat === 'stream' ? 'Mengalir…' : '⚡ Generate AI (stream)'}
+              </button>
+            )}
             <button className="btn-ghost btn-sm" onClick={generateBab} disabled={muat === 'gantibab'}>
               {muat === 'gantibab' ? 'Memproses…' : '⟳ Generate Ulang Bab'}
             </button>

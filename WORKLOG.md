@@ -1521,6 +1521,65 @@ Catatan penting: halaman **daftar** `/dashboard/member` & `/dashboard/member/pro
 statis** capture live, jadi proyek baru **tidak muncul** di daftar itu (tetap identik dengan live);
 proyek tetap bisa dibuka lewat URL `studio/<id>` dan muncul di editor studio.
 
+## 7af. Sesi lanjutan 29 (2026-12-08) — MESIN AI SUNGGUHAN + PENGATURAN API KEY DI ADMIN
+
+Tujuan (permintaan user): replika harus punya **mesin AI sungguhan** (bukan template deterministik),
+dengan 4 bagian — (1) Provider OpenAI-compatible, (2) Prompt per sub-bab (persona akademik + variabel
+X1/X2/Y + metode + APA 7th + panjang minimal + larangan mengarang), (3) RAG referensi nyata + DOI +
+tombol verifikasi, (4) Streaming + kredit per bab. **Plus**: halaman admin untuk mengatur API key.
+
+Semua **selesai & teruji**. Mesin AI tetap **OPSIONAL** — bila belum diatur/gagal, replika otomatis
+kembali ke template deterministik (`s.sumber='template'`) sehingga tidak pernah rusak.
+
+### 1) Berkas BARU
+| Berkas | Isi |
+|---|---|
+| `src/lib/ai-provider.js` | Provider OpenAI-compatible: `PENYEDIA` (Ollama/gratis-offline, OpenAI, Groq, Gemini, Kustom), `konfigDari` (db.ai → env → bawaan), `aiSiap`/`alasanBelumSiap`, `konfigPublik` (kunci **selalu tersamar**), `tanyaAi` (non-stream), `alirkanAi` (parse SSE `data:` → delta), `ujiAi`. Tanpa dependensi eksternal. |
+| `src/lib/prompt-naskah.js` | Persona penulis akademik (`sistemNaskah`: HTML `<p>`, sitasi APA 7th, larangan mengarang angka/klise), `variabelProyek` (X1/X2/Y dari `analisisJudul`), `promptSubbab` (DATA PROYEK + TUGAS + DAFTAR REFERENSI + ARAHAN + panjang minimal), `daftarReferensiUntukPrompt` (kosong → larang sitasi), `rapikanNaskahAi`, `hitungKata/Paragraf`. |
+| `src/lib/rag.js` | RAG referensi nyata: `cariCrossref` (api.crossref.org), `cariSemanticScholar` (graph API), `cariSinta` (filter katalog SINTA), `gabungReferensi` (dedupe DOI/judul), `normalkan`, `verifikasiDoi`, `sitasiDalamTeks`, `formatDaftarReferensi`. **Tahan-offline** (tak pernah throw; galat diisi penjelasan). |
+| `src/lib/ai-log.js` | `catatLogAi` (maks 30 entri: penyedia, model, token, kredit, kata, paragraf, ms, ok), `perkiraToken`, `ringkasPemakaian`. |
+| `src/lib/ai-naskah.js` | Jembatan: `referensiUntukProyek` (prioritas `db.referensiProyek[proyek]` → katalog diskor relevansi), `susunPromptSubbab`, `tulisSubbabAi` (provider → prompt → log, sukses & gagal). |
+| `src/server/actions/ai.js` | Aksi server: `simpanPengaturanAiAction`, `ujiAiAction`, `statusAiAction`, `daftarPenyediaAiAction`, `periksaAiAction`, `cariReferensiAiAction` (simpan ke `db.referensiProyek`, maks 60), `daftarReferensiAiAction`, `verifikasiReferensiAiAction`, `hapusReferensiAiAction`, `tulisAiAction` (non-stream, potong kredit sekali per bab + refund bila gagal). |
+| `src/app/api/ai/generate/route.js` | **Streaming** `POST /api/ai/generate` (`text/plain`) dengan penanda `[[MANTRA-META]]`/`[[MANTRA-SELESAI]]`/`[[MANTRA-GALAT]]`. Auth + langganan + `biayaBab`; potong kredit **sekali per bab**; `for await alirkanAi` → kirim potongan per paragraf; simpan `konten/status='draf'/sumber='ai'`; refund + log `ok:false` bila gagal (kode 401/402/404/400). |
+| `src/components/PengaturanAiAksi.jsx` | Form admin (klien): Aktifkan AI, Penyedia, nama model, Base URL, **API key** (`type=password`, hint tersamar), Hapus kunci, toggle RAG, slider suhu, Max token, min paragraf, tombol **Uji sambungan** + badge status; panel **RAG** (pilih proyek, kata kunci, **Cari & simpan**, tabel hasil + **Verifikasi**/**Buang**). |
+| `src/app/dashboard/admin/ai/page.js` | Halaman **Admin → Mesin AI**: 4 StatCard (status, panggilan AI, token, referensi RAG), form di atas, tabel petunjuk per penyedia, tabel log pemakaian (30 entri). |
+| `scripts/_ai-stub.mjs` | Stub **OpenAI-compatible** (port 8787, `/v1/models`, `/v1/chat/completions` JSON + SSE) untuk uji end-to-end tanpa internet. Mengutip referensi yang disuntikkan → membuktikan RAG. |
+| `scripts/_uji-*.mjs` | `_uji-provider.mjs` (tanyaAi/ujiAi), `_uji-ai.mjs` (login → stream → periksa penanda), `_uji-admin-page.mjs`, `_uji-admin-edge.mjs` (UI admin di Edge), `_uji-konfig.mjs` (anti-bocor kunci), `_uji-stream-edge.mjs`. |
+
+### 2) Berkas DIUBAH
+- `src/server/actions/judul.js` (`generateSubbabAction`) & `src/server/actions/proyek.js` (`generateBabAction`):
+  pakai `tulisSubbabAi` bila `aiSiap(konfigDari(db))`; bila gagal → fallback `generateSubbab` + `s.sumber`.
+- `src/components/AdminShell.jsx`: + menu `{ href:'/dashboard/admin/ai', label:'Mesin AI', ikon:'sparkles' }`.
+- `src/components/StudioEditor.jsx`: + prop `aiAktif/aiAlasan`, fungsi `streamAi()` (baca stream, pisah penanda,
+  tulis bertahap ke `editorRef`), tombol **⚡ Generate AI (stream)** (hanya muncul bila AI aktif), `berhentiAntre()`.
+- `src/app/dashboard/member/studio/[id]/page.js`: kirim `aiAktif={aiSiap(konfig)}` + `aiAlasan`.
+
+### 3) Hasil uji (semua HIJAU, stub lokal `127.0.0.1:8787/v1`, model `stub-akademik`)
+- `tanyaAi` ok (model/menit/token), `ujiAi` ok (non-stream).
+- **Streaming** `POST /api/ai/generate` → 200 `text/plain`; `META {biaya:6, referensi:2}` → 49–55 potongan →
+  `SELESAI {kata:225, paragraf:5, biaya:6}`. Sub-bab tersimpan `status='draf'`, `sumber='ai'`, `proyek.kreditTerpakai=6`,
+  saldo −6, **ledger** `Tulis AI (stream) Pendahuluan — 1.1 Latar Belakang` −6, **log** 1 entri (token ≈ masuk 45/keluar 440).
+- **RAG anti-halusinasi**: 2 referensi disuntik → naskah memuat paragraf
+  `Sejalan dengan uraian tersebut, Hasibuan, M. (2019) … diperkuat oleh Robbins, S. P. (2021) …` (persis sumber, tanpa karangan).
+- **Kredit sekali per bab**: panggilan ke-2 (bab sudah dibayar) → `biaya:0`.
+- **Admin (Edge, sesi admin)**: halaman `/dashboard/admin/ai` 200; isi penyedia *Kustom* + Base URL + model →
+  **“Sambungan berhasil (stub-akademik, 8 ms).”** → Simpan → badge **“AI siap dipakai”**.
+- **Anti-bocor kunci**: `konfigPublik` hanya memberi `sk-••••abcd`; HTML halaman **tidak** memuat kunci asli.
+- **Identitas SSR**: `_banding-fresh-all.mjs` → **199 identik | 0 beda | 2 CSR | 0 err** (tetap, tidak ada regresi).
+- `npm run build` sukses; `/api/ai/generate` & `/dashboard/admin/ai` ter-build; `/api/health` ok.
+
+### 4) Keputusan & catatan
+- Halaman admin AI = **route terpisah** `/dashboard/admin/ai` (capture live tidak memuat halaman admin → aman untuk identitas 199/0).
+- Kunci API disimpan di `.data/db.json` (gitignored) + fallback env (`MR_AI_KEY`/`OPENAI_API_KEY`/`MR_AI_BASE_URL`/`MR_AI_MODEL`).
+- Saat sesi ini selesai, `db.ai` **dikembalikan ke bawaan (nonaktif)** dan data uji dibersihkan agar replika tetap “bersih”
+  sampai user memasukkan kunci sendiri. Mesin AI aktif hanya setelah diatur di halaman admin.
+
+### 5) Cara pakai (user)
+1. Nyalakan penyedia: **Ollama** lokal (`ollama serve` + `ollama pull llama3.1`) atau isi API key OpenAI/Groq/Gemini.
+2. Buka **Dashboard → Mesin AI** (`/dashboard/admin/ai`), centang *Aktifkan AI*, pilih penyedia, klik **Uji sambungan**, lalu **Simpan**.
+3. (Opsional) Di panel **RAG**: pilih proyek, tulis kata kunci, **Cari & simpan** (Crossref/Semantic Scholar/SINTA + DOI), **Verifikasi**.
+4. Buka **Studio** proyek → tombol **⚡ Generate AI (stream)** menulis naskah mengalir per paragraf (kredit 6/bab untuk Bab I–IV, 2 untuk Bab V).
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.
