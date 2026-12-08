@@ -1489,6 +1489,9 @@ Alat bantu baru: `scripts/_diff-sisa.mjs` (diff LCS per-halaman + login cookie),
 (banding rekaman vs capture fresh), `scripts/_teks.mjs` (cetak simpul teks `<main>` live).
 **2 CSR** tetap tak-banding: `asisten`, `dashboard__member__penulisan` (`<main>` live kosong pada SSR).
 
+**Push GitHub:** masih **gagal** (jaringan tidak stabil: DNS/port 443 reset). Commit lokal ada
+`1195303` & `7953cdc` menunggu push. Helper retry: `push.bat` (jalankan saat internet stabil).
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.
