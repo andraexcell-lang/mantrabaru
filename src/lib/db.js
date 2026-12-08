@@ -97,6 +97,8 @@ function initial() {
       { id: 'ak2', userId, nama: 'Plugin Word', kunci: 'mtr_lSb10QzfA9nD3hJ7tU2cE5rG8kM4pX', dibuat: '2026-10-05T06:02:00.000Z', terakhir: '2026-10-05T08:15:00.000Z' },
       { id: 'ak3', userId, nama: 'Plugin Word', kunci: 'mtr_4z4uK8-N1pQ6yT0vB5mC9dF3hJ7kL2s', dibuat: '2026-10-05T11:31:00.000Z', terakhir: '2026-10-12T09:20:00.000Z' },
     ],
+    // Kunci AI tambahan untuk sistem fallback (diisi dari Admin → Mesin AI).
+    aiKunci: [],
     affiliate: {
       [userId]: { kode: 'DEDI10', klik: 42, pendaftar: 3, komisi: 47700, saldo: 47700, dicairkan: 0, persen: 10 },
     },

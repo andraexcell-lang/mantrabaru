@@ -1,6 +1,6 @@
 // ============================================================================
-// RAG REFERENSI — mengambil referensi NYATA dari sumber luar (Crossref,
-// Semantic Scholar, SINTA) supaya sitasi di naskah tidak halusinasi.
+// RAG REFERENSI — mengambil referensi NYATA dari sumber luar (Crossref, OpenAlex,
+// DOAJ, Semantic Scholar, SINTA) supaya sitasi di naskah tidak halusinasi.
 // Semua fungsi TAHAN-OFFLINE: bila jaringan mati, mengembalikan { ok:false, galat }
 // dan tidak pernah melempar exception ke pemanggil.
 // Hasil disimpan di db.referensiProyek[proyekId] (lihat server/actions/ai.js).
@@ -10,7 +10,7 @@ import { REFERENSI } from './seed/referensi.js';
 const UA = 'MantraRiset/1.0 (mailto:andraexcell@gmail.com)';
 const TIMEOUT = 12000;
 
-export const SUMBER = { CROSSREF: 'Crossref', SEMANTIC: 'Semantic Scholar', SINTA: 'SINTA', UNGGAHAN: 'Unggahan', REKAMAN: 'Rekaman' };
+export const SUMBER = { CROSSREF: 'Crossref', OPENALEX: 'OpenAlex', DOAJ: 'DOAJ', SEMANTIC: 'Semantic Scholar', SINTA: 'SINTA', UNGGAHAN: 'Unggahan', REKAMAN: 'Rekaman' };
 
 function bersih(teks = '') {
   return String(teks).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -26,22 +26,28 @@ function namaPertama(a = []) {
 }
 
 async function ambilJson(url, opsi = {}) {
-  try {
-    const res = await fetch(url, {
-      headers: { 'User-Agent': UA, Accept: 'application/json', ...(opsi.headers || {}) },
-      signal: AbortSignal.timeout(opsi.timeout || TIMEOUT),
-      cache: 'no-store',
-    });
-    if (!res.ok) {
-      const pesan = res.status === 429 ? 'Permintaan dibatasi sumber (429). Coba lagi beberapa saat lagi.' : `Sumber menolak permintaan (${res.status}).`;
-      return { ok: false, galat: pesan, status: res.status };
+  // Jaringan bisa flaky: coba ulang sekali untuk kegagalan jaringan (bukan galat HTTP).
+  const percobaan = opsi.ulang ?? 2;
+  let galatTerakhir = '';
+  for (let i = 0; i < percobaan; i += 1) {
+    try {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': UA, Accept: 'application/json', ...(opsi.headers || {}) },
+        signal: AbortSignal.timeout(opsi.timeout || TIMEOUT),
+        cache: 'no-store',
+      });
+      if (!res.ok) {
+        const pesan = res.status === 429 ? 'Permintaan dibatasi sumber (429). Coba lagi beberapa saat lagi.' : `Sumber menolak permintaan (${res.status}).`;
+        return { ok: false, galat: pesan, status: res.status };
+      }
+      return { ok: true, data: await res.json() };
+    } catch (e) {
+      const m = String(e?.message || e);
+      galatTerakhir = /timeout|abort/i.test(m) ? 'Waktu habis menghubungi sumber referensi (jaringan lambat/offline).' : 'Tidak dapat menghubungi sumber referensi — periksa koneksi internet.';
+      if (i + 1 < percobaan) await new Promise((r) => setTimeout(r, 900));
     }
-    return { ok: true, data: await res.json() };
-  } catch (e) {
-    const m = String(e?.message || e);
-    if (/timeout|abort/i.test(m)) return { ok: false, galat: 'Waktu habis menghubungi sumber referensi (jaringan lambat/offline).' };
-    return { ok: false, galat: 'Tidak dapat menghubungi sumber referensi — periksa koneksi internet.' };
   }
+  return { ok: false, galat: galatTerakhir };
 }
 
 // ---------- normalisasi satu bentuk referensi internal ----------------------
@@ -69,7 +75,7 @@ export function normalkan(r = {}) {
 // ---------- Crossref --------------------------------------------------------
 export async function cariCrossref(kueri = '', { limit = 15, tahun = '' } = {}) {
   if (!String(kueri).trim()) return { ok: false, galat: 'Kata kunci kosong.', hasil: [] };
-  const q = new URLSearchParams({ 'query.bibliographic': String(kueri).trim(), rows: String(Math.min(limit, 25)), select: 'DOI,title,author,issued,container-title,abstract,type,URL' });
+  const q = new URLSearchParams({ 'query.bibliographic': String(kueri).trim(), rows: String(Math.min(limit, 25)), select: 'DOI,title,author,issued,container-title,abstract,type,URL', mailto: 'andraexcell@gmail.com' });
   if (tahun) q.set('filter', `from-pub-date:${tahun}-01-01`);
   const r = await ambilJson(`https://api.crossref.org/works?${q.toString()}`);
   if (!r.ok) return { ok: false, galat: r.galat, hasil: [] };
@@ -115,6 +121,69 @@ export async function cariSemanticScholar(kueri = '', { limit = 15 } = {}) {
   return { ok: true, hasil, galat: '' };
 }
 
+// ---------- OpenAlex (tanpa kunci; kolam "polite" via mailto) ----------------
+export async function cariOpenAlex(kueri = '', { limit = 15, tahun = '' } = {}) {
+  if (!String(kueri).trim()) return { ok: false, galat: 'Kata kunci kosong.', hasil: [] };
+  const q = new URLSearchParams({ search: String(kueri).trim(), per_page: String(Math.min(limit, 50)), mailto: 'andraexcell@gmail.com' });
+  if (tahun) q.set('filter', `from_publication_date:${tahun}-01-01`);
+  const r = await ambilJson(`https://api.openalex.org/works?${q.toString()}`);
+  if (!r.ok) return { ok: false, galat: r.galat, hasil: [] };
+  const items = r.data?.results || [];
+  const hasil = items
+    .filter((it) => it.title)
+    .map((it) =>
+      normalkan({
+        penulis: (it.authorships || []).slice(0, 3).map((a) => a?.author?.display_name).filter(Boolean).join('; '),
+        tahun: it.publication_year,
+        judul: it.title,
+        jurnal: it.primary_location?.source?.display_name || it.host_venue?.display_name,
+        doi: String(it.doi || '').replace(/^https?:\/\/doi\.org\//i, ''),
+        abstrak: it.abstract_inverted_index ? abstrakDariIndeks(it.abstract_inverted_index) : '',
+        sumber: SUMBER.OPENALEX,
+        url: it.doi || it.id,
+      }),
+    );
+  return { ok: true, hasil, galat: '' };
+}
+
+// OpenAlex menyimpan abstrak sebagai indeks kata → susun ulang jadi kalimat.
+function abstrakDariIndeks(indeks) {
+  try {
+    const posisi = [];
+    for (const [kata, idx] of Object.entries(indeks || {})) {
+      for (const p of idx) posisi.push([p, kata]);
+    }
+    return posisi.sort((a, b) => a[0] - b[0]).map((x) => x[1]).join(' ').slice(0, 900);
+  } catch {
+    return '';
+  }
+}
+
+// ---------- DOAJ (akses terbuka; tanpa kunci) --------------------------------
+export async function cariDoaj(kueri = '', { limit = 15 } = {}) {
+  if (!String(kueri).trim()) return { ok: false, galat: 'Kata kunci kosong.', hasil: [] };
+  const q = new URLSearchParams({ pageSize: String(Math.min(limit, 50)) });
+  const r = await ambilJson(`https://doaj.org/api/search/articles/${encodeURIComponent(String(kueri).trim())}?${q.toString()}`);
+  if (!r.ok) return { ok: false, galat: r.galat, hasil: [] };
+  const items = r.data?.results || [];
+  const hasil = items
+    .filter((it) => it.bibjson?.title)
+    .map((it) => {
+      const b = it.bibjson || {};
+      return normalkan({
+        penulis: (b.author || []).slice(0, 3).map((a) => a.name).filter(Boolean).join('; '),
+        tahun: b.year,
+        judul: b.title,
+        jurnal: b.journal?.title,
+        doi: (b.identifier || []).find((x) => x.type === 'doi')?.id,
+        abstrak: b.abstract,
+        sumber: SUMBER.DOAJ,
+        url: (b.link || [])[0]?.url,
+      });
+    });
+  return { ok: true, hasil, galat: '' };
+}
+
 // ---------- SINTA (tanpa API publik → pakai katalog lokal replika) ----------
 export async function cariSinta(kueri = '', { limit = 15 } = {}) {
   const q = String(kueri).toLowerCase().trim();
@@ -136,9 +205,11 @@ export function gabungReferensi(daftar = []) {
   return [...peta.values()];
 }
 
-export async function cariSemua(kueri, { limit = 24, sumber = ['crossref', 'semantic', 'sinta'] } = {}) {
+export async function cariSemua(kueri, { limit = 24, sumber = ['crossref', 'openalex', 'doaj', 'semantic', 'sinta'] } = {}) {
   const tugas = [];
   if (sumber.includes('crossref')) tugas.push(cariCrossref(kueri, { limit }));
+  if (sumber.includes('openalex')) tugas.push(cariOpenAlex(kueri, { limit }));
+  if (sumber.includes('doaj')) tugas.push(cariDoaj(kueri, { limit }));
   if (sumber.includes('semantic')) tugas.push(cariSemanticScholar(kueri, { limit }));
   if (sumber.includes('sinta')) tugas.push(cariSinta(kueri, { limit }));
   const hasil = await Promise.all(tugas);
@@ -155,7 +226,7 @@ export async function cariSemua(kueri, { limit = 24, sumber = ['crossref', 'sema
 export async function verifikasiDoi(doi = '') {
   const bersihDoi = String(doi || '').replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').trim();
   if (!bersihDoi) return { ok: false, ada: false, galat: 'Referensi ini tidak punya DOI — tidak bisa diverifikasi otomatis.' };
-  const r = await ambilJson(`https://api.crossref.org/works/${encodeURIComponent(bersihDoi)}`);
+  const r = await ambilJson(`https://api.crossref.org/works/${encodeURIComponent(bersihDoi)}`, { timeout: 20000, ulang: 2 });
   if (!r.ok) return { ok: false, ada: false, galat: r.galat };
   const it = r.data?.message;
   if (!it) return { ok: false, ada: false, galat: 'DOI tidak ditemukan di Crossref (kemungkinan referensi tidak nyata).' };

@@ -159,7 +159,7 @@ export default function PengaturanAiAksi({ awal, penyedia = [], daftarProyek = [
           </Field>
 
           <Field label="API key" hint={status.kunci ? `Tersimpan: ${status.kunci} — biarkan kosong bila tidak ingin mengubah.` : 'Belum ada kunci tersimpan.'}>
-            <input className="field" type="password" autoComplete="off" value={f.apiKey} onChange={(e) => set('apiKey', e.target.value)} placeholder={status.kunci || 'sk-… (opsional untuk Ollama)'} />
+            <input className="field" type="password" name="apiKeyAiUtama" autoComplete="new-password" value={f.apiKey} onChange={(e) => set('apiKey', e.target.value)} placeholder={status.kunci || 'sk-… (opsional untuk Ollama)'} />
           </Field>
 
           <label className="flex items-center gap-2">
@@ -217,7 +217,7 @@ export default function PengaturanAiAksi({ awal, penyedia = [], daftarProyek = [
             </select>
           </label>
           <label className="block">
-            <span className="label">Kata kunci referensi (Crossref · Semantic Scholar · SINTA)</span>
+            <span className="label">Kata kunci referensi (Crossref · OpenAlex · DOAJ · Semantic Scholar · SINTA)</span>
             <input className="field" value={rag.kueri} onChange={(e) => setRag((s) => ({ ...s, kueri: e.target.value }))} placeholder="mis. motivasi kerja kinerja pegawai" />
           </label>
           <button type="button" className="btn-dark btn-sm" onClick={cariReferensi} disabled={rag.sibuk}>{rag.sibuk ? 'Mencari…' : '🔎 Cari & simpan'}</button>

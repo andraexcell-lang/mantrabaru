@@ -1,8 +1,9 @@
 import { getDb } from '@/lib/db.js';
-import { konfigPublik, PENYEDIA, alasanBelumSiap, konfigDari } from '@/lib/ai-provider';
+import { konfigPublik, PENYEDIA, alasanBelumSiap, konfigDari, ringkasKunci, jalurAi } from '@/lib/ai-provider';
 import { ringkasPemakaian } from '@/lib/ai-log';
 import { StatCard, Judul, Badge, Kosong } from '@/components/AdminUi';
 import PengaturanAiAksi from '@/components/PengaturanAiAksi';
+import KunciAiAksi from '@/components/KunciAiAksi';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin — AI' };
@@ -24,6 +25,8 @@ export default async function AdminAiPage() {
   const log = db.ai?.log || [];
   const daftarProyek = (db.proyek || []).slice(0, 25).map((p) => ({ id: p.id, judul: p.judul }));
   const jumlahReferensi = Object.values(db.referensiProyek || {}).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0);
+  const kunci = ringkasKunci(db);
+  const jumlahJalur = jalurAi(db).length;
 
   return (
     <div className="space-y-4">
@@ -38,6 +41,7 @@ export default async function AdminAiPage() {
         <StatCard label="Panggilan AI" nilai={ringkas.panggilan} sub={`${ringkas.gagal} gagal · terakhir ${JAM(ringkas.terakhir)}`} ikon="trending-up" warna="biru" />
         <StatCard label="Token Terpakai" nilai={ringkas.token.toLocaleString('id-ID')} sub="masuk + keluar (perkiraan pada streaming)" ikon="coins" warna="ungu" />
         <StatCard label="Referensi RAG" nilai={jumlahReferensi.toLocaleString('id-ID')} sub="tersimpan di proyek (nyata + DOI)" ikon="book-open" warna="emas" />
+        <StatCard label="Jalur Fallback Kunci AI" nilai={`${jumlahJalur} kunci`} sub={`${kunci.filter((k) => k.aktif && k.siap).length} aktif & siap · dialihkan otomatis saat limit`} ikon="list-checks" warna={jumlahJalur > 1 ? 'hijau' : 'slate'} />
       </div>
 
       <section className="card-pad">
@@ -49,6 +53,18 @@ export default async function AdminAiPage() {
         />
         <div className="mt-3">
           <PengaturanAiAksi awal={publik} penyedia={PENYEDIA} daftarProyek={daftarProyek} />
+        </div>
+      </section>
+
+      <section className="card-pad">
+        <Judul
+          ikon="list-checks"
+          judul="Banyak Kunci AI — Sistem Fallback"
+          sub="Tambahkan beberapa API key. Bila kunci ke-1 kena limit (401/402/429) atau server mati, permintaan otomatis dialihkan ke kunci berikutnya menurut Prioritas."
+          aksi={<Badge warna={jumlahJalur > 1 ? 'hijau' : 'abu'}>{jumlahJalur} kunci di jalur</Badge>}
+        />
+        <div className="mt-3">
+          <KunciAiAksi awal={kunci} penyedia={PENYEDIA} />
         </div>
       </section>
 

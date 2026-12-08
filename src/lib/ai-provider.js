@@ -173,6 +173,89 @@ export function konfigPublik(db) {
   };
 }
 
+// ---- BANYAK KUNCI + FALLBACK -------------------------------------------------
+// db.aiKunci = [{ id, nama, penyedia, baseUrl, model, apiKey, aktif, prioritas }]
+export function samarkanKunci(k) {
+  const s = String(k || '');
+  if (!s) return '';
+  if (s.length <= 10) return `${s.slice(0, 3)}••••`;
+  return `${s.slice(0, 4)}••••${s.slice(-4)}`;
+}
+
+// Normalisasi satu entri kunci tersimpan → konfigurasi siap pakai.
+export function konfigKunci(db, item = {}) {
+  const global = konfigDari(db);
+  const info = penyediaInfo(item.penyedia || global.penyedia);
+  return {
+    ...global,
+    penyedia: item.penyedia || global.penyedia,
+    baseUrl: (String(item.baseUrl || '').trim() || info.baseUrl || '').replace(/\/+$/, ''),
+    model: String(item.model || '').trim() || info.model,
+    apiKey: String(item.apiKey || '').trim(),
+    butuhKunci: info.butuhKunci,
+    aktif: item.aktif !== false,
+    namaKunci: item.nama || info.nama,
+    idKunci: item.id || '',
+  };
+}
+
+// Urutan percobaan: kunci utama dulu, lalu kunci tambahan menurut prioritas.
+export function jalurAi(db) {
+  const utama = konfigDari(db);
+  const daftar = [];
+  if (aiSiap(utama)) daftar.push({ ...utama, namaKunci: 'UTAMA' });
+  const ekstra = (db?.aiKunci || [])
+    .filter((k) => k && k.aktif !== false)
+    .slice()
+    .sort((a, b) => (Number(a.prioritas ?? 100) - Number(b.prioritas ?? 100)) || String(a.dibuat || '').localeCompare(String(b.dibuat || '')));
+  for (const k of ekstra) {
+    const cfg = konfigKunci(db, k);
+    if (aiSiap(cfg)) daftar.push(cfg);
+  }
+  return daftar;
+}
+
+// Versi aman untuk klien: tanpa kunci asli.
+export function ringkasKunci(db) {
+  const utama = konfigDari(db);
+  const baris = [
+    {
+      id: 'utama',
+      nama: 'Kunci utama (form di atas)',
+      penyedia: utama.penyedia,
+      penyediaNama: penyediaInfo(utama.penyedia).nama,
+      baseUrl: utama.baseUrl,
+      model: utama.model,
+      tersamar: samarkanKunci(utama.apiKey),
+      siap: aiSiap(utama),
+      aktif: !!utama.aktif,
+      prioritas: 0,
+      utama: true,
+      alasan: alasanBelumSiap(utama),
+    },
+  ];
+  for (const k of (db?.aiKunci || []).slice().sort((a, b) => Number(a.prioritas ?? 100) - Number(b.prioritas ?? 100))) {
+    const cfg = konfigKunci(db, k);
+    baris.push({
+      id: k.id,
+      nama: k.nama || penyediaInfo(k.penyedia).nama,
+      penyedia: k.penyedia,
+      penyediaNama: penyediaInfo(k.penyedia).nama,
+      baseUrl: cfg.baseUrl,
+      model: cfg.model,
+      tersamar: samarkanKunci(k.apiKey),
+      siap: aiSiap(cfg),
+      aktif: k.aktif !== false,
+      prioritas: Number(k.prioritas ?? 100),
+      utama: false,
+      alasan: alasanBelumSiap(cfg),
+      terakhir: k.terakhir || null,
+      statusTerakhir: k.statusTerakhir || '',
+    });
+  }
+  return baris;
+}
+
 function headers(konfig) {
   const h = { 'Content-Type': 'application/json' };
   if (konfig.apiKey) h.Authorization = `Bearer ${konfig.apiKey}`;
@@ -204,9 +287,9 @@ function susunBody(konfig, { sistem = '', prompt = '', suhu, maxToken, stream = 
 }
 
 // ---- non-streaming -----------------------------------------------------------
-export async function tanyaAi(konfig, opsi = {}) {
+async function cobaTanya(konfig, opsi = {}) {
   const mulai = Date.now();
-  if (!aiSiap(konfig)) return { ok: false, galat: alasanBelumSiap(konfig) || 'AI belum siap.' };
+  if (!aiSiap(konfig)) return { ok: false, galat: alasanBelumSiap(konfig) || 'AI belum siap.', penyedia: konfig.penyedia, model: konfig.model };
   try {
     const res = await fetch(`${konfig.baseUrl}/chat/completions`, {
       method: 'POST',
@@ -215,25 +298,51 @@ export async function tanyaAi(konfig, opsi = {}) {
       signal: AbortSignal.timeout(Number(konfig.timeoutMs) || 180000),
     });
     const teksMentah = await res.text();
-    if (!res.ok) return { ok: false, galat: pesanGalat(res.status, teksMentah), status: res.status };
+    if (!res.ok) return { ok: false, galat: pesanGalat(res.status, teksMentah), status: res.status, penyedia: konfig.penyedia, model: konfig.model };
     let data = {};
-    try { data = JSON.parse(teksMentah); } catch { return { ok: false, galat: 'Balasan penyedia bukan JSON yang sah.' }; }
+    try { data = JSON.parse(teksMentah); } catch { return { ok: false, galat: 'Balasan penyedia bukan JSON yang sah.', penyedia: konfig.penyedia, model: konfig.model }; }
     const teks = data?.choices?.[0]?.message?.content || '';
-    if (!teks) return { ok: false, galat: 'Penyedia AI mengembalikan jawaban kosong.' };
+    if (!teks) return { ok: false, galat: 'Penyedia AI mengembalikan jawaban kosong.', penyedia: konfig.penyedia, model: konfig.model };
     return {
       ok: true,
       teks,
       model: data.model || konfig.model,
+      penyedia: konfig.penyedia,
+      penyediaUrl: konfig.baseUrl,
+      namaKunci: konfig.namaKunci || '',
       token: { masuk: data?.usage?.prompt_tokens || 0, keluar: data?.usage?.completion_tokens || 0 },
       ms: Date.now() - mulai,
     };
   } catch (e) {
-    return { ok: false, galat: pesanJaringan(e, konfig) };
+    return { ok: false, galat: pesanJaringan(e, konfig), penyedia: konfig.penyedia, model: konfig.model };
   }
 }
 
+// Menerima SATU konfigurasi ATAU daftar konfigurasi (sistem fallback kunci).
+// Bila kunci ke-1 kena 401/402/429/jaringan, otomatis lanjut ke kunci berikutnya.
+export async function tanyaAi(konfig, opsi = {}) {
+  const daftar = (Array.isArray(konfig) ? konfig : [konfig]).filter(Boolean);
+  if (!daftar.length) return { ok: false, galat: 'Belum ada konfigurasi AI.' };
+  const percobaan = [];
+  for (const k of daftar) {
+    const r = await cobaTanya(k, opsi);
+    percobaan.push({ nama: k.namaKunci || penyediaInfo(k.penyedia).nama, penyedia: k.penyedia, model: k.model, ok: r.ok, galat: r.galat || '', status: r.status || 0 });
+    if (r.ok) return { ...r, percobaan, cadangan: percobaan.length - 1 };
+    // galat konfigurasi (belum siap) → langsung coba berikutnya juga
+  }
+  const terakhir = percobaan[percobaan.length - 1] || {};
+  return {
+    ok: false,
+    galat: percobaan.length > 1
+      ? `Semua ${percobaan.length} kunci AI gagal. Terakhir: ${terakhir.galat || '-'}`
+      : (terakhir.galat || 'AI gagal menjawab.'),
+    percobaan,
+    status: terakhir.status,
+  };
+}
+
 // ---- streaming (Server-Sent Events ala OpenAI) --------------------------------
-export async function* alirkanAi(konfig, opsi = {}) {
+async function* alirkanSatu(konfig, opsi = {}) {
   if (!aiSiap(konfig)) throw new Error(alasanBelumSiap(konfig) || 'AI belum siap.');
   let res;
   try {
@@ -290,6 +399,34 @@ export async function ujiAi(konfig) {
   );
   if (!r.ok) return r;
   return { ok: true, cuplikan: r.teks.trim().slice(0, 400), model: r.model, ms: r.ms, token: r.token };
+}
+
+// Pembungkus fallback: coba kunci ke-1; bila gagal SEBELUM ada teks terkirim,
+// lanjut ke kunci ke-2, dst. Bila sudah terkirim sebagian, galat diteruskan apa adanya.
+export async function* alirkanAi(konfig, opsi = {}) {
+  const daftar = (Array.isArray(konfig) ? konfig : [konfig]).filter(Boolean);
+  if (!daftar.length) throw new Error('Belum ada konfigurasi AI yang aktif.');
+  const gagal = [];
+  for (const k of daftar) {
+    const label = k.namaKunci || penyediaInfo(k.penyedia).nama;
+    let mulai = false;
+    try {
+      for await (const potongan of alirkanSatu(k, opsi)) {
+        mulai = true;
+        yield potongan;
+      }
+      if (mulai) return;
+      gagal.push(`${label}: jawaban kosong`);
+    } catch (e) {
+      if (mulai) throw e;
+      gagal.push(`${label}: ${e.message}`);
+    }
+  }
+  throw new Error(
+    daftar.length > 1
+      ? `Semua ${daftar.length} kunci AI gagal. ${gagal[gagal.length - 1] || ''}`
+      : gagal[0] || 'AI gagal menjawab.',
+  );
 }
 
 // ---- daftar model ({baseUrl}/models) — dipakai tombol "Ambil daftar model" ------

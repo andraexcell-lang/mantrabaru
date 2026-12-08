@@ -7,9 +7,9 @@
 // ============================================================================
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { getDb, saveDb, now } from '@/lib/db';
+import { getDb, saveDb, now, uid } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
-import { AI_DEFAULT, PENYEDIA, penyediaInfo, konfigDari, aiSiap, alasanBelumSiap, konfigPublik, ujiAi, daftarModel } from '@/lib/ai-provider';
+import { AI_DEFAULT, PENYEDIA, penyediaInfo, konfigDari, aiSiap, alasanBelumSiap, konfigPublik, ujiAi, daftarModel, jalurAi, konfigKunci, ringkasKunci } from '@/lib/ai-provider';
 import { catatLogAi, ringkasPemakaian } from '@/lib/ai-log';
 import { cariSemua, verifikasiDoi, gabungReferensi } from '@/lib/rag';
 import { tulisSubbabAi } from '@/lib/ai-naskah';
@@ -113,6 +113,110 @@ export async function daftarModelAiAction({ baseUrl = '', apiKey = '', penyedia 
     : { ok: false, galat: r.galat, pesan: r.galat, model: [] };
 }
 
+// ---------- BANYAK KUNCI AI (FALLBACK) — ADMIN -------------------------------
+export async function daftarKunciAiAction() {
+  await wajibAdmin();
+  const db = getDb();
+  return { ok: true, kunci: ringkasKunci(db), jalur: jalurAi(db).length, penyedia: PENYEDIA.map((p) => ({ id: p.id, nama: p.nama, baseUrl: p.baseUrl, model: p.model })) };
+}
+
+export async function simpanKunciAiAction(fd) {
+  const user = await wajibAdmin();
+  const db = getDb();
+  const id = teks(fd, 'id');
+  const nama = teks(fd, 'nama');
+  const penyedia = teks(fd, 'penyedia') || 'kustom';
+  const info = penyediaInfo(penyedia);
+  const baseUrl = (teks(fd, 'baseUrl') || info.baseUrl || '').replace(/\/+$/, '');
+  const model = teks(fd, 'model') || info.model || '';
+  const apiKeyMasuk = teks(fd, 'apiKey');
+  const aktif = nyala(fd, 'aktif');
+  const prioritas = Math.max(1, Math.min(999, bulat(fd, 'prioritas', 100)));
+
+  if (!baseUrl.startsWith('http')) return { ok: false, galat: 'Base URL harus dimulai http:// atau https://' };
+  if (!model) return { ok: false, galat: 'Nama model wajib diisi (klik "Ambil daftar model" untuk memilih).' };
+
+  db.aiKunci = db.aiKunci || [];
+
+  // "utama" = mengubah pengaturan utama (form di atas), bukan entri baru.
+  if (id === 'utama') {
+    db.ai = { ...(db.ai || {}), penyedia, baseUrl, model, ...(apiKeyMasuk ? { apiKey: apiKeyMasuk } : {}) };
+  } else if (id) {
+    const k = db.aiKunci.find((x) => x.id === id);
+    if (!k) return { ok: false, galat: 'Kunci tidak ditemukan.' };
+    Object.assign(k, { nama: nama || k.nama, penyedia, baseUrl, model, aktif, prioritas, diperbarui: now() });
+    if (apiKeyMasuk) k.apiKey = apiKeyMasuk;
+  } else {
+    if (!apiKeyMasuk && info.butuhKunci) return { ok: false, galat: 'API key wajib diisi untuk penyedia ini.' };
+    db.aiKunci.push({
+      id: uid('ak-'),
+      nama: nama || `${info.nama} #${db.aiKunci.length + 1}`,
+      penyedia, baseUrl, model,
+      apiKey: apiKeyMasuk,
+      aktif, prioritas,
+      dibuat: now(),
+      dibuatOleh: user.email,
+      statusTerakhir: '', terakhir: null,
+    });
+  }
+  saveDb();
+  catatLogAi(db, { jenis: 'simpan-kunci', penyedia, model, penyediaUrl: baseUrl, pengguna: user.email, ok: true, catatan: id ? 'ubah kunci AI' : 'tambah kunci AI' });
+  saveDb();
+  revalidatePath('/dashboard/admin/ai');
+  return { ok: true, kunci: ringkasKunci(db), jalur: jalurAi(db).length, pesan: id ? 'Kunci AI diperbarui.' : 'Kunci AI ditambahkan ke jalur fallback.' };
+}
+
+export async function hapusKunciAiAction({ id = '' } = {}) {
+  await wajibAdmin();
+  const db = getDb();
+  const sebelum = (db.aiKunci || []).length;
+  db.aiKunci = (db.aiKunci || []).filter((k) => k.id !== id);
+  if (db.aiKunci.length === sebelum) return { ok: false, galat: 'Kunci tidak ditemukan.' };
+  saveDb();
+  revalidatePath('/dashboard/admin/ai');
+  return { ok: true, kunci: ringkasKunci(db), jalur: jalurAi(db).length, pesan: 'Kunci AI dihapus dari daftar fallback.' };
+}
+
+export async function aktifKunciAiAction({ id = '', aktif = true } = {}) {
+  await wajibAdmin();
+  const db = getDb();
+  const k = (db.aiKunci || []).find((x) => x.id === id);
+  if (!k) return { ok: false, galat: 'Kunci tidak ditemukan.' };
+  k.aktif = !!aktif;
+  saveDb();
+  revalidatePath('/dashboard/admin/ai');
+  return { ok: true, kunci: ringkasKunci(db), jalur: jalurAi(db).length, pesan: aktif ? 'Kunci diaktifkan.' : 'Kunci dinonaktifkan.' };
+}
+
+export async function ujiKunciAiAction({ id = '' } = {}) {
+  await wajibAdmin();
+  const db = getDb();
+  let konfig;
+  let k = null;
+  if (id === 'utama' || !id) {
+    konfig = { ...konfigDari(db), aktif: true };
+  } else {
+    k = (db.aiKunci || []).find((x) => x.id === id);
+    if (!k) return { ok: false, galat: 'Kunci tidak ditemukan.' };
+    konfig = { ...konfigKunci(db, k), aktif: true };
+  }
+  const r = await ujiAi(konfig);
+  if (k) {
+    k.terakhir = now();
+    k.statusTerakhir = r.ok ? `ok — ${r.model} (${r.ms} ms)` : String(r.galat || '').slice(0, 180);
+    saveDb();
+  }
+  catatLogAi(db, {
+    jenis: 'uji-kunci', penyedia: konfig.penyedia, model: konfig.model, penyediaUrl: konfig.baseUrl,
+    pengguna: 'admin', ok: r.ok, catatan: r.ok ? `Uji kunci ${id || 'utama'} berhasil` : r.galat,
+  });
+  saveDb();
+  revalidatePath('/dashboard/admin/ai');
+  return r.ok
+    ? { ok: true, model: r.model, ms: r.ms, token: r.token, jawaban: r.cuplikan, pesan: `Kunci ini bekerja (${r.model}, ${r.ms} ms).`, kunci: ringkasKunci(db) }
+    : { ok: false, galat: r.galat, pesan: r.galat, kunci: ringkasKunci(db) };
+}
+
 // ---------- STATUS (untuk pita studio) --------------------------------------
 export async function statusAiAction() {
   const user = await getCurrentUser();
@@ -129,7 +233,7 @@ function proyekMilik(db, user, proyekId) {
   return p;
 }
 
-export async function cariReferensiAiAction({ proyekId = '', kueri = '', sumber = ['crossref', 'semantic', 'sinta'] } = {}) {
+export async function cariReferensiAiAction({ proyekId = '', kueri = '', sumber = ['crossref', 'openalex', 'doaj', 'semantic', 'sinta'] } = {}) {
   const user = await getCurrentUser();
   if (!user) return { ok: false, galat: 'Belum masuk.' };
   if (!String(kueri).trim()) return { ok: false, galat: 'Tulis kata kunci pencarian dulu.' };

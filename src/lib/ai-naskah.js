@@ -5,7 +5,7 @@
 // Sitasi hanya diambil dari referensi NYATA: hasil RAG proyek (db.referensiProyek)
 // atau katalog referensi replika yang relevan dengan judul.
 // ============================================================================
-import { konfigDari, aiSiap, alasanBelumSiap, tanyaAi } from './ai-provider.js';
+import { konfigDari, aiSiap, alasanBelumSiap, tanyaAi, jalurAi } from './ai-provider.js';
 import { promptSubbab, sistemNaskah, rapikanNaskahAi, hitungKata, hitungParagraf } from './prompt-naskah.js';
 import { catatLogAi, perkiraToken } from './ai-log.js';
 import { analisisJudul } from './judul.js';
@@ -37,6 +37,7 @@ export function referensiUntukProyek(db, proyek = {}, maks = 12) {
 // Siapkan sistem + prompt untuk satu sub-bab.
 export function susunPromptSubbab({ db, proyek, bab, sub, arahan = '' }) {
   const konfig = konfigDari(db);
+  const jalur = jalurAi(db);
   const referensi = referensiUntukProyek(db, proyek, 12);
   const prompt = promptSubbab({
     proyek,
@@ -46,7 +47,7 @@ export function susunPromptSubbab({ db, proyek, bab, sub, arahan = '' }) {
     referensi,
     minParagraf: konfig.minParagraf || 4,
   });
-  return { konfig, sistem: sistemNaskah(), prompt, referensi, siap: aiSiap(konfig), alasan: alasanBelumSiap(konfig) };
+  return { konfig, jalur, sistem: sistemNaskah(), prompt, referensi, siap: jalur.length > 0, alasan: jalur.length ? '' : alasanBelumSiap(konfig) };
 }
 
 // Tulis satu sub-bab dengan AI (non-streaming). Mengembalikan { ok, konten, ... }.
@@ -54,10 +55,10 @@ export async function tulisSubbabAi({ db, proyek, bab, sub, arahan = '', penggun
   const s = susunPromptSubbab({ db, proyek, bab, sub, arahan });
   if (!s.siap) return { ok: false, galat: s.alasan || 'AI belum siap.' };
 
-  const r = await tanyaAi(s.konfig, { sistem: s.sistem, prompt: s.prompt });
+  const r = await tanyaAi(s.jalur, { sistem: s.sistem, prompt: s.prompt });
   if (!r.ok) {
     catatLogAi(db, {
-      jenis: 'tulis', penyedia: s.konfig.penyedia, model: s.konfig.model, penyediaUrl: s.konfig.baseUrl,
+      jenis: 'tulis', penyedia: r.penyedia || s.konfig.penyedia, model: r.model || s.konfig.model, penyediaUrl: s.konfig.baseUrl,
       pengguna, proyek: proyek.judul, sub, ok: false, catatan: r.galat,
     });
     return { ok: false, galat: r.galat };

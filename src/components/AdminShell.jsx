@@ -16,6 +16,7 @@ const MENU = [
   { href: '/dashboard/admin/afiliasi', label: 'Afiliasi', ikon: 'user-check' },
   { href: '/dashboard/admin/pengaturan', label: 'Pengaturan', ikon: 'settings' },
   { href: '/dashboard/admin/ai', label: 'Mesin AI', ikon: 'sparkles' },
+  { href: '/dashboard/admin/kunci-ai', label: 'Kunci AI (Fallback)', ikon: 'list-checks' },
 ];
 
 export default function AdminShell({ user, children }) {

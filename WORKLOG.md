@@ -1617,6 +1617,59 @@ Skrip: `scripts/_analisis-live2.mjs`, `_analisis-live3.mjs`, `_analisis-chunk.mj
 ### 5) Status konfigurasi saat ini
 `db.ai = { aktif: true, penyedia: 'kustom', baseUrl: 'https://tokenharbor.ai/v1', model: 'deepseek-v4.1-flash', apiKey: 'thk_live_…' }` — **siap jalan begitu saldo diisi**.
 
+## 7ah. Sesi lanjutan 31 (2026-12-08) — SISTEM FALLBACK BANYAK KUNCI AI + SUMBER JURNAL BARU (OpenAlex & DOAJ)
+
+Menindaklanjuti permintaan user: *"tambahkan menu untuk menambah API key AI, karena kita akan membuat sistem fallback; kalau kunci 1 kena limit otomatis beralih ke kunci lain"* dan *"secara logika bagaimana mantrariset.com mencari jurnal — apa pakai OpenAlex dll?"*
+
+### 1) Mesin fallback kunci AI (inti: `src/lib/ai-provider.js`)
+| Bagian | Perubahan |
+|---|---|
+| `PENYEDIA` | Diperluas menjadi **12 preset**: ollama, openai, groq, gemini, deepseek, openrouter, **tokenharbor** (agregator OpenAI-compatible), xai (Grok), mistral, together, lmstudio, kustom. |
+| `konfigKunci(db, item)` | Membentuk objek konfig dari satu entri `db.aiKunci` (tanpa perlu entri "utama"). |
+| `jalurAi(db)` | **Jalur fallback**: kunci **utama** (`db.ai`) lebih dulu bila siap → lalu semua entri `db.aiKunci` yang `aktif` **diurut `prioritas`** (kecil dulu). |
+| `tanyaAi(arrayAtauKonfig)` | Menerima **array** konfig: mencoba satu per satu, pindah otomatis saat **401/402/429/jaringan/galat**, mengembalikan `{ ok, percobaan[], cadangan, namaKunci }`. |
+| `alirkanAi(arrayAtauKonfig)` | Versi **streaming**: berpindah kunci **hanya bila belum ada teks terkirim** ke klien (agar tag `[[MANTRA-META]]` tidak dobel). |
+| `ringkasKunci(db)` | Ringkasan untuk UI (nama, penyedia, model, kunci **tersamar**, prioritas, aktif, status uji terakhir). |
+| `pesanGalat` | Pesan ramah untuk **402 (saldo habis)** dan **429 (kuota)**. |
+
+### 2) Aksi server & UI admin
+| Berkas | Perubahan |
+|---|---|
+| `src/server/actions/ai.js` | Aksi baru: `daftarKunciAiAction`, `simpanKunciAiAction` (id `'utama'` → update `db.ai`; id lain → update entri `db.aiKunci`; tanpa id → tambah entri baru), `hapusKunciAiAction`, `aktifKunciAiAction`, `ujiKunciAiAction` (simpan `statusTerakhir` + waktu), `daftarModelAiAction`. |
+| `src/components/KunciAiAksi.jsx` | **BARU** (244 baris): panel kelola banyak kunci — form (nama, penyedia, Base URL, model + `datalist` + tombol "Ambil daftar model", kunci, prioritas, aktif) + tabel kunci dengan aksi **Uji / Ubah / Matikan / Hapus**. |
+| `src/app/dashboard/admin/kunci-ai/page.js` | **BARU**: halaman khusus `Kunci AI & Urutan Fallback` (3 StatCard + panel `KunciAiAksi`). |
+| `src/components/AdminShell.jsx` | Menu admin bertambah **"Kunci AI (Fallback)"** (setelah "Mesin AI"). |
+| `src/app/dashboard/admin/ai/page.js` | StatCard **"Jalur Fallback Kunci AI"** + section panel banyak kunci + panel analisis mantrariset.com. |
+| `src/lib/db.js` | Bentuk awal `initial()` menambah `aiKunci: []`. |
+| `src/app/globals.css` | Utilitas baru `.btn-xs`. |
+
+Fallback berlaku di **tiga jalur**: streaming `src/app/api/ai/generate/route.js` (META memuat `kunci: jumlah`), non-streaming `src/lib/ai-naskah.js`, dan `generateBabAction`.
+
+### 3) Sumber jurnal baru (jawaban pertanyaan "logika mantrariset.com mencari jurnal")
+- Analisis live: **tidak ada kunci/provider AI yang terekspos** di HTML/bundel JS → semua panggilan model **server-side**; satu-satunya "Kunci API" yang tampak = kunci **perangkat `mtr_`** untuk plugin Word (sudah ada di replika). Kesimpulan: **satu API key tidak mungkin menangani semua fitur** — tiap fitur memakai layanan berbeda (Crossref/OpenAlex/DOAJ/Semantic Scholar untuk jurnal & DOI; SINTA untuk indeks nasional; pedoman kampus; ekspor Word/PPT).
+- `src/lib/rag.js` ditambah **`cariOpenAlex`** (kolam *polite* via `mailto`, abstrak `inverted_index` disusun ulang) dan **`cariDoaj`** (akses terbuka, tanpa kunci). `cariSemua` default kini **5 sumber**: `crossref, openalex, doaj, semantic, sinta`.
+- Ketahanan jaringan: `ambilJson` **mencoba ulang sekali** saat gagal jaringan (bukan galat HTTP); `cariCrossref` memakai `mailto` (polite pool) agar jarang kena 429; `verifikasiDoi` timeout 20 s + 2 percobaan.
+- Perbaikan autofill: input API key kini `type="password" autoComplete="new-password"` (+ `name` unik) di `KunciAiAksi.jsx` & `PengaturanAiAksi.jsx`, agar Edge **tidak** menyuntik sandi admin ke kolom kunci.
+
+### 4) Uji (semua dijalankan nyata)
+| Uji | Hasil |
+|---|---|
+| `scripts/_uji-fallback.mjs` | `[kunci-mati 127.0.0.1:9999] → [kunci-401] → [kunci-hidup stub 8787]`: `tanyaAi` **ok**, dipakai kunci ke-3; streaming `alirkanAi` **38 potongan / 1381 karakter**. Semua kunci mati → pesan galat jelas. |
+| `scripts/_cek-jalur.mjs` (db nyata) | jalur 2 kunci; `tokenharbor` **GAGAL 429** → **cadangan stub BERHASIL**. |
+| `scripts/_uji-kunci-ai-edge.mjs` (Edge, sesi admin) | Halaman `/dashboard/admin/kunci-ai` render; "Tambah kunci" → tabel **2 baris**; tombol **Uji** kunci utama → *"❌ Kunci ini gagal: Kuota/limit penyedia tercapai (429)"*. Screenshot `docs/live-capture/admin-kunci-ai.png`. |
+| `scripts/_uji-rag-sumber.mjs` | kueri "pengaruh motivasi kerja dan budaya organisasi…" → **8 referensi** nyata (OpenAlex + DOAJ), 2 ber-DOI, mis. `10.36448/jmv.v5i2.1752`, `10.52160/ejmm.v3i5.239`. |
+| `scripts/_uji-doi.mjs` | `verifikasiDoi` → **SAH** untuk 3 DOI (Crossref): *Positive psychology (2000)*, *J. Business Research (2020)*, *Jurnal Mitra Manajemen (2019)*. |
+| `scripts/_banding-fresh-all.mjs` | **identik 199 | beda 0 | CSR 2 | err 0** (halaman admin tidak ada di capture → identitas live aman). |
+| `scripts/_bersih-kunci.mjs` | Membersihkan entri uji: `Cadangan Lokal (contoh, nonaktif)` → `apiKey:''`, `aktif:false`; verifikasi db **tidak** memuat sandi admin. |
+
+### 5) Status konfigurasi
+- `db.ai = { aktif:true, penyedia:'kustom', baseUrl:'https://tokenharbor.ai/v1', model:'deepseek-v4.1-flash:free', apiKey:'thk_live_…' }` — **sah** (95 model), tetapi `:free` **429** (kembali 10 Des 2026 14:23 UTC) dan model berbayar **402** `balance_zero` → **perlu top-up**.
+- `db.aiKunci` = 1 entri contoh `Cadangan Lokal` (stub lokal, **nonaktif**, tanpa kunci).
+- **Cara pakai user:** Admin → **Kunci AI (Fallback)** → pilih penyedia → tempel kunci → **Ambil daftar model** → pilih model → **Uji** → **Simpan** → aktifkan + atur **Prioritas**. Urutan pemakaian = utama dulu, lalu prioritas terkecil.
+
+### 6) Sisa / catatan
+- Push Git tetap gagal (`Could not resolve host: github.com`) — jalankan `push.bat` saat internet stabil. Commit terakhir sebelum sesi ini: `624cc48`.
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.

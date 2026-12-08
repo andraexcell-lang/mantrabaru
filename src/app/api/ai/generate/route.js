@@ -2,7 +2,7 @@ import { getDb, saveDb, now } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
 import { langgananAktif, potongKredit, refund } from '@/lib/kredit';
 import { biayaBab } from '@/lib/harga';
-import { alirkanAi, aiSiap } from '@/lib/ai-provider';
+import { alirkanAi, jalurAi } from '@/lib/ai-provider';
 import { rapikanNaskahAi, hitungKata, hitungParagraf } from '@/lib/prompt-naskah';
 import { catatLogAi, perkiraToken } from '@/lib/ai-log';
 import { susunPromptSubbab } from '@/lib/ai-naskah';
@@ -43,8 +43,8 @@ export async function POST(req) {
     return j({ ok: false, error: `Masa langganan berakhir — ${gerbang.alasan}`, code: 'LANGGANAN_BERAKHIR' }, 402);
   }
 
-  const { konfig, sistem, prompt, referensi, siap, alasan } = susunPromptSubbab({ db, proyek: p, bab: b.nomor, sub: s.judul, arahan });
-  if (!siap || !aiSiap(konfig)) return j({ ok: false, error: alasan || 'AI belum siap. Atur di /dashboard/admin/ai.', code: 'AI_BELUM_SIAP' }, 400);
+  const { konfig, jalur, sistem, prompt, referensi, siap, alasan } = susunPromptSubbab({ db, proyek: p, bab: b.nomor, sub: s.judul, arahan });
+  if (!siap || !jalur.length) return j({ ok: false, error: alasan || 'AI belum siap. Atur di /dashboard/admin/ai.', code: 'AI_BELUM_SIAP' }, 400);
 
   // Kredit dipotong SEKALI per bab (sub-bab berikutnya di bab yang sama gratis).
   const babSudahDibayar = b.sub.some((x) => x.status !== 'kosong');
@@ -59,10 +59,10 @@ export async function POST(req) {
   const stream = new ReadableStream({
     async start(controller) {
       const kirim = (teks) => controller.enqueue(encoder.encode(teks));
-      kirim(`${PENANDA.META}${JSON.stringify({ penyedia: konfig.penyedia, model: konfig.model, biaya, referensi: referensi.length, sub: s.judul, bab: b.nomor })}\n`);
+      kirim(`${PENANDA.META}${JSON.stringify({ penyedia: konfig.penyedia, model: konfig.model, kunci: jalur.length, biaya, referensi: referensi.length, sub: s.judul, bab: b.nomor })}\n`);
       let akumulasi = '';
       try {
-        for await (const bagian of alirkanAi(konfig, { sistem, prompt })) {
+        for await (const bagian of alirkanAi(jalur, { sistem, prompt })) {
           akumulasi += bagian;
           kirim(bagian);
         }
