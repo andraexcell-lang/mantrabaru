@@ -1667,8 +1667,15 @@ Fallback berlaku di **tiga jalur**: streaming `src/app/api/ai/generate/route.js`
 - `db.aiKunci` = 1 entri contoh `Cadangan Lokal` (stub lokal, **nonaktif**, tanpa kunci).
 - **Cara pakai user:** Admin → **Kunci AI (Fallback)** → pilih penyedia → tempel kunci → **Ambil daftar model** → pilih model → **Uji** → **Simpan** → aktifkan + atur **Prioritas**. Urutan pemakaian = utama dulu, lalu prioritas terkecil.
 
-### 6) Sisa / catatan
-- Push Git tetap gagal (`Could not resolve host: github.com`) — jalankan `push.bat` saat internet stabil. Commit terakhir sebelum sesi ini: `624cc48`.
+### 6) Kunci kedua dari user + bersih-bersih autofill (verifikasi lanjutan)
+- User mengisi sendiri lewat menu baru: entri **"TOKEN HARBOR 2"** (`thk_live_pk-…a1KW`, dibuat 2026-12-08T14:40Z) di samping kunci **utama** (`thk_live_QpS…nVDA`).
+- `scripts/_uji-kunci2.mjs` → **kedua kunci SAH** (keduanya `GET /v1/models` **200**, 95 model), **tetapi keduanya akun tanpa plan aktif**: `chat/completions` → **402 `balance_zero`** (*"if you hold a Pass, make sure your app uses a key from the account that holds it"*). Jadi menambah kunci dari **akun yang sama** tidak menolong — fallback baru berguna bila kuncinya dari **akun/penyedia berbeda**.
+- Entri uji **"Cadangan Lokal (stub)"** ternyata menyimpan **sandi admin** (`apiKey: "321palembang"`) — artefak **autofill Edge** saat user mengisi form (bukti nyata bug yang diperbaiki). `scripts/_bersih-kunci.mjs` (diperluas) mengosongkan `apiKey` + `aktif:false` untuk entri itu; verifikasi akhir: **ada sandi admin di db? false**.
+- `scripts/_verifikasi-kunci-ai.mjs` (Edge, sesi admin) → judul halaman benar, `autoComplete` kolom kunci = **`new-password`**, **kolom TIDAK terisi otomatis** (false) → bug autofill **tuntas**; tombol **Uji** kunci utama tetap memberi pesan ramah 429. Screenshot diperbarui: `docs/live-capture/admin-kunci-ai.png`.
+- Setelah pembersihan: `db.aiKunci` = `[Cadangan Lokal (stub) — nonaktif, tanpa kunci; TOKEN HARBOR 2 — aktif, prioritas 100]`. Server + stub dijalankan ulang → `health ok`.
+
+### 7) Sisa / catatan
+- Push Git tetap gagal: `Could not resolve host: github.com`, lalu `Failed to connect to github.com port 443 after 21083 ms` (DNS/port 443 jaringan ini memblokir GitHub; `nslookup` sendiri berhasil). Repository tetap **ahead 7 commit** — jalankan `push.bat` saat internet stabil. Commit sesi ini: `a088ebe`.
 
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
