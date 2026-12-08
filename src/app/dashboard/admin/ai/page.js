@@ -78,6 +78,13 @@ model   : ${p.model || '(isi sendiri)'}`}
           tidak pernah dikirim ke browser; variabel lingkungan <code>MR_AI_KEY</code>, <code>OPENAI_API_KEY</code>,
           <code> MR_AI_BASE_URL</code>, <code>MR_AI_MODEL</code> dipakai sebagai cadangan.
         </div>
+        <div className="border-t border-line bg-secondary/60 px-4 py-3 text-[11px] leading-5 text-muted-fg">
+          <b>Hasil analisis mantrariset.com (8 Des 2026):</b> kunci AI mereka <b>tidak pernah sampai ke browser</b> — semua panggilan
+          model dilakukan di server, jadi tidak ada daftar provider/kunci yang bisa dipetakan dari halaman publik atau bundel JS.
+          Satu-satunya “Kunci API” yang terlihat di dasbor live adalah <b>kunci perangkat</b> (<code>mtr_…</code>) untuk plugin Microsoft
+          Word — sudah ditiru di <b>Pengaturan → Kunci API</b>. Karena itu daftar penyedia di atas adalah <b>peta penyedia yang bisa Anda
+          tambahkan sendiri</b>: pilih penyedia → tempel kunci → <b>Ambil daftar model</b> → pilih model → <b>Uji sambungan</b> → <b>Simpan</b>.
+        </div>
       </section>
 
       <section className="card overflow-hidden">

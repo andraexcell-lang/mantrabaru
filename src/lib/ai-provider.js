@@ -40,6 +40,62 @@ export const PENYEDIA = [
     catatan: 'Kunci dari ai.google.dev → Get API key.',
   },
   {
+    id: 'deepseek',
+    nama: 'DeepSeek',
+    baseUrl: 'https://api.deepseek.com/v1',
+    model: 'deepseek-chat',
+    butuhKunci: true,
+    catatan: 'Kunci dari platform.deepseek.com → API keys. Murah, kuat untuk Bahasa Indonesia.',
+  },
+  {
+    id: 'openrouter',
+    nama: 'OpenRouter (agregator banyak model)',
+    baseUrl: 'https://openrouter.ai/api/v1',
+    model: 'meta-llama/llama-3.3-70b-instruct:free',
+    butuhKunci: true,
+    catatan: 'Kunci dari openrouter.ai/keys. Satu kunci untuk puluhan model (ada yang gratis).',
+  },
+  {
+    id: 'tokenharbor',
+    nama: 'TokenHarbor / agregator sejenis',
+    baseUrl: 'https://tokenharbor.ai/v1',
+    model: 'deepseek-v4.1-flash',
+    butuhKunci: true,
+    catatan: 'Kunci berawalan thk_live_. Hati-hati akhiran ":free" — kuota gratisnya cepat habis; hapus ":free" untuk memakai saldo.',
+  },
+  {
+    id: 'xai',
+    nama: 'xAI Grok',
+    baseUrl: 'https://api.x.ai/v1',
+    model: 'grok-2-1212',
+    butuhKunci: true,
+    catatan: 'Kunci dari console.x.ai → API Keys.',
+  },
+  {
+    id: 'mistral',
+    nama: 'Mistral AI',
+    baseUrl: 'https://api.mistral.ai/v1',
+    model: 'mistral-large-latest',
+    butuhKunci: true,
+    catatan: 'Kunci dari console.mistral.ai → API Keys.',
+  },
+  {
+    id: 'together',
+    nama: 'Together AI (open model)',
+    baseUrl: 'https://api.together.xyz/v1',
+    model: 'meta-llama/Llama-3.3-70B-Instruct-Turbo',
+    butuhKunci: true,
+    catatan: 'Kunci dari api.together.xyz → Settings → API Keys.',
+  },
+  {
+    id: 'lmstudio',
+    nama: 'LM Studio (lokal, gratis)',
+    baseUrl: 'http://127.0.0.1:1234/v1',
+    model: 'local-model',
+    butuhKunci: false,
+    catatan: 'Buka LM Studio → tab Local Server → Start. Nama model bebas (lihat daftar model).',
+  },
+  {
     id: 'kustom',
     nama: 'Kustom (server OpenAI-compatible lain)',
     baseUrl: '',
@@ -127,6 +183,9 @@ function pesanGalat(status, teks) {
   const potong = String(teks || '').replace(/\s+/g, ' ').slice(0, 300);
   if (status === 401 || status === 403) return `Kunci API ditolak (${status}). Periksa kembali API key di halaman admin.`;
   if (status === 404) return `Model / endpoint tidak ditemukan (404). Periksa Base URL dan nama model. ${potong}`;
+  if (status === 402) {
+    return `Saldo/kuota akun penyedia habis (402). Isi ulang saldo di dasbor penyedia, atau pilih model lain / penyedia gratis (Ollama). ${potong}`;
+  }
   if (status === 429) return `Kuota/limit penyedia tercapai (429). Coba lagi atau ganti model. ${potong}`;
   return `Penyedia AI menolak permintaan (${status}). ${potong}`;
 }
@@ -231,6 +290,33 @@ export async function ujiAi(konfig) {
   );
   if (!r.ok) return r;
   return { ok: true, cuplikan: r.teks.trim().slice(0, 400), model: r.model, ms: r.ms, token: r.token };
+}
+
+// ---- daftar model ({baseUrl}/models) — dipakai tombol "Ambil daftar model" ------
+// Tidak pernah melempar galat: selalu { ok, model[], jumlah } atau { ok:false, galat }.
+export async function daftarModel(konfig) {
+  const base = String(konfig?.baseUrl || '').replace(/\/+$/, '');
+  if (!base) return { ok: false, galat: 'Base URL belum diisi.', model: [], jumlah: 0 };
+  const h = { Accept: 'application/json' };
+  if (konfig.apiKey) h.Authorization = `Bearer ${konfig.apiKey}`;
+  try {
+    const res = await fetch(`${base}/models`, { headers: h, signal: AbortSignal.timeout(20000) });
+    const teksMentah = await res.text();
+    if (!res.ok) {
+      return { ok: false, galat: pesanGalat(res.status, teksMentah), status: res.status, model: [], jumlah: 0 };
+    }
+    let data = {};
+    try { data = JSON.parse(teksMentah); } catch { return { ok: false, galat: 'Daftar model bukan JSON.', model: [], jumlah: 0 }; }
+    const arr = Array.isArray(data) ? data : (data.data || data.models || []);
+    const id = arr
+      .map((m) => (typeof m === 'string' ? m : m?.id || m?.name || m?.model || ''))
+      .filter(Boolean)
+      .map(String);
+    const unik = [...new Set(id)].sort((a, b) => a.localeCompare(b));
+    return { ok: true, model: unik, jumlah: unik.length };
+  } catch (e) {
+    return { ok: false, galat: pesanJaringan(e, konfig), model: [], jumlah: 0 };
+  }
 }
 
 function pesanJaringan(e, konfig) {

@@ -9,7 +9,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { getDb, saveDb, now } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
-import { AI_DEFAULT, PENYEDIA, penyediaInfo, konfigDari, aiSiap, alasanBelumSiap, konfigPublik, ujiAi } from '@/lib/ai-provider';
+import { AI_DEFAULT, PENYEDIA, penyediaInfo, konfigDari, aiSiap, alasanBelumSiap, konfigPublik, ujiAi, daftarModel } from '@/lib/ai-provider';
 import { catatLogAi, ringkasPemakaian } from '@/lib/ai-log';
 import { cariSemua, verifikasiDoi, gabungReferensi } from '@/lib/rag';
 import { tulisSubbabAi } from '@/lib/ai-naskah';
@@ -82,6 +82,35 @@ export async function ujiAiAction() {
   return r.ok
     ? { ok: true, model: r.model, ms: r.ms, token: r.token, jawaban: r.cuplikan, pesan: `Sambungan berhasil (${r.model}, ${r.ms} ms).` }
     : { ok: false, galat: r.galat, pesan: r.galat };
+}
+
+// ---------- DAFTAR MODEL ({baseUrl}/models) — admin --------------------------
+// Bisa dipakai untuk mencoba Base URL/kunci SEBELUM disimpan.
+export async function daftarModelAiAction({ baseUrl = '', apiKey = '', penyedia = '' } = {}) {
+  await wajibAdmin();
+  const db = getDb();
+  const tersimpan = konfigDari(db);
+  const info = penyediaInfo(penyedia || tersimpan.penyedia);
+  const konfig = {
+    ...tersimpan,
+    penyedia: penyedia || tersimpan.penyedia,
+    baseUrl: (String(baseUrl || '').trim() || tersimpan.baseUrl || info.baseUrl || '').replace(/\/+$/, ''),
+    model: tersimpan.model || info.model,
+    apiKey: String(apiKey || '').trim() || tersimpan.apiKey || '',
+  };
+  const r = await daftarModel(konfig);
+  catatLogAi(db, {
+    jenis: 'daftar-model',
+    penyedia: konfig.penyedia,
+    model: '-',
+    penyediaUrl: konfig.baseUrl,
+    ok: r.ok,
+    catatan: r.ok ? `${r.jumlah} model terbaca dari ${konfig.baseUrl}/models` : r.galat,
+  });
+  saveDb();
+  return r.ok
+    ? { ok: true, model: r.model, jumlah: r.jumlah, baseUrl: konfig.baseUrl, pesan: `${r.jumlah} model ditemukan.` }
+    : { ok: false, galat: r.galat, pesan: r.galat, model: [] };
 }
 
 // ---------- STATUS (untuk pita studio) --------------------------------------

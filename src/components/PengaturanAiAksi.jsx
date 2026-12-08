@@ -8,7 +8,7 @@
 //    simpan ke proyek, dan verifikasi DOI dengan satu tombol.
 // ============================================================================
 import { useMemo, useState } from 'react';
-import { simpanPengaturanAiAction, ujiAiAction, cariReferensiAiAction, verifikasiReferensiAiAction, hapusReferensiAiAction } from '@/server/actions/ai';
+import { simpanPengaturanAiAction, ujiAiAction, daftarModelAiAction, cariReferensiAiAction, verifikasiReferensiAiAction, hapusReferensiAiAction } from '@/server/actions/ai';
 import { toast } from '@/components/Toaster';
 
 const angka = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d);
@@ -39,6 +39,7 @@ export default function PengaturanAiAksi({ awal, penyedia = [], daftarProyek = [
   const [status, setStatus] = useState({ siap: !!awal.siap, alasan: awal.alasan || '', kunci: awal.apiKeyTersamar || '' });
   const [sibuk, setSibuk] = useState('');
   const [uji, setUji] = useState(null);
+  const [modelList, setModelList] = useState([]);
   const [rag, setRag] = useState({ proyekId: daftarProyek[0]?.id || '', kueri: '', hasil: [], catatan: '', sibuk: false, pengguna: daftarProyek[0]?.judul || '' });
 
   const info = useMemo(() => penyedia.find((p) => p.id === f.penyedia) || penyedia[0] || {}, [f.penyedia, penyedia]);
@@ -52,6 +53,7 @@ export default function PengaturanAiAksi({ awal, penyedia = [], daftarProyek = [
       baseUrl: p && id !== 'kustom' ? p.baseUrl : s.baseUrl,
       model: p && id !== 'kustom' ? p.model : s.model,
     }));
+    setModelList([]);
   }
 
   async function simpan(e) {
@@ -82,6 +84,15 @@ export default function PengaturanAiAksi({ awal, penyedia = [], daftarProyek = [
     setSibuk('');
     setUji(r);
     toast(r.ok ? r.pesan : r.galat, r.ok ? 'ok' : 'error');
+  }
+
+  async function ambilDaftarModel() {
+    setSibuk('model');
+    const r = await daftarModelAiAction({ baseUrl: f.baseUrl, apiKey: f.apiKey, penyedia: f.penyedia });
+    setSibuk('');
+    if (!r?.ok) { toast(r?.galat || 'Daftar model tidak bisa diambil.', 'error'); return; }
+    setModelList(r.model || []);
+    toast(`${r.jumlah} model ditemukan — klik kolom "Nama model" untuk memilih.`, 'ok');
   }
 
   async function cariReferensi() {
@@ -125,9 +136,23 @@ export default function PengaturanAiAksi({ awal, penyedia = [], daftarProyek = [
             </select>
           </Field>
 
-          <Field label="Nama model" hint={info.butuhKunci ? 'Penyedia ini membutuhkan API key.' : 'Umumnya tidak perlu API key (server lokal).'}>
-            <input className="field" value={f.model} onChange={(e) => set('model', e.target.value)} placeholder="mis. llama3.1 / gpt-4o-mini" />
-          </Field>
+          <div className="block">
+            <span className="label">Nama model</span>
+            <div className="flex items-center gap-2">
+              <input className="field" list="model-ai" value={f.model} onChange={(e) => set('model', e.target.value)} placeholder="mis. llama3.1 / gpt-4o-mini" />
+              <button type="button" className="btn-ghost btn-sm shrink-0" onClick={ambilDaftarModel} disabled={sibuk === 'model'}>
+                {sibuk === 'model' ? 'Memuat…' : '⇩ Ambil daftar model'}
+              </button>
+            </div>
+            <datalist id="model-ai">
+              {modelList.map((m) => <option key={m} value={m} />)}
+            </datalist>
+            <span className="mt-1 block text-[11px] leading-snug text-muted-fg">
+              {modelList.length
+                ? `${modelList.length} model terbaca — ketik atau pilih dari daftar.`
+                : (info.butuhKunci ? 'Penyedia ini membutuhkan API key. Isi kunci dulu, lalu klik "Ambil daftar model".' : 'Umumnya tidak perlu API key (server lokal). Klik "Ambil daftar model" untuk melihat model terpasang.')}
+            </span>
+          </div>
 
           <Field label="Base URL (OpenAI-compatible)" hint="Harus berakhir tanpa garis miring, mis. https://api.openai.com/v1">
             <input className="field" value={f.baseUrl} onChange={(e) => set('baseUrl', e.target.value)} placeholder="http://127.0.0.1:11434/v1" />

@@ -1580,6 +1580,43 @@ kembali ke template deterministik (`s.sumber='template'`) sehingga tidak pernah 
 3. (Opsional) Di panel **RAG**: pilih proyek, tulis kata kunci, **Cari & simpan** (Crossref/Semantic Scholar/SINTA + DOI), **Verifikasi**.
 4. Buka **Studio** proyek → tombol **⚡ Generate AI (stream)** menulis naskah mengalir per paragraf (kredit 6/bab untuk Bab I–IV, 2 untuk Bab V).
 
+## 7ag. Sesi lanjutan 30 (2026-12-08) — TES KUNCI API USER + PETA PENYEDIA AI DI ADMIN
+
+### 1) Hasil tes kunci API yang diisi user (tokenharbor.ai)
+| Yang diuji | Hasil |
+|---|---|
+| `GET https://tokenharbor.ai/v1/models` dengan kunci `thk_live_…nVDA` | **200 OK**, 95 model terbaca (claude-sonnet-4.6, grok-4.6, gemini-3.8-flash, gpt-6-luna, dll) |
+| Model `*:free` (mis. `deepseek-v4.1-flash:free`) | **429** `free_tier_limit_reached` — kuota gratis habis, kembali **10 Des 2026 14:23 UTC** |
+| Model berbayar (`deepseek-v4.1-flash`, `deepseek-v4-flash`, `mimo-v2.5`, `gpt-6-luna`, `gemini-3.8-flash`) | **402** `balance_zero` — tidak ada plan aktif & saldo dompet tidak cukup |
+
+**Kesimpulan:** kunci **SAH dan koneksi berhasil**, tetapi **belum bisa dipakai** karena saldo/kuota penyedia kosong.
+Pilihan: (a) top-up di `https://tokenharbor.ai/dashboard`, (b) tunggu 10 Des 2026 14:23 UTC untuk kuota `:free`, (c) hapus akhiran `:free` **setelah** top-up, (d) pakai Ollama lokal/LM Studio (gratis) atau kunci OpenAI/Groq/Gemini/DeepSeek.
+
+### 2) Analisis mantrariset.com — "mereka memakai API key apa saja?"
+Skrip: `scripts/_analisis-live2.mjs`, `_analisis-live3.mjs`, `_analisis-chunk.mjs`, `_analisis-kunci-api.mjs` (data: `live-home.html`, `live-harga.html`, `live-faq.html` via curl + 201 capture di `docs/live-capture/fresh`).
+- **Tidak ada satu pun jejak provider/model AI di HTML publik maupun bundel JS klien** (0 hit openai/gpt/gemini/claude/deepseek/groq/llama/qwen/openrouter/xai pada `live-home.html`, `_chunk-layout.js`, `_chunk-page.js`). Panggilan model 100% di server.
+- Hit "xai/gpt/groq" di capture studio ternyata **false positive** dari data base64 font, bukan konfigurasi.
+- **Satu-satunya "Kunci API" di live** = kunci **perangkat** (`mtr_…`) untuk **plugin Microsoft Word**: *"Untuk menghubungkan Mantra dengan aplikasi lain — misalnya plugin Microsoft Word — yang tidak bisa memakai sesi login browser."* Fitur ini **sudah ada di replika** (`Pengaturan → Kunci API`, `src/server/actions/extra.js`, `verifyApiKey` di `src/lib/auth.js`).
+- Jadi **tidak ada daftar kunci milik live untuk ditiru**; yang bisa dibangun adalah **peta penyedia yang bisa user tambahkan sendiri**.
+
+### 3) Yang dibangun sesi ini
+| Berkas | Perubahan |
+|---|---|
+| `src/lib/ai-provider.js` | `PENYEDIA` diperluas 5 → **12**: ollama, openai, groq, gemini, **deepseek, openrouter, tokenharbor (agregator), xai (Grok), mistral, together, lmstudio**, kustom. Fungsi baru **`daftarModel(konfig)`** (GET `{baseUrl}/models`, tahan galat). `pesanGalat` kini mengenali **402** (saldo habis). |
+| `src/server/actions/ai.js` | Aksi baru **`daftarModelAiAction({baseUrl,apiKey,penyedia})`** — bisa mencoba Base URL/kunci **sebelum disimpan**; memakai kunci tersimpan bila kolom kunci kosong; dicatat di log AI (`jenis: 'daftar-model'`). |
+| `src/components/PengaturanAiAksi.jsx` | Tombol **⇩ Ambil daftar model** di samping kolom "Nama model" + `<datalist>`; daftar direset saat ganti penyedia; hint jumlah model. |
+| `src/app/dashboard/admin/ai/page.js` | Panel baru "Hasil analisis mantrariset.com": kunci AI live ada di server & satu-satunya kunci yang terlihat adalah kunci perangkat `mtr_` (plugin Word). |
+
+### 4) Uji
+- `node scripts/_uji-model-edge.mjs` (Edge, sesi admin): tombol ada → klik → **95 opsi datalist**, "95 model ditemukan", model diisi `deepseek-v4.1-flash` (tanpa `:free`) → **Simpan** → badge **"AI siap dipakai"**.
+- `node scripts/_cek-status-ai.mjs`: `aiSiap:true`, `daftarModel → true 95`, `ujiAi` gagal dengan pesan baru **"Saldo/kuota akun penyedia habis (402)…"**.
+- `node scripts/_cek-admin-html.mjs`: `/dashboard/admin/ai` memuat TokenHarbor, xAI Grok, OpenRouter, LM Studio, DeepSeek, "Ambil daftar model", panel analisis.
+- `node scripts/_banding-fresh-all.mjs`: **identik 199 | beda 0 | CSR 2 | err 0**.
+- Tangkapan layar: `docs/live-capture/admin-ai-provider.png`, `docs/live-capture/uji-admin-model.png`.
+
+### 5) Status konfigurasi saat ini
+`db.ai = { aktif: true, penyedia: 'kustom', baseUrl: 'https://tokenharbor.ai/v1', model: 'deepseek-v4.1-flash', apiKey: 'thk_live_…' }` — **siap jalan begitu saldo diisi**.
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.

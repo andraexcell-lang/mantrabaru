@@ -1,0 +1,13 @@
+import puppeteer from 'puppeteer-core';
+const browser = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null });
+const pages = await browser.pages();
+const page = pages.find((p) => !p.url().startsWith('devtools://')) || pages[0];
+await page.goto('http://localhost:3000/dashboard/admin/ai', { waitUntil: 'networkidle2', timeout: 60000 });
+await new Promise((r) => setTimeout(r, 1200));
+await page.evaluate(() => [...document.querySelectorAll('button')].find((x) => /Ambil daftar model/.test(x.textContent))?.click());
+await new Promise((r) => setTimeout(r, 6000));
+const n = await page.evaluate(() => document.querySelectorAll('#model-ai option').length);
+console.log('opsi model:', n);
+await page.screenshot({ path: 'docs/live-capture/admin-ai-provider.png', fullPage: true });
+console.log('tersimpan: docs/live-capture/admin-ai-provider.png');
+browser.disconnect();
