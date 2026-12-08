@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+const db = JSON.parse(fs.readFileSync('.data/db.json', 'utf8'));
+const bersih = (h) => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const ambil = (p, bab, awalan) => p.bab.find((b) => b.nomor === bab)?.sub.find((s) => s.judul.startsWith(awalan));
+const K = db.proyek.find((x) => x.id === '507d9b82-cc64-43b4-bcb0-a263961d9fee');
+const Q = db.proyek.find((x) => x.id === 'b11caa84-f3ce-443d-9153-ed3ba0d56de7');
+console.log('KUANT 3.1:', bersih(ambil(K, 3, '3.1').konten).slice(0, 420));
+console.log('\nKUANT 2.5 Hipotesis:', bersih(ambil(K, 2, '2.5').konten).slice(0, 380));
+console.log('\nKUAL 3.1:', bersih(ambil(Q, 3, '3.1').konten).slice(0, 420));
+console.log('\nKUAL 3.5 Analisis:', bersih(ambil(Q, 3, '3.5').konten).slice(0, 380));
+console.log('\nKUAL 1.2 Fokus:', bersih(ambil(Q, 1, '1.2').konten).slice(0, 300));

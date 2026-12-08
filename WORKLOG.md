@@ -1730,6 +1730,43 @@ Fallback berlaku di **tiga jalur**: streaming `src/app/api/ai/generate/route.js`
 - **Cara pakai Alat AI gratis:** buka Studio proyek → blok **🧰 Alat AI** → pilih tugas → Jalankan (gratis, tidak memotong kredit) → hasil bisa disalin atau dimasukkan ke editor.
 - Push Git ke `https://github.com/andraexcell-lang/mantrabaru` masih gagal (`github.com:443` tidak bisa dihubungi) → jalankan `push.bat` saat internet stabil.
 
+## 7aj. Sesi lanjutan 33 (2026-12-09) — DUA PENELITIAN CONTOH DI STUDIO (KUANTITATIF & KUALITATIF), BAB 1–3 DIISI MESIN AI
+
+**Permintaan user:** *"Coba membuat Bab 1 sampai Bab 3 dari 2 penelitian yang berbeda jenis, yaitu kualitatif dan kuantitatif. Buat langsung dengan Studio replika."*
+
+Dibuat **langsung di aplikasi replika** (bukan di luar): proyek masuk ke `db.proyek`, tampil di Studio, dan seluruh naskah ditulis oleh **mesin AI replika** (`tulisSubbabAi` → `promptSubbab` → `tanyaAi` dengan fallback kunci). Skrip: `scripts/_buat-dua-penelitian.mjs` (resume-able, simpan `db.json` tiap sub-bab).
+
+### 1) Dua proyek yang dibuat (milik admin u-3a68c113)
+| Aspek | KUANTITATIF | KUALITATIF |
+|---|---|---|
+| ID proyek | `507d9b82-cc64-43b4-bcb0-a263961d9fee` | `b11caa84-f3ce-443d-9153-ed3ba0d56de7` |
+| Judul | Pengaruh Kepemimpinan Transformasional dan Disiplin Kerja terhadap Kinerja Pegawai PT Bank Sumut Cabang Medan | Strategi Guru dalam Membangun Karakter Siswa di Era Digital: Studi Kasus di SMP Negeri 5 Medan |
+| Metode | Kuantitatif (survei, regresi berganda) | Kualitatif (studi kasus, analisis tematik Miles–Huberman) |
+| Variabel | X1 Kepemimpinan Transformasional, X2 Disiplin Kerja, Y Kinerja Pegawai | Strategi Guru, Pendidikan Karakter, Literasi Digital |
+| Bab III | Populasi & Sampel, Instrumen, Analisis Data (uji prasyarat, regresi) | Lokasi & Subjek, Instrumen, Analisis Data, Keabsahan Data (triangulasi) |
+| Hipotesis | Ada (sub 2.5) | Tidak ada (diganti Kerangka Berpikir) |
+
+### 2) Hasil isi (Bab 1–3)
+| Proyek | Bab I | Bab II | Bab III | Total Bab 1–3 | Progres |
+|---|---|---|---|---|---|
+| Kuantitatif | 3.739 kata (7 sub) | 3.040 kata (5 sub) | 3.488 kata (5 sub) | **10.267 kata** | 74% |
+| Kualitatif | 4.220 kata (7 sub) | 3.071 kata (4 sub) | 3.879 kata (6 sub) | **11.170 kata** | 77% |
+
+- **34 sub-bab** ditulis, **0 gagal**, **0 jatuh ke template**, model `deepseek-v4.1-flash` lewat jalur fallback (kunci utama 429 → TOKEN HARBOR 2/3 `:free` 200).
+- Durasi: kuantitatif 7,6 menit (17 sub), kualitatif 9,7 menit (17 sub).
+- Bukti isi berbeda jenis: kuantitatif memakai "paradigma positivistik … variabel X1/X2/Y … hipotesis … statistik"; kualitatif memakai "studi kasus … tidak menguji hipotesis … analisis tematik … triangulasi".
+- Bab IV & V sengaja dibiarkan kosong (permintaan hanya Bab 1–3).
+
+### 3) Verifikasi
+- `scripts/_hitung-dua.mjs` → rekap kata per bab di atas.
+- `scripts/_cuplik-dua.mjs` → cuplikan 3.1/2.5 (kuant) & 3.1/3.5/1.2 (kual) memastikan bahasa sesuai metode.
+- `scripts/_verifikasi-dua-studio.mjs` (Edge, sesi admin) → kedua halaman Studio tampil dengan 5 judul bab + naskah terisi. Screenshot: `docs/live-capture/studio-kuantitatif.png`, `docs/live-capture/studio-kualitatif.png`.
+- `scripts/_banding-fresh-all.mjs` → **identik 199 | beda 0 | CSR 2 | err 0** (identitas live tetap).
+- Server + stub 8787 dijalankan ulang setelah `db.json` ditulis (`health ok`, `stub: 200`).
+
+### 4) Cara melihat
+Login admin → **Proyek Penelitian** → buka proyek "Pengaruh Kepemimpinan Transformasional…" (kuantitatif) atau "Strategi Guru dalam Membangun Karakter Siswa…" (kualitatif) → **Studio**. Bab I–III sudah berisi naskah; Bab IV–V masih kosong.
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.

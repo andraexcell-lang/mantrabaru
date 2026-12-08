@@ -1,0 +1,43 @@
+(node:5548) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/GOOSE/mantra-riset/src/lib/ai-naskah.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\GOOSE\mantra-riset\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[17:10:51] DIBUAT kuant: 507d9b82-cc64-43b4-bcb0-a263961d9fee — Pengaruh Kepemimpinan Transformasional dan Disiplin Kerja terhadap Kinerja Pegawai PT Bank Sumut Cabang Medan
+[17:11:26]   [1/17] Bab 1 — 1.1 Latar Belakang: 620 kata, 5 par, model deepseek-v4.1-flash (24s)
+[17:11:50]   [2/17] Bab 1 — 1.2 Identifikasi Masalah: 306 kata, 3 par, model deepseek-v4.1-flash (23s)
+[17:12:32]   [3/17] Bab 1 — 1.3 Rumusan Masalah: 845 kata, 6 par, model deepseek-v4.1-flash (23s)
+[17:12:55]   [4/17] Bab 1 — 1.4 Tujuan Penelitian: 362 kata, 4 par, model deepseek-v4.1-flash (22s)
+[17:13:28]   [5/17] Bab 1 — 1.5 Manfaat Penelitian: 416 kata, 4 par, model deepseek-v4.1-flash (23s)
+[17:13:50]   [6/17] Bab 1 — 1.6 Batasan Masalah: 518 kata, 5 par, model deepseek-v4.1-flash (22s)
+[17:14:10]   [7/17] Bab 1 — 1.7 Sistematika Penulisan: 672 kata, 6 par, model deepseek-v4.1-flash (19s)
+[17:14:34]   [8/17] Bab 2 — 2.1 Landasan Teori: 358 kata, 4 par, model deepseek-v4.1-flash (22s)
+[17:14:55]   [9/17] Bab 2 — 2.2 Kajian Variabel: 867 kata, 7 par, model deepseek-v4.1-flash (21s)
+[17:15:29]   [10/17] Bab 2 — 2.3 Penelitian Terdahulu: 447 kata, 4 par, model deepseek-v4.1-flash (23s)
+[17:15:47]   [11/17] Bab 2 — 2.4 Kerangka Berpikir: 710 kata, 7 par, model deepseek-v4.1-flash (17s)
+[17:16:08]   [12/17] Bab 2 — 2.5 Hipotesis Penelitian: 658 kata, 6 par, model deepseek-v4.1-flash (21s)
+[17:16:31]   [13/17] Bab 3 — 3.1 Jenis dan Pendekatan Penelitian: 830 kata, 6 par, model deepseek-v4.1-flash (21s)
+[17:17:06]   [14/17] Bab 3 — 3.2 Populasi dan Sampel: 826 kata, 8 par, model deepseek-v4.1-flash (35s)
+[17:17:44]   [15/17] Bab 3 — 3.3 Teknik Pengumpulan Data: 507 kata, 4 par, model deepseek-v4.1-flash (22s)
+[17:18:04]   [16/17] Bab 3 — 3.4 Instrumen Penelitian: 645 kata, 5 par, model deepseek-v4.1-flash (20s)
+[17:18:26]   [17/17] Bab 3 — 3.5 Teknik Analisis Data: 680 kata, 6 par, model deepseek-v4.1-flash (19s)
+[17:18:26] SELESAI kuant: 507d9b82-cc64-43b4-bcb0-a263961d9fee | progres 74% | sub diproses 17/17 | template 0 | gagal 0 | 7.6 menit
+[17:18:26] DIBUAT kual: b11caa84-f3ce-443d-9153-ed3ba0d56de7 — Strategi Guru dalam Membangun Karakter Siswa di Era Digital: Studi Kasus di SMP Negeri 5 Medan
+[17:18:51]   [1/17] Bab 1 — 1.1 Latar Belakang: 701 kata, 5 par, model deepseek-v4.1-flash (24s)
+[17:19:13]   [2/17] Bab 1 — 1.2 Fokus Penelitian: 414 kata, 4 par, model deepseek-v4.1-flash (21s)
+[17:19:46]   [3/17] Bab 1 — 1.3 Rumusan Masalah: 216 kata, 2 par, model deepseek-v4.1-flash (22s)
+[17:20:08]   [4/17] Bab 1 — 1.4 Tujuan Penelitian: 700 kata, 5 par, model deepseek-v4.1-flash (22s)
+[17:20:41]   [5/17] Bab 1 — 1.5 Manfaat Penelitian: 742 kata, 6 par, model deepseek-v4.1-flash (22s)
+[17:21:06]   [6/17] Bab 1 — 1.6 Batasan Istilah: 690 kata, 6 par, model deepseek-v4.1-flash (24s)
+[17:21:46]   [7/17] Bab 1 — 1.7 Sistematika Penulisan: 757 kata, 6 par, model deepseek-v4.1-flash (29s)
+[17:22:29]   [8/17] Bab 2 — 2.1 Landasan Teori: 732 kata, 5 par, model deepseek-v4.1-flash (39s)
+[17:22:54]   [9/17] Bab 2 — 2.2 Kajian Konsep: 742 kata, 6 par, model deepseek-v4.1-flash (23s)
+[17:24:08]   [10/17] Bab 2 — 2.3 Penelitian Terdahulu: 936 kata, 8 par, model deepseek-v4.1-flash (64s)
+[17:25:43]   [11/17] Bab 2 — 2.4 Kerangka Berpikir: 661 kata, 6 par, model deepseek-v4.1-flash (20s)
+[17:26:07]   [12/17] Bab 3 — 3.1 Jenis dan Pendekatan Penelitian: 514 kata, 5 par, model deepseek-v4.1-flash (23s)
+[17:26:28]   [13/17] Bab 3 — 3.2 Lokasi dan Subjek Penelitian: 858 kata, 7 par, model deepseek-v4.1-flash (20s)
+[17:26:48]   [14/17] Bab 3 — 3.3 Teknik Pengumpulan Data: 671 kata, 6 par, model deepseek-v4.1-flash (19s)
+[17:27:10]   [15/17] Bab 3 — 3.4 Instrumen Penelitian: 583 kata, 5 par, model deepseek-v4.1-flash (21s)
+[17:27:35]   [16/17] Bab 3 — 3.5 Teknik Analisis Data: 764 kata, 6 par, model deepseek-v4.1-flash (25s)
+[17:28:07]   [17/17] Bab 3 — 3.6 Keabsahan Data: 489 kata, 5 par, model deepseek-v4.1-flash (21s)
+[17:28:07] SELESAI kual: b11caa84-f3ce-443d-9153-ed3ba0d56de7 | progres 77% | sub diproses 17/17 | template 0 | gagal 0 | 9.7 menit
+[17:28:07] RINGKASAN: {"kuant":{"id":"507d9b82-cc64-43b4-bcb0-a263961d9fee","progres":74,"no":17,"jumlah":17,"template":0},"kual":{"id":"b11caa84-f3ce-443d-9153-ed3ba0d56de7","progres":77,"no":17,"jumlah":17,"template":0}}
