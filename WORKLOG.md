@@ -1767,6 +1767,29 @@ Dibuat **langsung di aplikasi replika** (bukan di luar): proyek masuk ke `db.pro
 ### 4) Cara melihat
 Login admin → **Proyek Penelitian** → buka proyek "Pengaruh Kepemimpinan Transformasional…" (kuantitatif) atau "Strategi Guru dalam Membangun Karakter Siswa…" (kualitatif) → **Studio**. Bab I–III sudah berisi naskah; Bab IV–V masih kosong.
 
+## 7ak. Sesi lanjutan 34 (2026-12-09) — MEMPERBAIKI "PROYEK TIDAK TAMPIL DI DASHBOARD MEMBER"
+
+**Gejala:** dua penelitian baru (kuantitatif & kualitatif) bisa dibuka lewat URL Studio langsung, tetapi **tidak muncul** di menu Dashboard/Proyek.
+
+**Sebab:** halaman replika `dashboard/member` dan `dashboard/member/proyek` adalah **markup statis hasil capture live** (dibuat agar identitas 199/0). Daftar "Proyek terakhir"/"Proyek kamu" di dalamnya **contoh hardcode** (4 kartu dengan tombol "Hapus proyek"), **bukan** hasil query `db.proyek`. Jadi proyek apa pun yang dibuat lewat API/skrip tidak pernah dirender.
+
+**Perbaikan (tanpa merusak identitas):**
+1. `src/server/actions/proyek.js` — `daftarProyekRingkasAction()` diperluas: kini mengembalikan `jenis`, `metode`, `progres`, `jumlahSub`, `subIsi`, `dibuat`, `diperbarui` (dihitung dari `p.bab[].sub[]`).
+2. **BARU** `src/components/ProyekNyata.jsx` — komponen klien yang:
+   - **SSR = null** (tidak menambah markup → banding 199/0 aman), lalu di `useEffect` mengambil daftar nyata via server action;
+   - **menyembunyikan** `<ul>` daftar contoh (semua `li` berisi `button[aria-label="Hapus proyek"]`);
+   - **menyisipkan** `<ul class="divide-y divide-line mr-proyek-nyata">` berisi kartu proyek nyata: judul, jenis · metode · jenjang · `x/y sub-bab` · progres % · tanggal, tombol **Buka** (ke `/dashboard/member/studio/<id>`) dan tombol hapus (pindah ke sampah, konfirmasi);
+   - ikut menangani filter tab Semua/Skripsi/Artikel (`data-jenis`);
+   - bila kosong: "Belum ada proyek di akun ini" + tautan buat proyek.
+3. Disisipkan `<ProyekNyata />` di `src/app/dashboard/member/page.js` dan `src/app/dashboard/member/proyek/page.js` (setelah kartu daftar).
+
+**Verifikasi:**
+- `scripts/_verifikasi-proyek-nyata.mjs` (Edge, sesi admin) → di **dua** halaman: `adaDaftarNyata: true`, **4 proyek** tampil (2 penelitian baru di urutan teratas), `statisSembunyi: true`. Screenshot: `docs/live-capture/dashboard-proyek-nyata.png`, `docs/live-capture/dashboard-member-nyata.png`.
+- `scripts/_banding-fresh-all.mjs` → **identik 199 | beda 0 | CSR 2 | err 0** (SSR tidak berubah karena komponen mengembalikan `null` saat render server).
+- Build sukses; server + stub 8787 dijalankan ulang; `health ok`, `stub: 200`.
+
+**Catatan:** daftar contoh tetap ada di markup (demi identitas capture) tetapi disembunyikan di klien. Bila nanti identitas live tidak lagi diprioritaskan, daftar contoh itu bisa dihapus permanen dari `page.js`.
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.

@@ -1,6 +1,7 @@
 // Halaman replika dari capture live: dashboard__member__proyek
 // Dibuat mengikuti docs/PANDUAN-REPLIKA.md (urutan class + simpul teks).
 import MemberAksi from '@/components/MemberAksi';
+import ProyekNyata from '@/components/ProyekNyata';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: { absolute: "Proyek Penelitian | Mantra Riset" } };
 
@@ -608,6 +609,7 @@ export default function Page() {
             </li>
           </ul>
         </div>
+        <ProyekNyata />
       </div>
     </div>
     </>

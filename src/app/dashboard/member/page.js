@@ -1,6 +1,7 @@
 // Halaman replika dari capture live: dashboard__member
 // Dibuat mengikuti docs/PANDUAN-REPLIKA.md (urutan class + simpul teks).
 import MemberAksi from '@/components/MemberAksi';
+import ProyekNyata from '@/components/ProyekNyata';
 import StripInstall from '@/components/StripInstall';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: { absolute: "Mantra Riset — Dari skripsi sampai artikel jurnal — lebih cepat, kredibel, sesuai standar akademik." } };
@@ -820,6 +821,7 @@ export default function Page() {
           </li>
         </ul>
       </div>
+      <ProyekNyata />
     </div>
     </>
   );

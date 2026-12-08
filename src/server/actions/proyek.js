@@ -22,14 +22,24 @@ function jumlahBabTahap(tahap) {
   return tahap === 'pra-proposal' ? 1 : tahap === 'proposal' ? 3 : 5;
 }
 
-// Dipakai komponen yang perlu daftar proyek milik pengguna (mis. "Ambil dari Proyek" di Penulisan AI).
+// Dipakai komponen yang perlu daftar proyek milik pengguna (mis. "Ambil dari Proyek" di Penulisan AI
+// dan daftar nyata di Dashboard). Mengembalikan ringkasan + info metode/jenis/progres.
 export async function daftarProyekRingkasAction() {
   const user = await getCurrentUser();
   if (!user) return { ok: false, hasil: [] };
   const db = getDb();
   return {
     ok: true,
-    hasil: db.proyek.filter((p) => p.userId === user.id).map((p) => ({ id: p.id, judul: p.judul, jenjang: p.jenjang, progres: p.progres })),
+    hasil: db.proyek.filter((p) => p.userId === user.id).map((p) => {
+      const sub = (p.bab || []).flatMap((b) => b.sub || []);
+      const subIsi = sub.filter((s) => s.status && s.status !== 'kosong').length;
+      return {
+        id: p.id, judul: p.judul, jenjang: p.jenjang, jenis: p.jenis || 'Skripsi',
+        metode: p.metode || '', progres: p.progres || 0,
+        jumlahSub: sub.length, subIsi,
+        dibuat: p.dibuat || '', diperbarui: p.diperbarui || '',
+      };
+    }),
   };
 }
 
