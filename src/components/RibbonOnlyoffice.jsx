@@ -56,17 +56,49 @@ const IK = {
 };
 
 // Live ONLYOFFICE menata baris alat sebagai panel 52px berisi "elset" 20px di DUA baris
-// (y41-61 & y69-89) + tombol "split" 32x20. Geometri di bawah meniru itu.
-function Slot({ ik, title, w = 20 }) {
+// (y41-61 & y69-89) + tombol "split" 32x20. Tombol di sini tidak sekadar hiasan: tiap
+// tombol menjalankan perintah penyuntingan pada area naskah (contentEditable) yang aktif,
+// meniru perilaku ONLYOFFICE Document Editor.
+function perintah(nama, nilai) {
+  if (typeof document === 'undefined') return;
+  try {
+    document.execCommand('styleWithCSS', false, true);
+    document.execCommand(nama, false, nilai);
+  } catch {}
+}
+// Jangan pindahkan fokus dari naskah saat tombol pita ditekan (seleksi tetap hidup).
+const tahan = (e) => { e.preventDefault(); };
+
+// Untuk <select> (dropdown font/ukuran) mousedown TIDAK boleh dicegah — kalau dicegah,
+// popup-nya tak terbuka. Jadi seleksi naskah disimpan dulu lalu dipulihkan saat memilih.
+let seleksiTerakhir = null;
+function simpanSeleksi() {
+  try { const s = window.getSelection(); if (s && s.rangeCount) seleksiTerakhir = s.getRangeAt(0).cloneRange(); } catch {}
+}
+function pulihkanSeleksi() {
+  try {
+    const s = window.getSelection();
+    if (seleksiTerakhir) { s.removeAllRanges(); s.addRange(seleksiTerakhir); }
+  } catch {}
+}
+
+function Slot({ ik, title, w = 20, cmd, val }) {
   return (
-    <button type="button" title={title} aria-label={title} style={{ width: w, height: 20 }} className="flex shrink-0 items-center justify-center rounded text-[#444] hover:bg-[#e2e2e2]">
+    <button type="button" title={title} aria-label={title} onMouseDown={tahan} onClick={cmd ? () => perintah(cmd, val) : undefined} style={{ width: w, height: 20 }} className="flex shrink-0 items-center justify-center rounded text-[#444] hover:bg-[#e2e2e2]">
       <G d={IK[ik]} />
     </button>
   );
 }
-function Split({ ik, title }) {
+function Split({ ik, title, cmd, val }) {
+  const jalan = () => {
+    if (cmd) return perintah(cmd, val);
+    if (ik === 'find') {
+      const t = typeof window !== 'undefined' ? window.prompt('Temukan teks:') : null;
+      if (t && typeof window.find === 'function') window.find(t);
+    }
+  };
   return (
-    <button type="button" title={title} aria-label={title} className="flex h-[20px] w-[32px] shrink-0 items-center justify-center rounded text-[#444] hover:bg-[#e2e2e2]">
+    <button type="button" title={title} aria-label={title} onMouseDown={tahan} onClick={jalan} className="flex h-[20px] w-[32px] shrink-0 items-center justify-center rounded text-[#444] hover:bg-[#e2e2e2]">
       <G d={IK[ik]} />
       <svg viewBox="0 0 24 24" className="h-[9px] w-[9px] text-[#888]" fill="currentColor" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
     </button>
@@ -75,11 +107,20 @@ function Split({ ik, title }) {
 const Baris = ({ children }) => <div className="flex h-[20px] items-center">{children}</div>;
 const Grup = ({ children }) => <div className="flex h-[52px] flex-col justify-center pl-[10px]">{children}</div>;
 const Sep = () => <span className="h-[52px] w-px shrink-0 bg-[#e0e0e0]" />;
-function Combo({ label, w = 97 }) {
+
+const FONTS = ['Times New Roman', 'Arial', 'Calibri', 'Cambria', 'Georgia', 'Verdana'];
+const UKURAN = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 36];
+// execCommand('fontSize') hanya menerima 1-7.
+const keIndeks = (pt) => (pt <= 10 ? 1 : pt === 11 ? 2 : pt === 12 ? 3 : pt <= 14 ? 4 : pt <= 18 ? 5 : pt <= 24 ? 6 : 7);
+
+function Combo({ label, w = 97, opsi, onPilih, title }) {
   return (
-    <span style={{ width: w }} className="mr-[2px] flex h-[22px] shrink-0 items-center justify-between rounded border border-[#c9c9c9] bg-white px-1.5 text-[11px] text-[#333]">
+    <span style={{ width: w }} className="relative mr-[2px] flex h-[22px] shrink-0 items-center justify-between overflow-hidden rounded border border-[#c9c9c9] bg-white px-1.5 text-[11px] text-[#333]" title={title}>
       <span className="truncate">{label}</span>
       <G d={IK.caret} />
+      <select aria-label={title} defaultValue={opsi ? opsi[0] : undefined} onMouseDown={simpanSeleksi} onChange={(e) => { pulihkanSeleksi(); onPilih(e.target.value); }} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
+        {(opsi || []).map((o) => (<option key={o} value={o}>{o}</option>))}
+      </select>
     </span>
   );
 }
@@ -127,22 +168,22 @@ export function RibbonOnlyoffice({ aktif = 'Halaman Depan' }) {
         {/* panel aktif: font & atribut teks */}
         <Grup>
           <Baris>
-            <Combo label="Times New Roman" w={97} />
-            <Combo label="12" w={45} />
-            <Slot ik="color" title="Warna font" />
-            <Slot ik="highlight" title="Sorot" />
-            <Split ik="color" title="Warna font" />
+            <Combo label="Times New Roman" w={97} opsi={FONTS} title="Jenis huruf" onPilih={(v) => perintah('fontName', v)} />
+            <Combo label="12" w={45} opsi={UKURAN} title="Ukuran huruf" onPilih={(v) => perintah('fontSize', String(keIndeks(+v)))} />
+            <Slot ik="color" title="Warna font" cmd="foreColor" val="#c00000" />
+            <Slot ik="highlight" title="Sorot" cmd="hiliteColor" val="#ffff00" />
+            <Split ik="color" title="Warna font" cmd="foreColor" val="#c00000" />
           </Baris>
           <Baris>
-            <Slot ik="bold" title="Tebal" />
-            <Slot ik="italic" title="Miring" />
-            <Slot ik="under" title="Garis bawah" />
-            <Slot ik="strike" title="Coret" />
-            <Slot ik="subs" title="Subskrip" />
-            <Slot ik="sups" title="Superskrip" />
-            <Split ik="linespace" title="Spasi Antar Baris" />
-            <Split ik="shading" title="Peneduh" />
-            <Slot ik="borders" title="Batas" />
+            <Slot ik="bold" title="Tebal" cmd="bold" />
+            <Slot ik="italic" title="Miring" cmd="italic" />
+            <Slot ik="under" title="Garis bawah" cmd="underline" />
+            <Slot ik="strike" title="Coret" cmd="strikeThrough" />
+            <Slot ik="subs" title="Subskrip" cmd="subscript" />
+            <Slot ik="sups" title="Superskrip" cmd="superscript" />
+            <Split ik="linespace" title="Spasi 1,5" />
+            <Split ik="shading" title="Peneduh" cmd="hiliteColor" val="#fff2cc" />
+            <Slot ik="borders" title="Hapus format" cmd="removeFormat" />
           </Baris>
         </Grup>
         <Sep />
@@ -150,39 +191,39 @@ export function RibbonOnlyoffice({ aktif = 'Halaman Depan' }) {
         {/* panel aktif: paragraf (dua baris tombol split) */}
         <Grup>
           <Baris>
-            <Split ik="bullets" title="Poin" />
-            <Split ik="numbers" title="Penomoran" />
-            <Split ik="multi" title="Daftar bertingkat" />
-            <Split ik="idown" title="Kurangi indentasi" />
-            <Split ik="iup" title="Tambah indentasi" />
-            <Split ik="alignL" title="Rata kiri" />
+            <Split ik="bullets" title="Poin" cmd="insertUnorderedList" />
+            <Split ik="numbers" title="Penomoran" cmd="insertOrderedList" />
+            <Split ik="multi" title="Daftar bertingkat" cmd="insertUnorderedList" />
+            <Split ik="idown" title="Kurangi indentasi" cmd="outdent" />
+            <Split ik="iup" title="Tambah indentasi" cmd="indent" />
+            <Split ik="alignL" title="Rata kiri" cmd="justifyLeft" />
             <Split ik="linespace" title="Spasi Antar Baris" />
           </Baris>
           <Baris>
-            <Split ik="alignC" title="Rata tengah" />
-            <Split ik="alignR" title="Rata kanan" />
-            <Split ik="alignJ" title="Rata kanan-kiri" />
-            <Split ik="shading" title="Peneduh" />
-            <Split ik="borders" title="Batas" />
+            <Split ik="alignC" title="Rata tengah" cmd="justifyCenter" />
+            <Split ik="alignR" title="Rata kanan" cmd="justifyRight" />
+            <Split ik="alignJ" title="Rata kanan-kiri" cmd="justifyFull" />
+            <Split ik="shading" title="Peneduh" cmd="hiliteColor" val="#fff2cc" />
+            <Split ik="borders" title="Hapus format" cmd="removeFormat" />
             <Split ik="find" title="Temukan" />
-            <Split ik="select" title="Pilih" />
+            <Split ik="select" title="Pilih semua" cmd="selectAll" />
           </Baris>
         </Grup>
 
         {/* panel aktif: galeri gaya (combo-dataview 46px + tombol 30px) */}
         <div className="relative flex h-[52px] items-center pl-[10px]">
           <div style={{ width: 691, height: 46 }} className="flex shrink-0 items-center gap-1 overflow-hidden rounded border border-[#e0e0e0] bg-white px-2 text-[11px] text-[#333]">
-            {['Normal', 'Tanpa Spasi', 'Judul 1', 'Heading 1', 'Judul'].map((g) => (
-              <span key={g} style={{ width: 96 }} className="flex h-[38px] items-center justify-center truncate rounded border border-[#e0e0e0] px-1 text-center leading-tight">{g}</span>
+            {[['Normal', 'p'], ['Tanpa Spasi', 'p'], ['Judul 1', 'h1'], ['Heading 1', 'h2'], ['Judul', 'h3']].map(([g, tag]) => (
+              <button key={g} type="button" onMouseDown={tahan} onClick={() => perintah('formatBlock', tag)} style={{ width: 96 }} className="flex h-[38px] items-center justify-center truncate rounded border border-[#e0e0e0] px-1 text-center leading-tight hover:bg-[#eef4fb]">{g}</button>
             ))}
           </div>
-          <button type="button" title="Gaya lain" style={{ width: 30, height: 46 }} className="absolute right-0 top-[3px] flex items-center justify-center rounded border border-[#e0e0e0] bg-white text-[#444] hover:bg-[#e2e2e2]"><G d={IK.gear} /></button>
+          <button type="button" title="Gaya lain" onMouseDown={tahan} onClick={() => perintah('formatBlock', 'p')} style={{ width: 30, height: 46 }} className="absolute right-0 top-[3px] flex items-center justify-center rounded border border-[#e0e0e0] bg-white text-[#444] hover:bg-[#e2e2e2]"><G d={IK.gear} /></button>
         </div>
 
         {/* panel kanan-tengah */}
         <Grup>
-          <Baris><Slot ik="search" title="Cari" /></Baris>
-          <Baris><Slot ik="gear" title="Pengaturan" /></Baris>
+          <Baris><Slot ik="search" title="Cari" w={20} /></Baris>
+          <Baris><Slot ik="gear" title="Bersihkan format" cmd="removeFormat" /></Baris>
         </Grup>
       </div>
     </div>
