@@ -1947,7 +1947,9 @@ Dua tombol hover live terakhir yang sebelumnya sengaja dikosongkan (karena tak a
 
 ## 7ap. PENGINGAT PUSH GITHUB (dicatat 2026-12-09)
 
-**Push ke GitHub masih GAGAL** — jalankan `push.bat` (atau `node scripts\_push-ulang.mjs`) begitu internet stabil.
+**TERKIRIM 2026-12-09:** `git push origin main` **BERHASIL** — `43b1df7..30405ea` (23 commit). `origin/main` = HEAD = `30405ea`; tidak ada lagi commit menunggu.
+
+**Catatan lama (sebelum berhasil) — Push ke GitHub masih GAGAL** — jalankan `push.bat` (atau `node scripts\_push-ulang.mjs`) begitu internet stabil.
 - Uji hari ini: `curl https://github.com` sempat **200** sekali, lalu 8 percobaan `git push` berturut-turut gagal: `RPC failed; curl 55 Send failure: Connection was reset`, `HTTP 408`, `Could not resolve host: github.com`, `Failed to connect to github.com port 443`; uji 6× curl terakhir **6/6 gagal**.
 - **21 commit lokal** menunggu (`origin/main` = `43b1df7`; HEAD = `1b50099`).
 - Paket tertunda **±155 MB / 1.150 objek** — penyebab 408: PNG besar di `docs/live-capture/` (`replika-studio6f-penuh.png` 10,9 MB; `replika-studio09-penuh.png` 9,1 MB) + `src/data/pedoman-live.json` 6,7 MB. Saat jaringan membaik: push bertahap/kompres ke JPEG (§7d, `scripts/push-shots.ps1`) atau buang PNG besar dari 21 commit yang belum terkirim.
@@ -1965,6 +1967,14 @@ Dua tombol hover live terakhir yang sebelumnya sengaja dikosongkan (karena tak a
 **Bukti:** `npm run build` OK. Screenshot replika 1440x900 `docs/live-capture/replika-word-baru-1440.png` + OCR: pita "File Halaman Depan ... Layout Referensi Kolaborasi Proteksi Lihat | Penyuntingan | Normal Judul Heading 1", bilah status "Halaman 1 dari 15 - Cacah kata - English - United States - Perbesar 100%". Tangkapan live pembanding `docs/live-capture/live-word-now-1440.png` + `live-word-dom.html`. `_banding-fresh-all.mjs` tetap **identik 199 | beda 0 | CSR 2 | err 0** (halaman word contoh tak ada di set fresh -> aman).
 
 **Catatan:** iframe ONLYOFFICE tidak bisa ditanam (berdiri sendiri -> layar kosong; butuh config/JWT DocServer). Karena itu pita & bilah status ditiru secara struktur/warna/label.
+
+**Penyempurnaan 2026-12-09 (banding bilah atas):** skrip baru `scripts/_banding-bilah-atas-word.mjs` membandingkan DOM bilah atas (bar `#446995`) live vs replika per kelas & teks. Temuan & perbaikan:
+- Ikon replika tidak punya kelas `lucide lucide-<nama>` (live memakai lucide-react). `Ikon` di `WordEditor.jsx` kini memakai helper `svg(nama, isi, kelas)` yang menghasilkan `className="lucide lucide-<nama> ..."` (arrow-left, file-text, circle-check, library, refresh-cw, history, sparkles, download, file-check2, maximize2, minimize2, x).
+- Tombol Riwayat kurang `disabled:opacity-50` -> ditambahkan (persis live).
+- Status versi: live merender "Tersimpan · <button underline>versi N</button> · <waktu>"; replika kini sama (tombol bergaris bawah `rounded px-0.5 underline decoration-white/40 underline-offset-2 hover:bg-white/15` yang membuka Riwayat), bukan satu string.
+- Logo pita: live menampilkan kata **ONLYOFFICE** (terbaca OCR), replika dulu kotak "O" -> diganti wordmark `ONLYOFFICE` abu `#7f7f7f`.
+
+**Hasil banding bilah atas:** `KELAS: live 42 | replika 42`, `kelas hanya di live: 0`, `kelas hanya di replika: 0`. Selisih teks tinggal DATA (versi 1 vs 2, "kemarin 04.09" vs "baru saja"), bukan tata letak. `npm run build` OK; `_banding-fresh-all.mjs` tetap **identik 199 | beda 0 | CSR 2 | err 0**.
 
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.

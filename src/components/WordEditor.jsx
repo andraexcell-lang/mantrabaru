@@ -42,23 +42,26 @@ export function romawi(n = 1) {
 }
 
 // --- ikon (lucide, sama dengan halaman live) -------------------------------
-const svg = (isi, className = 'size-4') => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">{isi}</svg>
+// live memakai lucide-react sehingga tiap ikon punya kelas "lucide lucide-<nama>"
+// (mis. "lucide lucide-arrow-left size-4"). Kelas itu disamakan di sini supaya DOM
+// & CSS replika benar-benar cocok dengan halaman live.
+const svg = (nama, isi, className = 'size-4') => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`lucide lucide-${nama} ${className}`} aria-hidden="true">{isi}</svg>
 );
 const Ikon = {
-  panah: svg(<><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></>),
-  file: svg(<><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></>),
-  centang: svg(<><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></>, 'size-3.5'),
-  pustaka: svg(<><path d="m16 6 4 14" /><path d="M12 6v14" /><path d="M8 8v12" /><path d="M4 4v16" /></>),
-  segarkan: svg(<><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></>),
-  riwayat: svg(<><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></>),
-  kilau: svg(<><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /><path d="M4 17v2" /><path d="M5 18H3" /></>),
-  unduh: svg(<><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></>),
-  bersih: svg(<><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="m3 15 2 2 4-4" /></>),
-  penuh: svg(<><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" x2="14" y1="3" y2="10" /><line x1="3" x2="10" y1="21" y2="14" /></>),
-  kecil: svg(<><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" x2="21" y1="10" y2="3" /><line x1="3" x2="10" y1="21" y2="14" /></>),
-  amaran: svg(<><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></>),
-  tutup: svg(<><path d="M18 6 6 18" /><path d="m6 6 12 12" /></>, 'size-3.5'),
+  panah: svg('arrow-left', <><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></>),
+  file: svg('file-text', <><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></>, 'size-4 shrink-0 text-white/90'),
+  centang: svg('circle-check', <><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></>, 'size-3.5'),
+  pustaka: svg('library', <><path d="m16 6 4 14" /><path d="M12 6v14" /><path d="M8 8v12" /><path d="M4 4v16" /></>),
+  segarkan: svg('refresh-cw', <><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></>),
+  riwayat: svg('history', <><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></>),
+  kilau: svg('sparkles', <><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /><path d="M4 17v2" /><path d="M5 18H3" /></>),
+  unduh: svg('download', <><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></>),
+  bersih: svg('file-check2', <><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="m3 15 2 2 4-4" /></>),
+  penuh: svg('maximize2', <><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" x2="14" y1="3" y2="10" /><line x1="3" x2="10" y1="21" y2="14" /></>),
+  kecil: svg('minimize2', <><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" x2="21" y1="10" y2="3" /><line x1="3" x2="10" y1="21" y2="14" /></>),
+  amaran: svg('triangle-alert', <><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></>),
+  tutup: svg('x', <><path d="M18 6 6 18" /><path d="m6 6 12 12" /></>, 'size-3.5'),
 };
 
 function Lembar({ children, nomor, kunci }) {
@@ -210,7 +213,7 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
         {Ikon.file}
         <span className="min-w-0 truncate px-1.5 py-1 text-sm font-semibold" title={p.judul}>{p.judul}</span>
         <span className="hidden items-center gap-1 whitespace-nowrap text-xs text-white/85 md:inline-flex" aria-live="polite">
-          {Ikon.centang} {labelStatus}
+          {Ikon.centang} {status} · <button type="button" onClick={() => setRiwayatBuka(true)} className="rounded px-0.5 underline decoration-white/40 underline-offset-2 hover:bg-white/15" title="Buka riwayat versi">versi {versi}</button> · {formatWaktu(waktu)}
         </span>
 
         <div className="ml-auto flex items-center gap-1">
@@ -225,14 +228,14 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
           </button>
 
           <div className="relative">
-            <button type="button" onClick={perbarui} aria-expanded="false" className={basi ? 'inline-flex items-center gap-1 rounded bg-white px-2 py-1 text-xs font-semibold text-[#446995] shadow-sm hover:bg-white/90 disabled:opacity-50' : 'inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium hover:bg-white/15 disabled:opacity-50'} title={basi ? 'Isi Studio lebih baru dari salinan Word ini — perbarui agar Word memuat versi terbaru. Suntinganmu di sini tetap tersimpan di Riwayat.' : 'Salinan Word sudah sama dengan isi Studio.'}>
+            <button type="button" onClick={perbarui} aria-expanded="false" className={basi ? 'inline-flex items-center gap-1 rounded bg-white px-2 py-1 text-xs font-semibold text-[#446995] shadow-sm hover:bg-white/90 disabled:opacity-50' : 'inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium hover:bg-white/15 disabled:opacity-50'} title={basi ? 'Isi Studio lebih baru dari salinan Word ini — pilih cara memperbaruinya' : 'Salinan Word sudah sama dengan isi Studio.'}>
               {Ikon.segarkan}<span className="hidden sm:inline">{basi ? 'Ada isi baru dari Studio' : 'Perbarui dari Studio'}</span>
             </button>
           </div>
           <span className="mx-1.5 h-5 w-px bg-white/30" aria-hidden="true" />
 
           <div className="relative">
-            <button type="button" onClick={() => setRiwayatBuka((v) => !v)} aria-expanded={riwayatBuka} className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium hover:bg-white/15" title="Riwayat versi salinan Word: unduh atau pulihkan">
+            <button type="button" onClick={() => setRiwayatBuka((v) => !v)} aria-expanded={riwayatBuka} className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium hover:bg-white/15 disabled:opacity-50" title="Riwayat versi salinan Word: unduh atau pulihkan">
               {Ikon.riwayat}<span className="hidden lg:inline">Riwayat</span>
             </button>
             {riwayatBuka && (

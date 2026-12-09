@@ -79,9 +79,7 @@ export function RibbonOnlyoffice({ aktif = 'Halaman Depan' }) {
     <div className="shrink-0 select-none border-b border-[#d5d5d5] bg-[#f1f1f1]">
       {/* baris tab */}
       <div className="flex h-[30px] items-stretch">
-        <span className="flex w-8 items-center justify-center">
-          <span className="flex h-[18px] w-[18px] items-center justify-center rounded-[3px] bg-[#446995] text-[11px] font-bold text-white">O</span>
-        </span>
+        <span className="flex shrink-0 items-center pl-2 pr-2.5 text-[12px] font-bold tracking-tight text-[#7f7f7f]">ONLYOFFICE</span>
         {TABS.map((t) => {
           const on = t === aktif;
           return (
