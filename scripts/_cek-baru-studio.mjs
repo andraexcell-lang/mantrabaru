@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+const h = fs.readFileSync('docs/live-capture/_ssr-studio-6f.html', 'utf8');
+const cek = (label, key) => console.log(label.padEnd(22), h.includes(key) ? 'ADA' : 'TIDAK');
+cek('Penjelasan', 'title="Jelaskan sub-bab ini');
+cek('Hapus sub-bab', 'aria-label="Hapus sub-bab"');
+cek('Lab Revisi Skripsi', 'Lab Revisi Skripsi');
+cek('lucide-trash2', 'lucide-trash2');
+cek('graduation-cap', 'lucide-graduation-cap');
+cek('flask-conical', 'lucide-flask-conical');
+cek('arrow-right', 'lucide-arrow-right');
+cek('aria-pressed', 'aria-pressed');
+const i = h.indexOf('Lab Revisi Skripsi');
+console.log('\n--- konteks Lab Revisi Skripsi ---');
+console.log(h.slice(i - 600, i + 700));

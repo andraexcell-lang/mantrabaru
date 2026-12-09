@@ -177,6 +177,14 @@ export async function simpanSetelanNaskahAction({ proyekId = '', setelan = {} } 
   return { ok: true, setelan: p.setelan };
 }
 
+// Hitung ulang progres proyek setelah sub-bab ditambah/dihapus/diisi.
+function hitungProgres(p) {
+  const totalSub = (p.bab || []).reduce((a, x) => a + (x.sub || []).length, 0);
+  const selesai = (p.bab || []).reduce((a, x) => a + (x.sub || []).filter((y) => y.status && y.status !== 'kosong').length, 0);
+  p.progres = totalSub ? Math.round((selesai / totalSub) * 100) : 0;
+  return p.progres;
+}
+
 function ringkasHtml(html = '') {
   return String(html)
     .split(/<\/p>/i)
@@ -258,6 +266,50 @@ export async function generateBabAction({ proyekId = '', bab = 1, arahan = '' } 
   revalidatePath(`/dashboard/member/studio/${proyekId}`);
   revalidatePath('/dashboard/member/kredit');
   return { ok: true, biaya: biayaTotal, jumlah: targets.length, mesin: jumlahAi ? 'ai' : 'template', jumlahAi };
+}
+
+// Menjelaskan satu sub-bab (isi, fungsi tiap bagian, kesalahan umum) dengan
+// bahasa sederhana — GRATIS, tidak memotong kredit dan tidak mengubah naskah.
+export async function penjelasanSubbabAction({ proyekId = '', bab = 1, subId = '' } = {}) {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, error: 'Belum masuk.' };
+  const db = getDb();
+  const p = db.proyek.find((x) => x.id === proyekId && x.userId === user.id);
+  if (!p) return { ok: false, error: 'Proyek tidak ditemukan.' };
+  const b = p.bab.find((x) => String(x.nomor) === String(bab));
+  const s = b?.sub.find((x) => x.id === subId);
+  if (!s) return { ok: false, error: 'Sub-bab tidak ditemukan.' };
+  const isi = String(s.konten || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 6000);
+  const r = await tulisTugasAi({
+    db, proyek: p, tugas: 'penjelasan', bab: b.nomor, sub: s.judul,
+    data: { sub: s.judul, isi }, pengguna: user.email, kredit: 0,
+  });
+  if (!r.ok) return { ok: false, error: r.galat || 'Mesin AI belum siap.' };
+  s.penjelasan = r.konten;
+  s.penjelasanDibuat = now();
+  p.diperbarui = now();
+  saveDb();
+  revalidatePath(`/dashboard/member/studio/${proyekId}`);
+  return { ok: true, konten: r.konten, kata: r.kata, paragraf: r.paragraf, model: r.model };
+}
+
+// Menghapus satu sub-bab dari sebuah bab lalu menghitung ulang progres proyek.
+export async function hapusSubbabAction({ proyekId = '', bab = 1, subId = '' } = {}) {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, error: 'Belum masuk.' };
+  const db = getDb();
+  const p = db.proyek.find((x) => x.id === proyekId && x.userId === user.id);
+  if (!p) return { ok: false, error: 'Proyek tidak ditemukan.' };
+  const b = p.bab.find((x) => String(x.nomor) === String(bab));
+  if (!b) return { ok: false, error: 'Bab tidak ditemukan.' };
+  const idx = (b.sub || []).findIndex((x) => x.id === subId);
+  if (idx < 0) return { ok: false, error: 'Sub-bab tidak ditemukan.' };
+  b.sub.splice(idx, 1);
+  hitungProgres(p);
+  p.diperbarui = now();
+  saveDb();
+  revalidatePath(`/dashboard/member/studio/${proyekId}`);
+  return { ok: true, progres: p.progres };
 }
 
 export async function simpanKontenSubbabAction({ proyekId = '', bab = 1, subId = '', konten = '' } = {}) {

@@ -1905,6 +1905,37 @@ Banner berada **di ATAS lembar A4** (setelah bilah aksi "Tambah Sub-bab"), bukan
 
 **CTA akhir naskah (baru):** blok `Datanya salah atau hasilnya kurang tepat? Bab ini bisa ditulis ulang dari awal.` + tombol `Generate Ulang Bab Ini` (→ `generateBab()` dengan konfirmasi; `generateBabAction` menulis ulang semua sub non-`diterima`, memotong kredit) + `Tambah Sub-bab` (→ `tambah()`) ditambahkan **di akhir seluruh bab, sebelum Daftar Pustaka**, persis teks & posisi live (muncul 1×). Tombol `Lab Revisi Skripsi` tidak ditambahkan (tak ada padanan aksi di replika).
 
+## 7ao. Sesi lanjutan 38 (2026-12-09) — TOMBOL LIVE "PENJELASAN" & "HAPUS SUB-BAB" FUNGSIONAL + LAB REVISI SKRIPSI
+
+Dua tombol hover live terakhir yang sebelumnya sengaja dikosongkan (karena tak ada aksi server) kini **ada dan berfungsi penuh**, bukan kontrol mati.
+
+**1) Prompt tugas baru `penjelasan` — `src/lib/prompt-mesin.js`**
+- Entri `TUGAS`: `{ id:'penjelasan', nama:'Penjelasan sub-bab', ikon:'graduation-cap', kredit:'gratis', butuhData:true, keluaran:'HTML <h3> + <p>', deskripsi:'Menjelaskan bagian-bagian sub-bab ini dan fungsinya dengan bahasa sederhana.' }` → otomatis muncul di `/dashboard/admin/prompt`, `daftarTugasPrompt()`, dan `pratinjauPrompt()`.
+- `susunPromptTugas`: `case 'penjelasan'` (peran `editor`) meminta (1) sub-bab membahas apa & mengapa penting, (2) bagian/paragraf utama & fungsinya, (3) kesalahan umum + cara memperbaikinya; menyisipkan `data.sub` (judul) & `data.isi` (isi sub-bab tanpa tag, maks 6000 char). Aturan keluaran: hanya `<h3>…</h3>` dan `<p>…</p>` — **isi naskah tidak diubah**.
+
+**2) Dua aksi server baru — `src/server/actions/proyek.js`**
+- `penjelasanSubbabAction({ proyekId, bab, subId })` — GRATIS (tanpa potong kredit), memanggil `tulisTugasAi({ tugas:'penjelasan', data:{ sub:s.judul, isi } })`, lalu menyimpan hasil ke `s.penjelasan` + `s.penjelasanDibuat` (persisten, tak perlu generate ulang saat panel dibuka lagi), `saveDb()` + `revalidatePath`.
+- `hapusSubbabAction({ proyekId, bab, subId })` — `b.sub.splice(idx,1)` lalu `hitungProgres(p)` (helper baru: total sub & selesai = status ≠ `kosong`, `Math.round(selesai/total*100)` — sama seperti `generateBabAction`), `saveDb()` + `revalidatePath`.
+- Helper baru `hitungProgres(p)` dipakai bersama agar rumus progres konsisten.
+
+**3) UI Studio — `src/components/StudioEditor.jsx`**
+- Header sub-bab (yang sudah `flex items-start gap-2`) kini berisi **empat** tombol hover persis live: `Perkaya` (sparkles, `text-ai`), `Ringkas` (wand-sparkles, `text-brand-blue`), `Penjelasan` (`graduation-cap`, `text-emerald-700`, `aria-pressed`), `Hapus sub-bab` (SVG lucide `trash2`, `title`/`aria-label` "Hapus sub-bab"). Semua memakai kelas live `[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100` + `disabled:opacity-50`.
+- `Penjelasan` = toggle: klik pertama memanggil `penjelasanSubbabAction`, panel hijau (`border-emerald-600/30 bg-emerald-50/70`) muncul **tepat di bawah header sub-bab**, berisi `<div className="prose-naskah">` hasil `<h3>/<p>`; klik lagi (atau ✕) menutup. State `penjelasan{subId→HTML}` + `penjelasanBuka`; saat panel dibuka lagi memakai hasil tersimpan (`s.penjelasan`) tanpa memanggil AI.
+- `Hapus sub-bab` = `window.confirm('Hapus sub-bab "…"? Isi yang sudah ditulis ikut terhapus.')` → `hapusSubbabAction` → `router.refresh()`; bila sub yang dihapus sedang dipilih, `subId` dikosongkan.
+- `Lab Revisi Skripsi` ditambahkan **setelah Lampiran** (posisi live), markup persis: `button.mt-8.flex.w-full.items-center.gap-3.rounded-md.border.border-ai⁄40.bg-ai⁄5.p-4.text-left.font-sans.transition-colors.hover:bg-ai⁄10` + `lucide-flask-conical size-5 shrink-0 text-ai` + judul `text-sm font-semibold text-brand-dark` "Lab Revisi Skripsi" + `text-xs text-muted-fg` "Revisi isi tiap sub-bab atau format penulisan langsung di sini — dokumen otomatis ter-update." + `lucide-arrow-right size-4 shrink-0 text-ai`; klik → modal `tinjau` tab `revisi` (Lab Revisi yang sudah ada).
+
+**Verifikasi**
+- `npm run build` ✓ (Compiled successfully).
+- Server + stub restart → `health {"status":"ok","checks":{"db":"ok","redis":"ok","worker":"ok"}}`, stub 200.
+- `_cek-tampilan-studio.mjs`: studio `6f36b7fe` → 200 **1.480.866 b**, semua penanda ada (`naskah-a4`, setelan ref, `space-y-3`, DOI).
+- `_cek-baru-studio.mjs`: `Penjelasan` ADA, `aria-label="Hapus sub-bab"` ADA, `Lab Revisi Skripsi` ADA, `lucide-trash2`/`graduation-cap`/`flask-conical`/`arrow-right` ADA, `aria-pressed` ADA.
+- Uji prompt lewat `POST /api/ai/generate` (`tugas=penjelasan`, proyek 6f36b7fe, sub 1.1) → 200, `[[MANTRA-META]]` `biaya:0`, keluaran `<h3>…</h3><p>…</p>` relevan dengan isi sub-bab (3.082 char).
+- Uji UI ujung-ke-ujung via `scripts/_uji-aksi-baru.mjs` (puppeteer + Edge 9222, db dibackup & dipulihkan): klik **Penjelasan** sub "1.1 Latar Belakang" → panel 4.700 char tampil & `s.penjelasan` tersimpan 4.779 char; klik **Hapus sub-bab** "5.2 Saran" → dialog konfirmasi muncul, total sub **25 → 24**, progres dihitung ulang, DB dipulihkan setelah uji.
+- `node scripts\_banding-fresh-all.mjs` → **identik 199 | beda 0 | CSR 2 | err 0** (tetap; halaman 09dbb143 via StudioLive/rekaman tak terpengaruh).
+- Screenshot bukti: `docs/live-capture/replika-uji-penjelasan.png`.
+
+**Skrip baru:** `_cari-labrevisi.mjs`, `_cek-baru-studio.mjs`, `_uji-penjelasan-api.mjs`, `_uji-aksi-baru.mjs`.
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.

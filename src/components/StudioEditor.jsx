@@ -8,6 +8,7 @@ import {
   simpanSetelanNaskahAction, generateBabAction, aksiNaskahAction,
   simpanBagianNaskahAction,
   generateBagianNaskahAction,
+  penjelasanSubbabAction, hapusSubbabAction,
 } from '@/server/actions/proyek';
 import { toast } from '@/components/Toaster';
 import { picuGerbangLangganan } from '@/components/GerbangLangganan';
@@ -54,6 +55,8 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
   const [antre, setAntre] = useState(null);
   const [lampiran, setLampiran] = useState(() => proyek.lampiran || { kisi: false, kuesioner: false, dokumentasi: false, foto: [] });
   const [disclaimerOk, setDisclaimerOk] = useState(false);
+  const [penjelasan, setPenjelasan] = useState({}); // subId -> HTML penjelasan
+  const [penjelasanBuka, setPenjelasanBuka] = useState('');
   const antreRef = useRef(null);
   const editorRef = useRef(null);
 
@@ -248,6 +251,30 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
     setMuat('');
     if (!r.ok) { toast(r.error, 'error'); return; }
     toast(mode === 'ringkas' ? 'Sub-bab diringkas.' : 'Sub-bab diperkaya.', 'ok');
+    router.refresh();
+  }
+
+  // Tombol "Penjelasan": jelaskan sub-bab dengan bahasa sederhana (gratis).
+  async function mintaPenjelasan(b, s) {
+    if (penjelasanBuka === s.id) { setPenjelasanBuka(''); return; }
+    setPenjelasanBuka(s.id);
+    if (penjelasan[s.id] || s.penjelasan) return;
+    setMuat(`penjelasan:${s.id}`);
+    const r = await penjelasanSubbabAction({ proyekId: proyek.id, bab: b.nomor, subId: s.id });
+    setMuat('');
+    if (!r.ok) { toast(r.error, 'error'); setPenjelasanBuka(''); return; }
+    setPenjelasan((p) => ({ ...p, [s.id]: r.konten }));
+  }
+
+  // Tombol "Hapus sub-bab": hapus sub-bab dari bab lalu hitung ulang progres.
+  async function hapusSub(b, s) {
+    if (!window.confirm(`Hapus sub-bab "${s.judul}"? Isi yang sudah ditulis ikut terhapus.`)) return;
+    setMuat(`hapus:${s.id}`);
+    const r = await hapusSubbabAction({ proyekId: proyek.id, bab: b.nomor, subId: s.id });
+    setMuat('');
+    if (!r.ok) { toast(r.error, 'error'); return; }
+    if (subId === s.id) setSubId('');
+    toast('Sub-bab dihapus.', 'ok');
     router.refresh();
   }
 
@@ -632,7 +659,40 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
                       >
                         <Ikon nama="wand-sparkles" className="size-4" /> <span className="hidden sm:inline">Ringkas</span>
                       </button>
+                      <button
+                        type="button"
+                        title="Jelaskan sub-bab ini dengan bahasa sederhana — isi tidak diubah"
+                        aria-pressed={penjelasanBuka === s.id}
+                        onClick={() => mintaPenjelasan(b, s)}
+                        disabled={muat === `penjelasan:${s.id}`}
+                        className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-1 font-sans text-xs font-semibold text-emerald-700 transition-opacity hover:bg-emerald-500/10 focus-visible:opacity-100 disabled:opacity-50 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
+                      >
+                        <Ikon nama="graduation-cap" className="size-4" /> <span className="hidden sm:inline">Penjelasan</span>
+                      </button>
+                      <button
+                        type="button"
+                        title="Hapus sub-bab"
+                        aria-label="Hapus sub-bab"
+                        onClick={() => hapusSub(b, s)}
+                        disabled={muat === `hapus:${s.id}`}
+                        className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-1 font-sans text-xs font-semibold text-rose-600 transition-opacity hover:bg-rose-500/10 focus-visible:opacity-100 disabled:opacity-50 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-trash2 size-4" aria-hidden="true"><path d="M3 6h18" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></svg>
+                      </button>
                     </div>
+                    {penjelasanBuka === s.id && (
+                      <div className="mb-4 rounded-md border border-emerald-600/30 bg-emerald-50/70 p-3 font-sans text-[13px] leading-relaxed text-brand-dark dark:bg-emerald-950/20">
+                        <div className="mb-1 flex items-center justify-between gap-2">
+                          <p className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300"><Ikon nama="graduation-cap" className="size-4" /> Penjelasan sub-bab</p>
+                          <button type="button" onClick={() => setPenjelasanBuka('')} aria-label="Tutup penjelasan" className="rounded px-1.5 text-xs font-semibold text-muted-fg hover:bg-black/5">✕</button>
+                        </div>
+                        {muat === `penjelasan:${s.id}` ? (
+                          <p className="italic text-muted-fg">Menyusun penjelasan…</p>
+                        ) : (
+                          <div className="prose-naskah" dangerouslySetInnerHTML={{ __html: penjelasan[s.id] || s.penjelasan || '' }} />
+                        )}
+                      </div>
+                    )}
                     {s.id === subId ? (
                       <div
                         ref={editorRef}
@@ -725,6 +785,20 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
                 ))}
               </section>
             )}
+
+            {/* Lab Revisi Skripsi — persis live */}
+            <button
+              type="button"
+              onClick={() => { setModal('tinjau'); setTabTinjau('revisi'); }}
+              className="mt-8 flex w-full items-center gap-3 rounded-md border border-ai/40 bg-ai/5 p-4 text-left font-sans transition-colors hover:bg-ai/10"
+            >
+              <Ikon nama="flask-conical" className="size-5 shrink-0 text-ai" />
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold text-brand-dark">Lab Revisi Skripsi</p>
+                <p className="text-xs text-muted-fg">Revisi isi tiap sub-bab atau format penulisan langsung di sini — dokumen otomatis ter-update.</p>
+              </div>
+              <Ikon nama="arrow-right" className="size-4 shrink-0 text-ai" />
+            </button>
             </div>
             </div>
           </div>

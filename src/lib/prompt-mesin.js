@@ -73,6 +73,7 @@ export const TUGAS = [
   { id: 'kata-kunci', nama: 'Judul alternatif & kata kunci', ikon: 'pin', kredit: 'gratis', butuhData: false, keluaran: 'HTML <p>', deskripsi: 'Mengusulkan 5 judul alternatif, 5 kata kunci, dan kata kunci pencarian jurnal.' },
   { id: 'parafrase', nama: 'Parafrase/penyuntingan gaya', ikon: 'wand-sparkles', kredit: 'gratis', butuhData: true, keluaran: 'HTML <p>', deskripsi: 'Memperbaiki gaya akademik teks yang ditempel peneliti tanpa mengubah makna/sitasi.' },
   { id: 'ringkas', nama: 'Ringkasan teks', ikon: 'align-left', kredit: 'gratis', butuhData: true, keluaran: 'HTML <p>', deskripsi: 'Meringkas teks menjadi 3–5 kalimat kunci atau poin utama.' },
+  { id: 'penjelasan', nama: 'Penjelasan sub-bab', ikon: 'graduation-cap', kredit: 'gratis', butuhData: true, keluaran: 'HTML <h3> + <p>', deskripsi: 'Menjelaskan bagian-bagian sub-bab ini dan fungsinya dengan bahasa sederhana.' },
   { id: 'pustaka', nama: 'Daftar pustaka (APA 7th)', ikon: 'book-marked', kredit: 'gratis', butuhData: true, keluaran: 'HTML <p>', deskripsi: 'Menyusun daftar pustaka APA dari referensi nyata yang tersimpan di proyek.' },
   { id: 'halaman-depan', nama: 'Halaman depan (kata pengantar, lembar, abstrak)', ikon: 'file-text', kredit: 'gratis', butuhData: true, keluaran: 'HTML <p>', deskripsi: 'Menulis kata pengantar, lembar persetujuan/pengesahan/pernyataan keaslian, abstrak, atau abstract sesuai tata naskah live.' },
   { id: 'lampiran', nama: 'Lampiran (kisi-kisi & kuesioner)', ikon: 'clipboard-list', kredit: 'gratis', butuhData: true, keluaran: 'HTML <p> + <table>', deskripsi: 'Menyusun kisi-kisi penelitian dan pernyataan kuesioner dalam satu tabel bergaris siap ekspor DOCX.' },
@@ -193,6 +194,15 @@ export function susunPromptTugas({ tugas = 'subbab', proyek = {}, bab = 1, sub =
         data.teks ? `\nTEKS:\n${potong(data.teks)}` : '\n(Tidak ada teks yang ditempel.)',
       );
       break;
+    case 'penjelasan':
+      peran = 'editor';
+      bagian.push(
+        'TUGAS: jelaskan sub-bab berikut dengan bahasa sederhana agar peneliti memahaminya. Uraikan: (1) sub-bab ini membahas apa dan mengapa penting, (2) bagian/paragraf utamanya dan fungsi tiap bagian, (3) kesalahan atau kekurangan yang sering terjadi pada sub-bab semacam ini beserta cara memperbaikinya.',
+        'Sajikan sebagai <h3> untuk tiap poin lalu <p> penjelasannya. Jangan mengubah atau menambah isi naskah; cukup menjelaskan.',
+        data.sub ? `\nJUDUL SUB-BAB:\n${potong(data.sub, 300)}` : '',
+        data.isi ? `\nISI SUB-BAB SAAT INI:\n${potong(data.isi, 6000)}` : '\n(Belum ada isi sub-bab.)',
+      );
+      break;
     case 'pustaka':
       peran = 'pustaka';
       bagian.push(
@@ -214,6 +224,7 @@ export function susunPromptTugas({ tugas = 'subbab', proyek = {}, bab = 1, sub =
 
   if (arahan) bagian.push(`\nARAHAN TAMBAHAN DARI PENELITI (utamakan):\n${arahan}`);
   if (tugas === 'subbab') bagian.push('\nKeluarkan hanya HTML <p>…</p>.');
+  if (tugas === 'penjelasan') bagian.push('\nKeluarkan hanya HTML <h3>…</h3> dan <p>…</p>.');
 
   return { tugas: m.id, nama: m.nama, sistem: sistem(peran), prompt: [konteks, '', ...bagian].filter(Boolean).join('\n') };
 }
