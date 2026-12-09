@@ -16,6 +16,7 @@ console.log('login status', r.status, '| set-cookie:', JSON.stringify(raw.map((c
 for (const path of [
   '/dashboard/member/studio/6f36b7fe-3156-45da-8907-df845d161421',
   '/dashboard/member/studio/6f36b7fe-3156-45da-8907-df845d161421/word',
+  '/dashboard/member/studio/09dbb143-751e-4d62-a514-618c1f349816/word',
 ]) {
   const res = await fetch(BASE + path, { headers: { cookie } });
   const h = await res.text();
