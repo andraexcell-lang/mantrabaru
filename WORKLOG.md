@@ -1976,6 +1976,13 @@ Dua tombol hover live terakhir yang sebelumnya sengaja dikosongkan (karena tak a
 
 **Hasil banding bilah atas:** `KELAS: live 42 | replika 42`, `kelas hanya di live: 0`, `kelas hanya di replika: 0`. Selisih teks tinggal DATA (versi 1 vs 2, "kemarin 04.09" vs "baru saja"), bukan tata letak. `npm run build` OK; `_banding-fresh-all.mjs` tetap **identik 199 | beda 0 | CSR 2 | err 0**.
 
+**Penyempurnaan 2026-12-09 (banding DOCX naskah):** skrip baru `scripts/_unduh-docx-replika.mjs` (login API -> unduh `/api/studio/<id>/docx` & `?bersih=1`, simpan `docs/live-capture/_replika-word.docx` & `_replika-word-bersih.docx`, ~373.988 b) dan skrip banding `scripts/_banding-docx.py` (struktur, margin, section, footer PAGE, docDefaults, numbering), `_banding-docx-isi.py` (isi paragraf via difflib), `_banding-docx-toc.py` (isi 3 `<w:sdt>` TOC), `_banding-docx-media.py` (hash media), `_cek-docx-xml.py` (validasi zip + XML). Temuan & perbaikan pada `src/lib/docx-naskah.js`:
+- Sampul: live menyisipkan satu run kosong (`sz 24`, `<w:br/>`+`<w:t/>`) antara "SKRIPSI" dan judul -> ditambahkan; paragraf sampul replika kini **byte-identik** live.
+- numbering.xml: live mendeklarasikan `abstractNum 1` = bullet 9 tingkat (`● ○ ■ ● ○ ■ ● ● ●`, inden 720..6480, hanging 360) + `num 1` -> abstract 1, meski tak dipakai paragraf (hanya paritas) -> ditambahkan; kini abstractNum 1..31 + num 1..31 sama jumlahnya.
+- `docProps/custom.xml` berisi properti `MantraProjectId` (+ content-type override + rel `rId4`) -> ditambahkan (live memakainya; add-in Mantra Word membacanya).
+
+**Hasil banding DOCX:** isi paragraf **596 vs 596**, `rasio kemiripan: 1.0`, `jumlah blok beda: 0` (setelah entri TOC replika bergaya `toc*`/`table of figures` tidak dihitung karena live menyimpannya dalam `<w:sdt>`). Media **14 vs 14**, hash sha1 sama semua (nama file beda saja). Validasi: `zip ok: True`, `xml valid: 13/13` untuk `_replika-word.docx` & `_replika-word-bersih.docx`; `custom.xml` = `MantraProjectId=6f36b7fe-3156-45da-8907-df845d161421`. Sisa beda paket yang **dibiarkan** (kosmetik, nol dampak visual): live punya `word/fontTable.xml`, `word/footnotes.xml`, `word/endnotes.xml`, `word/comments.xml` + rels-nya dan `footer1/2/3.xml.rels` (semuanya boilerplate kosong; 0 footnote/endnote/komentar). Identitas naskah tidak diubah: live sendiri memakai placeholder "Mahasiswa Uji Pipeline / 000000000 / Universitas Uji Pipeline" (bukan identitas asli). `_banding-fresh-all.mjs` tetap **identik 199 | beda 0 | CSR 2 | err 0**.
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.
