@@ -55,19 +55,29 @@ const IK = {
   wordcount: <><path d="M4 7h16M4 12h16M4 17h10" /></>,
 };
 
-function TB({ ik, title, besar = false }) {
+// Live ONLYOFFICE menata baris alat sebagai panel 52px berisi "elset" 20px di DUA baris
+// (y41-61 & y69-89) + tombol "split" 32x20. Geometri di bawah meniru itu.
+function Slot({ ik, title, w = 20 }) {
   return (
-    <button type="button" title={title} aria-label={title} className={`flex items-center justify-center rounded text-[#444] hover:bg-[#e2e2e2] ${besar ? 'h-[46px] w-7' : 'h-[22px] w-[22px]'}`}>
+    <button type="button" title={title} aria-label={title} style={{ width: w, height: 20 }} className="flex shrink-0 items-center justify-center rounded text-[#444] hover:bg-[#e2e2e2]">
       <G d={IK[ik]} />
     </button>
   );
 }
-function Grup({ children }) {
-  return <div className="flex items-center gap-0.5 border-r border-[#e0e0e0] px-1.5">{children}</div>;
-}
-function Drop({ label, lebar = 'w-[116px]' }) {
+function Split({ ik, title }) {
   return (
-    <span className={`flex h-[22px] ${lebar} items-center justify-between rounded border border-[#c9c9c9] bg-white px-1.5 text-[11px] text-[#333]`}>
+    <button type="button" title={title} aria-label={title} className="flex h-[20px] w-[32px] shrink-0 items-center justify-center rounded text-[#444] hover:bg-[#e2e2e2]">
+      <G d={IK[ik]} />
+      <svg viewBox="0 0 24 24" className="h-[9px] w-[9px] text-[#888]" fill="currentColor" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    </button>
+  );
+}
+const Baris = ({ children }) => <div className="flex h-[20px] items-center">{children}</div>;
+const Grup = ({ children }) => <div className="flex h-[52px] flex-col justify-center pl-[10px]">{children}</div>;
+const Sep = () => <span className="h-[52px] w-px shrink-0 bg-[#e0e0e0]" />;
+function Combo({ label, w = 97 }) {
+  return (
+    <span style={{ width: w }} className="mr-[2px] flex h-[22px] shrink-0 items-center justify-between rounded border border-[#c9c9c9] bg-white px-1.5 text-[11px] text-[#333]">
       <span className="truncate">{label}</span>
       <G d={IK.caret} />
     </span>
@@ -76,7 +86,7 @@ function Drop({ label, lebar = 'w-[116px]' }) {
 
 export function RibbonOnlyoffice({ aktif = 'Halaman Depan' }) {
   return (
-    <div className="shrink-0 select-none border-b border-[#d5d5d5] bg-[#f1f1f1]">
+    <div className="shrink-0 select-none bg-[#f1f1f1]">
       {/* baris tab */}
       <div className="flex h-[32px] items-stretch">
         <span className="flex w-[122px] shrink-0 items-center pl-2 pr-2.5 text-[12px] font-bold tracking-tight text-[#7f7f7f]">ONLYOFFICE</span>
@@ -96,61 +106,83 @@ export function RibbonOnlyoffice({ aktif = 'Halaman Depan' }) {
         </div>
       </div>
 
-      {/* baris alat */}
-      <div className="flex h-[65px] items-center gap-0 bg-[#f1f1f1] px-1">
+      {/* baris alat: dua baris elset 20px per grup, seperti .box-controls live */}
+      <div className="flex h-[66px] items-center gap-0 bg-[#f1f1f1]">
+        {/* panel static (klip) */}
         <Grup>
-          <TB ik="paste" title="Tempel" besar />
-          <div className="flex flex-col">
-            <TB ik="cut" title="Potong" />
-            <TB ik="copy" title="Salin" />
+          <Baris><Slot ik="paste" title="Tempel" /></Baris>
+          <Baris><Slot ik="brush" title="Kuas format" /></Baris>
+        </Grup>
+        <Sep />
+        <Grup>
+          <Baris><Split ik="cut" title="Potong" /><Slot ik="copy" title="Salin" /></Baris>
+          <Baris><Split ik="copy" title="Salin" /><Slot ik="cut" title="Potong" /></Baris>
+        </Grup>
+        <Grup>
+          <Baris><Slot ik="brush" title="Kuas format" /></Baris>
+          <Baris><Slot ik="brush" title="Kuas format" /></Baris>
+        </Grup>
+        <Sep />
+
+        {/* panel aktif: font & atribut teks */}
+        <Grup>
+          <Baris>
+            <Combo label="Times New Roman" w={97} />
+            <Combo label="12" w={45} />
+            <Slot ik="color" title="Warna font" />
+            <Slot ik="highlight" title="Sorot" />
+            <Split ik="color" title="Warna font" />
+          </Baris>
+          <Baris>
+            <Slot ik="bold" title="Tebal" />
+            <Slot ik="italic" title="Miring" />
+            <Slot ik="under" title="Garis bawah" />
+            <Slot ik="strike" title="Coret" />
+            <Slot ik="subs" title="Subskrip" />
+            <Slot ik="sups" title="Superskrip" />
+            <Split ik="linespace" title="Spasi Antar Baris" />
+            <Split ik="shading" title="Peneduh" />
+            <Slot ik="borders" title="Batas" />
+          </Baris>
+        </Grup>
+        <Sep />
+
+        {/* panel aktif: paragraf (dua baris tombol split) */}
+        <Grup>
+          <Baris>
+            <Split ik="bullets" title="Poin" />
+            <Split ik="numbers" title="Penomoran" />
+            <Split ik="multi" title="Daftar bertingkat" />
+            <Split ik="idown" title="Kurangi indentasi" />
+            <Split ik="iup" title="Tambah indentasi" />
+            <Split ik="alignL" title="Rata kiri" />
+            <Split ik="linespace" title="Spasi Antar Baris" />
+          </Baris>
+          <Baris>
+            <Split ik="alignC" title="Rata tengah" />
+            <Split ik="alignR" title="Rata kanan" />
+            <Split ik="alignJ" title="Rata kanan-kiri" />
+            <Split ik="shading" title="Peneduh" />
+            <Split ik="borders" title="Batas" />
+            <Split ik="find" title="Temukan" />
+            <Split ik="select" title="Pilih" />
+          </Baris>
+        </Grup>
+
+        {/* panel aktif: galeri gaya (combo-dataview 46px + tombol 30px) */}
+        <div className="relative flex h-[52px] items-center pl-[10px]">
+          <div style={{ width: 691, height: 46 }} className="flex shrink-0 items-center gap-1 overflow-hidden rounded border border-[#e0e0e0] bg-white px-2 text-[11px] text-[#333]">
+            {['Normal', 'Tanpa Spasi', 'Judul 1', 'Heading 1', 'Judul'].map((g) => (
+              <span key={g} style={{ width: 96 }} className="flex h-[38px] items-center justify-center truncate rounded border border-[#e0e0e0] px-1 text-center leading-tight">{g}</span>
+            ))}
           </div>
-          <TB ik="brush" title="Kuas format" />
-        </Grup>
+          <button type="button" title="Gaya lain" style={{ width: 30, height: 46 }} className="absolute right-0 top-[3px] flex items-center justify-center rounded border border-[#e0e0e0] bg-white text-[#444] hover:bg-[#e2e2e2]"><G d={IK.gear} /></button>
+        </div>
 
+        {/* panel kanan-tengah */}
         <Grup>
-          <div className="flex flex-col gap-0.5">
-            <Drop label="Times New Roman" />
-            <Drop label="12" lebar="w-[56px]" />
-          </div>
-          <div className="flex flex-col">
-            <TB ik="sups" title="Naikkan ukuran font" />
-            <TB ik="subs" title="Turunkan ukuran font" />
-          </div>
-          <TB ik="bold" title="Tebal" />
-          <TB ik="italic" title="Miring" />
-          <TB ik="under" title="Garis bawah" />
-          <TB ik="strike" title="Coret" />
-          <TB ik="subs" title="Subskrip" />
-          <TB ik="sups" title="Superskrip" />
-          <TB ik="color" title="Warna font" />
-          <TB ik="highlight" title="Sorot" />
-        </Grup>
-
-        <Grup>
-          <TB ik="bullets" title="Poin" />
-          <TB ik="numbers" title="Penomoran" />
-          <TB ik="multi" title="Daftar bertingkat" />
-          <TB ik="idown" title="Kurangi indentasi" />
-          <TB ik="iup" title="Tambah indentasi" />
-          <TB ik="alignL" title="Rata kiri" />
-          <TB ik="alignC" title="Rata tengah" />
-          <TB ik="alignR" title="Rata kanan" />
-          <TB ik="alignJ" title="Rata kanan-kiri" />
-          <TB ik="linespace" title="Spasi Antar Baris" />
-          <TB ik="shading" title="Peneduh" />
-          <TB ik="borders" title="Batas" />
-        </Grup>
-
-        <Grup>
-          {['Normal', 'Judul', 'Heading 1'].map((g) => (
-            <span key={g} className="flex h-[46px] w-[62px] items-center justify-center rounded border border-[#e0e0e0] bg-white px-1 text-center text-[11px] leading-tight text-[#333]">{g}</span>
-          ))}
-        </Grup>
-
-        <Grup>
-          <TB ik="find" title="Temukan" />
-          <TB ik="replace" title="Ganti" />
-          <TB ik="select" title="Pilih" />
+          <Baris><Slot ik="search" title="Cari" /></Baris>
+          <Baris><Slot ik="gear" title="Pengaturan" /></Baris>
         </Grup>
       </div>
     </div>
@@ -159,7 +191,7 @@ export function RibbonOnlyoffice({ aktif = 'Halaman Depan' }) {
 
 export function BarStatusOnlyoffice({ halaman = 1, total = 1, kata = 0, zoom = 100, onZoom, simpan = 'Tersimpan' }) {
   return (
-    <div className="flex h-[25px] shrink-0 items-center gap-3 border-t border-[#d5d5d5] bg-[#f1f1f1] px-3 text-[11px] text-[#444]">
+    <div className="flex h-[25px] shrink-0 items-center gap-3 border-t border-[#cbcbcb] bg-[#f1f1f1] px-3 text-[11px] text-[#444]">
       <span className="tabular-nums" title="Halaman aktif dari total halaman">Halaman {halaman} dari {total}</span>
       <span className="h-3.5 w-px bg-[#d0d0d0]" />
       <span className="flex items-center gap-1"><G d={IK.wordcount} /> Cacah kata <span className="tabular-nums">{kata.toLocaleString('id-ID')}</span></span>

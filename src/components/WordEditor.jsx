@@ -275,10 +275,25 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
       {/* ===== Area editor (tiruan ONLYOFFICE Document Editor live) ===== */}
       <div className="relative min-h-0 flex-1">
         <div className="h-full w-full">
-          <div className="flex h-full w-full flex-col bg-[#e9e9e9]">
+          <div className="flex h-full w-full flex-col bg-[#e2e2e2]">
             <RibbonOnlyoffice aktif="Halaman Depan" />
+            {/* Penggaris horizontal (tiruan ONLYOFFICE Document Editor live) */}
+            <div className="relative h-[20px] shrink-0 border-y border-[#cbcbcb] bg-[#e2e2e2]">
+              <div className="absolute left-1/2 top-[5px] flex h-[14px] w-[21cm] -translate-x-1/2 border-y border-[#cbcbcb]">
+                <div className="h-full w-[4cm] shrink-0 bg-[#d6d6d6]" />
+                <div className="relative h-full flex-1 bg-white">
+                  <div className="absolute inset-x-0 bottom-[1px] flex items-end justify-between px-[2px]">
+                    {Array.from({ length: 30 }).map((_, i) => (<span key={i} className={`w-px bg-[#555] ${i % 5 === 0 ? 'h-[5px]' : 'h-[3px]'}`} />))}
+                  </div>
+                  <div className="flex h-full items-center justify-between px-1 text-[7px] leading-none text-[#888]">
+                    {Array.from({ length: 13 }).map((_, i) => (<span key={i}>{i + 1}</span>))}
+                  </div>
+                </div>
+                <div className="h-full w-[3cm] shrink-0 bg-[#d6d6d6]" />
+              </div>
+            </div>
             <div className="flex min-h-0 flex-1">
-              <div ref={docRef} onScroll={hitungHalaman} className="min-h-0 flex-1 overflow-auto px-2 py-4 sm:px-6">
+              <div ref={docRef} onScroll={hitungHalaman} className="min-h-0 flex-1 overflow-auto px-2 pb-4 pt-[26px] sm:px-6">
                 <div className="mx-auto flex w-max flex-col items-center gap-5" style={{ zoom: `${zoom}%`, ...gayaHw }}>
             {/* Sampul */}
             <Lembar kunci="sampul">

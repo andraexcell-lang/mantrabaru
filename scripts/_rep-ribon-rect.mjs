@@ -16,7 +16,10 @@ await p.goto(`${BASE}/dashboard/member/studio/${ID}/word`, { waitUntil: 'domcont
 await new Promise((r) => setTimeout(r, 3500));
 const h = await p.evaluate(() => {
   const R = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1), bg: s.backgroundColor, bb: s.borderBottomWidth } };
-  const pita = document.querySelector('.border-b.border-\\[\\#d5d5d5\\]') || Array.from(document.querySelectorAll('div')).find((d) => String(d.className).includes('d5d5d5'));
+  const pita = Array.from(document.querySelectorAll('div')).find((d) => {
+    const a = d.children[0];
+    return a && a.firstElementChild && /ONLYOFFICE/.test(a.firstElementChild.textContent) && d.children.length === 2;
+  });
   const out = { pita: R(pita) };
   if (pita) {
     const anak = Array.from(pita.children);
