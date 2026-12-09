@@ -6,6 +6,7 @@ import {
   simpanKontenSubbabAction, simpanBagianNaskahAction, tandaiWordTersinkronAction,
 } from '@/server/actions/proyek';
 import { toast } from '@/components/Toaster';
+import { RibbonOnlyoffice, BarStatusOnlyoffice } from '@/components/RibbonOnlyoffice';
 
 // ---------------------------------------------------------------------------
 // Mode Word — meniru halaman /studio/<id>/word mantrariset.com:
@@ -62,7 +63,7 @@ const Ikon = {
 
 function Lembar({ children, nomor, kunci }) {
   return (
-    <div key={kunci} className="lembar-a4 relative">
+    <div key={kunci} data-lembar="" className="lembar-a4 relative">
       {children}
       {nomor ? (
         <span className="pointer-events-none absolute bottom-[1.1cm] left-0 right-0 text-center font-serif text-[12px] text-slate-800">{nomor}</span>
@@ -87,6 +88,8 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
   const [waktu, setWaktu] = useState(p?.wordSnap || p?.diperbarui || '');
   const [basi, setBasi] = useState(() => !p?.wordSnap || (p?.diperbarui && new Date(p.diperbarui) > new Date(p.wordSnap)));
   const akar = useRef(null);
+  const docRef = useRef(null);
+  const [halaman, setHalaman] = useState(1);
   const idUnduh = p?.id || idRute;
 
   // Variabel tampilan kertas persis live (--hw-*), agar .naskah-a4 memakai metrik naskah Word.
@@ -109,12 +112,23 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
     return () => document.removeEventListener('fullscreenchange', ubah);
   }, []);
 
+  // Nomor halaman aktif — bilah status meniru ONLYOFFICE: "Halaman X dari N".
+  function hitungHalaman() {
+    const c = docRef.current; if (!c) return;
+    const batas = c.getBoundingClientRect().top + 12;
+    let n = 1;
+    c.querySelectorAll('[data-lembar]').forEach((el, i) => { if (el.getBoundingClientRect().top <= batas) n = i + 1; });
+    setHalaman(n);
+  }
+  useEffect(() => { hitungHalaman(); }, []);
+
   if (!p) return <p className="p-6 text-sm text-muted-fg">Belum ada proyek. Buat proyek terlebih dahulu di menu Proyek.</p>;
 
   const bab = p.bab || [];
   const depan = p.depan?.halaman || [];
   const referensi = p.referensi || [];
   const lampiran = p.lampiran?.sub || [];
+  const totalHalaman = 1 + depan.length + bab.length + (referensi.length ? 1 : 0) + lampiran.length;
   const totalKata = [
     ...depan.map((h) => h.konten),
     ...bab.flatMap((b) => b.sub.map((s) => s.konten)),
@@ -184,7 +198,8 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
   return (
     <div
       ref={akar}
-      className="-m-3 flex h-[calc(100dvh-56px)] flex-col overflow-hidden bg-[#f3f3f3] lg:-m-5 lg:h-[calc(100dvh-52px)]"
+      className="-m-3 flex flex-col overflow-hidden bg-[#f3f3f3] lg:-m-5"
+      style={{ height: 'calc(100dvh - 0px)', minHeight: 520 }}
     >
       {/* ===== Bilah atas (persis live) ===== */}
       <div className="flex h-10 shrink-0 items-center gap-2 px-2 text-white sm:px-3" style={{ backgroundColor: '#446995' }}>
@@ -205,14 +220,16 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
             <button type="button" className="rounded-r px-2 py-1 text-xs font-semibold hover:bg-white/15 disabled:opacity-40" title="Perbesar ikon & menu editor" aria-label="Perbesar tampilan editor" onClick={() => setZoom((z) => Math.min(160, z + 10))} disabled={zoom >= 160}>A+</button>
           </div>
 
-          <button type="button" onClick={kirimMendeley} className="relative inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium hover:bg-white/15" title="Unduh referensi proyek ini (.ris) lalu impor ke pustaka Mendeley-mu — sesudah itu bisa disitir lewat plugin Mendeley di Word">
+          <button type="button" onClick={kirimMendeley} className="relative inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium hover:bg-white/15" title="Kirim referensi proyek ini ke pustaka Mendeley-mu — sesudah itu bisa disitir lewat plugin Mendeley di editor">
             {Ikon.pustaka}<span className="hidden lg:inline">Mendeley</span>
           </button>
 
-          <button type="button" onClick={perbarui} className="relative inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium hover:bg-white/15" title="Salin isi Studio terbaru (sesudah generate ulang / Lab Revisi) ke salinan Word ini. Suntinganmu di Word tetap ada di Riwayat.">
-            {Ikon.segarkan}<span className="hidden lg:inline">Perbarui dari Studio</span>
-            {basi ? <span className="absolute right-0.5 top-0.5 size-2 rounded-full bg-amber-400" aria-hidden="true" /> : null}
-          </button>
+          <div className="relative">
+            <button type="button" onClick={perbarui} aria-expanded="false" className={basi ? 'inline-flex items-center gap-1 rounded bg-white px-2 py-1 text-xs font-semibold text-[#446995] shadow-sm hover:bg-white/90 disabled:opacity-50' : 'inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium hover:bg-white/15 disabled:opacity-50'} title={basi ? 'Isi Studio lebih baru dari salinan Word ini — perbarui agar Word memuat versi terbaru. Suntinganmu di sini tetap tersimpan di Riwayat.' : 'Salinan Word sudah sama dengan isi Studio.'}>
+              {Ikon.segarkan}<span className="hidden sm:inline">{basi ? 'Ada isi baru dari Studio' : 'Perbarui dari Studio'}</span>
+            </button>
+          </div>
+          <span className="mx-1.5 h-5 w-px bg-white/30" aria-hidden="true" />
 
           <div className="relative">
             <button type="button" onClick={() => setRiwayatBuka((v) => !v)} aria-expanded={riwayatBuka} className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium hover:bg-white/15" title="Riwayat versi salinan Word: unduh atau pulihkan">
@@ -252,19 +269,14 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
         </div>
       </div>
 
-      {/* ===== Spanduk isi Studio berubah ===== */}
-      {basi && (
-        <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-amber-200 bg-amber-50 px-3 py-1.5 text-xs text-amber-900">
-          {Ikon.amaran}
-          <span className="min-w-0 flex-1">Isi Studio sudah berubah sejak salinan Word ini dibuat (generate ulang atau Lab Revisi). Perbarui agar Word memuat versi terbaru — suntinganmu di sini tetap tersimpan di Riwayat.</span>
-          <button type="button" onClick={perbarui} className="rounded px-2 py-1 font-semibold text-white" style={{ backgroundColor: '#446995' }}>Perbarui dari Studio</button>
-        </div>
-      )}
-
-      {/* ===== Dokumen + panel AI ===== */}
-      <div className="relative flex min-h-0 flex-1">
-        <div className="min-h-0 flex-1 overflow-auto px-2 py-4 sm:px-6">
-          <div className="mx-auto flex w-max flex-col items-center gap-5" style={{ zoom: `${zoom}%`, ...gayaHw }}>
+      {/* ===== Area editor (tiruan ONLYOFFICE Document Editor live) ===== */}
+      <div className="relative min-h-0 flex-1">
+        <div className="h-full w-full">
+          <div className="flex h-full w-full flex-col bg-[#e9e9e9]">
+            <RibbonOnlyoffice aktif="Halaman Depan" />
+            <div className="flex min-h-0 flex-1">
+              <div ref={docRef} onScroll={hitungHalaman} className="min-h-0 flex-1 overflow-auto px-2 py-4 sm:px-6">
+                <div className="mx-auto flex w-max flex-col items-center gap-5" style={{ zoom: `${zoom}%`, ...gayaHw }}>
             {/* Sampul */}
             <Lembar kunci="sampul">
               <div className="flex min-h-[21.4cm] flex-col items-center justify-center gap-5 text-center font-serif uppercase">
@@ -352,11 +364,11 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
                 />
               </Lembar>
             ))}
-          </div>
-        </div>
+                </div>
+              </div>
 
-        {/* Panel Mantra AI */}
-        {aiBuka && (
+              {/* Panel Mantra AI (di dalam area editor, seperti live) */}
+              {aiBuka && (
           <aside className="hidden w-[320px] shrink-0 flex-col border-l border-line bg-card lg:flex">
             <div className="flex h-10 shrink-0 items-center gap-2 border-b border-line px-3">
               <span className="text-brand-blue">{Ikon.kilau}</span>
@@ -389,8 +401,12 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
                 Buka asisten Mantra AI
               </Link>
             </div>
-          </aside>
-        )}
+              </aside>
+              )}
+            </div>
+            <BarStatusOnlyoffice halaman={halaman} total={totalHalaman} zoom={zoom} onZoom={(d) => setZoom((z) => Math.max(50, Math.min(160, z + d)))} simpan={labelStatus} />
+          </div>
+        </div>
       </div>
     </div>
   );

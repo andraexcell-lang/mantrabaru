@@ -1953,6 +1953,19 @@ Dua tombol hover live terakhir yang sebelumnya sengaja dikosongkan (karena tak a
 - Paket tertunda **±155 MB / 1.150 objek** — penyebab 408: PNG besar di `docs/live-capture/` (`replika-studio6f-penuh.png` 10,9 MB; `replika-studio09-penuh.png` 9,1 MB) + `src/data/pedoman-live.json` 6,7 MB. Saat jaringan membaik: push bertahap/kompres ke JPEG (§7d, `scripts/push-shots.ps1`) atau buang PNG besar dari 21 commit yang belum terkirim.
 - Helper retry baru: `scripts/_push-ulang.mjs` (8× coba, jeda 8 detik).
 
+## 7aq. Mode Word: pita ONLYOFFICE + bilah status (dicatat 2026-12-09)
+
+**Masalah:** halaman Mode Word live (`/dashboard/member/studio/<id>/word`) merender **ONLYOFFICE Document Editor** dalam iframe (docs.mantrariset.com) — ada pita tab (File/Halaman Depan/Sisipkan/Gambar/Layout/Referensi/Kolaborasi/Proteksi/Lihat), baris alat, bilah status "Halaman X dari N" + "Perbesar 100%". Replika hanya merender lembar A4 HTML tanpa pita/paginasi -> beda paling mencolok.
+
+**Yang dikerjakan:**
+- Komponen baru `src/components/RibbonOnlyoffice.jsx`: `RibbonOnlyoffice` (baris tab + baris alat, tema classic-light) & `BarStatusOnlyoffice` ("Halaman X dari N" - Cacah kata - English - United States - Perbesar Z%).
+- `WordEditor.jsx`: area editor disamakan live (`relative min-h-0 flex-1` > `h-full w-full` > kolom `flex`), pita + bilah status dipasang, nomor halaman dihitung dari posisi gulir (`hitungHalaman`, `data-lembar`), akar div pakai `style height: calc(100dvh - 0px); min-height:520px` (bukan `h-[calc(100dvh-56px)]`).
+- Bilah atas disamakan live: judul Mendeley dipersis; tombol segarkan jadi **putih** "Ada isi baru dari Studio" (saat basi) / "Perbarui dari Studio", plus pembatas `mx-1.5 h-5 w-px bg-white/30` sebelum Riwayat; spanduk kuning lama dihapus (live terkini tidak punya spanduk — indikasinya tombol putih).
+
+**Bukti:** `npm run build` OK. Screenshot replika 1440x900 `docs/live-capture/replika-word-baru-1440.png` + OCR: pita "File Halaman Depan ... Layout Referensi Kolaborasi Proteksi Lihat | Penyuntingan | Normal Judul Heading 1", bilah status "Halaman 1 dari 15 - Cacah kata - English - United States - Perbesar 100%". Tangkapan live pembanding `docs/live-capture/live-word-now-1440.png` + `live-word-dom.html`. `_banding-fresh-all.mjs` tetap **identik 199 | beda 0 | CSR 2 | err 0** (halaman word contoh tak ada di set fresh -> aman).
+
+**Catatan:** iframe ONLYOFFICE tidak bisa ditanam (berdiri sendiri -> layar kosong; butuh config/JWT DocServer). Karena itu pita & bilah status ditiru secara struktur/warna/label.
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.
