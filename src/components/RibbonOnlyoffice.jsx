@@ -78,14 +78,14 @@ export function RibbonOnlyoffice({ aktif = 'Halaman Depan' }) {
   return (
     <div className="shrink-0 select-none border-b border-[#d5d5d5] bg-[#f1f1f1]">
       {/* baris tab */}
-      <div className="flex h-[30px] items-stretch">
-        <span className="flex shrink-0 items-center pl-2 pr-2.5 text-[12px] font-bold tracking-tight text-[#7f7f7f]">ONLYOFFICE</span>
+      <div className="flex h-[32px] items-stretch">
+        <span className="flex w-[122px] shrink-0 items-center pl-2 pr-2.5 text-[12px] font-bold tracking-tight text-[#7f7f7f]">ONLYOFFICE</span>
         {TABS.map((t) => {
           const on = t === aktif;
           return (
-            <button key={t} type="button" className={`relative px-3 text-[12.5px] ${on ? 'bg-white font-semibold text-[#333]' : t === 'File' ? 'font-semibold text-[#446995] hover:bg-white/60' : 'text-[#555] hover:bg-white/60'}`}>
+            <button key={t} type="button" className={`relative px-2.5 text-[12.5px] ${on ? 'font-semibold text-[#333]' : t === 'File' ? 'font-semibold text-[#446995] hover:bg-white/60' : 'text-[#555] hover:bg-white/60'}`}>
               {t}
-              {on ? <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#446995]" /> : null}
+              {on ? <span className="absolute inset-x-[7px] bottom-[4px] h-[2px] bg-[#446995]" /> : null}
             </button>
           );
         })}
@@ -97,7 +97,7 @@ export function RibbonOnlyoffice({ aktif = 'Halaman Depan' }) {
       </div>
 
       {/* baris alat */}
-      <div className="flex h-[60px] items-center gap-0 bg-white px-1">
+      <div className="flex h-[65px] items-center gap-0 bg-[#f1f1f1] px-1">
         <Grup>
           <TB ik="paste" title="Tempel" besar />
           <div className="flex flex-col">
@@ -159,7 +159,7 @@ export function RibbonOnlyoffice({ aktif = 'Halaman Depan' }) {
 
 export function BarStatusOnlyoffice({ halaman = 1, total = 1, kata = 0, zoom = 100, onZoom, simpan = 'Tersimpan' }) {
   return (
-    <div className="flex h-[26px] shrink-0 items-center gap-3 border-t border-[#d5d5d5] bg-[#f1f1f1] px-3 text-[11.5px] text-[#555]">
+    <div className="flex h-[25px] shrink-0 items-center gap-3 border-t border-[#d5d5d5] bg-[#f1f1f1] px-3 text-[11px] text-[#444]">
       <span className="tabular-nums" title="Halaman aktif dari total halaman">Halaman {halaman} dari {total}</span>
       <span className="h-3.5 w-px bg-[#d0d0d0]" />
       <span className="flex items-center gap-1"><G d={IK.wordcount} /> Cacah kata <span className="tabular-nums">{kata.toLocaleString('id-ID')}</span></span>

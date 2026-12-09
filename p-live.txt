@@ -1,0 +1,75 @@
+FILE docs/live-capture/_bersih-live-1440.png (2880x1800) kolom CSS 100..1430
+y   40 rata=241.0 gelap=   0 putih=   0  +124.4
+y   44 rata=241.0 gelap=   0 putih=   0
+y   48 rata=239.4 gelap=  23 putih=   0
+y   52 rata=232.2 gelap= 111 putih=   6  -5.2
+y   54 rata=221.6 gelap= 255 putih=   3  -11.0
+y   55 rata=226.0 gelap= 179 putih=   5  +4.4
+y   56 rata=199.5 gelap= 559 putih=   3  -26.5
+y   57 rata=210.0 gelap= 364 putih=   3  +10.5
+y   60 rata=218.8 gelap= 264 putih=   0  +9.3
+y   61 rata=206.1 gelap= 474 putih=   0  -12.8
+y   62 rata=235.4 gelap=  67 putih=   0  +29.4
+y   63 rata=238.6 gelap=  33 putih=   0  +3.1
+y   64 rata=238.8 gelap=  29 putih=   0
+y   66 rata=231.3 gelap= 190 putih=   0  -8.7
+y   68 rata=241.0 gelap=   0 putih=   0  +9.7
+y   72 rata=241.0 gelap=   0 putih=   0
+y   76 rata=241.0 gelap=   0 putih=   0
+y   80 rata=231.2 gelap=   0 putih=   0  -9.7
+y   81 rata=242.0 gelap=   0 putih= 268  +10.7
+y   82 rata=222.4 gelap=   0 putih= 276  -19.6
+y   83 rata=244.6 gelap=   0 putih= 276  +22.2
+y   84 rata=242.6 gelap=  22 putih= 276
+y   85 rata=239.1 gelap=  49 putih= 276  -3.4
+y   86 rata=228.3 gelap= 175 putih= 276  -10.9
+y   87 rata=236.9 gelap=  79 putih= 233  +8.6
+y   88 rata=237.7 gelap=  70 putih= 245
+y   89 rata=231.8 gelap= 125 putih= 158  -5.9
+y   91 rata=226.1 gelap= 185 putih= 166  -5.8
+y   92 rata=226.8 gelap= 192 putih= 160
+y   93 rata=233.9 gelap=  96 putih= 192  +7.0
+y   95 rata=235.5 gelap=  85 putih= 276  +3.0
+y   96 rata=233.6 gelap= 118 putih= 276
+y   97 rata=240.7 gelap=  34 putih= 276  +7.1
+y   98 rata=244.6 gelap=   0 putih= 276  +3.9
+y  100 rata=244.6 gelap=   0 putih= 272
+y  101 rata=233.6 gelap=   0 putih=   0  -11.0
+y  102 rata=243.4 gelap=   0 putih=   0  +9.8
+y  104 rata=243.4 gelap=   0 putih=   0
+y  108 rata=243.4 gelap=   0 putih=   0
+y  109 rata=239.9 gelap=   0 putih=   0  -3.5
+y  112 rata=235.8 gelap=  40 putih=   0  -3.9
+y  114 rata=228.3 gelap= 138 putih=  32  -5.4
+y  115 rata=233.6 gelap=  68 putih=  13  +5.3
+y  116 rata=226.5 gelap= 136 putih=  20  -7.1
+y  117 rata=233.7 gelap=  62 putih=   8  +7.1
+y  118 rata=227.2 gelap= 146 putih=  32  -6.5
+y  120 rata=227.2 gelap= 143 putih=  19
+y  121 rata=233.5 gelap=  65 putih=   7  +6.3
+y  122 rata=229.2 gelap= 122 putih=  20  -4.3
+y  123 rata=233.0 gelap=  70 putih=  12  +3.8
+y  124 rata=226.1 gelap= 152 putih=  24  -7.0
+y  125 rata=233.0 gelap=  67 putih=  28  +6.9
+y  126 rata=236.2 gelap=  33 putih=  28  +3.1
+y  127 rata=214.0 gelap=  32 putih=  28  -22.2
+y  128 rata=237.2 gelap=   0 putih=   0  +23.2
+y  129 rata=240.9 gelap=   0 putih=   0  +3.7
+y  132 rata=241.0 gelap=   0 putih=   0
+y  136 rata=241.0 gelap=   0 putih=   0
+y  138 rata=203.0 gelap=   0 putih=   0  -38.0
+y  139 rata=230.8 gelap=   0 putih=   0  +27.8
+y  140 rata=231.1 gelap=   0 putih=   0
+y  144 rata=217.2 gelap=   4 putih=  14  -13.9
+y  145 rata=239.8 gelap=   4 putih=1059  +22.6
+y  147 rata=235.2 gelap=  48 putih= 963  -4.5
+y  148 rata=232.4 gelap=  95 putih= 917  -2.8
+y  149 rata=228.8 gelap= 155 putih= 878  -3.6
+y  152 rata=233.0 gelap=  86 putih= 938  +4.5
+y  154 rata=238.7 gelap=  22 putih=1063  +5.5
+y  156 rata=237.6 gelap=  37 putih=1071
+y  157 rata=212.9 gelap=  71 putih=   0  -24.6
+y  158 rata=225.6 gelap=  71 putih=  16  +12.7
+y  160 rata=226.0 gelap=  76 putih=  16
+y  164 rata=229.5 gelap=  16 putih=   0  +4.0
+y  168 rata=230.3 gelap=   9 putih=   0

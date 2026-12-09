@@ -1,0 +1,53 @@
+FILE docs/live-capture/_bersih-rep-1440.png (2880x1800) kolom CSS 100..1430
+y   40 rata=241.0 gelap=   0 putih=   0  +124.4
+y   44 rata=241.0 gelap=   0 putih=   0
+y   48 rata=241.0 gelap=   0 putih=   0
+y   51 rata=232.5 gelap= 101 putih=   0  -8.5
+y   52 rata=231.1 gelap=  75 putih=   0
+y   53 rata=221.4 gelap= 152 putih=   0  -9.7
+y   54 rata=209.9 gelap= 344 putih=   0  -11.5
+y   55 rata=217.6 gelap= 241 putih=   0  +7.7
+y   56 rata=210.2 gelap= 367 putih=   0  -7.4
+y   57 rata=219.0 gelap= 232 putih=   0  +8.9
+y   59 rata=206.4 gelap= 406 putih=   0  -11.8
+y   60 rata=238.9 gelap=  15 putih=   0  +32.5
+y   64 rata=241.0 gelap=   0 putih=   0
+y   66 rata=230.7 gelap= 204 putih=   0  -10.3
+y   68 rata=241.0 gelap=   0 putih=   0  +10.3
+y   72 rata=241.0 gelap=   0 putih=   0
+y   76 rata=241.0 gelap=   0 putih=   0
+y   80 rata=241.0 gelap=   0 putih=   0
+y   82 rata=235.5 gelap=   0 putih=   0  -5.5
+y   83 rata=243.6 gelap=   0 putih= 548  +8.2
+y   84 rata=243.8 gelap=   0 putih= 572
+y   88 rata=241.4 gelap=  30 putih= 552
+y   92 rata=239.0 gelap=  54 putih= 501
+y   96 rata=242.9 gelap=  11 putih= 571  +4.4
+y   99 rata=239.6 gelap=  62 putih= 588  -3.7
+y  100 rata=232.4 gelap= 101 putih= 545  -7.2
+y  103 rata=224.3 gelap= 177 putih= 230  -6.9
+y  104 rata=226.2 gelap= 206 putih= 239
+y  105 rata=229.0 gelap= 120 putih= 225  +2.8
+y  108 rata=231.4 gelap= 150 putih= 434  +4.8
+y  110 rata=241.6 gelap=  22 putih= 462  +9.6
+y  112 rata=242.2 gelap=  14 putih= 456
+y  116 rata=241.6 gelap=  22 putih= 450
+y  120 rata=242.3 gelap=  15 putih= 468
+y  124 rata=243.3 gelap=   0 putih= 468
+y  127 rata=237.1 gelap=   0 putih=   0  -6.0
+y  128 rata=241.0 gelap=   0 putih=   0  +3.9
+y  132 rata=241.0 gelap=   0 putih=   0
+y  136 rata=241.0 gelap=   0 putih=   0
+y  137 rata=213.0 gelap=   0 putih=   0  -28.0
+y  138 rata=238.3 gelap=   0 putih= 648  +25.3
+y  140 rata=238.3 gelap=   0 putih= 648
+y  144 rata=237.8 gelap=   0 putih= 648
+y  148 rata=237.1 gelap=   0 putih= 600
+y  152 rata=236.0 gelap=   0 putih= 579
+y  153 rata=231.1 gelap=  20 putih= 544  -4.9
+y  154 rata=247.5 gelap=  37 putih=2116  +16.4
+y  156 rata=241.8 gelap=  99 putih=2040  -5.3
+y  160 rata=243.0 gelap=  83 putih=2054
+y  163 rata=250.0 gelap=   0 putih=2137  +5.5
+y  164 rata=250.2 gelap=   0 putih=2156
+y  168 rata=250.6 gelap=   0 putih=2216
