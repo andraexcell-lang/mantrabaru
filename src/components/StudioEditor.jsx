@@ -643,29 +643,29 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
                       <h3 className="flex-1 font-semibold text-brand-dark lg:font-bold">{s.judul}</h3>
                       <button
                         type="button"
-                        title="Perdalam sub-bab ini — isi yang sudah ada tidak diubah, hanya ditambah"
+                        title="Perdalam sub-bab ini — gratis sekali per bab, berikutnya 1 kredit. Isi yang sudah ada tidak diubah, hanya ditambah"
                         onClick={() => aksiSub(b, s, 'perkaya')}
                         disabled={muat === `perkaya:${s.id}`}
-                        className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-1 font-sans text-xs font-semibold text-ai transition-opacity hover:bg-ai/10 focus-visible:opacity-100 disabled:opacity-50 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
+                        className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-1 font-sans text-xs font-semibold text-ai transition-opacity hover:bg-ai/10 focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
                       >
                         <Ikon nama="sparkles" className="size-4" /> Perkaya
                       </button>
                       <button
                         type="button"
-                        title="Ringkas sub-bab ini — judul, tabel, dan angka tidak diubah"
+                        title="Ringkas sub-bab ini — gratis sekali per bab, berikutnya 1 kredit. Judul, tabel, dan angka tidak diubah"
                         onClick={() => aksiSub(b, s, 'ringkas')}
                         disabled={muat === `ringkas:${s.id}`}
-                        className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-1 font-sans text-xs font-semibold text-brand-blue transition-opacity hover:bg-brand-blue/10 focus-visible:opacity-100 disabled:opacity-50 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
+                        className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-1 font-sans text-xs font-semibold text-brand-blue transition-opacity hover:bg-brand-blue/10 focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
                       >
-                        <Ikon nama="wand-sparkles" className="size-4" /> <span className="hidden sm:inline">Ringkas</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-shrink size-4" aria-hidden="true"><path d="m15 15 6 6m-6-6v4.8m0-4.8h4.8" /><path d="M9 19.8V15m0 0H4.2M9 15l-6 6" /><path d="M15 4.2V9m0 0h4.8M15 9l6-6" /><path d="M9 4.2V9m0 0H4.2M9 9 3 3" /></svg> <span className="hidden sm:inline">Ringkas</span>
                       </button>
                       <button
                         type="button"
-                        title="Jelaskan sub-bab ini dengan bahasa sederhana — isi tidak diubah"
+                        title="Penjelasan: bagian-bagian sub-bab ini dan fungsinya, dengan bahasa sederhana — gratis"
                         aria-pressed={penjelasanBuka === s.id}
                         onClick={() => mintaPenjelasan(b, s)}
                         disabled={muat === `penjelasan:${s.id}`}
-                        className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-1 font-sans text-xs font-semibold text-emerald-700 transition-opacity hover:bg-emerald-500/10 focus-visible:opacity-100 disabled:opacity-50 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
+                        className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-1 font-sans text-xs font-semibold text-emerald-700 transition-opacity hover:bg-emerald-600/10 focus-visible:opacity-100 dark:text-emerald-400 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
                       >
                         <Ikon nama="graduation-cap" className="size-4" /> <span className="hidden sm:inline">Penjelasan</span>
                       </button>
@@ -675,9 +675,9 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
                         aria-label="Hapus sub-bab"
                         onClick={() => hapusSub(b, s)}
                         disabled={muat === `hapus:${s.id}`}
-                        className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-1 font-sans text-xs font-semibold text-rose-600 transition-opacity hover:bg-rose-500/10 focus-visible:opacity-100 disabled:opacity-50 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
+                        className="shrink-0 rounded p-1 text-muted transition-opacity hover:bg-red-50 hover:text-red-600 focus-visible:opacity-100 dark:hover:bg-red-400/10 dark:hover:text-red-400 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
                       >
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-trash2 size-4" aria-hidden="true"><path d="M3 6h18" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-trash2 size-4" aria-hidden="true"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></svg>
                       </button>
                     </div>
                     {penjelasanBuka === s.id && (

@@ -1934,7 +1934,16 @@ Dua tombol hover live terakhir yang sebelumnya sengaja dikosongkan (karena tak a
 - `node scripts\_banding-fresh-all.mjs` → **identik 199 | beda 0 | CSR 2 | err 0** (tetap; halaman 09dbb143 via StudioLive/rekaman tak terpengaruh).
 - Screenshot bukti: `docs/live-capture/replika-uji-penjelasan.png`.
 
-**Skrip baru:** `_cari-labrevisi.mjs`, `_cek-baru-studio.mjs`, `_uji-penjelasan-api.mjs`, `_uji-aksi-baru.mjs`.
+**Paritas markup tombol (disamakan huruf-per-huruf dengan live)**
+- `Perkaya` title: `Perdalam sub-bab ini — gratis sekali per bab, berikutnya 1 kredit. Isi yang sudah ada tidak diubah, hanya ditambah`.
+- `Ringkas` title: `Ringkas sub-bab ini — gratis sekali per bab, berikutnya 1 kredit. Judul, tabel, dan angka tidak diubah`; ikon diganti dari `wand-sparkles` → **`lucide-shrink`** (SVG inline, path live) karena `Ikon.jsx` tak punya key `shrink`.
+- `Penjelasan` title: `Penjelasan: bagian-bagian sub-bab ini dan fungsinya, dengan bahasa sederhana — gratis`; kelas `text-emerald-700 … hover:bg-emerald-600/10 … dark:text-emerald-400`.
+- `Hapus sub-bab` kelas live: `shrink-0 rounded p-1 text-muted transition-opacity hover:bg-red-50 hover:text-red-600 focus-visible:opacity-100 dark:hover:bg-red-400/10 dark:hover:text-red-400 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100`, SVG `lucide-trash2` path live (`M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6`).
+- `disabled:opacity-50` dihapus dari ketiga tombol teks (live tidak memakainya).
+- `scripts/_banding-tombol-sub.mjs`: 16 penanda live semuanya ADA di SSR replika; banding baris-per-baris blok 4 tombol live vs replika → **0 beda** (setelah normalisasi atribut React `aria-hidden`/`strokeWidth`).
+- Build ulang ✓, SSR studio 6f36b7fe = **1.477.591 b**, banding akhir tetap **199/0/2/0**.
+
+**Skrip baru:** `_cari-labrevisi.mjs`, `_cek-baru-studio.mjs`, `_uji-penjelasan-api.mjs`, `_uji-aksi-baru.mjs`, `_cari-header-sub.mjs`, `_cari-header-sub2.mjs`, `_cari-header-sub3.mjs`, `_banding-tombol-sub.mjs`.
 
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
