@@ -1945,6 +1945,14 @@ Dua tombol hover live terakhir yang sebelumnya sengaja dikosongkan (karena tak a
 
 **Skrip baru:** `_cari-labrevisi.mjs`, `_cek-baru-studio.mjs`, `_uji-penjelasan-api.mjs`, `_uji-aksi-baru.mjs`, `_cari-header-sub.mjs`, `_cari-header-sub2.mjs`, `_cari-header-sub3.mjs`, `_banding-tombol-sub.mjs`.
 
+## 7ap. PENGINGAT PUSH GITHUB (dicatat 2026-12-09)
+
+**Push ke GitHub masih GAGAL** — jalankan `push.bat` (atau `node scripts\_push-ulang.mjs`) begitu internet stabil.
+- Uji hari ini: `curl https://github.com` sempat **200** sekali, lalu 8 percobaan `git push` berturut-turut gagal: `RPC failed; curl 55 Send failure: Connection was reset`, `HTTP 408`, `Could not resolve host: github.com`, `Failed to connect to github.com port 443`; uji 6× curl terakhir **6/6 gagal**.
+- **21 commit lokal** menunggu (`origin/main` = `43b1df7`; HEAD = `1b50099`).
+- Paket tertunda **±155 MB / 1.150 objek** — penyebab 408: PNG besar di `docs/live-capture/` (`replika-studio6f-penuh.png` 10,9 MB; `replika-studio09-penuh.png` 9,1 MB) + `src/data/pedoman-live.json` 6,7 MB. Saat jaringan membaik: push bertahap/kompres ke JPEG (§7d, `scripts/push-shots.ps1`) atau buang PNG besar dari 21 commit yang belum terkirim.
+- Helper retry baru: `scripts/_push-ulang.mjs` (8× coba, jeda 8 detik).
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.

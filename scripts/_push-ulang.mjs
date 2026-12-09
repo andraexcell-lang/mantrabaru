@@ -1,16 +1,17 @@
-// Coba push berulang (jaringan tidak stabil): max 6 percobaan, jeda 15 s.
-import { execSync } from 'node:child_process';
-const jeda = (ms) => new Promise((r) => setTimeout(r, ms));
-for (let i = 1; i <= 6; i++) {
+import { execFileSync } from 'node:child_process';
+
+const coba = 8;
+for (let i = 1; i <= coba; i++) {
   try {
-    const out = execSync('git push origin main', { cwd: process.cwd(), stdio: 'pipe', timeout: 240000 }).toString();
-    console.log(`PERCOBAAN ${i}: OK\n${out}`);
+    console.log(`\n=== percobaan ${i}/${coba} ===`);
+    const out = execFileSync('git', ['push', 'origin', 'main'], { encoding: 'utf8', stdio: 'pipe' });
+    console.log(out.trim());
+    console.log('PUSH BERHASIL');
     process.exit(0);
   } catch (e) {
-    const msg = String(e.stderr || e.message || '').split('\n').filter(Boolean).slice(-3).join(' | ');
-    console.log(`PERCOBAAN ${i}: GAGAL -> ${msg}`);
-    if (i < 6) await jeda(15000);
+    console.log('gagal:', String(e.stderr || e.message).trim().split('\n').slice(-4).join('\n'));
+    await new Promise((r) => setTimeout(r, 8000));
   }
 }
-console.log('SELESAI: semua percobaan gagal');
+console.log('SEMUA PERCOBAAN GAGAL');
 process.exit(1);
