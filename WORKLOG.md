@@ -1869,6 +1869,40 @@ Login admin → **Proyek Penelitian** → buka proyek "Pengaruh Kepemimpinan Tra
 
 **Catatan:** tangkapan layar `docs/live-capture/replika-studio09.png`, `replika-studio6f.png`, `replika-word09.png` (+ versi `-penuh`) diperbarui via `_ss-replika-studio-word.mjs` (Edge headless di 127.0.0.1:9222).
 
+## 7an. Sesi lanjutan 37 (2026-12-09) — BANNER "PENELITIAN SELESAI" DI STUDIO DISAMAKAN DENGAN LIVE
+
+**Sasaran:** elemen chrome Studio yang tersisa (banner penyelesaian) disamakan teks & gaya dengan live.
+
+**Markup live (dari `docs/live-capture/fresh/dashboard__member__studio__09dbb143….html`, pos 106515):**
+```
+<div class="mb-6 rounded-card border-kotak border-brand-blue/40 bg-brand-blue/5 p-4 text-center font-sans sm:p-6">
+  <p class="text-3xl">🎉🥳🎊</p>
+  <h3 class="mt-2 font-heading text-lg text-brand-dark">Selamat! Penelitian Anda sudah selesai 🎓✨</h3>
+  <p class="mt-1 text-sm text-muted-fg">Semua bab sudah lengkap. Lanjut siapkan presentasi atau latihan sidang? 💪</p>
+  <div class="mt-4 flex flex-wrap justify-center gap-2">
+    <button …bg-brand-blue text-white…><svg lucide-presentation/> Buat PPT 📊</button>
+    <button …border border-line-kuat bg-card…><svg lucide-circle-help/> Buat Pertanyaan Sidang 🎤</button>
+  </div>
+</div>
+```
+Banner berada **di ATAS lembar A4** (setelah bilah aksi "Tambah Sub-bab"), bukan di bawah naskah.
+
+**Yang diubah (`src/components/StudioEditor.jsx`):**
+- Blok `{progres === 100 && (…)}` **dipindah** dari bawah naskah ke atas (`<div className="">` sebelum `<div className="lg:pb-[var(--hw-bawah)]…">`).
+- Teks & struktur disamakan: emoji `🎉🥳🎊`, judul `🎓✨`, kalimat `💪`, label tombol `📊 Buat PPT` + `🎤 Buat Pertanyaan Sidang`.
+- Gaya: `mx-auto mb-6 max-w-3xl rounded-card border-kotak border-brand-blue/40 bg-brand-blue/5 p-4 text-center font-sans sm:p-6`; tombol `btn-primary btn-sm` / `btn-ghost btn-sm` (padanan kelas live).
+
+**Verifikasi:**
+- `npm run build` ✓ (Compiled successfully in 27.1s).
+- Server + stub di-restart → `health {"status":"ok"}` & stub `stub-akademik`.
+- `_cek-tampilan-studio.mjs`: studio `6f36b7fe` → 200 **1.382.878 b** (naik ±122 b dari 1.382.756 karena banner pindah/berubah); word 6f & word 09dbb143 → 200 1.365.329 b.
+- Markup banner replika SSR kini: `…rounded-card border-kotak border-brand-blue/40 bg-brand-blue/5 p-4 text-center font-sans sm:p-6` + `text-3xl` + `🎉🥳🎊` + `🎓✨` + `💪` → **sesuai live**.
+- `node scripts\_banding-fresh-all.mjs` → **identik 199 | beda 0 | CSR 2 | err 0** (tak ada regresi; halaman 09dbb143 tetap via StudioLive/rekaman).
+
+**Skrip baru:** `_cari-chrome-live.mjs`, `_cari-chrome-live2.mjs`, `_cari-chrome-live3.mjs`, `_cari-banner-full.mjs`, `_cek-banner-rep.mjs`, `_cek-emoji-banner.mjs`.
+
+**Catatan:** CTA per-bab `Datanya salah…` & tombol `Lab Revisi Skripsi` di live adalah chrome sesi AI (bukan naskah) dan **tidak** ditambahkan ke StudioEditor fungsional; untuk halaman target 09dbb143 semuanya tampil apa adanya via rekaman (StudioLive) sehingga sudah identik.
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.

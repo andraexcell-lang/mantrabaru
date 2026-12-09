@@ -532,6 +532,18 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
             <span className="ml-auto text-[11px] text-muted-fg">Menyunting: <b>{sub?.judul || '—'}</b></span>
           </div>
 
+          {progres === 100 && (
+            <div className="mx-auto mb-6 max-w-3xl rounded-card border-kotak border-brand-blue/40 bg-brand-blue/5 p-4 text-center font-sans sm:p-6">
+              <p className="text-3xl">🎉🥳🎊</p>
+              <h3 className="mt-2 font-heading text-lg text-brand-dark">Selamat! Penelitian Anda sudah selesai 🎓✨</h3>
+              <p className="mt-1 text-sm text-muted-fg">Semua bab sudah lengkap. Lanjut siapkan presentasi atau latihan sidang? 💪</p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <Link href="/dashboard/member/ppt" className="btn-primary btn-sm">📊 Buat PPT</Link>
+                <Link href="/dashboard/member/sidang" className="btn-ghost btn-sm">🎤 Buat Pertanyaan Sidang</Link>
+              </div>
+            </div>
+          )}
+
           {/* Lembar A4 — struktur & kelas persis live (kertas + padding var --hw-*) */}
           <div className="">
             <div
@@ -669,16 +681,6 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
             </div>
           </div>
 
-          {progres === 100 && (
-            <div className="mx-auto mt-4 max-w-3xl rounded-xl border border-brand-blue/40 bg-card p-5">
-              <p className="text-sm font-semibold">🎉 Selamat! Penelitian Anda sudah selesai.</p>
-              <p className="mt-1 text-xs text-muted-fg">Semua bab sudah lengkap. Lanjut siapkan presentasi atau latihan sidang?</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Link href="/dashboard/member/ppt" className="btn-primary btn-sm">Buat PPT</Link>
-                <Link href="/dashboard/member/sidang" className="btn-dark btn-sm">Buat Pertanyaan Sidang</Link>
-              </div>
-            </div>
-          )}
         </div>
       </div>
 
