@@ -67,9 +67,9 @@ export default function SettingsClient({ user, apiKeys = [], pushSetting = {} })
 
   function gantiTema(t) {
     const el = document.documentElement;
-    if (t === 'dark') el.classList.add('dark'); else el.classList.remove('dark');
+    if (t === 'gelap') el.classList.add('dark'); else el.classList.remove('dark');
     localStorage.setItem('mantra-tema', t);
-    toast(`Tema ${t} diterapkan.`, 'ok');
+    toast(`Tema ${t === 'gelap' ? 'gelap' : 'terang'} diterapkan.`, 'ok');
   }
 
   return (
@@ -156,8 +156,8 @@ export default function SettingsClient({ user, apiKeys = [], pushSetting = {} })
         <div className="card-pad space-y-3">
           <h2 className="h-title text-base">Tema antarmuka</h2>
           <div className="flex gap-2">
-            <button className="btn-ghost btn-sm" onClick={() => gantiTema('light')}>☀️ Terang</button>
-            <button className="btn-ghost btn-sm" onClick={() => gantiTema('dark')}>🌙 Gelap</button>
+            <button className="btn-ghost btn-sm" onClick={() => gantiTema('terang')}>☀️ Terang</button>
+            <button className="btn-ghost btn-sm" onClick={() => gantiTema('gelap')}>🌙 Gelap</button>
           </div>
           <p className="muted text-xs">Preferensi disimpan di localStorage dengan kunci <code>mantra-tema</code>.</p>
           <div className="border-t border-line pt-3">

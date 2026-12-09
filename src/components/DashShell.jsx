@@ -191,7 +191,7 @@ export default function DashShell({ user, langganan, kredit, info, online = 0, g
   function switchTema(next) {
     setGelap(next);
     document.documentElement.classList.toggle('dark', next);
-    try { localStorage.setItem('mantra-tema', next ? 'dark' : 'light'); } catch {}
+    try { localStorage.setItem('mantra-tema', next ? 'gelap' : 'terang'); } catch {}
   }
   useEffect(() => {
     setGelap(document.documentElement.classList.contains('dark'));

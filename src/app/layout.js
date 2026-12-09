@@ -18,7 +18,8 @@ export const metadata = {
   },
 };
 
-const TEMA_SCRIPT = `(function(){try{var t=localStorage.getItem('mantra-tema');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})();`;
+// PERSIS LIVE: nilai `mantra-tema` = "gelap" | "terang" | "sistem"; default (kosong) = TERANG.
+const TEMA_SCRIPT = `(function(){try{var t=localStorage.getItem("mantra-tema");var g=t==="gelap"||(t==="sistem"&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(g)document.documentElement.classList.add("dark")}catch(e){}})();`;
 
 const PIXEL = `(function(){
 try{

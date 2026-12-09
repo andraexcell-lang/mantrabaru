@@ -407,7 +407,7 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
               </aside>
               )}
             </div>
-            <BarStatusOnlyoffice halaman={halaman} total={totalHalaman} zoom={zoom} onZoom={(d) => setZoom((z) => Math.max(50, Math.min(160, z + d)))} simpan={labelStatus} />
+            <BarStatusOnlyoffice halaman={halaman} total={totalHalaman} kata={totalKata} zoom={zoom} onZoom={(d) => setZoom((z) => Math.max(50, Math.min(160, z + d)))} simpan={labelStatus} />
           </div>
         </div>
       </div>

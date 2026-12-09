@@ -13,7 +13,7 @@ export default function TemaToggle({ label = false, className = '' }) {
     setGelap(next);
     try {
       document.documentElement.classList.toggle('dark', next);
-      localStorage.setItem('mantra-tema', next ? 'dark' : 'light');
+      localStorage.setItem('mantra-tema', next ? 'gelap' : 'terang');
     } catch {}
   };
   return (

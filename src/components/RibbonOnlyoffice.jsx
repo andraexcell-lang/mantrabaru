@@ -157,13 +157,13 @@ export function RibbonOnlyoffice({ aktif = 'Halaman Depan' }) {
   );
 }
 
-export function BarStatusOnlyoffice({ halaman = 1, total = 1, zoom = 100, onZoom, simpan = 'Tersimpan' }) {
+export function BarStatusOnlyoffice({ halaman = 1, total = 1, kata = 0, zoom = 100, onZoom, simpan = 'Tersimpan' }) {
   return (
     <div className="flex h-[26px] shrink-0 items-center gap-3 border-t border-[#d5d5d5] bg-[#f1f1f1] px-3 text-[11.5px] text-[#555]">
       <span className="tabular-nums" title="Halaman aktif dari total halaman">Halaman {halaman} dari {total}</span>
       <span className="h-3.5 w-px bg-[#d0d0d0]" />
-      <span className="flex items-center gap-1"><G d={IK.wordcount} /> Cacah kata</span>
-      <span className="mx-auto">English - United States <span className="text-[#888]">▾</span></span>
+      <span className="flex items-center gap-1"><G d={IK.wordcount} /> Cacah kata <span className="tabular-nums">{kata.toLocaleString('id-ID')}</span></span>
+      <span className="ml-auto">English - United States <span className="text-[#888]">▾</span></span>
       <span className="flex items-center gap-1">
         <button type="button" onClick={() => onZoom && onZoom(-10)} className="rounded px-1 hover:bg-[#e2e2e2]" title="Perkecil">−</button>
         <span className="tabular-nums" title={simpan}>Perbesar {zoom}%</span>
