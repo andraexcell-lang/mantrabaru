@@ -575,13 +575,13 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
                         contentEditable
                         suppressContentEditableWarning
                         onClick={() => setSubId(s.id)}
-                        className="prose-naskah min-h-[120px] rounded-md px-1 -mx-1 text-brand-dark transition-colors focus:bg-brand-blue/5 focus:outline-none"
+                        className="naskah-a4 min-h-[120px] rounded-md px-1 -mx-1 text-brand-dark transition-colors focus:bg-brand-blue/5 focus:outline-none"
                         data-placeholder="Tulis di sini atau klik Generate untuk membuat draf…"
                       />
                     ) : (
                       <div
                         onClick={() => pilihSub(b, s)}
-                        className="prose-naskah cursor-text rounded-md px-1 -mx-1 text-brand-dark transition-colors hover:bg-brand-blue/5"
+                        className="naskah-a4 cursor-text rounded-md px-1 -mx-1 text-brand-dark transition-colors hover:bg-brand-blue/5"
                       >
                         {s.konten ? (
                           <div dangerouslySetInnerHTML={{ __html: s.konten }} />
@@ -599,12 +599,15 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
             {(proyek.referensi || []).length > 0 && (
               <section className="mb-10">
                 <h2 className="mb-4 text-center font-heading text-lg uppercase text-brand-dark">Daftar Pustaka</h2>
-                <ol className="naskah-a4 tanpa-inden list-decimal space-y-1 pl-6 text-brand-dark">
+                <p className="mx-auto mb-4 max-w-xl text-center font-sans text-[11px] leading-snug text-muted-fg">
+                  Setelan referensi proyek ini: asal <b>{proyek.setelan?.asal || 'Indonesia + Internasional'}</b> · sumber <b>{proyek.setelan?.sumber || 'Umum'}</b>. Indeks Sinta/Scopus dan batas tahun berlaku untuk artikel jurnal; buku teori &amp; metodologi tidak diindeks.
+                </p>
+                <ol className="space-y-3">
                   {proyek.referensi.map((r) => (
-                    <li key={r.n}>
+                    <li key={r.n} className="text-sm leading-relaxed text-brand-dark">
                       <span className="font-semibold">{r.penulis}</span> ({r.tahun}). {r.judul}.
                       {' '}<span className="italic">{r.sumber}</span>
-                      {r.doi ? <> <a href={r.doi} target="_blank" rel="noreferrer" className="text-brand-blue break-all">{r.doi}</a></> : null}
+                      {r.doi ? <> <a href={r.doi} target="_blank" rel="noopener noreferrer" className="ml-1 inline-flex items-center gap-1 font-sans text-xs font-semibold text-brand-blue hover:underline"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-external-link size-3"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>DOI</a></> : null}
                     </li>
                   ))}
                 </ol>
