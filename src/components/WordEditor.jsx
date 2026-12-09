@@ -79,7 +79,7 @@ function teksRata(html) {
   return String(html || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-export default function WordEditor({ proyek = [], idRute = '' }) {
+export default function WordEditor({ proyek = [], idRute = '', oo = null }) {
   const router = useRouter();
   const p = proyek[0];
   const [zoom, setZoom] = useState(100);
@@ -124,6 +124,73 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
     setHalaman(n);
   }
   useEffect(() => { hitungHalaman(); }, []);
+
+  // ==== ONLYOFFICE Document Server (sama seperti halaman live) ===============
+  // Live memuat api.js dari https://docs.mantrariset.com lalu membuat
+  // DocsAPI.DocEditor dengan konfigurasi + token JWT dari server. Replika ini
+  // memakai Document Server sendiri (Docker, lihat src/lib/ooffice.js) sehingga
+  // dokumen benar-benar bisa disunting, disimpan, dan diunduh.
+  const wadahRef = useRef(null);
+  const edRef = useRef(null);
+  const [ooSiap, setOoSiap] = useState(false);
+  const [ooGalat, setOoGalat] = useState('');
+  const [ooMati, setOoMati] = useState(false);
+  const pakaiOo = !!(oo && oo.urlPublik && oo.konfigurasi) && !ooMati;
+
+  useEffect(() => {
+    if (!pakaiOo) return undefined;
+    let batal = false;
+    const alamat = `${oo.urlPublik}/web-apps/apps/api/documents/api.js`;
+
+    function buat() {
+      if (batal || !wadahRef.current) return;
+      if (!window.DocsAPI || typeof window.DocsAPI.DocEditor !== 'function') {
+        setOoGalat('Server Dokumen ONLYOFFICE tidak menjawab.');
+        return;
+      }
+      try {
+        edRef.current = new window.DocsAPI.DocEditor('mw-editor', {
+          ...oo.konfigurasi,
+          token: oo.token,
+          events: {
+            onDocumentReady: () => { if (!batal) setOoSiap(true); },
+            onDocumentStateChange: (e) => {
+              if (batal) return;
+              setStatus(e?.data ? 'Menyimpan…' : 'Tersimpan');
+              if (!e?.data) setWaktu(new Date().toISOString());
+            },
+            onError: (e) => {
+              if (!batal) setOoGalat(e?.data?.errorDescription || 'Editor ONLYOFFICE menolak dokumen ini.');
+            },
+          },
+        });
+        // Rujukan instance editor (dipakai uji otomatis & kait lain).
+        window.__editorOnlyoffice = edRef.current;
+      } catch (err) {
+        setOoGalat(err?.message || 'Gagal membuat editor ONLYOFFICE.');
+      }
+    }
+    const lama = document.querySelector('script[data-oo-api]');
+    if (window.DocsAPI) buat();
+    else if (lama) lama.addEventListener('load', buat);
+    else {
+      const s = document.createElement('script');
+      s.src = alamat;
+      s.async = true;
+      s.setAttribute('data-oo-api', '1');
+      s.addEventListener('load', buat);
+      s.addEventListener('error', () => { if (!batal) { setOoMati(true); setOoGalat(''); } });
+      document.body.appendChild(s);
+    }
+
+    return () => {
+      batal = true;
+      try { edRef.current?.destroyEditor?.(); } catch { /* biarkan */ }
+      edRef.current = null;
+      const tag = document.querySelector('script[data-oo-api]');
+      if (tag) tag.removeEventListener('load', buat);
+    };
+  }, [pakaiOo, oo?.token, oo?.urlPublik]);
 
   if (!p) return <p className="p-6 text-sm text-muted-fg">Belum ada proyek. Buat proyek terlebih dahulu di menu Proyek.</p>;
 
@@ -217,7 +284,7 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
         </span>
 
         <div className="ml-auto flex items-center gap-1">
-          <div className="hidden items-center rounded bg-white/10 sm:inline-flex" role="group" aria-label="Ukuran tampilan editor">
+          <div className={`${pakaiOo ? 'hidden' : 'hidden sm:inline-flex'} items-center rounded bg-white/10`} role="group" aria-label="Ukuran tampilan editor">
             <button type="button" className="rounded-l px-2 py-1 text-xs font-semibold hover:bg-white/15 disabled:opacity-40" title="Perkecil ikon & menu editor" aria-label="Perkecil tampilan editor" onClick={() => setZoom((z) => Math.max(70, z - 10))} disabled={zoom <= 70}>A−</button>
             <span className="min-w-[3rem] text-center text-[11px] tabular-nums text-white/90" title="Ukuran ikon & menu editor">{zoom}%</span>
             <button type="button" className="rounded-r px-2 py-1 text-xs font-semibold hover:bg-white/15 disabled:opacity-40" title="Perbesar ikon & menu editor" aria-label="Perbesar tampilan editor" onClick={() => setZoom((z) => Math.min(160, z + 10))} disabled={zoom >= 160}>A+</button>
@@ -276,9 +343,9 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
       <div className="relative min-h-0 flex-1">
         <div className="h-full w-full">
           <div className="flex h-full w-full flex-col bg-[#e2e2e2]">
-            <RibbonOnlyoffice aktif="Halaman Depan" />
+            <div className={pakaiOo ? 'hidden' : ''}><RibbonOnlyoffice aktif="Halaman Depan" /></div>
             {/* Penggaris horizontal (tiruan ONLYOFFICE Document Editor live) */}
-            <div className="relative h-[20px] shrink-0 border-y border-[#cbcbcb] bg-[#e2e2e2]">
+            <div className={`relative h-[20px] shrink-0 border-y border-[#cbcbcb] bg-[#e2e2e2] ${pakaiOo ? 'hidden' : ''}`}>
               <div className="absolute left-1/2 top-[5px] flex h-[14px] w-[21cm] -translate-x-1/2 border-y border-[#cbcbcb]">
                 <div className="h-full w-[4cm] shrink-0 bg-[#d6d6d6]" />
                 <div className="relative h-full flex-1 bg-white">
@@ -293,7 +360,27 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
               </div>
             </div>
             <div className="flex min-h-0 flex-1">
-              <div ref={docRef} onScroll={hitungHalaman} className="min-h-0 flex-1 overflow-auto px-2 pb-4 pt-[26px] sm:px-6">
+              {/* Wadah ONLYOFFICE Document Editor (live). Placeholder ber-id
+                  mw-editor sama seperti frameEditorId pada halaman live. */}
+              <div className={pakaiOo ? 'relative min-h-0 flex-1' : 'hidden'}>
+                <div id="mw-editor" ref={wadahRef} className="h-full w-full" />
+                {pakaiOo && !ooSiap && !ooGalat ? (
+                  <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#e2e2e2] text-sm text-slate-600">
+                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-slate-400 border-t-transparent" />
+                    Memuat editor ONLYOFFICE…
+                  </div>
+                ) : null}
+                {ooGalat ? (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#e2e2e2] p-6 text-center text-sm text-brand-dark">
+                    <p className="font-semibold">Editor ONLYOFFICE tidak bisa dibuka.</p>
+                    <p className="max-w-md text-muted-fg">{ooGalat}</p>
+                    <p className="max-w-md text-xs text-muted-fg">
+                      Salinan Word tetap bisa diunduh lewat tombol <b>Unduh</b> di kanan atas.
+                    </p>
+                  </div>
+                ) : null}
+              </div>
+              <div ref={docRef} onScroll={hitungHalaman} className={`min-h-0 flex-1 overflow-auto px-2 pb-4 pt-[26px] sm:px-6 ${pakaiOo ? 'hidden' : ''}`}>
                 <div className="mx-auto flex w-max flex-col items-center gap-5" style={{ zoom: `${zoom}%`, ...gayaHw }}>
             {/* Sampul */}
             <Lembar kunci="sampul">

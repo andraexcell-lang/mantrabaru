@@ -4,6 +4,7 @@ import { getCurrentUser } from '@/lib/auth';
 import { getDb } from '@/lib/db';
 import WordEditor from '@/components/WordEditor';
 import { bacaRekamanStudio } from '@/components/StudioLive';
+import { buatKonfigurasi } from '@/lib/ooffice';
 import { BTN, BTN_OUT } from '@/lib/kelas.js';
 
 export const dynamic = 'force-dynamic';
@@ -29,13 +30,25 @@ export default async function StudioWordPage({ params }) {
   if (salinan) {
     // Rekaman Studio boleh dibuka siapa pun yang bisa melihat halamannya; tombol
     // simpan tetap dijaga kepemilikan di server action.
-    return <WordEditor proyek={[JSON.parse(JSON.stringify(salinan))]} idRute={id} />;
+    return (
+      <WordEditor
+        proyek={[JSON.parse(JSON.stringify(salinan))]}
+        idRute={id}
+        oo={JSON.parse(JSON.stringify(buatKonfigurasi(salinan, { user, versi: Number(salinan.wordVersi || 1) })))}
+      />
+    );
   }
 
   const proyek = db.proyek.find((x) => x.id === id);
   if (proyek) {
     if (user && proyek.userId !== user.id) notFound();
-    return <WordEditor proyek={[JSON.parse(JSON.stringify(proyek))]} idRute={id} />;
+    return (
+      <WordEditor
+        proyek={[JSON.parse(JSON.stringify(proyek))]}
+        idRute={id}
+        oo={JSON.parse(JSON.stringify(buatKonfigurasi(proyek, { user, versi: Number(proyek.wordVersi || 1) })))}
+      />
+    );
   }
 
   if (bacaRekamanStudio(id)) {

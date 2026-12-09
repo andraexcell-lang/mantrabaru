@@ -1,12 +1,17 @@
 /** @type {import('next').NextConfig} */
+// Document Server ONLYOFFICE milik replika sendiri (Mode Word). Alamatnya bisa
+// diatur lewat OO_DOCSERVER_URL; bawaannya kontainer Docker di port 8080.
+const oo = (process.env.OO_DOCSERVER_URL || 'http://localhost:8080').replace(/\/+$/, '');
+const ooWs = oo.replace(/^http/i, 'ws');
+
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://connect.facebook.net https://analytics.tiktok.com",
+  `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://connect.facebook.net https://analytics.tiktok.com ${oo}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://challenges.cloudflare.com https://www.facebook.com https://analytics.tiktok.com",
-  "frame-src 'self' https://challenges.cloudflare.com https://docs.mantrariset.com",
+  `connect-src 'self' https://challenges.cloudflare.com https://www.facebook.com https://analytics.tiktok.com ${oo} ${ooWs}`,
+  `frame-src 'self' https://challenges.cloudflare.com https://docs.mantrariset.com ${oo}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

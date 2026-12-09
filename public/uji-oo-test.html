@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<title>Uji Embed ONLYOFFICE mantrariset</title>
+<script src="https://docs.mantrariset.com/web-apps/apps/api/documents/api.js" async></script>
+<style>html,body{margin:0;height:100%}#ph{width:100vw;height:100vh}</style>
+</head>
+<body>
+<div id="ph">placeholder</div>
+<script>
+window.__ooErr = '';
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    try {
+      if (typeof DocsAPI === 'undefined') { window.__ooErr = 'DocsAPI tidak ada'; return; }
+      window.__ooEditor = new DocsAPI.DocEditor('ph', {
+        documentType: 'word',
+        document: {
+          fileType: 'docx',
+          key: 'uji' + Date.now(),
+          title: 'Uji Embed.docx',
+          url: 'https://calibre-ebook.com/downloads/demos/demo.docx',
+          permissions: { edit: true, download: true, print: true }
+        },
+        editorConfig: {
+          mode: 'edit',
+          lang: 'id',
+          callbackUrl: 'https://example.com/cb',
+          user: { id: 'uji-1', name: 'Uji Goose' }
+        },
+        height: '100%',
+        width: '100%',
+        type: 'desktop'
+      });
+      window.__ooErr = 'editor dibuat';
+    } catch (e) { window.__ooErr = 'error: ' + e.message; }
+  }, 2500);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "Mantra AI",
+  "nameLocale": { "id": "Mantra AI", "en": "Mantra AI" },
+  "guid": "asc.{A5108EC6-25AB-4225-8EE6-965A4FBFAAEB}",
+  "version": "1.0.0",
+  "offered": "Mantra Riset",
+  "variations": [
+    {
+      "description": "Asisten AI Mantra Riset: sunting isi dan format dokumen dengan perintah biasa.",
+      "descriptionLocale": { "id": "Asisten AI Mantra Riset: sunting isi dan format dokumen dengan perintah biasa." },
+      "url": "index.html",
+      "icons": ["icon.png", "icon@2x.png"],
+      "icons2": [
+        { "style": "light", "100%": { "normal": "icon.png" }, "200%": { "normal": "icon@2x.png" } },
+        { "style": "dark", "100%": { "normal": "icon.png" }, "200%": { "normal": "icon@2x.png" } }
+      ],
+      "isViewer": false,
+      "EditorsSupport": ["word"],
+      "isVisual": true,
+      "isModal": false,
+      "isInsideMode": true,
+      "type": "panelRight",
+      "initDataType": "none",
+      "initData": "",
+      "isUpdateOleOnResize": false,
+      "initOnSelectionChanged": false,
+      "events": ["onContextMenuShow", "onContextMenuClick"],
+      "buttons": [],
+      "size": [300, 600]
+    }
+  ]
+}

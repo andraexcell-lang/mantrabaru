@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" translate="no">
+  <head>
+    <script id="chunk-retry">((assetPattern, bootMarker) => {
+	// webpackChunk and the bootstrap continues. For chunks requested via a
+	const ASSET_RE = assetPattern ? new RegExp(assetPattern) : /_next\/static\/(?:chunks\/.+?\.js|css\/.+?\.css)/;
+	const MAX_RETRIES = 3;
+	const MAX_RELOADS = 2;
+	const RELOAD_KEY = "chunk-retry-reload-count";
+	const HEALTH_GRACE = 1e3;
+	let attempts = {};
+	let reloading = false;
+	let hadFailure = false;
+	let pending = 0;
+	let caughtUp = false;
+	let checkTimer;
+	const isReady = () => document.visibilityState === "visible" && navigator.onLine !== false;
+	const whenReady = (fn) => {
+		if (isReady()) {
+			fn();
+			return;
+		}
+		const handler = () => {
+			if (!isReady()) return;
+			document.removeEventListener("visibilitychange", handler);
+			window.removeEventListener("online", handler);
+			fn();
+		};
+		document.addEventListener("visibilitychange", handler);
+		window.addEventListener("online", handler);
+	};
+	window.addEventListener("online", () => {
+		attempts = {};
+	});
+	const reloadCount = () => {
+		try {
+			return parseInt(window.sessionStorage.getItem(RELOAD_KEY) || "0", 10) || 0;
+		} catch {
+			return MAX_RELOADS;
+		}
+	};
+	const reloadFallback = () => {
+		if (reloading) return;
+		hadFailure = true;
+		const count = reloadCount();
+		if (count >= MAX_RELOADS) return;
+		reloading = true;
+		try {
+			window.sessionStorage.setItem(RELOAD_KEY, String(count + 1));
+		} catch {}
+		whenReady(() => {
+			window.location.reload();
+		});
+	};
+	const bustUrl = (base, attempt) => {
+		if (attempt < 2) return base;
+		return `${base + (base.indexOf("?") === -1 ? "?" : "&")}chunkRetry=${attempt}-${Date.now()}`;
+	};
+	const reinject = (node, base) => {
+		const count = attempts[base] || 0;
+		if (count >= MAX_RETRIES) {
+			reloadFallback();
+			return;
+		}
+		attempts[base] = count + 1;
+		const attempt = attempts[base];
+		const delay = 300 * 2 ** count;
+		pending += 1;
+		whenReady(() => {
+			window.setTimeout(() => {
+				let next;
+				if (node.tagName === "LINK") {
+					next = document.createElement("link");
+					next.rel = "stylesheet";
+					next.href = bustUrl(base, attempt);
+				} else {
+					next = document.createElement("script");
+					next.src = bustUrl(base, attempt);
+					next.async = node.async;
+					if (node.type) next.type = node.type;
+				}
+				if (node.crossOrigin) next.crossOrigin = node.crossOrigin;
+				if (node.integrity) next.integrity = node.integrity;
+				const nonce = node.getAttribute("nonce");
+				if (nonce) next.setAttribute("nonce", nonce);
+				const settle = () => {
+					pending -= 1;
+					scheduleCheck();
+				};
+				next.addEventListener("load", settle);
+				next.addEventListener("error", settle);
+				document.head.appendChild(next);
+			}, delay);
+		});
+	};
+	const booted = () => Boolean(bootMarker && window[bootMarker]);
+	const missedFailures = () => {
+		if (typeof performance === "undefined" || typeof performance.getEntriesByType !== "function") return null;
+		const entries = performance.getEntriesByType("resource");
+		const outcome = {};
+		let reported = false;
+		for (const entry of entries) {
+			if (typeof entry.responseStatus !== "number") continue;
+			if (!ASSET_RE.test(entry.name)) continue;
+			reported = true;
+			outcome[entry.name.split("?")[0]] = entry.responseStatus;
+		}
+		if (!reported) return null;
+		const failed = [];
+		const seen = {};
+		document.querySelectorAll("script[src], link[rel=\"stylesheet\"]").forEach((node) => {
+			const base = (node.tagName === "SCRIPT" ? node.src : node.href).split("?")[0];
+			if (seen[base] || outcome[base] !== 0) return;
+			seen[base] = true;
+			failed.push([node, base]);
+		});
+		return failed;
+	};
+	const check = () => {
+		if (reloading || pending > 0 || booted()) return;
+		if (!caughtUp) {
+			caughtUp = true;
+			const missed = missedFailures();
+			if (missed && missed.length > 0) {
+				hadFailure = true;
+				for (const [node, base] of missed) reinject(node, base);
+				return;
+			}
+		}
+		if (bootMarker) reloadFallback();
+	};
+	const scheduleCheck = () => {
+		window.clearTimeout(checkTimer);
+		checkTimer = window.setTimeout(check, HEALTH_GRACE);
+	};
+	window.addEventListener("error", (event) => {
+		const node = event.target;
+		if (!node || !node.tagName) return;
+		let url;
+		if (node.tagName === "SCRIPT") url = node.src || "";
+		else if (node.tagName === "LINK" && node.rel === "stylesheet") url = node.href || "";
+		else return;
+		if (!ASSET_RE.test(url)) return;
+		hadFailure = true;
+		reinject(node, url.split("?")[0]);
+	}, true);
+	if (document.readyState === "complete") scheduleCheck();
+	else window.addEventListener("load", scheduleCheck);
+	window.addEventListener("load", () => {
+		window.setTimeout(() => {
+			if (hadFailure) return;
+			try {
+				window.sessionStorage.removeItem(RELOAD_KEY);
+			} catch {}
+		}, 1e4);
+	});
+})("/static/(?:js/.+?\\.js|(?:styles|css)/.+?\\.css)", undefined);</script>
+
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta name="google" content="notranslate" />
+    <link
+      id="favicon"
+      rel="icon"
+      type="image/x-icon"
+      href="/logo.ashx?logotype=3"
+    />
+    <link rel="mask-icon" href="/logo.ashx?logotype=3" />
+    <link rel="apple-touch-icon" sizes="32x32" href="/logo.ashx?logotype=3" />
+
+    <link rel="stylesheet" href="/static/css/fonts.css?hash=379be1605d8c730f765eaf0348b1f585" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <meta name="react-apple-itunes-app" content="app-id=944896972" />
+    <meta
+      name="react-google-play-app"
+      content="app-id=com.onlyoffice.documents"
+    />
+
+    <style type="text/css">body{-webkit-font-smoothing:antialiased;width:100%;height:100%;margin:0;padding:0;font-family:Open Sans,-apple-system,Segoe UI,sans-serif,Arial;font-size:13px}</style>
+    <title>ONLYOFFICE</title>
+    <script type="module" crossorigin src="/static/js/index.DlfrZxy6.bundle.js"></script>
+    <link rel="modulepreload" crossorigin href="/static/js/rolldown-runtime.BNNRdYrd.js">
+    <link rel="modulepreload" crossorigin href="/static/js/vendor-react.BzPWgjLr.js">
+    <link rel="modulepreload" crossorigin href="/static/js/vendor.C5UiZnxo.js">
+    <link rel="modulepreload" crossorigin href="/static/js/vendor-firebase.uxRu4vEL.js">
+    <link rel="modulepreload" crossorigin href="/static/js/shared.Bc-HWa2y.js">
+    <link rel="modulepreload" crossorigin href="/static/js/errors.Br7sjfSA.js">
+    <link rel="modulepreload" crossorigin href="/static/js/utils.BYObMiMc.js">
+    <link rel="modulepreload" crossorigin href="/static/js/package.C_3MDEi7.js">
+    <link rel="modulepreload" crossorigin href="/static/js/utils.C6hFDhKy.js">
+    <link rel="modulepreload" crossorigin href="/static/js/TariffBar.DUt1aa2b.js">
+    <link rel="modulepreload" crossorigin href="/static/js/utils.CwtgiNFl.js">
+    <link rel="modulepreload" crossorigin href="/static/js/constants.PoB6iEYh.js">
+    <link rel="modulepreload" crossorigin href="/static/js/default_user_photo_size_32-32.CuukHudc.js">
+    <link rel="modulepreload" crossorigin href="/static/js/utils.BF_5gwzb.js">
+    <link rel="modulepreload" crossorigin href="/static/js/ClientSimpleTopUpDialog.NA2vWAO2.js">
+    <link rel="modulepreload" crossorigin href="/static/js/ErrorBoundaryWrapper.BInIGxa9.js">
+    <link rel="modulepreload" crossorigin href="/static/js/AiChatStoreProvider.yr49ZtTZ.js">
+    <link rel="modulepreload" crossorigin href="/static/js/useMessagePartText.CabBpb1R.js">
+    <link rel="modulepreload" crossorigin href="/static/js/registry-hCiZHWF9.CUhgSwYY.js">
+    <link rel="modulepreload" crossorigin href="/static/js/profile-reasoning-support-CBMkbUoI.9E1gCo9g.js">
+    <link rel="modulepreload" crossorigin href="/static/js/abort-M4bsOOc1.CBI814co.js">
+    <link rel="modulepreload" crossorigin href="/static/js/mcp-result-BGL5R8F7.DGgVyqvB.js">
+    <link rel="modulepreload" crossorigin href="/static/js/capabilities-ui-5I8pSPbN.iO8eKCgh.js">
+    <link rel="modulepreload" crossorigin href="/static/js/index-BYLLsszn.BnIL3urN.js">
+    <link rel="modulepreload" crossorigin href="/static/js/useHasAiProfiles.cniwcVSS.js">
+    <link rel="modulepreload" crossorigin href="/static/js/useChatNoAccess.D9pENGfU.js">
+    <link rel="modulepreload" crossorigin href="/static/js/useOpenAiChat.CQxB6D8t.js">
+    <link rel="modulepreload" crossorigin href="/static/js/ChangePasswordDialog.BLULqZSK.js">
+    <link rel="modulepreload" crossorigin href="/static/js/danger.toast.react.162bVmTP.js">
+    <link rel="modulepreload" crossorigin href="/static/js/injected.DSgDW65D.js">
+    <link rel="modulepreload" crossorigin href="/static/js/PluginWrappedComponent.DOeqcK3y.js">
+    <link rel="modulepreload" crossorigin href="/static/js/plugin.incompatible.react.DIhllUFJ.js">
+    <link rel="modulepreload" crossorigin href="/static/js/useStore.DPluSi2m.js">
+    <link rel="modulepreload" crossorigin href="/static/js/dialogs.BV-MGb8x.js">
+    <link rel="modulepreload" crossorigin href="/static/js/useProfileHeader.BF0H74sa.js">
+    <link rel="modulepreload" crossorigin href="/static/js/AI.ZuX4lOSR.js">
+    <link rel="modulepreload" crossorigin href="/static/js/Filter.FkGT2LnX.js">
+    <link rel="modulepreload" crossorigin href="/static/js/NewFilesBadge.C4kp_4Ib.js">
+    <link rel="modulepreload" crossorigin href="/static/js/Badges.R2AnjfyP.js">
+    <link rel="modulepreload" crossorigin href="/static/js/folder.DbgMY3Fh.js">
+    <link rel="modulepreload" crossorigin href="/static/js/NoAccessContainer.DlI4-XJZ.js">
+    <link rel="modulepreload" crossorigin href="/static/js/clear.empty.filter.CmFTJ8JN.js">
+    <link rel="modulepreload" crossorigin href="/static/js/empty.form.room.light.C56p8ibx.js">
+    <link rel="modulepreload" crossorigin href="/static/js/empty.ai-agents.icon.light.DtC6p4Al.js">
+    <link rel="modulepreload" crossorigin href="/static/js/Section.gYqmZP-X.js">
+    <link rel="modulepreload" crossorigin href="/static/js/withCultureNames.DCPovq0V.js">
+    <link rel="modulepreload" crossorigin href="/static/js/BetaBadgeWrapper.DwA5I3B-.js">
+    <link rel="modulepreload" crossorigin href="/static/js/InfoDialog.BzAD0l9n.js">
+    <link rel="modulepreload" crossorigin href="/static/js/Body.DVu6LsFq.js">
+    <link rel="modulepreload" crossorigin href="/static/js/PrivateRouteWrapper.B8yeIKuS.js">
+    <link rel="modulepreload" crossorigin href="/static/js/general.DzIh_6RY.js">
+    <link rel="modulepreload" crossorigin href="/static/js/withLoading.FMliEVob.js">
+    <link rel="modulepreload" crossorigin href="/static/js/useCommon.DzLHQ4Zx.js">
+    <link rel="modulepreload" crossorigin href="/static/js/createDefaultHookSettingsProps.CGAQuqSC.js">
+    <link rel="modulepreload" crossorigin href="/static/js/loaderCustomization.BXT_FX09.js">
+    <link rel="modulepreload" crossorigin href="/static/js/utils.DN7H1g5Y.js">
+    <link rel="modulepreload" crossorigin href="/static/js/language-and-time-zone.DKBV8FQ9.js">
+    <link rel="modulepreload" crossorigin href="/static/js/welcome-page-settings.B1FKuGHQ.js">
+    <link rel="modulepreload" crossorigin href="/static/js/portal-renaming.SPnBy6Ts.js">
+    <link rel="modulepreload" crossorigin href="/static/js/dns-settings.DmoZ_kMU.js">
+    <link rel="modulepreload" crossorigin href="/static/js/configure-deep-link.h5jBjN9m.js">
+    <link rel="modulepreload" crossorigin href="/static/js/customization.module.C83kF0LR.js">
+    <link rel="modulepreload" crossorigin href="/static/js/ad-management.kGtg_2v3.js">
+    <link rel="modulepreload" crossorigin href="/static/js/ai-services-management.Do_wV-dM.js">
+    <link rel="modulepreload" crossorigin href="/static/js/constants.D8BUP-xd.js">
+    <link rel="modulepreload" crossorigin href="/static/js/whitelabel.t8EqeLy9.js">
+    <link rel="modulepreload" crossorigin href="/static/js/brandName.CMFWfbDR.js">
+    <link rel="modulepreload" crossorigin href="/static/js/companyInfoSettings.CVPEeFqn.js">
+    <link rel="modulepreload" crossorigin href="/static/js/additionalResources.CJ6bl0fc.js">
+    <link rel="modulepreload" crossorigin href="/static/js/StyledSecurity.BOJLui9r.js">
+    <link rel="modulepreload" crossorigin href="/static/js/useSecurity.DLQpMTmz.js">
+    <link rel="modulepreload" crossorigin href="/static/js/tfa.BQBMnP6p.js">
+    <link rel="modulepreload" crossorigin href="/static/js/passwordStrength.CeN_oZ_-.js">
+    <link rel="modulepreload" crossorigin href="/static/js/user-fields.BmpyredL.js">
+    <link rel="modulepreload" crossorigin href="/static/js/trustedMail.ByqAw1c1.js">
+    <link rel="modulepreload" crossorigin href="/static/js/invitationSettings.DkLdba1R.js">
+    <link rel="modulepreload" crossorigin href="/static/js/ipSecurity.WThcFzhI.js">
+    <link rel="modulepreload" crossorigin href="/static/js/adminMessage.B0HXDPSn.js">
+    <link rel="modulepreload" crossorigin href="/static/js/sessionLifetime.DcCw-vxI.js">
+    <link rel="modulepreload" crossorigin href="/static/js/bruteForceProtection.BupM_2qx.js">
+    <link rel="modulepreload" crossorigin href="/static/js/devToolsAccess.D7HYpzq6.js">
+    <link rel="modulepreload" crossorigin href="/static/js/accessControl.Cfe144_Z.js">
+    <link rel="modulepreload" crossorigin href="/static/js/useReportPageLeft.CsbmBq6Z.js">
+    <link rel="modulepreload" crossorigin href="/static/js/ResetConfirmationModal.wAui_AYq.js">
+    <link rel="modulepreload" crossorigin href="/static/js/AccessSelector.nRxKUJvr.js">
+    <link rel="modulepreload" crossorigin href="/static/js/SPSettings.DCkVUiO2.js">
+    <link rel="modulepreload" crossorigin href="/static/js/ProviderMetadata.lfRHIrVp.js">
+    <link rel="modulepreload" crossorigin href="/static/js/utils.Ck8AsGpI.js">
+    <link rel="modulepreload" crossorigin href="/static/js/SettingsContainer.CBgrpwwj.js">
+    <link rel="modulepreload" crossorigin href="/static/js/SyncContainer.ddEUpPWD.js">
+    <link rel="modulepreload" crossorigin href="/static/js/ApplyToPortalDialog.CZ5xY9IQ.js">
+    <link rel="modulepreload" crossorigin href="/static/js/QuotaPerItem.iZIR7lSB.js">
+    <link rel="modulepreload" crossorigin href="/static/js/QuotaPerRoom.DC9LdlaT.js">
+    <link rel="modulepreload" crossorigin href="/static/js/QuotaPerUser.fwRsFM32.js">
+    <link rel="modulepreload" crossorigin href="/static/js/QuotaPerAIAgent.C6e1b_at.js">
+    <link rel="modulepreload" crossorigin href="/static/js/utils.BGbIYDE3.js">
+    <link rel="modulepreload" crossorigin href="/static/js/PublicPreview.helpers.CsAIw7GE.js">
+    <link rel="modulepreload" crossorigin href="/static/js/data.BOO3wlku.js">
+    <link rel="modulepreload" crossorigin href="/static/js/remark-gfm.Swj7vKtw.js">
+    <link rel="modulepreload" crossorigin href="/static/js/SectionNavigationContext.DV6ZvH_N.js">
+    <link rel="stylesheet" crossorigin href="/static/styles/style.B9nzdEpw.css">
+  </head>
+  <body ondragstart="return false">
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+
+    <div id="root"></div>
+
+    <script src="/static/scripts/browserDetector.js?hash=6ac22b225ef727aa518f4dfe70c2936c"></script>
+    <script>
+      console.log("It's WEB CLIENT INIT");
+      fetch("/static/scripts/config.json?hash=0d0f6cd26b5c2f4b8e53d6300ec9aa31")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("HTTP error " + response.status);
+          }
+          return response.json();
+        })
+        .then((config) => {
+          window.ClientConfig = {
+            ...config,
+          };
+
+          if (
+            window.navigator.userAgent.includes("ZoomWebKit") ||
+            window.navigator.userAgent.includes("ZoomApps")
+          ) {
+            window.ClientConfig.editor = {
+              requestClose: true,
+            };
+          }
+        })
+        .catch((e) => {
+          console.error(e);
+          window.ClientConfig = {
+            errorOnLoad: e,
+          };
+        });
+    </script>
+  </body>
+</html>
