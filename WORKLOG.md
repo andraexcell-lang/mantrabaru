@@ -1844,6 +1844,31 @@ Login admin → **Proyek Penelitian** → buka proyek "Pengaruh Kepemimpinan Tra
 
 **Temuan bug nyata yang diperbaiki:** (i) `numId` dulu dipanggil per `<li>` → tiap butir daftar punya `numId` beda (kini satu per daftar); (ii) judul bab kehilangan `<w:br/>`; (iii) `marginDari` salah urutan & memakai `Math.round(v*567)`; (iv) `lineRule` & `rPr` paragraf yang tidak ada di live dihapus.
 
+## 7am. Sesi lanjutan 36 (2026-12-09) — TAMPILAN STUDIO & MODE WORD DISAMAKAN DENGAN LIVE (variabel kertas `--hw-*`)
+
+**Sasaran:** halaman STUDIO dan MODE WORD replika harus tampil sama persis dengan live — bukan hanya teksnya, tetapi juga metrik kertas (ukuran huruf, spasi, margin, jenis huruf).
+
+**Temuan kunci dari tangkapan live** (`docs/live-capture/fresh/dashboard__member__studio__09dbb143-751e-4d62-a514-618c1f349816.html`):
+- Kertas A4 live = **dua lapis**: luar `lg:[container-type:inline-size]` + `style="--hw-kiri;--hw-kanan;--hw-atas;--hw-bawah;--hw-ukuran;--hw-spasi;--hw-font"`, dalam `lg:pl/pr/pt/pb-[var(--hw-*)] lg:font-[family-name:var(--hw-font)] lg:text-[length:var(--hw-ukuran)] lg:leading-[var(--hw-spasi)]`.
+- Nilai live untuk setelan `4-3-3-3 cm` / `Times New Roman 12` / spasi `1,5`: kiri `19.048cqw`, kanan/atas/bawah `14.286cqw`, ukuran `16px`, spasi `1.725`, font `"Times New Roman","Times New Roman",Times,serif`.
+- **Semua h2 naskah** (halaman depan, judul bab, Daftar Pustaka, Lampiran) memakai kelas **SAMA**: `mb-4 text-center font-heading text-lg uppercase text-brand-dark lg:mb-[1em] lg:font-[family-name:var(--hw-font)] lg:text-[18.67px] lg:font-bold lg:leading-[var(--hw-spasi)]`.
+- Judul bab = `<span class="lg:block">BAB <!-- -->I</span> <span class="lg:block">Pendahuluan</span>`.
+- h3 sub-bab & lampiran = `flex-1 font-semibold text-brand-dark lg:font-bold`.
+
+**Perubahan:**
+- `src/components/StudioEditor.jsx` — hitung `gayaHw` dari setelan (cqw = cm/21×100; ukuran = pt×4/3; spasi = ×1,15; urutan margin KIRI-ATAS-KANAN-BAWAH); bungkus lembar A4 **dua lapis persis live**; samakan kelas h2 (`H2_LIVE`) & h3; judul bab pakai dua span `lg:block`; nama penyusun hapus `uppercase`; halaman judul `aspect-[210/297]` + `justify-between`.
+- `src/components/WordEditor.jsx` — hitung `gayaHw` yang sama dan pasang di kontainer dokumen (Mode Word).
+- `src/app/globals.css` — `.naskah-a4` memakai `var(--hw-font/--hw-ukuran/--hw-spasi)` dengan fallback nilai lama (15px/1.6).
+
+**Verifikasi:**
+- `npm run build` ✓ (27–33s).
+- SSR studio `6f36b7fe`: kelas h2 live ADA, `lg:[container-type:inline-size]` ADA, inline `--hw-font` ADA, var terhitung = `19.048 | 14.286 | 14.286 | 14.286 | 16px | 1.725` (**PERSIS live**), h3 live ADA, span BAB `BAB <!-- -->I` … `BAB <!-- -->V` **PERSIS**.
+- SSR word: `--hw-font` / `--hw-ukuran:16px` / `--hw-spasi:1.725` ADA.
+- `node scripts\_banding-fresh-all.mjs` → **identik 199 | beda 0 | CSR 2 | err 0** (studio09 tetap via StudioLive/rekaman → tak terpengaruh).
+- Skrip baru: `_banding-teks-studio.mjs`, `_cek-markup-hw.mjs`, `_cari-hwvar.mjs`, `_cari-heading-live.mjs`, `_cari-wrapper-live.mjs`, `_lihat-sub.mjs`; `_cek-tampilan-studio.mjs` **diperbaiki** (`redirect:'manual'` → sesi sah; sebelumnya keliru mengembalikan shell login karena mengikuti redirect & kehilangan `Set-Cookie`).
+
+**Catatan:** tangkapan layar `docs/live-capture/replika-studio09.png`, `replika-studio6f.png`, `replika-word09.png` (+ versi `-penuh`) diperbarui via `_ss-replika-studio-word.mjs` (Edge headless di 127.0.0.1:9222).
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.

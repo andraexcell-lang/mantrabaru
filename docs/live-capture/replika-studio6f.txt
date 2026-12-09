@@ -103,7 +103,7 @@ BAB 1 · 1.1 Latar Belakang
 ✂ Ringkas
 💾 Simpan
 ✓ Diterima
-2190 kata
+2150 kata
 🧰 Alat AI — 12 bantu tulis (gratis, tanpa memotong kredit)
 ⚠️ Disclaimer:Hasil ini adalah DRAFT AWAL yang dibuat AI. Anda wajib mendalami, mengkritisi, memverifikasi fakta/data/referensi, dan merevisi secara menyeluruh. Tanggung jawab atas karya akhir sepenuhnya berada pada Anda — sejalan dengan Permendiknas No. 17 Tahun 2010 tentang Pencegahan dan Penanggulangan Plagiat di Perguruan Tinggi. Selengkapnya
 B
@@ -125,7 +125,7 @@ Diajukan untuk memenuhi salah satu syarat memperoleh gelar akademik
 
 Disusun oleh:
 
-MAHASISWA UJI PIPELINE
+Mahasiswa Uji Pipeline
 
 NIM. 000000000
 
@@ -207,11 +207,8 @@ This study examined the partial and joint effects of work motivation and organiz
 
 The model yielded an R of 0.789 and an R² of 0.623, meaning that the two variables explained 62.3% of the variation in employee performance, while the remaining variation was not explained by the model. The research instrument also demonstrated good internal consistency, with Cronbach’s Alpha values ranging from 0.898 to 0.905, and all items met the validity criteria. This study extends theoretical understanding of employee performance by positioning work motivation and organizational culture as complementary predictors in a local government education agency, while identifying the relatively stronger role of motivation. The findings suggest that improving performance requires strengthening employee motivation alongside maintaining a supportive organizational culture, with particular attention to motivational factors.
 
-Datanya salah atau hasilnya kurang tepat? Bab ini bisa ditulis ulang dari awal.
-
-🎉🥳🎊
-
-BAB I PENDAHULUAN
+BAB I
+PENDAHULUAN
 1.1 Latar Belakang
 
 Kinerja pegawai pada instansi pemerintah berkaitan dengan terlaksananya tugas pelayanan dan pencapaian tujuan organisasi. Instansi pemerintah mengandalkan pegawai untuk menyelesaikan pekerjaan administratif, memberikan layanan, serta berkoordinasi dengan pihak yang berkepentingan. Mutu pelaksanaan tugas dapat berbeda ant pegawai dan ant organisasi karena kondisi kerja serta dorongan pegawai tidak selalu sama. Penelitian pada instansi pemerintah daerah menunjukkan bahwa motivasi kerja dan budaya organisasi berhubungan dengan kinerja pegawai, meskipun hasilnya perlu dibaca sesuai konteks tiap organisasi. Wazirman dan Efendi mengkaji pengaruh manajemen perubahan, organisasi pembelajaran, budaya organisasi, dan motivasi kerja terhadap kinerja pegawai di Kantor Kecamatan Air Hangat (Wazirman & Efendi, 2026).
@@ -255,10 +252,6 @@ Masih diperlukan bukti yang secara bersamaan menjawab dua sisi persoalan tersebu
 Urgensi penelitian muncul dari kebutuhan instansi untuk memahami faktor yang berhubungan dengan kinerja pegawainya dalam pelaksanaan urusan pendidikan daerah. Tugas administrasi dan koordinasi menuntut pegawai menyelesaikan tanggung jawab secara konsisten. Motivasi kerja dan budaya organisasi merupakan dua aspek yang dapat dipertimbangkan bersamaan ketika organisasi menelaah variasi pelaksanaan kerja. Penelitian terdahulu pada instansi pemerintah daerah menunjukkan bahwa hubungan kedua aspek dengan kinerja dapat berbeda menurut konteks organisasi (Prasetyo, 2025). Pengujian pada Dinas Pendidikan Kota Medan dapat menghasilkan gambaran yang sesuai dengan lingkungan kerja pegawai setempat. Gambaran tersebut berguna sebagai dasar pertimbangan dalam memahami hubungan faktor individu dan lingkungan organisasi dengan kinerja.
 
 Penelitian ini perlu dilakukan agar pembahasan kinerja pegawai Dinas Pendidikan Kota Medan bertumpu pada bukti empiris dari organisasi yang diteliti. Tanpa pemahaman atas hubungan motivasi kerja dan budaya organisasi dengan kinerja, perhatian terhadap pelaksanaan tugas berisiko hanya bertumpu pada penilaian umum. Hasil penelitian dapat membantu pimpinan mengenali keterkaitan dorongan kerja pegawai dan kebiasaan organisasi dengan pelaksanaan tanggung jawab. Informasi tersebut juga dapat menjadi bahan pertimbangan ketika instansi meninjau kejelasan tugas, koordinasi, serta penerapan nilai kerja. Temuan penelitian selanjutnya dapat memperkaya kajian manajemen sumber daya manusia pada instansi pemerintah daerah. Penelitian mengenai pengaruh motivasi kerja dan budaya organisasi terhadap kinerja pegawai Dinas Pendidikan Kota Medan layak dilaksanakan.
-
-Saran data (tidak masuk naskah)
-
-Latar belakangmu akan lebih kuat bila ditambah data tentang Dinas Pendidikan Kota Medan: capaian target kerja dan hasil penilaian kinerja pegawai (mis. SKP/KPI) beberapa periode terakhir; sebutkan sumbernya (laporan kinerja instansi atau prasurvei) dan tahunnya.
 
 1.2 Identifikasi Masalah
 
@@ -325,7 +318,8 @@ BAB V PENUTUP
 
 Bab ini memuat simpulan serta saran.
 
-BAB II TINJAUAN PUSTAKA
+BAB II
+TINJAUAN PUSTAKA
 2.1 Landasan Teori
 
 2.1.1 Motivasi Kerja
@@ -637,7 +631,8 @@ H2: Budaya Organisasi berpengaruh terhadap Kinerja Pegawai Dinas Pendidikan Kota
 
 H3: Motivasi Kerja dan Budaya Organisasi secara simultan berpengaruh terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan.
 
-BAB III METODOLOGI
+BAB III
+METODOLOGI
 3.1 Jenis & Desain Penelitian
 
 Penelitian ini menggunakan metode kuantitatif dengan desain survei korelasional asosiatif untuk menelaah keterkaitan motivasi kerja dan budaya organisasi sebagai variabel bebas dengan kinerja pegawai Dinas Pendidikan Kota Medan sebagai variabel terikat. Rancangan tersebut tidak menerapkan perlakuan eksperimental terhadap responden, tetapi mengukur variabel dan menganalisis data numerik untuk menguji hipotesis. Pemilihan pendekatan ini sejalan dengan tujuan penelitian, yaitu menguji pengaruh masing-masing variabel bebas dan pengaruh keduanya secara simultan (Sugiyono, 2020). Analisis korelasional asosiatif memusatkan perhatian pada pola hubungan antarkonstruk yang tercermin dalam variasi jawaban responden. Hasil pengujian menggambarkan hubungan statistik dalam lingkup penelitian, tetapi tidak memastikan hubungan sebab-akibat secara umum.
@@ -803,7 +798,8 @@ No	Kegiatan	Desember 2026	Januari 2027	Februari 2027	Maret 2027	April 2027	Mei 2
 9	Pengolahan serta analisis data penelitian					✓	
 10	Penyusunan Bab IV–V dan bimbingan laporan penelitian					✓	✓
 11	Revisi akhir dan persiapan sidang skripsi						✓
-BAB IV HASIL PENELITIAN DAN PEMBAHASAN
+BAB IV
+HASIL PENELITIAN DAN PEMBAHASAN
 4.1 Gambaran Umum Objek Penelitian
 
 Dinas Pendidikan Kota Medan menjadi objek penelitian karena pegawainya menjalankan tugas yang berkaitan dengan penyelenggaraan urusan pendidikan di tingkat kota. Pelaksanaan tugas tersebut mencakup pekerjaan administratif, koordinasi, dan pelayanan sesuai tanggung jawab masing-masing pegawai. Lingkungan kerja instansi menyediakan konteks untuk mengamati motivasi kerja dan budaya organisasi dalam pelaksanaan pekerjaan. Motivasi kerja menggambarkan dorongan pegawai ketika menjalankan tanggung jawab dan berupaya mencapai sasaran kerja. Budaya organisasi merujuk pada nilai, norma, dan kebiasaan kerja yang membentuk perilaku pegawai di lingkungan instansi.
@@ -1073,7 +1069,8 @@ Pimpinan Dinas Pendidikan Kota Medan dapat memanfaatkan hasil penelitian sebagai
 
 Pengelolaan budaya organisasi dapat diarahkan pada penguatan nilai dan kebiasaan kerja yang mendukung pelaksanaan tugas. Pimpinan dapat memperjelas perilaku kerja yang diharapkan dalam pelayanan, tanggung jawab, ketelitian, dan kerja sama. Penyampaian nilai organisasi secara konsisten membantu pegawai memahami pedoman yang perlu diterapkan dalam pekerjaan sehari-hari. Praktik kerja bersama dapat digunakan untuk memperkuat koordinasi dan keseragaman pemahaman mengenai tanggung jawab. Evaluasi rutin terhadap penerapan kebiasaan kerja dapat membantu organisasi mengenali bagian yang perlu diperbaiki. Upaya tersebut perlu berjalan seiring dengan dukungan terhadap motivasi kerja agar lingkungan organisasi dan usaha pegawai saling menunjang.
 
-BAB V PENUTUP
+BAB V
+PENUTUP
 5.1 Simpulan
 
 Motivasi kerja berpengaruh positif dan signifikan terhadap kinerja pegawai Dinas Pendidikan Kota Medan. Koefisien regresi motivasi kerja sebesar 0,633, dengan nilai t sebesar 10,685 dan signifikansi kurang dari 0,001. Hasil tersebut menunjukkan bahwa peningkatan skor motivasi kerja berkaitan dengan peningkatan prediksi kinerja ketika budaya organisasi dikendalikan dalam model. Dorongan pegawai dalam melaksanakan tugas, mencapai target pekerjaan, dan mempertahankan usaha kerja menjadi aspek yang relevan bagi variasi kinerja. Temuan ini mendukung peran motivasi kerja sebagai faktor individual yang berkaitan dengan pelaksanaan pekerjaan pegawai pada instansi tersebut.
@@ -1097,67 +1094,131 @@ Bagi Peneliti Selanjutnya:
 Peneliti selanjutnya dapat menguji kembali hubungan motivasi kerja, budaya organisasi, dan kinerja pegawai pada periode pengumpulan data yang berbeda. Penggunaan pengukuran berulang dapat memperlihatkan perubahan skor pegawai setelah program penguatan motivasi atau budaya kerja diterapkan. Model penelitian dapat diperluas dengan memasukkan variabel yang berkaitan langsung dengan pekerjaan, seperti kepemimpinan, kompetensi, beban kerja, atau kepuasan kerja. Peneliti juga dapat menguji peran mediasi atau moderasi untuk menjelaskan pola hubungan antarkonstruk secara lebih terperinci. Perbandingan antarunit atau instansi pemerintah daerah dapat memperluas pemahaman mengenai hubungan variabel tersebut dalam konteks organisasi yang beragam.
 
 DAFTAR PUSTAKA
-Agustin, Putri, Halim, Abd., & Rambe, Bhakty Helvi (2026). Pengaruh lingkungan kerja, budaya organisasi, pengembangan karir dan motivasi kerja terhadap kinerja pegawai pada Polres Kabupaten Labuhanbatu. Jurnal Bisnis Mahasiswa https://doi.org/10.60036/jbm.690
-Ahyuni (2024). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pada Badan Pengelolaan Keuangan Aset Daerah (Bpkad) Kota Palopo. Manajemen Dewantara https://doi.org/10.30738/md.v8i2.18059
-Alam, Andi Aminullah (2025). Pengaruh Budaya Organisasi dan Kepemimpinan Transformasional terhadap Kinerja Pegawai Melalui Motivasi Kerja pada Dinas Pariwisata Kota Makassar. Jurnal Pengabdian Masyarakat dan Riset Pendidikan https://doi.org/10.31004/jerkin.v4i1.1755
-Alfariz, F., Rosidi, & Muda, N. (2025). Pengaruh Lingkungan Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Melalui Variabel Motivasi. Buletin Studi Ekonomi https://doi.org/10.24843/bse.2025.v30.i02.p06
-Arikunto, Suharsimi (2019). Prosedur Penelitian: Suatu Pendekatan Praktik. Pt. Rineka Cipta https://www.google.com/search?q=%22Prosedur%20Penelitian%3A%20Suatu%20Pendekatan%20Praktik%22%20Arikunto%2C%20Suharsimi%202019
-Armstrong, Michael (2017). Armstrong's Handbook of Human Resource Management Practice. Kogan Page https://www.google.com/search?q=%22Armstrong's%20Handbook%20of%20Human%20Resource%20Management%20Practice%22%20Armstrong%2C%20Michael%202017
-Bagus, Putu Budiyasa Ida, Sumada, I. Made, & Wirata, Gede (2024). Pengaruh Motivasi Kerja dan Budaya Organisasi Terhadap Kinerja Pegawai Melalui Komitmen Organisasi Pada Dinas Pendidikan, Kepemudaan dan Olah Raga Kabupaten Badung. Jurnal Ilmiah Global Education https://doi.org/10.55681/jige.v5i2.2666
-Creswell, John W. (2017). Research Design: Pendekatan Kualitatif, Kuantitatif, dan Campuran. Pustaka Pelajar https://www.google.com/search?q=%22Research%20Design%3A%20Pendekatan%20Kualitatif%2C%20Kuantitatif%2C%20dan%20Campuran%22%20Creswell%2C%20John%20W.%202017
-Deikme, Pilatus (2013). Motivasi Kerja Dan Budaya Organisasi Pengaruhnya Terhadap Kinerja Pegawai Bagian Keuangan Sekda Kabupaten Mimika Provinsi Papua. Jurnal Riset Ekonomi, Manajemen, Bisnis Dan Akuntansi https://doi.org/10.35794/emba.1.3.2013.1907
-Desfika, Indri, Susanti, Ervin Nora, Hamta, Firdaus, Susanto, Alpino, Arifin, Ahmad, & Nadila, Ifatin (2023). Pengaruh Motivasi, Budaya Organisasi, Disiplin Kerja, Dan Kepuasan Kerja Terhadap Kinerja Pegawai Di Kantor Kementerian Agama Kabupaten Solok. Jurnal Dimensi https://doi.org/10.33373/dms.v12i2.5824
-DINARWATI (2021). Pengaruh Gaya Kepemimpinan, Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pemerintah Daerah Provinsi Gorontalo. Manajerial Jurnal Inovasi Manajemen dan Supervisi Pendidikan https://doi.org/10.51878/manajerial.v1i1.227
-Dini, Ananda Putri, & Deviastri, Lily (2023). The Influence of Organizational Culture, Work Environment, Knowledge Sharing and Motivation on Employee Performance. Research of Business and Management https://doi.org/10.58777/rbm.v1i1.22
-Djatmiko, A. H., Harsono, & Natsir, M. (2023). Pengaruh Budaya Organisasi terhadap Kinerja Pegawai Negeri Sipil melalui Motivasi Kerja pada Kantor Badan Pendapatan Daerah. Jurnal Sosial Teknologi https://doi.org/10.36418/jurnalsostech.v3i2.640
-Fauzi, Muhammad, & Indrawan, Muhammad Isa (2023). The Influence of Employee Competence and Organizational Culture on Employee Performance with Work Motivation as Intervening at the Office of the Personnel and Human Resources Development Agency Binjai. International Journal of Economics Management and Accounting (Ijema) https://doi.org/10.47353/ijema.v1i3.40
-Firman, A., Latief, F., & Dirwan (2024). Efek Motivasi kerja, Lingkungan kerja dan Budaya organisasi Terhadap Kinerja Pegawai. Paradoks Jurnal Ilmu Ekonomi https://doi.org/10.57178/paradoks.v7i4.987
-Gibson, James L., Ivancevich, John M., Donnelly, James H. Jr., Konopaske, Robert (2012). Organizations: Behavior, Structure, Processes. McGraw-Hill Education https://www.google.com/search?q=%22Organizations%3A%20Behavior%2C%20Structure%2C%20Processes%22%20Gibson%2C%20James%20L.%2C%20Ivancevich%2C%20John%20M.%2C%20Donnelly%2C%20James%20H.%20Jr.%2C%20Konopaske%2C%20Robert%202012
-Halman, Ariatmi, Ridjal, Syamsul, & Djaharuddin, Dharmawaty (2023). Peran Kepuasan Kerja Memediasi Pengaruh Motivasi Dan Budaya Organisasi Terhadap Kinerja Pegawai. AkMen Jurnal Ilmiah https://doi.org/10.37476/akmen.v20i3.4410
-Hamzah, M., Rusnani, Wahyuni, P. R., Muchtar, R., & Suprapto, H. (2023). The Influence of Organizational Culture and Work Motivation on the Employee Performance at Pragaan District, Sumenep Regency, Madura, Indonesia. International Journal of Social Science and Human Research https://doi.org/10.47191/ijsshr/v6-i10-40
-Hansly, Rita Yuanita Toendan & Peridawaty (2024). The Influence of Work Ethics, Organizational Culture and Motivation on The Performance of Employees from The Office of Community and Village Empowerment of Central Kalimantan Province. International Journal of Contemporary Sciences https://doi.org/10.55927/ijcs.v1i9.10538
-Harun, Salmah, Andriyan, Yoga, Budi, Rosdinaman, & Likewati, Wa Ode (2023). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pada Dinas Kebudayaan Dan Kepariwisataan. Jurnal Pemerintahan Politik Anggaran Dan Adiminstrasi Publik https://doi.org/10.36232/jppadap.v3i2.5808
-Hermananta, Bima Wahyu, Rokhman, Taufiq Noor, & Wobowo, Nurrokhman (2023). Kinerja Pegawai: Budaya Organisasi Dan Motivasi Kerja Melalui Kepuasan Kerja Pegawai. Jurnal Manajemen dan Akuntansi Medan https://doi.org/10.47709/jumansi.v5i1.2203
-Hermayanti, S., Zulistiani, & Ratnanto, S. (2026). Pengaruh Disiplin Kerja, Budaya Organisasi, Dan Motivasi Kerja Terhadap Kinerja Pegawai Di Bkpsdm Kabupaten Kediri. Prosiding Simposium Nasional Manajemen dan Bisnis https://doi.org/10.29407/y03w4758
-Hofstede, Geert, Hofstede, Gert Jan, Minkov, Michael (2010). Cultures and Organizations: Software of the Mind. McGraw-Hill https://www.google.com/search?q=%22Cultures%20and%20Organizations%3A%20Software%20of%20the%20Mind%22%20Hofstede%2C%20Geert%2C%20Hofstede%2C%20Gert%20Jan%2C%20Minkov%2C%20Michael%202010
-Hutauruk, Octayany, Setyanti, Sri Wahyu Lelly Hana, & Utami, Elok Sri (2025). Impact Of Organizational Culture, Work Engagement And Work Ability On Employee Performance Through Motivation On Employees Of Pt Manidiri Utama Finance Area Jember. International Journal of Scientific Development and Research https://doi.org/10.56975/ijsdr.v10i6.303567
-Khudlori, Mas'ud, & Baskoro, Heru (2024). Pengaruh Disiplin Kerja, Motivasi Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Bank Xyz. AkMen Jurnal Ilmiah https://doi.org/10.37476/akmen.v21i2.4881
-Komariah, Siti Nurul, & Rosyidi, Syaiko (2026). Pengaruh Job Description, Budaya Organisasi, Motivasi Kerja, Dan Pengalaman Kerja Terhadap Kinerja Pegawai Badan Kepegawaian Daerah Kabupaten Rembang. Jurnal Ekuilnomi https://doi.org/10.36985/zjxdsr52
-Kurniadi, Ichsan, Menne, Firman, & Yunus, Muh. Kafrawi (2024). Pengaruh Lingkungan Kerja Dan Motivasi Kerja Terhadap Kinerja Pegawai Melalui Budaya Organisasi Pada Pt. Pln (Persero) Up2D Makassar. Indonesian Journal of Business and Management https://doi.org/10.35965/jbm.v7i1.5183
-Leleang, A. T., Insan, N., & Hasniaty (2025). Pengaruh Lingkungan Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Melalui Motivasi Kerja Di Dinas Pendidikan Provinsi Sulawesi Selatan. Jurnal Ilmiah Manajemen "E M O R" https://doi.org/10.32529/jim.v9i2.4348
-Lisnayanti, Ni Kadek, Yudhaningsih, Ni Made, & Indiani, Ni Luh (2025). Peran Budaya Organisasi dan Disiplin Kerja dengan Mediasi Motivasi Kerja terhadap Kinerja Pegawai di Badan Kesatuan Bangsa dan Politik Kota Denpasar. Mutiara: Jurnal Ilmiah Multidisiplin Indonesia https://doi.org/10.61404/mutiara.v3i3.421
-Lubis, Dharmawan (2022). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pada Dinas Pendapatan Daerah Kabupaten Lampung Utara. Simplex: Journal of Economic Management https://doi.org/10.24127/simplex.v3i2.3203
-Mathis, Robert L., Jackson, John H. (2011). Human Resource Management. Cengage Learning https://www.google.com/search?q=%22Human%20Resource%20Management%22%20Mathis%2C%20Robert%20L.%2C%20Jackson%2C%20John%20H.%202011
-Maytari, Mahlya Eva, Lubis, Tukimin, & Hardian, Arief (2021). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Dinas Pertanian Wilayah Kantor Bupati Serdang Bedagai. Jurnal Bisnis Mahasiswa https://doi.org/10.60036/jbm.v1i2.18
-Mubarok, Alfian (2022). The Influence of Leadership Style, Supervisory and Organizational Culture on Employee Performance through Motivation as an Intervening Variable (Descriptive Study of Quantitative Analysis of Employee Performance at the Education and Culture Office of Serang Regency). International Journal of Current Science Research and Review https://doi.org/10.47191/ijcsrr/v5-i12-49
-Murhan, Rasyid, A., & Husen, S. (2024). Pengaruh Kepemimpinan, Budaya Organisasi dan Motivasi Kerja Terhadap Kinerja Pegawai. Bata Ilyas Educational Management Review https://doi.org/10.37531/biemr.v4i1.1555
-Nabila, Siti Maulidiya, Anwar, Syaiful, Fitriani, Dhea, Ismayanti, Rahmania, & Fauziah, Syifa (2024). The Influence Of Organizational Culture And Work Motivation On Employee Performance. Oikonomia Journal of Economics and Management Science https://doi.org/10.59165/oikonomia.v2i2.83
-Ningsih, Kadek Mellani Puspita, & Heryanda, Komang Krisna (2024). Pengaruh Budaya Organisasi dan Motivasi Kerja terhadap Kinerja Pegawai pada Kantor Camat Banjar Kabupaten Buleleng. Prospek: Jurnal Manajemen dan Bisnis https://doi.org/10.23887/pjmb.v6i2.45972
-Novarini, Ni Nyoman Ari, Widyawati, Sapta Rini, & Nuari, I. Gusti Ayu Yuni (2025). Pengaruh Budaya Organisasi, Motivasi Kerja Dan Komitmen Organisasi Terhadap Kinerja Pegawai Pada Kantor Kelurahan Penatih Denpasar. Emas https://doi.org/10.36733/emas.v6i2.11323
-Oktrissyanti, S., Kosasih, Yuliaty, F., Kadarisman, S., & Paramarta, V. (2025). Pengaruh Budaya Organisasi, Disiplin Kerja dan Motivasi Kerja Terhadap Kinerja Pegawai di Kantor Bkpsdm Kabupaten Belitung. Jurnal Ners https://doi.org/10.31004/jn.v10i1.52356
-Prasetyo, Kusuma Adi (2025). Strategy For Improving Employee Performance And Commitment To The Organization Through Strengthening Organizational Culture And Work Motivation. International Journal of Economics, Accounting, and Management https://doi.org/10.60076/ijeam.v2i2.1415
-Rahayu, E. S., Widiastuti, E., Sarsiti, Trisnowati, J., & Setiawan, C. (2025). The Effect of Work Motivation and Organizational Culture on Employee Performance with Job Satisfaction as an Intervening Variable at Grogol Public Health Center, Sukoharjo Regency. Journal of Economics Finance and Management Studies https://doi.org/10.47191/jefms/v8-i9-38
-Robbins, Stephen P. (2017). Organizational Behavior (Global Edition). Pearson Education Limited https://www.google.com/search?q=%22Organizational%20Behavior%20(Global%20Edition)%22%20Robbins%2C%20Stephen%20P.%202017
-Sabtoni, Mohamad Agus, Kustiani, Lilik, & Sugito, Pudjo (2024). The Influence of Transformational Leadership Style, Organizational Culture, and Work Motivation on Job Satisfaction and Employee Performance in the Blitar City Government Environment. KnE Social Sciences https://doi.org/10.18502/kss.v9i28.17293
-Savira, & Agustian, W. (2026). Pengaruh Budaya Organisasi dan Motivasi Kerja terhadap Kinerja Pegawai pada Dinas Sosial Kota Palembang. Jurnal bintang manajemen https://doi.org/10.55606/jubima.v4i3.4532
-Schein, Edgar H. (2010). Organizational Culture and Leadership. Jossey-Bass https://www.google.com/search?q=%22Organizational%20Culture%20and%20Leadership%22%20Schein%2C%20Edgar%20H.%202010
-Sinaga, Patricia Oktaviane, Wowor, Ribka Elisabeth, & Rumayar, Adisti Aldegonda (2026). Hubungan Antara Motivasi Kerja Dan Budaya Organisasi Dengan Kinerja Pegawai Di Puskesmas Ranotana Weru Kota Manado. Koloni https://doi.org/10.31004/koloni.v5i3.1261
-Siregar, Syati Manaharawan, & Siagian, Tomy Sun (2023). Mediasi Motivasi Kerja Pada Pengaruh Budaya Organisasi Terhadap Kinerja Pegawai Organisasi Perangkat Daerah Kabupaten Tapanuli Selatan. Jurnal Manajemen Ekonomi dan Bisnis https://doi.org/10.61715/jmeb.v2i1.77
-Souhoka, Semuel (2026). The Influence of Servant Leadership and Organizational Culture on Employee Performance, with Work Motivation as a Mediating Variable, at the Ambon City Transportation Agency. West Science Business and Management https://doi.org/10.58812/wsbm.v4i01.2731
-Sugiyono (2020). Metode Penelitian Kuantitatif, Kualitatif, dan R&D. Alfabeta, Cv https://www.google.com/search?q=%22Metode%20Penelitian%20Kuantitatif%2C%20Kualitatif%2C%20dan%20R%26D%22%20Sugiyono%202020
-Sulaiman, Mansur, Maria, Maya, & Nurhayati, Mafizatun (2025). Pengaruh Budaya Organisasi, Motivasi Kerja, Dan Disiplin Kerja Terhadap Kinerja Pegawai Di Lingkungan Dinas Tenaga Kerja Kabupaten Indragiri Hulu Provinsi Riau. Jurnal Ekonomi Manajemen Sistem Informasi https://doi.org/10.38035/jemsi.v6i3.4318
-Sulistyowati, Intan Dwi, & Almaidah, Siti (2025). Investigating the Role of Transformational Leadership Style, Work Motivation, Organizational Culture in Improving Employee Performance. Journal of Economics Finance and Management Studies https://doi.org/10.47191/jefms/v8-i3-52
-Suranto, Suharto, & Indratjahyo, H. (2022). The Effect of Leadership and Organizational Culture in Increasing Employee Performance with Work Motivation as a Mediation Variable at Coordinating Ministry for Political, Legal and Security Affairs. Journal of Economics Finance and Management Studies https://doi.org/10.47191/jefms/v5-i10-26
-Susandi, E., Reniati, & Hamsani (2025). Pengaruh Budaya Organisasi, Motivasi Kerja Dan Lingkungan Kerja Fisik Terhadap Kinerja Pegawai Kantor Kecamatan Pangkalbalam Kota Pangkalpinang. Jurnal Riset Multidisiplin Edukasi https://doi.org/10.71282/jurmie.v2i7.718
-Suyarti, Sri, & Parela, Epi (2023). Pengaruh Budaya Organisasi dan Motivasi Kerja terhadap Kinerja Pegawai pada Sekretariat Daerah Kabupaten Way Kanan. Jurnal Relevansi : Ekonomi, Manajemen dan Bisnis https://doi.org/10.61401/relevansi.v7i1.78
-Syah, Azhar, & Ferine, Kiki Farida (2026). The Effect Of Human Resource Quality And Organizational Culture on Employee Performance in Work Motivation Moderation, in Bank Indonesia Representative Office Pematangsiantar. Equivalent Journal Of Economic Accounting and Management https://doi.org/10.61994/equivalent.v4i1.1792
-Syahran, Alimin, M. I., Basran, Z., Marsha, D., Hasyim, B., & Ardiansyah, R. (2026). The Influence of Organizational Culture on Employee Performance with Work Motivation as a Mediation Variable in Upt. Regional Revenue Agency of North Kalimantan Province. Inovasi https://doi.org/10.30872/jinv.v21i1.4722
-Syamsurizal, Permana, E., & Siswono, S. (2025). The Influence of Organizational Culture and Work Motivation on Employee Performance in the National Counting Terrorism Agency. Saudi Journal of Humanities and Social Sciences https://doi.org/10.36348/sjhss.2025.v10i03.004
-Syauqi, Ahmad, & Riyadi, Tomi (2023). Pengaruh Motivasi Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Pada Badan Kepegawaian Sumber Daya Manusia Kabupaten Tangerang Provinsi Banten. Jurnal Adhikari https://doi.org/10.53968/ja.v2i3.77
-Tarjono, & Ghorbanhosseini, M. (2024). The Effect of Organizational Culture on Employee Performance Mediated by Work Motivation at Pt. Permodalan Nasional Madani Cianjur Branch. Involvement International Journal of Business https://doi.org/10.62569/iijb.v1i4.71
-Triany, Vina Monica, Soeherlan, Lalan S., & Jarkasih, Aceng (2022). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai. Jurnal Dialogika Manajemen dan Administrasi https://doi.org/10.31949/dialogika.v3i1.2112
-Wazirman, & Efendi, S. (2026). Pengaruh manajemen perubahan, organisasi pembelajaran, budaya organisasi dan motivasi kerja terhadap kinerja pegawai. Jpgi (Jurnal Penelitian Guru Indonesia) https://doi.org/10.29210/026910jpgi0005
-Yulianingsih, A., Marsanuddin, & Ahmaluddin (2022). Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Di Kantor Kecamatan. Dikombis Jurnal Dinamika Ekonomi Manajemen dan Bisnis https://doi.org/10.24967/dikombis.v1i3.1814
+
+Setelan referensi proyek ini: asal Indonesia + Internasional · sumber Umum. Indeks Sinta/Scopus dan batas tahun berlaku untuk artikel jurnal; buku teori & metodologi tidak diindeks.
+
+Agustin, Putri, Halim, Abd., & Rambe, Bhakty Helvi (2026). Pengaruh lingkungan kerja, budaya organisasi, pengembangan karir dan motivasi kerja terhadap kinerja pegawai pada Polres Kabupaten Labuhanbatu. Jurnal Bisnis Mahasiswa 
+DOI
+Ahyuni (2024). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pada Badan Pengelolaan Keuangan Aset Daerah (Bpkad) Kota Palopo. Manajemen Dewantara 
+DOI
+Alam, Andi Aminullah (2025). Pengaruh Budaya Organisasi dan Kepemimpinan Transformasional terhadap Kinerja Pegawai Melalui Motivasi Kerja pada Dinas Pariwisata Kota Makassar. Jurnal Pengabdian Masyarakat dan Riset Pendidikan 
+DOI
+Alfariz, F., Rosidi, & Muda, N. (2025). Pengaruh Lingkungan Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Melalui Variabel Motivasi. Buletin Studi Ekonomi 
+DOI
+Arikunto, Suharsimi (2019). Prosedur Penelitian: Suatu Pendekatan Praktik. Pt. Rineka Cipta 
+DOI
+Armstrong, Michael (2017). Armstrong's Handbook of Human Resource Management Practice. Kogan Page 
+DOI
+Bagus, Putu Budiyasa Ida, Sumada, I. Made, & Wirata, Gede (2024). Pengaruh Motivasi Kerja dan Budaya Organisasi Terhadap Kinerja Pegawai Melalui Komitmen Organisasi Pada Dinas Pendidikan, Kepemudaan dan Olah Raga Kabupaten Badung. Jurnal Ilmiah Global Education 
+DOI
+Creswell, John W. (2017). Research Design: Pendekatan Kualitatif, Kuantitatif, dan Campuran. Pustaka Pelajar 
+DOI
+Deikme, Pilatus (2013). Motivasi Kerja Dan Budaya Organisasi Pengaruhnya Terhadap Kinerja Pegawai Bagian Keuangan Sekda Kabupaten Mimika Provinsi Papua. Jurnal Riset Ekonomi, Manajemen, Bisnis Dan Akuntansi 
+DOI
+Desfika, Indri, Susanti, Ervin Nora, Hamta, Firdaus, Susanto, Alpino, Arifin, Ahmad, & Nadila, Ifatin (2023). Pengaruh Motivasi, Budaya Organisasi, Disiplin Kerja, Dan Kepuasan Kerja Terhadap Kinerja Pegawai Di Kantor Kementerian Agama Kabupaten Solok. Jurnal Dimensi 
+DOI
+DINARWATI (2021). Pengaruh Gaya Kepemimpinan, Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pemerintah Daerah Provinsi Gorontalo. Manajerial Jurnal Inovasi Manajemen dan Supervisi Pendidikan 
+DOI
+Dini, Ananda Putri, & Deviastri, Lily (2023). The Influence of Organizational Culture, Work Environment, Knowledge Sharing and Motivation on Employee Performance. Research of Business and Management 
+DOI
+Djatmiko, A. H., Harsono, & Natsir, M. (2023). Pengaruh Budaya Organisasi terhadap Kinerja Pegawai Negeri Sipil melalui Motivasi Kerja pada Kantor Badan Pendapatan Daerah. Jurnal Sosial Teknologi 
+DOI
+Fauzi, Muhammad, & Indrawan, Muhammad Isa (2023). The Influence of Employee Competence and Organizational Culture on Employee Performance with Work Motivation as Intervening at the Office of the Personnel and Human Resources Development Agency Binjai. International Journal of Economics Management and Accounting (Ijema) 
+DOI
+Firman, A., Latief, F., & Dirwan (2024). Efek Motivasi kerja, Lingkungan kerja dan Budaya organisasi Terhadap Kinerja Pegawai. Paradoks Jurnal Ilmu Ekonomi 
+DOI
+Gibson, James L., Ivancevich, John M., Donnelly, James H. Jr., Konopaske, Robert (2012). Organizations: Behavior, Structure, Processes. McGraw-Hill Education 
+DOI
+Halman, Ariatmi, Ridjal, Syamsul, & Djaharuddin, Dharmawaty (2023). Peran Kepuasan Kerja Memediasi Pengaruh Motivasi Dan Budaya Organisasi Terhadap Kinerja Pegawai. AkMen Jurnal Ilmiah 
+DOI
+Hamzah, M., Rusnani, Wahyuni, P. R., Muchtar, R., & Suprapto, H. (2023). The Influence of Organizational Culture and Work Motivation on the Employee Performance at Pragaan District, Sumenep Regency, Madura, Indonesia. International Journal of Social Science and Human Research 
+DOI
+Hansly, Rita Yuanita Toendan & Peridawaty (2024). The Influence of Work Ethics, Organizational Culture and Motivation on The Performance of Employees from The Office of Community and Village Empowerment of Central Kalimantan Province. International Journal of Contemporary Sciences 
+DOI
+Harun, Salmah, Andriyan, Yoga, Budi, Rosdinaman, & Likewati, Wa Ode (2023). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pada Dinas Kebudayaan Dan Kepariwisataan. Jurnal Pemerintahan Politik Anggaran Dan Adiminstrasi Publik 
+DOI
+Hermananta, Bima Wahyu, Rokhman, Taufiq Noor, & Wobowo, Nurrokhman (2023). Kinerja Pegawai: Budaya Organisasi Dan Motivasi Kerja Melalui Kepuasan Kerja Pegawai. Jurnal Manajemen dan Akuntansi Medan 
+DOI
+Hermayanti, S., Zulistiani, & Ratnanto, S. (2026). Pengaruh Disiplin Kerja, Budaya Organisasi, Dan Motivasi Kerja Terhadap Kinerja Pegawai Di Bkpsdm Kabupaten Kediri. Prosiding Simposium Nasional Manajemen dan Bisnis 
+DOI
+Hofstede, Geert, Hofstede, Gert Jan, Minkov, Michael (2010). Cultures and Organizations: Software of the Mind. McGraw-Hill 
+DOI
+Hutauruk, Octayany, Setyanti, Sri Wahyu Lelly Hana, & Utami, Elok Sri (2025). Impact Of Organizational Culture, Work Engagement And Work Ability On Employee Performance Through Motivation On Employees Of Pt Manidiri Utama Finance Area Jember. International Journal of Scientific Development and Research 
+DOI
+Khudlori, Mas'ud, & Baskoro, Heru (2024). Pengaruh Disiplin Kerja, Motivasi Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Bank Xyz. AkMen Jurnal Ilmiah 
+DOI
+Komariah, Siti Nurul, & Rosyidi, Syaiko (2026). Pengaruh Job Description, Budaya Organisasi, Motivasi Kerja, Dan Pengalaman Kerja Terhadap Kinerja Pegawai Badan Kepegawaian Daerah Kabupaten Rembang. Jurnal Ekuilnomi 
+DOI
+Kurniadi, Ichsan, Menne, Firman, & Yunus, Muh. Kafrawi (2024). Pengaruh Lingkungan Kerja Dan Motivasi Kerja Terhadap Kinerja Pegawai Melalui Budaya Organisasi Pada Pt. Pln (Persero) Up2D Makassar. Indonesian Journal of Business and Management 
+DOI
+Leleang, A. T., Insan, N., & Hasniaty (2025). Pengaruh Lingkungan Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Melalui Motivasi Kerja Di Dinas Pendidikan Provinsi Sulawesi Selatan. Jurnal Ilmiah Manajemen "E M O R" 
+DOI
+Lisnayanti, Ni Kadek, Yudhaningsih, Ni Made, & Indiani, Ni Luh (2025). Peran Budaya Organisasi dan Disiplin Kerja dengan Mediasi Motivasi Kerja terhadap Kinerja Pegawai di Badan Kesatuan Bangsa dan Politik Kota Denpasar. Mutiara: Jurnal Ilmiah Multidisiplin Indonesia 
+DOI
+Lubis, Dharmawan (2022). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pada Dinas Pendapatan Daerah Kabupaten Lampung Utara. Simplex: Journal of Economic Management 
+DOI
+Mathis, Robert L., Jackson, John H. (2011). Human Resource Management. Cengage Learning 
+DOI
+Maytari, Mahlya Eva, Lubis, Tukimin, & Hardian, Arief (2021). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Dinas Pertanian Wilayah Kantor Bupati Serdang Bedagai. Jurnal Bisnis Mahasiswa 
+DOI
+Mubarok, Alfian (2022). The Influence of Leadership Style, Supervisory and Organizational Culture on Employee Performance through Motivation as an Intervening Variable (Descriptive Study of Quantitative Analysis of Employee Performance at the Education and Culture Office of Serang Regency). International Journal of Current Science Research and Review 
+DOI
+Murhan, Rasyid, A., & Husen, S. (2024). Pengaruh Kepemimpinan, Budaya Organisasi dan Motivasi Kerja Terhadap Kinerja Pegawai. Bata Ilyas Educational Management Review 
+DOI
+Nabila, Siti Maulidiya, Anwar, Syaiful, Fitriani, Dhea, Ismayanti, Rahmania, & Fauziah, Syifa (2024). The Influence Of Organizational Culture And Work Motivation On Employee Performance. Oikonomia Journal of Economics and Management Science 
+DOI
+Ningsih, Kadek Mellani Puspita, & Heryanda, Komang Krisna (2024). Pengaruh Budaya Organisasi dan Motivasi Kerja terhadap Kinerja Pegawai pada Kantor Camat Banjar Kabupaten Buleleng. Prospek: Jurnal Manajemen dan Bisnis 
+DOI
+Novarini, Ni Nyoman Ari, Widyawati, Sapta Rini, & Nuari, I. Gusti Ayu Yuni (2025). Pengaruh Budaya Organisasi, Motivasi Kerja Dan Komitmen Organisasi Terhadap Kinerja Pegawai Pada Kantor Kelurahan Penatih Denpasar. Emas 
+DOI
+Oktrissyanti, S., Kosasih, Yuliaty, F., Kadarisman, S., & Paramarta, V. (2025). Pengaruh Budaya Organisasi, Disiplin Kerja dan Motivasi Kerja Terhadap Kinerja Pegawai di Kantor Bkpsdm Kabupaten Belitung. Jurnal Ners 
+DOI
+Prasetyo, Kusuma Adi (2025). Strategy For Improving Employee Performance And Commitment To The Organization Through Strengthening Organizational Culture And Work Motivation. International Journal of Economics, Accounting, and Management 
+DOI
+Rahayu, E. S., Widiastuti, E., Sarsiti, Trisnowati, J., & Setiawan, C. (2025). The Effect of Work Motivation and Organizational Culture on Employee Performance with Job Satisfaction as an Intervening Variable at Grogol Public Health Center, Sukoharjo Regency. Journal of Economics Finance and Management Studies 
+DOI
+Robbins, Stephen P. (2017). Organizational Behavior (Global Edition). Pearson Education Limited 
+DOI
+Sabtoni, Mohamad Agus, Kustiani, Lilik, & Sugito, Pudjo (2024). The Influence of Transformational Leadership Style, Organizational Culture, and Work Motivation on Job Satisfaction and Employee Performance in the Blitar City Government Environment. KnE Social Sciences 
+DOI
+Savira, & Agustian, W. (2026). Pengaruh Budaya Organisasi dan Motivasi Kerja terhadap Kinerja Pegawai pada Dinas Sosial Kota Palembang. Jurnal bintang manajemen 
+DOI
+Schein, Edgar H. (2010). Organizational Culture and Leadership. Jossey-Bass 
+DOI
+Sinaga, Patricia Oktaviane, Wowor, Ribka Elisabeth, & Rumayar, Adisti Aldegonda (2026). Hubungan Antara Motivasi Kerja Dan Budaya Organisasi Dengan Kinerja Pegawai Di Puskesmas Ranotana Weru Kota Manado. Koloni 
+DOI
+Siregar, Syati Manaharawan, & Siagian, Tomy Sun (2023). Mediasi Motivasi Kerja Pada Pengaruh Budaya Organisasi Terhadap Kinerja Pegawai Organisasi Perangkat Daerah Kabupaten Tapanuli Selatan. Jurnal Manajemen Ekonomi dan Bisnis 
+DOI
+Souhoka, Semuel (2026). The Influence of Servant Leadership and Organizational Culture on Employee Performance, with Work Motivation as a Mediating Variable, at the Ambon City Transportation Agency. West Science Business and Management 
+DOI
+Sugiyono (2020). Metode Penelitian Kuantitatif, Kualitatif, dan R&D. Alfabeta, Cv 
+DOI
+Sulaiman, Mansur, Maria, Maya, & Nurhayati, Mafizatun (2025). Pengaruh Budaya Organisasi, Motivasi Kerja, Dan Disiplin Kerja Terhadap Kinerja Pegawai Di Lingkungan Dinas Tenaga Kerja Kabupaten Indragiri Hulu Provinsi Riau. Jurnal Ekonomi Manajemen Sistem Informasi 
+DOI
+Sulistyowati, Intan Dwi, & Almaidah, Siti (2025). Investigating the Role of Transformational Leadership Style, Work Motivation, Organizational Culture in Improving Employee Performance. Journal of Economics Finance and Management Studies 
+DOI
+Suranto, Suharto, & Indratjahyo, H. (2022). The Effect of Leadership and Organizational Culture in Increasing Employee Performance with Work Motivation as a Mediation Variable at Coordinating Ministry for Political, Legal and Security Affairs. Journal of Economics Finance and Management Studies 
+DOI
+Susandi, E., Reniati, & Hamsani (2025). Pengaruh Budaya Organisasi, Motivasi Kerja Dan Lingkungan Kerja Fisik Terhadap Kinerja Pegawai Kantor Kecamatan Pangkalbalam Kota Pangkalpinang. Jurnal Riset Multidisiplin Edukasi 
+DOI
+Suyarti, Sri, & Parela, Epi (2023). Pengaruh Budaya Organisasi dan Motivasi Kerja terhadap Kinerja Pegawai pada Sekretariat Daerah Kabupaten Way Kanan. Jurnal Relevansi : Ekonomi, Manajemen dan Bisnis 
+DOI
+Syah, Azhar, & Ferine, Kiki Farida (2026). The Effect Of Human Resource Quality And Organizational Culture on Employee Performance in Work Motivation Moderation, in Bank Indonesia Representative Office Pematangsiantar. Equivalent Journal Of Economic Accounting and Management 
+DOI
+Syahran, Alimin, M. I., Basran, Z., Marsha, D., Hasyim, B., & Ardiansyah, R. (2026). The Influence of Organizational Culture on Employee Performance with Work Motivation as a Mediation Variable in Upt. Regional Revenue Agency of North Kalimantan Province. Inovasi 
+DOI
+Syamsurizal, Permana, E., & Siswono, S. (2025). The Influence of Organizational Culture and Work Motivation on Employee Performance in the National Counting Terrorism Agency. Saudi Journal of Humanities and Social Sciences 
+DOI
+Syauqi, Ahmad, & Riyadi, Tomi (2023). Pengaruh Motivasi Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Pada Badan Kepegawaian Sumber Daya Manusia Kabupaten Tangerang Provinsi Banten. Jurnal Adhikari 
+DOI
+Tarjono, & Ghorbanhosseini, M. (2024). The Effect of Organizational Culture on Employee Performance Mediated by Work Motivation at Pt. Permodalan Nasional Madani Cianjur Branch. Involvement International Journal of Business 
+DOI
+Triany, Vina Monica, Soeherlan, Lalan S., & Jarkasih, Aceng (2022). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai. Jurnal Dialogika Manajemen dan Administrasi 
+DOI
+Wazirman, & Efendi, S. (2026). Pengaruh manajemen perubahan, organisasi pembelajaran, budaya organisasi dan motivasi kerja terhadap kinerja pegawai. Jpgi (Jurnal Penelitian Guru Indonesia) 
+DOI
+Yulianingsih, A., Marsanuddin, & Ahmaluddin (2022). Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Di Kantor Kecamatan. Dikombis Jurnal Dinamika Ekonomi Manajemen dan Bisnis 
+DOI
 LAMPIRAN
 6.1 Kisi-Kisi Penelitian
 Generate
@@ -1263,19 +1324,28 @@ e. Kemampuan bekerja sama
 Saya berkoordinasi dengan rekan kerja untuk menyelesaikan tugas.
 Saya bersedia mendukung kelancaran pekerjaan bersama.
 
-Foto Dokumentasi Lampiran
-
-Foto wawancara, observasi, atau dokumen penelitian — maks 30 foto per lampiran. Di Word setiap foto tercetak dengan keterangannya (mis. "Gambar L3.1 Wawancara dengan kepala sekolah") sesuai urutan di sini.
-
-JPG, PNG, atau WebP — boleh pilih beberapa sekaligus. Foto diperkecil otomatis dan data lokasi (GPS) di dalamnya dibuang.
-
-Lab Revisi Skripsi
-
-Revisi isi tiap sub-bab atau format penulisan langsung di sini — dokumen otomatis ter-update.
-
 🎉 Selamat! Penelitian Anda sudah selesai.
 
 Semua bab sudah lengkap. Lanjut siapkan presentasi atau latihan sidang?
 
 Buat PPT
 Buat Pertanyaan Sidang
+
+DRAFT AWAL — wajib diperiksa
+
+Hasil ini adalah draft awal yang dibuat AI. Anda wajib mendalami, mengkritisi, memverifikasi fakta/data/referensi, dan merevisi secara menyeluruh sebelum digunakan.
+
+Sejalan dengan Permendiknas No. 17 Tahun 2010 tentang Pencegahan dan Penanggulangan Plagiat di Perguruan Tinggi. Tanggung jawab atas karya akhir sepenuhnya berada pada Anda.
+
+Saya mengerti
+✅ Pemeliharaan Selesai
+
+Halo Kak, pemeliharaan sistem Mantra Riset sudah selesai 🎉
+
+Kapasitas server kini sudah kami tingkatkan agar website lebih cepat dan stabil. Kakak sudah bisa kembali generate, mengunggah berkas, dan mengunduh naskah seperti biasa.
+
+Semua naskah, referensi, dan kredit Kakak tetap aman tersimpan. Bila ada proses yang sempat terhenti saat pemeliharaan, kabari kami ya — akan kami bantu periksa.
+
+Terima kasih atas kesabaran dan dukungannya, Kak 🙏
+
+Mengerti

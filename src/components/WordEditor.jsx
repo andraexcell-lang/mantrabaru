@@ -89,6 +89,20 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
   const akar = useRef(null);
   const idUnduh = p?.id || idRute;
 
+  // Variabel tampilan kertas persis live (--hw-*), agar .naskah-a4 memakai metrik naskah Word.
+  const _st = p?.setelan || {};
+  const _mg = String(_st.margin || '4-3-3-3 cm').replace(/cm/gi, ' ').trim().split(/[-\s]+/).map(Number);
+  const _cqw = (cm) => (Math.round((cm / 21) * 100000) / 1000).toFixed(3);
+  const _pt = Number(String(_st.font || '').match(/(\d+(?:[.,]\d+)?)\s*$/)?.[1]?.replace(',', '.')) || 12;
+  const _nm = String(_st.font || 'Times New Roman 12').replace(/\s*\d+(?:[.,]\d+)?\s*$/, '').trim() || 'Times New Roman';
+  const gayaHw = {
+    '--hw-kiri': `${_cqw(_mg[0] || 4)}cqw`, '--hw-kanan': `${_cqw(_mg[2] || 3)}cqw`,
+    '--hw-atas': `${_cqw(_mg[1] || 3)}cqw`, '--hw-bawah': `${_cqw(_mg[3] || 3)}cqw`,
+    '--hw-ukuran': `${Math.round((_pt * 4) / 3)}px`,
+    '--hw-spasi': String(Math.round((Number(String(_st.spasi || 1.5).replace(',', '.')) || 1.5) * 1.15 * 1000) / 1000),
+    '--hw-font': `"${_nm}", "${_nm}", Times, serif`,
+  };
+
   useEffect(() => {
     const ubah = () => setPenuh(!!document.fullscreenElement);
     document.addEventListener('fullscreenchange', ubah);
@@ -250,7 +264,7 @@ export default function WordEditor({ proyek = [], idRute = '' }) {
       {/* ===== Dokumen + panel AI ===== */}
       <div className="relative flex min-h-0 flex-1">
         <div className="min-h-0 flex-1 overflow-auto px-2 py-4 sm:px-6">
-          <div className="mx-auto flex w-max flex-col items-center gap-5" style={{ zoom: `${zoom}%` }}>
+          <div className="mx-auto flex w-max flex-col items-center gap-5" style={{ zoom: `${zoom}%`, ...gayaHw }}>
             {/* Sampul */}
             <Lembar kunci="sampul">
               <div className="flex min-h-[21.4cm] flex-col items-center justify-center gap-5 text-center font-serif uppercase">

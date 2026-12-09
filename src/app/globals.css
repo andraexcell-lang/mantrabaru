@@ -85,9 +85,10 @@ body {
 
 /* ===== Naskah A4 (Studio & Mode Word) — meniru tipografi halaman live ===== */
 .naskah-a4 {
-  font-family: 'Times New Roman', Times, Georgia, serif;
-  font-size: 15px;
-  line-height: 1.6;
+  /* Mengikuti variabel kertas live (--hw-*) bila ada; fallback ke nilai lama. */
+  font-family: var(--hw-font, 'Times New Roman', Times, Georgia, serif);
+  font-size: var(--hw-ukuran, 15px);
+  line-height: var(--hw-spasi, 1.6);
   color: rgb(15 23 42);
 }
 .dark .naskah-a4 { color: rgb(226 232 240); }

@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+const db = JSON.parse(fs.readFileSync('.data/db.json', 'utf8'));
+const p = db.proyek.find((x) => x.id === '6f36b7fe-3156-45da-8907-df845d161421');
+console.log('field proyek:', Object.keys(p).join(', '));
+console.log('bab[0] keys:', Object.keys(p.bab[0]).join(', '));
+console.log('bab[0].judul:', JSON.stringify(p.bab[0].judul), 'nomor:', p.bab[0].nomor);
+console.log('sub[0] keys:', Object.keys(p.bab[0].sub[0]).join(', '));
+console.log('sub[0]:', JSON.stringify({ ...p.bab[0].sub[0], konten: (p.bab[0].sub[0].konten||'').slice(0,60) }));
+console.log('sub judul semua bab1:', p.bab[0].sub.map((s) => `${s.nomor ?? '-'} | ${s.judul}`).join(' || '));
+console.log('depan.halaman[0] keys:', Object.keys(p.depan.halaman[0]).join(', '));
+console.log('depan juduls:', p.depan.halaman.map((h) => h.judul).join(' | '));

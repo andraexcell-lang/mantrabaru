@@ -140,10 +140,6 @@ This study examined the partial and joint effects of work motivation and organiz
 
 The model yielded an R of 0.789 and an R² of 0.623, meaning that the two variables explained 62.3% of the variation in employee performance, while the remaining variation was not explained by the model. The research instrument also demonstrated good internal consistency, with Cronbach’s Alpha values ranging from 0.898 to 0.905, and all items met the validity criteria. This study extends theoretical understanding of employee performance by positioning work motivation and organizational culture as complementary predictors in a local government education agency, while identifying the relatively stronger role of motivation. The findings suggest that improving performance requires strengthening employee motivation alongside maintaining a supportive organizational culture, with particular attention to motivational factors.
 
-Datanya salah atau hasilnya kurang tepat? Bab ini bisa ditulis ulang dari awal.
-
-🎉🥳🎊
-
 vi
 BAB I
 PENDAHULUAN
@@ -190,10 +186,6 @@ Masih diperlukan bukti yang secara bersamaan menjawab dua sisi persoalan tersebu
 Urgensi penelitian muncul dari kebutuhan instansi untuk memahami faktor yang berhubungan dengan kinerja pegawainya dalam pelaksanaan urusan pendidikan daerah. Tugas administrasi dan koordinasi menuntut pegawai menyelesaikan tanggung jawab secara konsisten. Motivasi kerja dan budaya organisasi merupakan dua aspek yang dapat dipertimbangkan bersamaan ketika organisasi menelaah variasi pelaksanaan kerja. Penelitian terdahulu pada instansi pemerintah daerah menunjukkan bahwa hubungan kedua aspek dengan kinerja dapat berbeda menurut konteks organisasi (Prasetyo, 2025). Pengujian pada Dinas Pendidikan Kota Medan dapat menghasilkan gambaran yang sesuai dengan lingkungan kerja pegawai setempat. Gambaran tersebut berguna sebagai dasar pertimbangan dalam memahami hubungan faktor individu dan lingkungan organisasi dengan kinerja.
 
 Penelitian ini perlu dilakukan agar pembahasan kinerja pegawai Dinas Pendidikan Kota Medan bertumpu pada bukti empiris dari organisasi yang diteliti. Tanpa pemahaman atas hubungan motivasi kerja dan budaya organisasi dengan kinerja, perhatian terhadap pelaksanaan tugas berisiko hanya bertumpu pada penilaian umum. Hasil penelitian dapat membantu pimpinan mengenali keterkaitan dorongan kerja pegawai dan kebiasaan organisasi dengan pelaksanaan tanggung jawab. Informasi tersebut juga dapat menjadi bahan pertimbangan ketika instansi meninjau kejelasan tugas, koordinasi, serta penerapan nilai kerja. Temuan penelitian selanjutnya dapat memperkaya kajian manajemen sumber daya manusia pada instansi pemerintah daerah. Penelitian mengenai pengaruh motivasi kerja dan budaya organisasi terhadap kinerja pegawai Dinas Pendidikan Kota Medan layak dilaksanakan.
-
-Saran data (tidak masuk naskah)
-
-Latar belakangmu akan lebih kuat bila ditambah data tentang Dinas Pendidikan Kota Medan: capaian target kerja dan hasil penilaian kinerja pegawai (mis. SKP/KPI) beberapa periode terakhir; sebutkan sumbernya (laporan kinerja instansi atau prasurvei) dan tahunnya.
 
 1.2 Identifikasi Masalah
 
@@ -1201,16 +1193,6 @@ e. Kemampuan bekerja sama
 Saya berkoordinasi dengan rekan kerja untuk menyelesaikan tugas.
 Saya bersedia mendukung kelancaran pekerjaan bersama.
 
-Foto Dokumentasi Lampiran
-
-Foto wawancara, observasi, atau dokumen penelitian — maks 30 foto per lampiran. Di Word setiap foto tercetak dengan keterangannya (mis. "Gambar L3.1 Wawancara dengan kepala sekolah") sesuai urutan di sini.
-
-JPG, PNG, atau WebP — boleh pilih beberapa sekaligus. Foto diperkecil otomatis dan data lokasi (GPS) di dalamnya dibuang.
-
-Lab Revisi Skripsi
-
-Revisi isi tiap sub-bab atau format penulisan langsung di sini — dokumen otomatis ter-update.
-
 Mantra AI
 
 aktif
@@ -1226,6 +1208,17 @@ Naskah ini
 
 5 bab · 6 halaman depan · 61 referensi · 2 lampiran
 
-23.584 kata · font Times New Roman 12 · spasi 1.5
+23.461 kata · font Times New Roman 12 · spasi 1.5
 
 Buka asisten Mantra AI
+✅ Pemeliharaan Selesai
+
+Halo Kak, pemeliharaan sistem Mantra Riset sudah selesai 🎉
+
+Kapasitas server kini sudah kami tingkatkan agar website lebih cepat dan stabil. Kakak sudah bisa kembali generate, mengunggah berkas, dan mengunduh naskah seperti biasa.
+
+Semua naskah, referensi, dan kredit Kakak tetap aman tersimpan. Bila ada proses yang sempat terhenti saat pemeliharaan, kabari kami ya — akan kami bantu periksa.
+
+Terima kasih atas kesabaran dan dukungannya, Kak 🙏
+
+Mengerti

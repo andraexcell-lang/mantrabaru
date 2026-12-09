@@ -116,6 +116,23 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
   const babAktif = proyek.bab.find((b) => String(b.nomor) === String(tabBab)) || proyek.bab[0];
   const jenisLabel = String(proyek.jenis || 'Skripsi').toUpperCase();
 
+  // Variabel tampilan kertas persis live (--hw-*), dihitung dari setelan naskah.
+  // cqw: cm relatif lebar 21cm (4cm → 19.048cqw, 3cm → 14.286cqw); ukuran: pt → px (12pt → 16px);
+  // spasi: pengali Word (1.5 → 1.725). Urutan margin = KIRI-ATAS-KANAN-BAWAH.
+  const _mg = String(setelan.margin || '4-3-3-3 cm').replace(/cm/gi, ' ').trim().split(/[-\s]+/).map(Number);
+  const [mKiri, mAtas, mKanan, mBawah] = [_mg[0] || 4, _mg[1] || 3, _mg[2] || 3, _mg[3] || 3];
+  const _cqw = (cm) => (Math.round((cm / 21) * 100000) / 1000).toFixed(3);
+  const _pt = Number(String(setelan.font || '').match(/(\d+(?:[.,]\d+)?)\s*$/)?.[1]?.replace(',', '.')) || 12;
+  const namaFont = String(setelan.font || 'Times New Roman 12').replace(/\s*\d+(?:[.,]\d+)?\s*$/, '').trim() || 'Times New Roman';
+  const gayaHw = {
+    '--hw-kiri': `${_cqw(mKiri)}cqw`, '--hw-kanan': `${_cqw(mKanan)}cqw`,
+    '--hw-atas': `${_cqw(mAtas)}cqw`, '--hw-bawah': `${_cqw(mBawah)}cqw`,
+    '--hw-ukuran': `${Math.round((_pt * 4) / 3)}px`, '--hw-spasi': String(Math.round((Number(String(setelan.spasi || 1.5).replace(',', '.')) || 1.5) * 1.15 * 1000) / 1000),
+    '--hw-font': `"${namaFont}", "${namaFont}", Times, serif`,
+  };
+  // Kelas h2 naskah persis live (halaman depan, judul bab, daftar pustaka, lampiran).
+  const H2_LIVE = 'mb-4 text-center font-heading text-lg uppercase text-brand-dark lg:mb-[1em] lg:font-[family-name:var(--hw-font)] lg:text-[18.67px] lg:font-bold lg:leading-[var(--hw-spasi)]';
+
   const meta = `· ${setelan.font || 'Times New Roman 12'} · spasi ${String(setelan.spasi || 1.5).replace('.', ',')} · ${setelan.kertas || 'A4'} ${setelan.margin || '4-3-3-3 cm'}`;
 
   function pilihSub(b, s) { setTabBab(b.nomor); setSubId(s.id); }
@@ -515,10 +532,15 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
             <span className="ml-auto text-[11px] text-muted-fg">Menyunting: <b>{sub?.judul || '—'}</b></span>
           </div>
 
-          {/* Lembar A4 */}
-          <div className="mx-auto w-full max-w-3xl rounded-md bg-card p-4 font-serif shadow-soft sm:p-8 lg:max-w-[21cm] lg:rounded-[2px] lg:p-12">
+          {/* Lembar A4 — struktur & kelas persis live (kertas + padding var --hw-*) */}
+          <div className="">
+            <div
+              style={gayaHw}
+              className="mx-auto w-full max-w-3xl rounded-md bg-card p-4 font-serif shadow-soft sm:p-8 lg:max-w-[21cm] lg:rounded-[2px] lg:p-0 lg:shadow-[0_0_0_1px_rgba(15,23,42,.07),0_3px_10px_rgba(15,23,42,.18)] lg:[container-type:inline-size]"
+            >
+            <div className="lg:pb-[var(--hw-bawah)] lg:pl-[var(--hw-kiri)] lg:pr-[var(--hw-kanan)] lg:pt-[var(--hw-atas)] lg:font-[family-name:var(--hw-font)] lg:text-[length:var(--hw-ukuran)] lg:leading-[var(--hw-spasi)]">
             {/* Halaman judul */}
-            <div className="mb-10 flex flex-col items-center gap-6 border-b border-line pb-8 pt-2 text-center">
+            <div className="mb-10 flex aspect-[210/297] flex-col items-center justify-between gap-6 border-b border-line pb-8 pt-2 text-center">
               <div>
                 <p className="text-sm font-semibold text-brand-dark">{jenisLabel}</p>
                 <h1 className="mx-auto mt-4 max-w-xl font-heading text-xl uppercase leading-snug text-brand-dark">{proyek.judul}</h1>
@@ -526,7 +548,7 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
               <p className="mx-auto max-w-md text-sm text-brand-dark">Diajukan untuk memenuhi salah satu syarat memperoleh gelar akademik</p>
               <div className="space-y-0.5 text-sm text-brand-dark">
                 <p>Disusun oleh:</p>
-                <p className="font-semibold uppercase">{proyek.nama || '(Nama Mahasiswa)'}</p>
+                <p className="font-semibold">{proyek.nama || '(Nama Mahasiswa)'}</p>
                 <p>NIM. {proyek.nim || '—'}</p>
               </div>
               <div className="space-y-0.5 text-sm font-semibold uppercase text-brand-dark">
@@ -541,7 +563,7 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
             {(proyek.depan?.halaman || []).map((h) => (
               <section key={h.id} className="mb-10">
                 <div className="mb-3 flex items-center justify-between gap-2">
-                  <h2 className="text-center font-heading text-base uppercase text-brand-dark">{h.judul}</h2>
+                  <h2 className={H2_LIVE}>{h.judul}</h2>
                   <button
                     type="button"
                     onClick={() => genBagian('depan', h.id, h.judul)}
@@ -565,10 +587,10 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
             {/* Bab & sub-bab */}
             {proyek.bab.map((b) => (
               <div key={b.id} className="mb-10">
-                <h2 className="mb-4 text-center font-heading text-lg uppercase text-brand-dark">Bab {roman(b.nomor)} {b.judul}</h2>
+                <h2 className={H2_LIVE}><span className="lg:block">BAB {roman(b.nomor)}</span> <span className="lg:block">{b.judul}</span></h2>
                 {b.sub.map((s) => (
                   <section key={s.id} className="mb-8">
-                    <h3 className="mb-2 text-[15px] font-bold text-brand-dark">{s.judul}</h3>
+                    <h3 className="flex-1 font-semibold text-brand-dark lg:font-bold">{s.judul}</h3>
                     {s.id === subId ? (
                       <div
                         ref={editorRef}
@@ -598,7 +620,7 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
             {/* Daftar Pustaka */}
             {(proyek.referensi || []).length > 0 && (
               <section className="mb-10">
-                <h2 className="mb-4 text-center font-heading text-lg uppercase text-brand-dark">Daftar Pustaka</h2>
+                <h2 className={H2_LIVE}>Daftar Pustaka</h2>
                 <p className="mx-auto mb-4 max-w-xl text-center font-sans text-[11px] leading-snug text-muted-fg">
                   Setelan referensi proyek ini: asal <b>{proyek.setelan?.asal || 'Indonesia + Internasional'}</b> · sumber <b>{proyek.setelan?.sumber || 'Umum'}</b>. Indeks Sinta/Scopus dan batas tahun berlaku untuk artikel jurnal; buku teori &amp; metodologi tidak diindeks.
                 </p>
@@ -617,11 +639,11 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
             {/* Lampiran */}
             {(proyek.lampiran?.sub || []).length > 0 && (
               <section className="mb-10">
-                <h2 className="mb-4 text-center font-heading text-lg uppercase text-brand-dark">Lampiran</h2>
+                <h2 className={H2_LIVE}>Lampiran</h2>
                 {proyek.lampiran.sub.map((s) => (
                   <div key={s.id} className="mb-8">
                     <div className="mb-2 flex items-center justify-between gap-2">
-                      <h3 className="text-[15px] font-bold text-brand-dark">{s.judul}</h3>
+                      <h3 className="flex-1 font-semibold text-brand-dark lg:font-bold">{s.judul}</h3>
                       <button
                         type="button"
                         onClick={() => genBagian('lampiran', s.id, s.judul)}
@@ -643,6 +665,8 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
                 ))}
               </section>
             )}
+            </div>
+            </div>
           </div>
 
           {progres === 100 && (
