@@ -117,6 +117,15 @@ Paragraf
 ☰
 Menyunting: 1.1 Latar Belakang
 
+🎉🥳🎊
+
+Selamat! Penelitian Anda sudah selesai 🎓✨
+
+Semua bab sudah lengkap. Lanjut siapkan presentasi atau latihan sidang? 💪
+
+📊 Buat PPT
+🎤 Buat Pertanyaan Sidang
+
 SKRIPSI
 
 PENGARUH MOTIVASI KERJA DAN BUDAYA ORGANISASI TERHADAP KINERJA PEGAWAI DINAS PENDIDIKAN KOTA MEDAN
@@ -210,6 +219,8 @@ The model yielded an R of 0.789 and an R² of 0.623, meaning that the two variab
 BAB I
 PENDAHULUAN
 1.1 Latar Belakang
+Perkaya
+Ringkas
 
 Kinerja pegawai pada instansi pemerintah berkaitan dengan terlaksananya tugas pelayanan dan pencapaian tujuan organisasi. Instansi pemerintah mengandalkan pegawai untuk menyelesaikan pekerjaan administratif, memberikan layanan, serta berkoordinasi dengan pihak yang berkepentingan. Mutu pelaksanaan tugas dapat berbeda ant pegawai dan ant organisasi karena kondisi kerja serta dorongan pegawai tidak selalu sama. Penelitian pada instansi pemerintah daerah menunjukkan bahwa motivasi kerja dan budaya organisasi berhubungan dengan kinerja pegawai, meskipun hasilnya perlu dibaca sesuai konteks tiap organisasi. Wazirman dan Efendi mengkaji pengaruh manajemen perubahan, organisasi pembelajaran, budaya organisasi, dan motivasi kerja terhadap kinerja pegawai di Kantor Kecamatan Air Hangat (Wazirman & Efendi, 2026).
 
@@ -254,6 +265,8 @@ Urgensi penelitian muncul dari kebutuhan instansi untuk memahami faktor yang ber
 Penelitian ini perlu dilakukan agar pembahasan kinerja pegawai Dinas Pendidikan Kota Medan bertumpu pada bukti empiris dari organisasi yang diteliti. Tanpa pemahaman atas hubungan motivasi kerja dan budaya organisasi dengan kinerja, perhatian terhadap pelaksanaan tugas berisiko hanya bertumpu pada penilaian umum. Hasil penelitian dapat membantu pimpinan mengenali keterkaitan dorongan kerja pegawai dan kebiasaan organisasi dengan pelaksanaan tanggung jawab. Informasi tersebut juga dapat menjadi bahan pertimbangan ketika instansi meninjau kejelasan tugas, koordinasi, serta penerapan nilai kerja. Temuan penelitian selanjutnya dapat memperkaya kajian manajemen sumber daya manusia pada instansi pemerintah daerah. Penelitian mengenai pengaruh motivasi kerja dan budaya organisasi terhadap kinerja pegawai Dinas Pendidikan Kota Medan layak dilaksanakan.
 
 1.2 Identifikasi Masalah
+Perkaya
+Ringkas
 
 Kinerja pegawai pada Dinas Pendidikan Kota Medan berkaitan dengan pelaksanaan pelayanan, pengolahan informasi, koordinasi, dan pencapaian tujuan organisasi. Motivasi kerja dan budaya organisasi menjadi fokus identifikasi karena keduanya berhubungan dengan perilaku pegawai dalam menjalankan tugas sehari-hari.
 
@@ -264,6 +277,8 @@ Budaya organisasi menjadi persoalan yang relevan karena kebiasaan kerja dalam or
 Kinerja pegawai Dinas Pendidikan Kota Medan berkaitan dengan lebih dari satu aspek pengelolaan pegawai, termasuk motivasi kerja dan budaya organisasi. Hubungan masing-masing variabel dengan kinerja perlu dibedakan agar gambaran empiris yang dihasilkan tidak hanya mengandalkan penjelasan umum mengenai pelayanan pemerintahan.
 Keterkaitan motivasi kerja dan budaya organisasi dengan kinerja pegawai secara bersama-sama menjadi masalah yang perlu diperiksa pada konteks Dinas Pendidikan Kota Medan. Penilaian terhadap kedua variabel secara terpadu dapat memberi gambaran yang lebih terarah mengenai hubungannya dengan pelaksanaan tugas, koordinasi, ketepatan layanan, dan pencapaian tujuan organisasi.
 1.3 Rumusan Masalah
+Perkaya
+Ringkas
 
 Kinerja pegawai Dinas Pendidikan Kota Medan berkaitan dengan pelaksanaan tugas dan pencapaian tujuan organisasi. Motivasi kerja dan budaya organisasi menjadi faktor yang diteliti untuk menjelaskan keterkaitannya dengan kinerja pegawai, baik secara sendiri-sendiri maupun bersama-sama.
 
@@ -271,6 +286,8 @@ Apakah motivasi kerja berpengaruh terhadap kinerja pegawai dinas pendidikan kota
 Apakah budaya organisasi berpengaruh terhadap kinerja pegawai dinas pendidikan kota medan, ditinjau dari nilai, norma, dan kebiasaan kerja yang mengarahkan perilaku pegawai dalam menjalankan tugas?
 Apakah motivasi kerja dan budaya organisasi secara simultan berpengaruh terhadap kinerja pegawai dinas pendidikan kota medan, serta seberapa besar kontribusi kedua variabel tersebut dalam menjelaskan variasi kinerja pegawai?
 1.4 Tujuan Penelitian
+Perkaya
+Ringkas
 
 Tujuan tersebut mencakup pengujian pengaruh masing-masing variabel bebas serta pengaruh keduanya secara simultan terhadap variabel terikat.
 
@@ -278,6 +295,8 @@ Menganalisis pengaruh motivasi kerja terhadap kinerja pegawai Dinas Pendidikan K
 Menganalisis pengaruh budaya organisasi terhadap kinerja pegawai Dinas Pendidikan Kota Medan dengan memperhatikan nilai, norma, dan kebiasaan kerja yang mengarahkan perilaku pegawai dalam menjalankan tugas, sehingga pengujian ini menjelaskan keterkaitan lingkungan nilai organisasi dengan pelaksanaan pekerjaan pegawai.
 Menganalisis pengaruh motivasi kerja dan budaya organisasi secara simultan terhadap kinerja pegawai Dinas Pendidikan Kota Medan serta mengukur kontribusi kedua variabel tersebut dalam menjelaskan variasi kinerja pegawai, sehingga hasil pengujian memberikan gambaran mengenai pengaruh bersama kedua variabel bebas terhadap variabel terikat.
 1.5 Manfaat Penelitian
+Perkaya
+Ringkas
 
 Penelitian ini diharapkan memperkaya kajian manajemen sumber daya manusia, khususnya pembahasan mengenai hubungan motivasi kerja dan budaya organisasi dengan kinerja pegawai dinas pendidikan kota medan. Hasil penelitian dapat memberikan gambaran empiris mengenai keterkaitan dorongan kerja pegawai, nilai dan kebiasaan organisasi, serta pelaksanaan tugas dalam lingkungan instansi pemerintahan daerah. Kajian tersebut membantu menjelaskan bagaimana motivasi kerja dan budaya organisasi dapat dipahami sebagai unsur yang berkaitan dengan capaian kerja pegawai. Temuan penelitian juga dapat menjadi bahan pembanding bagi kajian manajemen sektor publik dengan tema dan konteks organisasi yang sejenis. Pengembangan pemahaman tersebut dapat mendukung penyusunan penelitian lanjutan yang lebih terarah pada perilaku kerja pegawai dan pengelolaan organisasi.
 
@@ -287,6 +306,8 @@ Bagi pegawai Dinas Pendidikan Kota Medan, hasil penelitian dapat membantu mening
 Bagi peneliti selanjutnya, penelitian ini dapat menjadi bahan rujukan awal untuk mengembangkan kajian tentang motivasi kerja, budaya organisasi, dan kinerja pegawai pada instansi pemerintahan. Peneliti dapat menggunakan konteks dan temuan penelitian sebagai pembanding saat menyusun penelitian dengan objek, karakteristik pegawai, atau variabel tambahan yang relevan.
 Bagi mahasiswa Manajemen, penelitian ini dapat menjadi contoh penerapan pendekatan kuantitatif dalam mengkaji hubungan antarvariabel sumber daya manusia pada organisasi publik. Pembahasan mengenai motivasi kerja dan budaya organisasi juga dapat mendukung pemahaman mahasiswa tentang penerapan konsep manajemen dalam konteks kerja instansi daerah.
 1.6 Batasan Masalah
+Perkaya
+Ringkas
 
 Penelitian ini dibatasi pada ruang lingkup yang terarah agar pengukuran variabel dan pengumpulan data sesuai dengan fokus kajian.
 
@@ -295,6 +316,8 @@ Subjek penelitian mencakup pegawai yang bekerja di Dinas Pendidikan Kota Medan p
 Lokasi penelitian dibatasi pada Dinas Pendidikan Kota Medan, Sumatera Utara. Pembatasan lokasi menjaga konteks organisasi tetap seragam, terutama dalam memahami nilai kerja dan pelaksanaan tugas yang berkaitan dengan variabel penelitian.
 Penelitian direncanakan berlangsung pada Desember 2026 sampai Mei 2027, mencakup persiapan, pengumpulan data, dan analisis. Penetapan periode tersebut membatasi waktu pengamatan pada satu rentang pelaksanaan yang jelas, sehingga proses penelitian dapat disusun secara terarah dan konsisten. Data yang dianalisis merujuk pada jawaban responden yang dihimpun selama periode tersebut, sedangkan perubahan setelahnya tidak menjadi bagian dari cakupan waktu penelitian.
 1.7 Sistematika Penulisan
+Perkaya
+Ringkas
 
 Sistematika penulisan disusun untuk memberikan gambaran urutan pembahasan dalam penelitian ini. Penulisan skripsi terdiri atas lima bab dengan susunan sebagai berikut.
 
@@ -321,6 +344,8 @@ Bab ini memuat simpulan serta saran.
 BAB II
 TINJAUAN PUSTAKA
 2.1 Landasan Teori
+Perkaya
+Ringkas
 
 2.1.1 Motivasi Kerja
 
@@ -500,6 +525,8 @@ Konteks dan struktur organisasi yang mengatur relasi kerja serta kondisi pelaksa
 Penelitian ini menempatkan motivasi kerja sebagai faktor yang berkaitan dengan dorongan dan karakteristik individu, sedangkan budaya organisasi mencerminkan konteks organisasi yang dapat membentuk perilaku kerja. Penelitian mengkaji hubungan kedua faktor tersebut dengan kinerja pegawai melalui pengukuran mutu dan jumlah hasil kerja, ketepatan waktu, kehadiran, serta kemampuan bekerja sama.
 
 2.2 Kerangka Teori
+Perkaya
+Ringkas
 
 2.2.1 Teori Perilaku Organisasi
 
@@ -531,6 +558,8 @@ Rancangan konseptual penelitian menempatkan motivasi kerja dan budaya organisasi
 
 Gambar Kerangka Teori
 2.3 Hubungan Antar Variabel
+Perkaya
+Ringkas
 
 2.3.1 Motivasi Kerja terhadap Kinerja Pegawai
 
@@ -561,6 +590,8 @@ Hasil penelitian menunjukkan bahwa kekuatan pengaruh langsung budaya organisasi 
 Kinerja pegawai Dinas Pendidikan Kota Medan dapat dijelaskan melalui motivasi kerja dan budaya organisasi secara bersama-sama karena kedua variabel berkaitan dengan aspek perilaku kerja yang berbeda. Motivasi kerja mencerminkan dorongan untuk menjalankan tugas dan mempertahankan upaya, sedangkan budaya organisasi mencakup nilai serta norma yang mengarahkan cara kerja. Dorongan pribadi mendorong pegawai mengupayakan target, sementara kebiasaan organisasi menyediakan acuan agar tindakan selaras dengan tanggung jawab. Penelitian di Sekretariat Daerah Kabupaten Way Kanan menemukan bahwa motivasi kerja dan budaya organisasi secara bersama-sama berpengaruh terhadap kinerja pegawai (Suyarti & Parela, 2023). Temuan tersebut mendukung pengujian kedua variabel secara simultan di Dinas Pendidikan Kota Medan, termasuk penilaian kontribusinya dalam menerangkan variasi kinerja pegawai. Analisis simultan dapat menunjukkan daya jelas kedua variabel ketika diuji bersama dalam satu model kuantitatif.
 
 2.4 Penelitian Terdahulu
+Perkaya
+Ringkas
 
 Kajian empiris tentang motivasi kerja, budaya organisasi, dan kinerja pegawai telah dilakukan pada berbagai instansi pemerintah, lembaga pendidikan, serta unit pelayanan publik. Sejumlah studi menguji kedua variabel bebas secara bersamaan, sedangkan studi lainnya menambahkan faktor seperti lingkungan kerja, disiplin, atau komitmen organisasi. Penelitian mengaitkan motivasi kerja dan budaya organisasi dengan kinerja pegawai, meskipun kekuatan dan signifikansi hubungan setiap variabel menunjukkan hasil yang beragam. Perbedaan hasil tersebut terlihat pada temuan yang menyatakan bahwa kedua variabel berpengaruh positif dan temuan lain yang menunjukkan bahwa motivasi kerja tidak berpengaruh signifikan. Konteks organisasi dan susunan variabel yang diuji juga berbeda, sehingga temuan-temuan tersebut menjadi pijakan empiris untuk mengkaji pengaruh motivasi kerja dan budaya organisasi terhadap kinerja pegawai Dinas Pendidikan Kota Medan.
 
@@ -609,6 +640,8 @@ Sumber: Diolah dari abstrak studi terdahulu yang dirujuk (2026)
 Ketidakkonsistenan temuan pada pengaruh Motivasi Kerja terhadap Kinerja Pegawai dan pengaruh Budaya Organisasi terhadap Kinerja Pegawai menunjukkan bahwa hubungan tersebut belum mapan secara empiris, sehingga pengujiannya kembali dalam konteks penelitian ini relevan untuk dilakukan.
 
 2.5 Kerangka Berpikir
+Perkaya
+Ringkas
 
 Kinerja pegawai dinas pendidikan kota medan menjadi keluaran yang perlu dipahami melalui pelaksanaan tugas, koordinasi, dan pencapaian tujuan organisasi. Tuntutan pekerjaan mencakup penyelesaian tanggung jawab secara tepat serta tindak lanjut terhadap kebutuhan layanan pendidikan. Perbedaan dorongan kerja dan lingkungan nilai organisasi dapat membentuk variasi dalam cara pegawai menjalankan tugas sehari-hari. Motivasi kerja dan budaya organisasi karena itu ditempatkan sebagai faktor yang diduga berkaitan dengan kinerja pegawai dinas pendidikan kota medan. Alur penelitian menghubungkan kedua faktor tersebut dengan kinerja, baik melalui pengaruh masing-masing maupun pengaruh secara bersama-sama. Kerangka ini mengarahkan perhatian pada variasi kinerja yang dapat dijelaskan oleh kondisi individu dan lingkungan organisasi.
 
@@ -622,6 +655,8 @@ Besarnya kontribusi bersama juga menjadi bagian dari arah analisis untuk menjela
 
 Gambar Kerangka Berpikir
 2.6 Hipotesis
+Perkaya
+Ringkas
 
 Hipotesis penelitian ini dirumuskan sebagai berikut:
 
@@ -634,6 +669,8 @@ H3: Motivasi Kerja dan Budaya Organisasi secara simultan berpengaruh terhadap Ki
 BAB III
 METODOLOGI
 3.1 Jenis & Desain Penelitian
+Perkaya
+Ringkas
 
 Penelitian ini menggunakan metode kuantitatif dengan desain survei korelasional asosiatif untuk menelaah keterkaitan motivasi kerja dan budaya organisasi sebagai variabel bebas dengan kinerja pegawai Dinas Pendidikan Kota Medan sebagai variabel terikat. Rancangan tersebut tidak menerapkan perlakuan eksperimental terhadap responden, tetapi mengukur variabel dan menganalisis data numerik untuk menguji hipotesis. Pemilihan pendekatan ini sejalan dengan tujuan penelitian, yaitu menguji pengaruh masing-masing variabel bebas dan pengaruh keduanya secara simultan (Sugiyono, 2020). Analisis korelasional asosiatif memusatkan perhatian pada pola hubungan antarkonstruk yang tercermin dalam variasi jawaban responden. Hasil pengujian menggambarkan hubungan statistik dalam lingkup penelitian, tetapi tidak memastikan hubungan sebab-akibat secara umum.
 
@@ -652,6 +689,8 @@ Keseragaman pelaksanaan pengisian instrumen membantu peneliti membandingkan jawa
 Peneliti perlu membedakan penafsiran hubungan statistik dari uraian mengenai mekanisme yang mungkin mendasarinya. Jika ditemukan, hubungan antara motivasi kerja dan kinerja menggambarkan pola dalam data yang dianalisis. Temuan tersebut tidak serta-merta menunjukkan bahwa perubahan motivasi menjadi penyebab tunggal perubahan kinerja. Batasan yang sama berlaku bagi hubungan budaya organisasi dengan kinerja maupun hubungan simultan kedua variabel bebas. Kesimpulan yang terbatas pada bukti pengukuran dan pengujian membantu mencegah klaim di luar dukungan rancangan penelitian (Creswell, 2017). Pembahasan dapat mengaitkan temuan dengan kerangka penelitian tanpa menyamakan keterkaitan statistik dengan kepastian sebab-akibat.
 
 3.2 Populasi & Sampel
+Perkaya
+Ringkas
 
 Penelitian ini menetapkan seluruh pegawai aktif Dinas Pendidikan Kota Medan selama pengumpulan data, yakni Desember 2026–Mei 2027, sebagai populasi. Sebanyak 150 pegawai menjadi dasar penentuan sampel. Unit analisisnya adalah pegawai karena penelitian mengkaji hubungan motivasi kerja dan budaya organisasi dengan kinerja pegawai di instansi tersebut. Daftar pegawai aktif yang diberikan oleh Dinas Pendidikan Kota Medan digunakan sebagai kerangka sampel untuk mengidentifikasi anggota populasi. Penetapan batas populasi secara tegas membantu mengendalikan cakupan responden dan menyelaraskan tujuan penelitian dengan unit yang diukur (Sugiyono, 2020). Peneliti menilai keaktifan pegawai selama masa pengumpulan data, sehingga populasi mencakup mereka yang bekerja di instansi tersebut sepanjang periode penelitian.
 
@@ -682,6 +721,8 @@ Peneliti perlu mempertahankan kesetaraan peluang dalam pengambilan sampel acak s
 Target operasional menjadi acuan dalam merencanakan jumlah sampel, sedangkan kelengkapan jawaban menentukan kelayakan kuesioner untuk dimasukkan ke dalam sampel akhir. Pembedaan tersebut mencegah peneliti menyamakan jumlah kuesioner yang dibagikan dengan jumlah responden yang datanya layak digunakan. Saat memeriksa kuesioner, peneliti dapat menilai kelengkapan isian berdasarkan persyaratan yang telah ditetapkan tanpa mengubah kriteria responden setelah data terkumpul. Jika memerlukan calon pengganti, peneliti perlu mengikuti kembali urutan pengacakan yang telah disusun agar prosedur tetap konsisten. Uraian tahapan pemilihan dan penetapan sampel memudahkan pembaca menilai kesesuaian prosedur dengan tujuan penelitian kuantitatif (Creswell, 2017).
 
 3.3 Definisi Operasional
+Perkaya
+Ringkas
 
 Definisi operasional menjelaskan batas pengertian variabel dan cara variabel tersebut diterjemahkan menjadi ukuran yang dapat diamati. Sugiyono (2020) menerangkan bahwa penelitian kuantitatif menggunakan variabel terukur untuk menguji hipotesis melalui data numerik. Dalam penelitian ini, motivasi kerja dan budaya organisasi berkedudukan sebagai variabel bebas, sedangkan kinerja pegawai dinas pendidikan kota medan menjadi variabel terikat. Pengukuran ketiga variabel menggunakan pernyataan kuesioner yang dijawab oleh pegawai Dinas Pendidikan Kota Medan. Setiap butir mewakili satu indikator yang telah ditetapkan dalam landasan teori. Susunan tersebut menjaga keterkaitan antara konsep, indikator, dan data yang dianalisis.
 
@@ -705,6 +746,8 @@ Y: Kinerja Pegawai Dinas Pendidikan Kota Medan	Perilaku dan hasil kerja dalam pe
 Penggunaan satu butir untuk setiap indikator membuat cakupan instrumen dapat ditelusuri dari tabel menuju kuesioner. Butir 1–6 mengukur motivasi kerja, butir 7–15 mengukur budaya organisasi, dan butir 16–26 mengukur kinerja pegawai dinas pendidikan kota medan. Skor tiap variabel diperoleh dari jawaban responden atas butir yang mewakili indikatornya. Pengelompokan tersebut mempertahankan konsistensi antara definisi operasional dan pengukuran empiris. Hasil pengukuran menjadi dasar penyusunan data numerik untuk pengujian hipotesis penelitian.
 
 3.4 Teknik Pengumpulan Data
+Perkaya
+Ringkas
 
 Penelitian ini menghimpun data untuk memperoleh jawaban terukur mengenai motivasi kerja, budaya organisasi, dan kinerja pegawai Dinas Pendidikan Kota Medan. Peneliti menggunakan kuesioner sebagai teknik utama karena ketiga variabel diukur melalui pernyataan yang dijawab langsung oleh pegawai sebagai responden. Instrumen tertulis menyajikan pertanyaan secara seragam sehingga setiap responden menerima pokok pernyataan yang sama (Sugiyono, 2020). Pengumpulan data dijadwalkan berlangsung pada Desember 2026 hingga Mei 2027 di Dinas Pendidikan Kota Medan. Sebelum membagikan kuesioner, peneliti menjelaskan tujuan penelitian dan petunjuk pengisiannya agar responden menjawab berdasarkan pengalaman kerja serta kondisi organisasi yang mereka alami.
 
@@ -727,6 +770,8 @@ Setelah menerima kembali kuesioner, peneliti memeriksa setiap lembar untuk memas
 Peneliti mencatat dokumen instansi yang telah diizinkan dalam daftar dokumentasi, disertai keterangan mengenai jenis dokumen, waktu akses, dan hubungannya dengan konteks penelitian. Pencatatan tersebut memisahkan informasi administratif sebagai pelengkap dari jawaban kuesioner yang mengukur ketiga variabel penelitian. Peneliti membatasi pencatatan pada bagian yang relevan dan tidak menyalin informasi beridentitas pribadi yang tidak dibutuhkan. Selama penelitian berlangsung, peneliti menyimpan lembar kuesioner secara terpisah dari catatan dokumentasi di tempat dengan akses terbatas. Penataan bahan secara teratur mendukung pencatatan data penelitian yang tertib (Sugiyono, 2020).
 
 3.5 Teknik Analisis Data
+Perkaya
+Ringkas
 
 Analisis data penelitian ini menggunakan statistik deskriptif dan regresi linear berganda yang dijalankan dengan SPSS. Regresi linear berganda dipilih karena penelitian menguji hubungan dua variabel bebas, yaitu motivasi kerja dan budaya organisasi, dengan satu variabel terikat, yaitu kinerja pegawai Dinas Pendidikan Kota Medan. Analisis dilakukan terhadap jawaban kuesioner dari sekurang-kurangnya 110 responden, sesuai ukuran sampel yang telah ditetapkan. Tahapan pengolahan mencakup pemeriksaan kelengkapan jawaban, pemberian kode, penghitungan skor, pengujian instrumen, pemeriksaan asumsi, dan pengujian hipotesis. Analisis statistik dalam penelitian kuantitatif digunakan untuk mengolah data terukur dan menilai hipotesis melalui prosedur yang sistematis (Sugiyono, 2020). Hasil SPSS ditafsirkan dengan taraf signifikansi 5 persen.
 
@@ -781,6 +826,8 @@ Koefisien determinasi menunjukkan proporsi variasi kinerja pegawai yang dapat di
 SSregresi menunjukkan jumlah kuadrat yang diterangkan model, sedangkan SStotal menunjukkan jumlah kuadrat total variabel terikat. Nilai R² yang lebih besar menunjukkan proporsi variasi kinerja yang lebih banyak diterangkan oleh kedua prediktor dalam model. Keakuratan hasil dijaga dengan memeriksa kelengkapan kuesioner, kesesuaian kode, ketepatan input, dan konsistensi keluaran SPSS dengan rumus serta kriteria keputusan. Peneliti juga mencocokkan jumlah kasus yang dianalisis dengan jumlah kuesioner lengkap dan menyimpan berkas data serta keluaran analisis. Pelaporan hasil mencantumkan koefisien, nilai signifikansi, dan R² sesuai keluaran, tanpa mengubah angka hasil pengolahan.
 
 3.6 Jadwal Penelitian
+Perkaya
+Ringkas
 
 Penelitian direncanakan berlangsung selama enam bulan, mulai Desember 2026 hingga Mei 2027. Rentang tersebut mencakup persiapan penelitian, penyempurnaan instrumen, pengumpulan data, dan penyelesaian laporan. Setiap kegiatan disusun berurutan agar tahap persiapan mendukung pelaksanaan kegiatan berikutnya. Beberapa kegiatan, seperti bimbingan, dapat berlangsung lebih dari satu bulan sesuai kebutuhan penyelesaian penelitian. Rincian waktu pelaksanaan setiap kegiatan disajikan pada tabel berikut.
 
@@ -801,6 +848,8 @@ No	Kegiatan	Desember 2026	Januari 2027	Februari 2027	Maret 2027	April 2027	Mei 2
 BAB IV
 HASIL PENELITIAN DAN PEMBAHASAN
 4.1 Gambaran Umum Objek Penelitian
+Perkaya
+Ringkas
 
 Dinas Pendidikan Kota Medan menjadi objek penelitian karena pegawainya menjalankan tugas yang berkaitan dengan penyelenggaraan urusan pendidikan di tingkat kota. Pelaksanaan tugas tersebut mencakup pekerjaan administratif, koordinasi, dan pelayanan sesuai tanggung jawab masing-masing pegawai. Lingkungan kerja instansi menyediakan konteks untuk mengamati motivasi kerja dan budaya organisasi dalam pelaksanaan pekerjaan. Motivasi kerja menggambarkan dorongan pegawai ketika menjalankan tanggung jawab dan berupaya mencapai sasaran kerja. Budaya organisasi merujuk pada nilai, norma, dan kebiasaan kerja yang membentuk perilaku pegawai di lingkungan instansi.
 
@@ -809,6 +858,8 @@ Unit analisis penelitian ini adalah pegawai aktif Dinas Pendidikan Kota Medan. P
 Kinerja pegawai dinas pendidikan kota medan menjadi variabel terikat yang diamati melalui jawaban responden mengenai pelaksanaan pekerjaan. Pengukuran motivasi kerja mencakup dorongan pegawai untuk melaksanakan tugas, mencapai target pekerjaan, dan mempertahankan usaha kerja. Pengukuran budaya organisasi mencakup nilai, norma, serta kebiasaan kerja yang mengarahkan perilaku pegawai. Ketiga variabel tersebut ditelaah pada konteks pekerjaan pegawai di Dinas Pendidikan Kota Medan. Profil responden dan lingkungan instansi menjadi konteks bagi penelitian mengenai hubungan motivasi kerja serta budaya organisasi dengan kinerja pegawai.
 
 4.2 Hasil Penelitian
+Perkaya
+Ringkas
 
 Hasil penelitian disajikan berdasarkan jawaban 110 pegawai Dinas Pendidikan Kota Medan yang dianalisis menggunakan skor total setiap variabel. Motivasi kerja diukur melalui 10 butir pernyataan, budaya organisasi melalui 10 butir, dan kinerja pegawai dinas pendidikan kota medan melalui 10 butir. Pengolahan data mencakup pemeriksaan validitas dan reliabilitas instrumen, statistik deskriptif, pengujian asumsi regresi, serta pengujian hipotesis. Seluruh analisis menggunakan jumlah responden yang sama, yaitu 110, sehingga hasil antartabel dapat dibaca dalam satu kerangka analisis. Bagian ini melaporkan temuan pengukuran dan hasil regresi sesuai urutan pengujian.
 
@@ -976,6 +1027,8 @@ Rangkaian pengujian menunjukkan bahwa ketiga hipotesis penelitian memperoleh duk
 
 Gambar Hasil Penelitian
 4.3 Pembahasan
+Perkaya
+Ringkas
 
 4.3.1 Motivasi Kerja terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan
 
@@ -1056,6 +1109,8 @@ Implikasi analitis lainnya berkaitan dengan jarak antara signifikansi statistik 
 Bukti pengukuran, pemeriksaan asumsi, dan estimasi regresi membentuk rangkaian dukungan yang berbeda bagi interpretasi penelitian. Uji instrumen memberi dasar untuk menggunakan skor, diagnostik regresi menilai beberapa asumsi, sedangkan koefisien dan ukuran kecocokan menerangkan hubungan yang terestimasi. Tidak satu pun kelompok hasil tersebut dapat menggantikan fungsi kelompok lainnya dalam menyusun kesimpulan yang cermat. Pembacaan berlapis ini menghindarkan penarikan kesimpulan berlebihan dari satu angka, misalnya menganggap alpha sebagai bukti kausal atau R Square sebagai persentase pengaruh individual. Dengan batas tersebut, hasil penelitian dapat digunakan sebagai landasan empiris yang informatif tanpa mengaburkan perbedaan antara konsistensi pengukuran, kelayakan model, dan penjelasan substantif.
 
 4.4 Implikasi
+Perkaya
+Ringkas
 
 4.4.1 Implikasi Teoretis
 
@@ -1072,6 +1127,8 @@ Pengelolaan budaya organisasi dapat diarahkan pada penguatan nilai dan kebiasaan
 BAB V
 PENUTUP
 5.1 Simpulan
+Perkaya
+Ringkas
 
 Motivasi kerja berpengaruh positif dan signifikan terhadap kinerja pegawai Dinas Pendidikan Kota Medan. Koefisien regresi motivasi kerja sebesar 0,633, dengan nilai t sebesar 10,685 dan signifikansi kurang dari 0,001. Hasil tersebut menunjukkan bahwa peningkatan skor motivasi kerja berkaitan dengan peningkatan prediksi kinerja ketika budaya organisasi dikendalikan dalam model. Dorongan pegawai dalam melaksanakan tugas, mencapai target pekerjaan, dan mempertahankan usaha kerja menjadi aspek yang relevan bagi variasi kinerja. Temuan ini mendukung peran motivasi kerja sebagai faktor individual yang berkaitan dengan pelaksanaan pekerjaan pegawai pada instansi tersebut.
 
@@ -1080,6 +1137,8 @@ Budaya organisasi berpengaruh positif dan signifikan terhadap kinerja pegawai Di
 Motivasi kerja dan budaya organisasi secara simultan berpengaruh signifikan terhadap kinerja pegawai Dinas Pendidikan Kota Medan. Uji model menghasilkan nilai F sebesar 88,349 dengan signifikansi kurang dari 0,001, sedangkan R Square sebesar 0,623 menunjukkan daya jelas model sebesar 62,3 persen. Adjusted R Square sebesar 0,616 menunjukkan bahwa setelah penyesuaian, model menjelaskan 61,6 persen variasi kinerja pegawai. Beta terstandar motivasi kerja sebesar 0,635 lebih besar daripada beta budaya organisasi sebesar 0,450, sehingga motivasi kerja merupakan prediktor relatif lebih kuat dalam model yang diuji. Secara bersama-sama, kedua variabel menyediakan penjelasan empiris mengenai kinerja pegawai, sementara bagian variasi lainnya berada di luar daya jelas model. Kesimpulan penelitian menempatkan dorongan individu dan konteks nilai organisasi sebagai faktor yang berkaitan dengan kinerja pada Dinas Pendidikan Kota Medan.
 
 5.2 Saran
+Perkaya
+Ringkas
 
 Bagi Pegawai Dinas Pendidikan Kota Medan:
 
@@ -1323,13 +1382,6 @@ e. Kemampuan bekerja sama
 
 Saya berkoordinasi dengan rekan kerja untuk menyelesaikan tugas.
 Saya bersedia mendukung kelancaran pekerjaan bersama.
-
-🎉 Selamat! Penelitian Anda sudah selesai.
-
-Semua bab sudah lengkap. Lanjut siapkan presentasi atau latihan sidang?
-
-Buat PPT
-Buat Pertanyaan Sidang
 
 DRAFT AWAL — wajib diperiksa
 

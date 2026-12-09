@@ -12,6 +12,7 @@ import {
 import { toast } from '@/components/Toaster';
 import { picuGerbangLangganan } from '@/components/GerbangLangganan';
 import AlatAiPanel from '@/components/AlatAiPanel';
+import Ikon from '@/components/Ikon';
 
 const STATUS = {
   kosong: { label: 'Kosong', cls: 'badge-gray' },
@@ -237,6 +238,15 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
     setMuat('');
     if (!r.ok) { toast(r.error, 'error'); return; }
     if (editorRef.current) editorRef.current.innerHTML = r.konten;
+    toast(mode === 'ringkas' ? 'Sub-bab diringkas.' : 'Sub-bab diperkaya.', 'ok');
+    router.refresh();
+  }
+
+  async function aksiSub(b, s, mode) {
+    setMuat(`${mode}:${s.id}`);
+    const r = await aksiNaskahAction({ proyekId: proyek.id, bab: b.nomor, subId: s.id, mode });
+    setMuat('');
+    if (!r.ok) { toast(r.error, 'error'); return; }
     toast(mode === 'ringkas' ? 'Sub-bab diringkas.' : 'Sub-bab diperkaya.', 'ok');
     router.refresh();
   }
@@ -601,8 +611,28 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
               <div key={b.id} className="mb-10">
                 <h2 className={H2_LIVE}><span className="lg:block">BAB {roman(b.nomor)}</span> <span className="lg:block">{b.judul}</span></h2>
                 {b.sub.map((s) => (
-                  <section key={s.id} className="mb-8">
-                    <h3 className="flex-1 font-semibold text-brand-dark lg:font-bold">{s.judul}</h3>
+                  <section key={s.id} className="group mb-8">
+                    <div className="flex items-start gap-2">
+                      <h3 className="flex-1 font-semibold text-brand-dark lg:font-bold">{s.judul}</h3>
+                      <button
+                        type="button"
+                        title="Perdalam sub-bab ini — isi yang sudah ada tidak diubah, hanya ditambah"
+                        onClick={() => aksiSub(b, s, 'perkaya')}
+                        disabled={muat === `perkaya:${s.id}`}
+                        className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-1 font-sans text-xs font-semibold text-ai transition-opacity hover:bg-ai/10 focus-visible:opacity-100 disabled:opacity-50 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
+                      >
+                        <Ikon nama="sparkles" className="size-4" /> Perkaya
+                      </button>
+                      <button
+                        type="button"
+                        title="Ringkas sub-bab ini — judul, tabel, dan angka tidak diubah"
+                        onClick={() => aksiSub(b, s, 'ringkas')}
+                        disabled={muat === `ringkas:${s.id}`}
+                        className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-1 font-sans text-xs font-semibold text-brand-blue transition-opacity hover:bg-brand-blue/10 focus-visible:opacity-100 disabled:opacity-50 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
+                      >
+                        <Ikon nama="wand-sparkles" className="size-4" /> <span className="hidden sm:inline">Ringkas</span>
+                      </button>
+                    </div>
                     {s.id === subId ? (
                       <div
                         ref={editorRef}

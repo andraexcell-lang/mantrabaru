@@ -1899,6 +1899,8 @@ Banner berada **di ATAS lembar A4** (setelah bilah aksi "Tambah Sub-bab"), bukan
 - Markup banner replika SSR kini: `…rounded-card border-kotak border-brand-blue/40 bg-brand-blue/5 p-4 text-center font-sans sm:p-6` + `text-3xl` + `🎉🥳🎊` + `🎓✨` + `💪` → **sesuai live**.
 - `node scripts\_banding-fresh-all.mjs` → **identik 199 | beda 0 | CSR 2 | err 0** (tak ada regresi; halaman 09dbb143 tetap via StudioLive/rekaman).
 
+**Tambahan — toolbar per sub-bab (paritas hidup):** header sub-bab dibungkus `<div className="flex items-start gap-2">` (persis live) + dua tombol hover `Perkaya` (`sparkles`, `text-ai`) & `Ringkas` (`wand-sparkles`, `text-brand-blue`) dengan kelas live `[@media(hover:hover)]:opacity-0 … group-hover:opacity-100`; keduanya **fungsional** lewat `aksiSub(b,s,mode)` → `aksiNaskahAction` per `subId` (tak lagi hanya tombol global). Ikon dari `Ikon.jsx`. Tombol live `Penjelasan` & `Hapus sub-bab` **tidak** ditambahkan karena belum ada aksi server (menghindari kontrol mati).
+
 **Skrip baru:** `_cari-chrome-live.mjs`, `_cari-chrome-live2.mjs`, `_cari-chrome-live3.mjs`, `_cari-banner-full.mjs`, `_cek-banner-rep.mjs`, `_cek-emoji-banner.mjs`.
 
 **Catatan:** CTA per-bab `Datanya salah…` & tombol `Lab Revisi Skripsi` di live adalah chrome sesi AI (bukan naskah) dan **tidak** ditambahkan ke StudioEditor fungsional; untuk halaman target 09dbb143 semuanya tampil apa adanya via rekaman (StudioLive) sehingga sudah identik.
