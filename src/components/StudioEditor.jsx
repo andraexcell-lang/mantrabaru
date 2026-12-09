@@ -6,6 +6,8 @@ import { generateSubbabAction } from '@/server/actions/judul';
 import {
   simpanKontenSubbabAction, ubahStatusSubbabAction, tambahSubbabAction,
   simpanSetelanNaskahAction, generateBabAction, aksiNaskahAction,
+  simpanBagianNaskahAction,
+  generateBagianNaskahAction,
 } from '@/server/actions/proyek';
 import { toast } from '@/components/Toaster';
 import { picuGerbangLangganan } from '@/components/GerbangLangganan';
@@ -43,6 +45,7 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
   const [subId, setSubId] = useState(awal);
   const [arahan, setArahan] = useState('');
   const [muat, setMuat] = useState('');
+  const [sibukBagian, setSibukBagian] = useState('');
   const [setelan, setSetelan] = useState(proyek.setelan || {});
   const [tabBab, setTabBab] = useState(proyek.bab?.[0]?.nomor || 1);
   const [modal, setModal] = useState(''); // tinjau | setelan | sesuaikan
@@ -107,6 +110,7 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
 
   const teksAll = totalSub.map((s) => String(s.konten || '').replace(/<[^>]+>/g, ' ')).join(' ');
   const sitasi = (teksAll.match(/\([A-Z][A-Za-z&.\s]{2,70}?\d{4}[a-z]?\)/g) || []).length;
+  const jumlahPustaka = (proyek.referensi || []).length || sitasi;
   const jumlahKata = sub?.konten ? String(sub.konten).replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length : 0;
   const revisi = totalSub.filter((s) => s.status === 'revisi');
   const babAktif = proyek.bab.find((b) => String(b.nomor) === String(tabBab)) || proyek.bab[0];
@@ -252,6 +256,24 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
     router.refresh();
   }
 
+  // Halaman depan & lampiran disunting langsung di lembar naskah; tersimpan saat fokus berpindah.
+  async function simpanBagian(jenis, id, konten) {
+    const r = await simpanBagianNaskahAction({ proyekId: proyek.id, jenis, id, konten });
+    if (!r.ok) toast(r.error, 'error');
+  }
+
+  // Menulis satu halaman depan / lampiran memakai prompt khusus (bukan prompt sub-bab).
+  async function genBagian(jenis, id, judul) {
+    setSibukBagian(id);
+    mulaiAntre();
+    const r = await generateBagianNaskahAction({ proyekId: proyek.id, jenis, id, arahan });
+    selesaiAntre();
+    setSibukBagian('');
+    if (!r.ok) { tanganiError(r); return; }
+    toast(`${judul} dibuat (${r.kata} kata).`, 'ok');
+    router.refresh();
+  }
+
   return (
     <div className="-mx-3 -mb-3 flex min-h-dvh first:-mt-3 lg:-mx-5 lg:-mb-5 lg:first:-mt-5">
       {/* ===== Rail kiri (persis live) ===== */}
@@ -284,7 +306,7 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
             onClick={() => { setModal('tinjau'); setTabTinjau('pustaka'); }}
             className="flex w-full items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-semibold text-muted-fg transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
           >
-            <span>📖</span> Daftar Pustaka <span className="ml-auto text-xs text-muted-fg">{sitasi}</span>
+            <span>📖</span> Daftar Pustaka <span className="ml-auto text-xs text-muted-fg">{jumlahPustaka}</span>
           </button>
           <button
             onClick={() => { setModal('tinjau'); setTabTinjau('revisi'); }}
@@ -349,7 +371,7 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
                 className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ${String(bab?.nomor) === String(b.nomor) ? 'bg-brand-blue text-white' : 'bg-card text-muted-fg'}`}
               >BAB {b.nomor}</button>
             ))}
-            <button onClick={() => { setModal('tinjau'); setTabTinjau('pustaka'); }} className="shrink-0 whitespace-nowrap rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-muted-fg">📖 Pustaka ({sitasi})</button>
+            <button onClick={() => { setModal('tinjau'); setTabTinjau('pustaka'); }} className="shrink-0 whitespace-nowrap rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-muted-fg">📖 Pustaka ({jumlahPustaka})</button>
             <button onClick={() => { setModal('tinjau'); setTabTinjau('revisi'); }} className="shrink-0 whitespace-nowrap rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-muted-fg">🧪 Revisi</button>
           </div>
         </div>
@@ -508,9 +530,37 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
                 <p>NIM. {proyek.nim || '—'}</p>
               </div>
               <div className="space-y-0.5 text-sm font-semibold uppercase text-brand-dark">
+                {proyek.jurusan ? <p>{proyek.jurusan}</p> : null}
+                {proyek.fak ? <p>{proyek.fak}</p> : null}
+                {proyek.kampus ? <p>{proyek.kampus}</p> : null}
                 <p>{proyek.tahun || new Date().getFullYear()}</p>
               </div>
             </div>
+
+            {/* Halaman depan (Kata Pengantar, Lembar Persetujuan/Pengesahan/Pernyataan, Abstrak, Abstract) */}
+            {(proyek.depan?.halaman || []).map((h) => (
+              <section key={h.id} className="mb-10">
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <h2 className="text-center font-heading text-base uppercase text-brand-dark">{h.judul}</h2>
+                  <button
+                    type="button"
+                    onClick={() => genBagian('depan', h.id, h.judul)}
+                    disabled={sibukBagian === h.id}
+                    className="btn-ghost btn-sm shrink-0"
+                    title="Tulis halaman ini dengan mesin AI (prompt khusus halaman depan)"
+                  >
+                    {sibukBagian === h.id ? 'Menulis…' : 'Generate'}
+                  </button>
+                </div>
+                <div
+                  contentEditable
+                  suppressContentEditableWarning
+                  onBlur={(e) => simpanBagian('depan', h.id, e.currentTarget.innerHTML)}
+                  className="naskah-a4 rounded-md px-1 -mx-1 text-brand-dark transition-colors focus:bg-brand-blue/5 focus:outline-none"
+                  dangerouslySetInnerHTML={{ __html: h.konten || '' }}
+                />
+              </section>
+            ))}
 
             {/* Bab & sub-bab */}
             {proyek.bab.map((b) => (
@@ -544,6 +594,52 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
                 ))}
               </div>
             ))}
+
+            {/* Daftar Pustaka */}
+            {(proyek.referensi || []).length > 0 && (
+              <section className="mb-10">
+                <h2 className="mb-4 text-center font-heading text-lg uppercase text-brand-dark">Daftar Pustaka</h2>
+                <ol className="naskah-a4 tanpa-inden list-decimal space-y-1 pl-6 text-brand-dark">
+                  {proyek.referensi.map((r) => (
+                    <li key={r.n}>
+                      <span className="font-semibold">{r.penulis}</span> ({r.tahun}). {r.judul}.
+                      {' '}<span className="italic">{r.sumber}</span>
+                      {r.doi ? <> <a href={r.doi} target="_blank" rel="noreferrer" className="text-brand-blue break-all">{r.doi}</a></> : null}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
+            {/* Lampiran */}
+            {(proyek.lampiran?.sub || []).length > 0 && (
+              <section className="mb-10">
+                <h2 className="mb-4 text-center font-heading text-lg uppercase text-brand-dark">Lampiran</h2>
+                {proyek.lampiran.sub.map((s) => (
+                  <div key={s.id} className="mb-8">
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <h3 className="text-[15px] font-bold text-brand-dark">{s.judul}</h3>
+                      <button
+                        type="button"
+                        onClick={() => genBagian('lampiran', s.id, s.judul)}
+                        disabled={sibukBagian === s.id}
+                        className="btn-ghost btn-sm shrink-0"
+                        title="Tulis lampiran ini dengan mesin AI (kisi-kisi/kuesioner dalam tabel)"
+                      >
+                        {sibukBagian === s.id ? 'Menulis…' : 'Generate'}
+                      </button>
+                    </div>
+                    <div
+                      contentEditable
+                      suppressContentEditableWarning
+                      onBlur={(e) => simpanBagian('lampiran', s.id, e.currentTarget.innerHTML)}
+                      className="naskah-a4 rounded-md px-1 -mx-1 text-brand-dark transition-colors focus:bg-brand-blue/5 focus:outline-none"
+                      dangerouslySetInnerHTML={{ __html: s.konten || '' }}
+                    />
+                  </div>
+                ))}
+              </section>
+            )}
           </div>
 
           {progres === 100 && (
@@ -564,7 +660,7 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
         <div className="fixed inset-0 z-[70] grid place-items-center bg-black/50 p-4" onClick={() => setModal('')}>
           <div className="card w-full max-w-lg p-5" onClick={(e) => e.stopPropagation()}>
             <div className="mb-3 flex flex-wrap gap-1">
-              {[['tinjau', 'Tinjau Hasil'], ['pustaka', `Pustaka (${sitasi})`], ['revisi', `Revisi (${revisi.length})`], ['lampiran', 'Lampiran']].map(([id, label]) => (
+              {[['tinjau', 'Tinjau Hasil'], ['pustaka', `Pustaka (${jumlahPustaka})`], ['revisi', `Revisi (${revisi.length})`], ['lampiran', 'Lampiran']].map(([id, label]) => (
                 <button key={id} onClick={() => setTabTinjau(id)} className={`btn-sm ${tabTinjau === id ? 'btn-dark' : 'btn-ghost'}`}>{label}</button>
               ))}
             </div>
@@ -591,7 +687,17 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
 
             {tabTinjau === 'pustaka' && (
               <div className="text-xs">
-                <p className="font-semibold">Daftar Pustaka ({sitasi})</p>
+                <p className="font-semibold">Daftar Pustaka ({jumlahPustaka})</p>
+                {(proyek.referensi || []).length > 0 && (
+                  <ol className="mt-1 max-h-64 list-decimal space-y-1 overflow-y-auto scroll-thin pl-4">
+                    {proyek.referensi.map((r) => (
+                      <li key={r.n} className="leading-snug">
+                        {r.penulis} ({r.tahun}). {r.judul}. <span className="italic">{r.sumber}</span>
+                        {r.doi ? <> <a href={r.doi} target="_blank" rel="noreferrer" className="text-brand-blue break-all">{r.doi}</a></> : null}
+                      </li>
+                    ))}
+                  </ol>
+                )}
                 <p className="mt-1 text-[11px] text-muted-fg">Sitasi terdeteksi otomatis dari seluruh naskah. Buka <Link href="/dashboard/member/citation" className="text-brand-blue">Tambah Sitasi</Link> untuk menambah sumber, atau <Link href="/dashboard/member/verifikasi-referensi" className="text-brand-blue">Verifikasi Referensi</Link> untuk mengecek keabsahannya.</p>
               </div>
             )}

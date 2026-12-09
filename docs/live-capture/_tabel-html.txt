@@ -1,0 +1,47 @@
+
+### TBL1 @ bab2 2.4 Penelitian Terdahulu  len=2894
+<table><tbody><tr><th>No</th><th>Nama (Tahun)</th><th>Judul</th><th>Hasil</th><th>Gap</th></tr><tr><td>1</td><td>Lubis (2022)</td><td>Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pada Dinas Pendapatan Daerah Kabupaten Lampung Utara</td><td>Kedua variabel berpengaruh parsial
+
+### TBL2 @ bab2 2.4 Penelitian Terdahulu  len=1398
+<table><tbody><tr><th>Jalur Hubungan</th><th>Berpengaruh Signifikan</th><th>Tidak Signifikan / Arah Berlawanan</th><th>Keterangan Celah</th></tr><tr><td>Motivasi Kerja → Kinerja Pegawai</td><td>Positif: Savira dan Agustian (2026); Syah dan Ferine (2026); Rahayu et al. (2025); Syamsurizal et al. (202
+
+### TBL3 @ bab3 3.3 Definisi Operasional  len=1692
+<table><tbody><tr><th>Variabel</th><th>Definisi Konseptual</th><th>Definisi Operasional</th><th>Dimensi</th><th>Indikator</th><th>Skala Pengukuran</th><th>Sumber</th></tr><tr><td>X1: Motivasi Kerja</td><td>Dorongan yang mengarahkan tindakan menuju tujuan kerja</td><td>Skor enam butir pernyataan moti
+
+### TBL4 @ bab3 3.6 Jadwal Penelitian  len=1645
+<table><tbody><tr><th>No</th><th>Kegiatan</th><th>Desember 2026</th><th>Januari 2027</th><th>Februari 2027</th><th>Maret 2027</th><th>April 2027</th><th>Mei 2027</th></tr><tr><td>1</td><td>Penyusunan dan penyempurnaan proposal penelitian</td><td>✓</td><td></td><td></td><td></td><td></td><td></td></t
+
+### TBL5 @ bab4 4.2 Hasil Penelitian  len=3044
+<table><tbody><tr><th>Variabel</th><th>Item</th><th>r-hitung</th><th>r-tabel</th><th>Keterangan</th></tr><tr><td>Motivasi kerja</td><td>X1.1</td><td>0,691</td><td>0,187</td><td>Valid</td></tr><tr><td>Motivasi kerja</td><td>X1.2</td><td>0,709</td><td>0,187</td><td>Valid</td></tr><tr><td>Motivasi kerj
+
+### TBL6 @ bab4 4.2 Hasil Penelitian  len=374
+<table><tbody><tr><th>Variabel</th><th>Jumlah item</th><th>Cronbach’s Alpha</th><th>Keterangan</th></tr><tr><td>Motivasi kerja</td><td>10</td><td>0,901</td><td>Reliabel</td></tr><tr><td>Budaya organisasi</td><td>10</td><td>0,898</td><td>Reliabel</td></tr><tr><td>Kinerja pegawai dinas pendidikan kota
+
+### TBL7 @ bab4 4.2 Hasil Penelitian  len=572
+<table><tbody><tr><th>Variabel</th><th>N</th><th>Minimum</th><th>Maksimum</th><th>Mean</th><th>Std. Deviation</th></tr><tr><td>Motivasi kerja (X1)</td><td>110</td><td>24,00</td><td>50,00</td><td>37,927</td><td>6,004</td></tr><tr><td>Budaya organisasi (X2)</td><td>110</td><td>24,00</td><td>50,00</td>
+
+### TBL8 @ bab4 4.2 Hasil Penelitian  len=239
+<table><tbody><tr><th>Uji</th><th>Nilai statistik</th><th>N</th><th>Sig.</th><th>Keterangan</th></tr><tr><td>Kolmogorov-Smirnov</td><td>0,090</td><td>110</td><td>0,337</td><td>Residual memenuhi kriteria normalitas</td></tr></tbody></table>
+
+### TBL9 @ bab4 4.2 Hasil Penelitian  len=318
+<table><tbody><tr><th>Variabel</th><th>Tolerance</th><th>VIF</th><th>Keterangan</th></tr><tr><td>Motivasi kerja (X1)</td><td>0,999</td><td>1,001</td><td>Tidak terjadi multikolinearitas</td></tr><tr><td>Budaya organisasi (X2)</td><td>0,999</td><td>1,001</td><td>Tidak terjadi multikolinearitas</td></t
+
+### TBL10 @ bab4 4.2 Hasil Penelitian  len=402
+<table><tbody><tr><th>Variabel</th><th>B</th><th>Std. Error</th><th>t</th><th>Sig.</th><th>Keterangan</th></tr><tr><td>Motivasi kerja (X1)</td><td>-0,022</td><td>0,033</td><td>-0,651</td><td>0,516</td><td>Tidak terjadi heteroskedastisitas</td></tr><tr><td>Budaya organisasi (X2)</td><td>0,011</td><td
+
+### TBL11 @ bab4 4.2 Hasil Penelitian  len=216
+<table><tbody><tr><th>Model</th><th>R</th><th>R Square</th><th>Adjusted R Square</th><th>Std. Error of the Estimate</th></tr><tr><td>1</td><td>0,789</td><td>0,623</td><td>0,616</td><td>3,711</td></tr></tbody></table>
+
+### TBL12 @ bab4 4.2 Hasil Penelitian  len=416
+<table><tbody><tr><th>Sumber variasi</th><th>Sum of Squares</th><th>df</th><th>Mean Square</th><th>F</th><th>Sig.</th></tr><tr><td>Regression</td><td>2433,872</td><td>2</td><td>1216,936</td><td>88,349</td><td>&lt;0,001</td></tr><tr><td>Residual</td><td>1473,846</td><td>107</td><td>13,774</td><td>-</
+
+### TBL13 @ bab4 4.2 Hasil Penelitian  len=443
+<table><tbody><tr><th>Prediktor</th><th>B</th><th>Std. Error</th><th>Beta</th><th>t</th><th>Sig.</th></tr><tr><td>Konstanta</td><td>-0,606</td><td>3,143</td><td>-</td><td>-0,193</td><td>0,848</td></tr><tr><td>Motivasi kerja (X1)</td><td>0,633</td><td>0,059</td><td>0,635</td><td>10,685</td><td>&lt;0,
+
+### TBL14 @ bab4 4.2 Hasil Penelitian  len=621
+<table><tbody><tr><th>Hipotesis</th><th>Statistik pengujian</th><th>Sig.</th><th>Keputusan</th></tr><tr><td>H1: Motivasi kerja berpengaruh terhadap kinerja pegawai dinas pendidikan kota medan</td><td>t = 10,685</td><td>&lt;0,001</td><td>Diterima</td></tr><tr><td>H2: Budaya organisasi berpengaruh ter
+
+### TBL15 @ lampiran 6.1 Kisi-Kisi Penelitian  len=7207
+<table><tbody><tr><th>No</th><th>Variabel</th><th>Definisi Operasional</th><th>Dimensi</th><th>Indikator</th><th>Butir Pernyataan</th><th>Skala Pengukuran</th><th>Sumber</th></tr><tr><td>1</td><td>Motivasi Kerja (X1)</td><td>Skor enam butir pernyataan motivasi kerja</td><td>Intensitas</td><td>Kesung
+
+total tabel di HTML: 15

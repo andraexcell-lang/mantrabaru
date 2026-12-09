@@ -98,17 +98,174 @@ export function promptSubbab({ proyek = {}, bab = 1, sub = '', arahan = '', refe
   return isi.filter(Boolean).join('\n');
 }
 
+// ---------------------------------------------------------------------------
+// HALAMAN DEPAN — struktur mengikuti naskah live 09dbb143 (6 halaman):
+// Kata Pengantar, Lembar Persetujuan, Lembar Pengesahan, Lembar Pernyataan
+// Keaslian, Abstrak, Abstract.
+// ---------------------------------------------------------------------------
+export const HALAMAN_DEPAN = [
+  { id: 'd-kata-pengantar', judul: 'Kata Pengantar' },
+  { id: 'd-lembar-persetujuan', judul: 'Lembar Persetujuan' },
+  { id: 'd-lembar-pengesahan', judul: 'Lembar Pengesahan' },
+  { id: 'd-lembar-pernyataan', judul: 'Lembar Pernyataan Keaslian' },
+  { id: 'd-abstrak', judul: 'Abstrak' },
+  { id: 'd-abstract', judul: 'Abstract' },
+];
+
+export function kunciHalamanDepan(bagian = '') {
+  const s = String(bagian || '')
+    .toLowerCase()
+    .replace(/^d-/, '')
+    .replace(/[^a-z]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  if (s.startsWith('kata')) return 'kata-pengantar';
+  if (s.includes('persetujuan')) return 'persetujuan';
+  if (s.includes('pengesahan')) return 'pengesahan';
+  if (s.includes('pernyataan')) return 'pernyataan';
+  if (s.startsWith('abstract')) return 'abstract';
+  if (s.startsWith('abstrak')) return 'abstrak';
+  return s;
+}
+
+const TUGAS_DEPAN = {
+  'kata-pengantar': [
+    'Susun 6–9 paragraf (500–700 kata) dengan urutan: (1) puji syukur dan alasan penulisan; (2) maksud penulisan serta penyebutan judul skripsi;',
+    '(3) ucapan terima kasih kepada Rektor; (4) Dekan dan jajaran fakultas; (5) Ketua Program Studi; (6) Dosen Pembimbing I dan Dosen Pembimbing II;',
+    '(7) seluruh dosen dan staf, pimpinan instansi lokus penelitian, orang tua, dan rekan sejawat; (8) penutup berisi harapan atas kritik dan saran, permohonan maaf, lalu paragraf "Penulis".',
+    'Sebut jabatan tanpa mengarang nama orang (gunakan "Bapak/Ibu"). Jangan memakai <h3> atau daftar berbutir; semua bagian berupa paragraf <p>.',
+  ],
+  persetujuan: [
+    'Tulis tiga paragraf: (1) "Skripsi dengan judul:"; (2) paragraf berisi judul skripsi di antara tanda kutip;',
+    '(3) paragraf "yang disusun oleh {NAMA}, NIM {NIM}, Program Studi {PRODI}, telah diperiksa dan disetujui oleh dosen pembimbing untuk diujikan dalam sidang skripsi."',
+    'Tutup dengan satu paragraf berisi tempat/tanggal serta ruang tanda tangan Pembimbing I, Pembimbing II, dan Ketua Program Studi tanpa mengarang nama.',
+  ],
+  pengesahan: [
+    'Tulis tiga paragraf: (1) "Skripsi dengan judul:"; (2) paragraf berisi judul skripsi di antara tanda kutip;',
+    '(3) paragraf "yang disusun oleh {NAMA}, NIM {NIM}, Program Studi {PRODI}, telah dipertahankan di depan dewan penguji dan disahkan sebagai salah satu syarat memperoleh gelar pada Program Studi {PRODI} {UNIVERSITAS}."',
+    'Tutup dengan satu paragraf berisi tempat/tanggal dan susunan Dewan Penguji/Ketua Program Studi tanpa mengarang nama.',
+  ],
+  pernyataan: [
+    'Tulis pernyataan keaslian dengan pola berikut: paragraf "Yang bertanda tangan di bawah ini:";',
+    'tiga paragraf identitas berurutan "Nama : …", "NIM : …", "Program Studi : …";',
+    'lalu satu paragraf panjang yang menyatakan bahwa skripsi berjudul "…" adalah benar-benar hasil karya sendiri dan bukan plagiat,',
+    'bahwa penulis memakai alat bantu berbasis kecerdasan artifisial (Mantra Riset) untuk penelusuran literatur dan penyusunan draf,',
+    'bahwa seluruh isi, data, dan rujukan telah diperiksa dan diverifikasi sendiri, penggunaan alat bantu dinyatakan terbuka sesuai ketentuan institusi,',
+    'serta kesediaan menerima sanksi bila di kemudian hari terbukti sebaliknya.',
+  ],
+  abstrak: [
+    'Tulis ABSTRAK 150–250 kata dalam 2–4 paragraf: (1) tujuan dan rumusan masalah; (2) metode — desain, populasi/sampel, teknik analisis;',
+    '(3) temuan utama beserta angka statistik yang memang tersedia; (4) kesimpulan dan implikasi praktis/teoretis.',
+    'Jangan mengarang angka, jumlah responden, atau hasil uji. Bila data hasil belum tersedia, tulis rancangan temuan secara hati-hati, bukan angka palsu.',
+    'Jangan menuliskan baris "Kata kunci" — halaman itu ditangani terpisah oleh sistem.',
+  ],
+  abstract: [
+    'Write the ABSTRACT in academic English, 150–250 words in 2–4 paragraphs: (1) aim and research questions; (2) method — design, population/sample, analysis technique;',
+    '(3) main findings with the exact statistics that are available; (4) conclusion and implications.',
+    'Translate the substance of the Indonesian abstract faithfully; do not invent numbers, respondents, or test results.',
+    'Do not add a "Keywords" line — it is handled separately by the system.',
+  ],
+};
+
+export function promptBagianDepan({ proyek = {}, bagian = '', referensi = [], data = {} } = {}) {
+  const V = variabelProyek(proyek);
+  const kunci = kunciHalamanDepan(bagian);
+  const meta = HALAMAN_DEPAN.find((h) => kunciHalamanDepan(h.id) === kunci);
+  const judul = meta?.judul || bagian || 'Halaman Depan';
+  const identitas = [
+    `- Judul: ${V.judul}`,
+    `- Nama penulis: ${proyek.nama || '(nama mahasiswa)'}`,
+    `- NIM: ${proyek.nim || '(NIM)'}`,
+    `- Program studi: ${proyek.jurusan || '(program studi)'}`,
+    `- Fakultas: ${proyek.fak || '(fakultas)'}`,
+    `- Universitas: ${proyek.kampus || '(universitas)'}`,
+    `- Jenis/Jenjang: ${V.jenis} ${V.jenjang}`,
+    `- Tahun akademik: ${proyek.tahun || '(tahun)'}`,
+    `- Lokus/objek: ${V.lokus || V.kampus || '(sebutkan secara umum)'}`,
+    `- Gaya sitasi: ${V.sitasi}`,
+  ].join('\n');
+  const isi = (kunci === 'abstrak' || kunci === 'abstract') && data.isi
+    ? `\nRINGKASAN ISI NASKAH (bahan abstrak/abstract):\n${String(data.isi).slice(0, 6000)}`
+    : '';
+  const panduan = TUGAS_DEPAN[kunci] || [
+    `Tulis halaman depan "${judul}" secara formal, ringkas, dan sesuai tata naskah skripsi Indonesia.`,
+  ];
+  return [
+    'DATA PENELITIAN & IDENTITAS',
+    identitas,
+    isi,
+    '',
+    `TUGAS: tulis halaman depan "${judul}".`,
+    ...panduan,
+    referensi.length ? `\nBila perlu menyebut sumber, gunakan hanya DAFTAR REFERENSI berikut:\n${daftarReferensiUntukPrompt(referensi, 6)}` : '',
+    '\nKeluarkan hanya HTML <p>…</p>. Untuk baris identitas gunakan pola <p>Nama : …</p>.',
+  ].filter(Boolean).join('\n');
+}
+
+// ---------------------------------------------------------------------------
+// LAMPIRAN — 6.1 Kisi-Kisi Penelitian dan 6.2 Pernyataan Kuisioner.
+// Berbeda dari sub-bab: keluarannya boleh memuat satu <table> bergaris.
+// ---------------------------------------------------------------------------
+export function kunciLampiran(bagian = '') {
+  const s = String(bagian || '').toLowerCase().replace(/[^a-z]+/g, '-');
+  if (s.includes('kisi')) return 'kisi-kisi';
+  if (s.includes('kuesioner') || s.includes('kuisioner') || s.includes('angket')) return 'kuesioner';
+  return 'lampiran';
+}
+
+const TUGAS_LAMPIRAN = {
+  'kisi-kisi': [
+    'Susun Lampiran 6.1 KISI-KISI PENELITIAN: satu paragraf pengantar yang menjelaskan pemetaan variabel ke indikator dan butir, lalu paragraf "Tabel Kisi-Kisi Penelitian", lalu satu <table>.',
+    'Header tabel: <tr><th>No</th><th>Variabel</th><th>Definisi Operasional</th><th>Dimensi</th><th>Indikator</th><th>Butir Pernyataan</th><th>Skala Pengukuran</th><th>Sumber</th></tr>.',
+    'Isi minimal 3 dimensi × 2 indikator untuk setiap variabel (X1, X2, … dan Y), setiap indikator satu baris dengan nomor butir berurutan.',
+    'Definisi operasional harus berupa skor/ukuran yang dapat diukur; skala pengukuran memakai Likert 1–5; kolom Sumber menyebut teori yang dipakai.',
+  ],
+  kuesioner: [
+    'Susun Lampiran 6.2 PERNYATAAN KUISIONER (instrumen penelitian): paragraf pengantar tujuan pengisian dan jaminan kerahasiaan;',
+    'paragraf identitas responden (nama, jenis kelamin, usia, masa kerja, pendidikan); paragraf petunjuk pengisian skala Likert (SS=5, S=4, N=3, TS=2, STS=1);',
+    'lalu satu <table> dengan header <tr><th>No</th><th>Pernyataan</th><th>SS</th><th>S</th><th>N</th><th>TS</th><th>STS</th></tr>.',
+    'Tulis 6 butir pernyataan untuk setiap variabel (positif dan negatif), bahasa singkat dan tidak ambigu, tanpa mengarang hasil uji.',
+    'Tutup dengan satu paragraf ucapan terima kasih dan permohonan kesediaan responden.',
+  ],
+  lampiran: [
+    'Susun lampiran penelitian yang diminta: pengantar singkat, isi terstruktur, dan penutup. Bila berupa data, gunakan <table> dengan header yang jelas.',
+  ],
+};
+
+export function promptLampiran({ proyek = {}, bagian = '', referensi = [], data = {} } = {}) {
+  const V = variabelProyek(proyek);
+  const kunci = kunciLampiran(bagian);
+  const bebas = V.bebas.length ? V.bebas.map((v, i) => `${'X' + (i + 1)} = ${v}`).join('; ') : '(tidak terdeteksi)';
+  return [
+    'DATA PENELITIAN',
+    `- Judul: ${V.judul}`,
+    `- Metode: ${V.metode}`,
+    `- Variabel bebas: ${bebas}`,
+    `- Variabel terikat (Y): ${V.terikat || '(tidak terdeteksi)'}`,
+    `- Lokus/objek: ${V.lokus || V.kampus || '(sebutkan secara umum)'}`,
+    `- Kampus/Prodi: ${V.kampus || '-'} / ${V.jurusan || '-'}`,
+    '',
+    `TUGAS: tulis lampiran "${bagian || kunci}".`,
+    ...(TUGAS_LAMPIRAN[kunci] || TUGAS_LAMPIRAN.lampiran),
+    referensi.length ? `\nTeori yang boleh dirujuk:\n${daftarReferensiUntukPrompt(referensi, 6)}` : '',
+    data.arahan ? `\nARAHAN TAMBAHAN DARI PENELITI (utamakan):\n${data.arahan}` : '',
+    '\nKeluarkan hanya HTML: paragraf <p>…</p>, sub-judul <h3> bila perlu, dan tepat satu <table>…</table> untuk tabel.',
+  ].filter(Boolean).join('\n');
+}
+
 // Rapikan keluaran model → HTML paragraf yang aman & konsisten dengan editor.
 export function rapikanNaskahAi(teks = '') {
   let t = String(teks || '').trim();
   t = t.replace(/^```(?:html)?/i, '').replace(/```$/i, '').trim();
   t = t.replace(/<\/?(?:html|body|head|script|style)[^>]*>/gi, '');
   // Tag yang diizinkan editor: paragraf, tebal/miring/garis bawah, tanda baca ilmiah,
-  // dan sub-judul <h3>/<h4> (dipakai tugas "bab utuh" & "kerangka").
-  t = t.replace(/<(?!\/?(?:p|h3|h4|em|strong|b|i|u|br|sup|sub)\b)[^>]*>/gi, '');
+  // sub-judul <h3>/<h4>, daftar, dan tabel (dipakai lampiran kisi-kisi/kuesioner).
+  t = t.replace(/<(?!\/?(?:p|h3|h4|em|strong|b|i|u|br|sup|sub|table|thead|tbody|tfoot|tr|th|td|caption|ul|ol|li|blockquote)\b)[^>]*>/gi, '');
+  // Buang atribut berbahaya (event handler & style sebaris) dari tag yang diizinkan.
+  t = t.replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+  t = t.replace(/\sstyle\s*=\s*("[^"]*"|'[^']*')/gi, '');
 
   const adaParagraf = /<p[\s>]/i.test(t);
-  if (!adaParagraf) {
+  if (!adaParagraf && !/<table[\s>]/i.test(t)) {
     t = t
       .split(/\n{2,}/)
       .map((p) => p.replace(/\s*\n\s*/g, ' ').trim())

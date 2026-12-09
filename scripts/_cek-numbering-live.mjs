@@ -1,0 +1,11 @@
+import fs from 'fs';
+const n = fs.readFileSync('docs/live-capture/_dxm/live/word/numbering.xml', 'utf8');
+console.log('abstractNum:', (n.match(/<w:abstractNum /g) || []).length);
+console.log('num:', (n.match(/<w:num /g) || []).length);
+console.log('numIds:', [...n.matchAll(/<w:num w:numId="(\d+)"[^>]*><w:abstractNumId w:val="(\d+)"\/>/g)].map((m) => m[1] + '->' + m[2]).join(' '));
+const dok = fs.readFileSync('docs/live-capture/_dxm/live/word/document.xml', 'utf8');
+const pakai = {};
+[...dok.matchAll(/<w:numId w:val="(\d+)"\/>/g)].forEach((m) => (pakai[m[1]] = (pakai[m[1]] || 0) + 1));
+console.log('dipakai di document:', JSON.stringify(pakai));
+const ab = /<w:abstractNum w:abstractNumId="2"[\s\S]*?<\/w:abstractNum>/.exec(n);
+console.log((ab || [''])[0].slice(0, 900));

@@ -1,0 +1,28 @@
+==== TBLW ====
+tbl1: tblW=<w:tblW w:type="dxa" w:w="7936"/> cols=5 sum=7936
+tbl2: tblW=<w:tblW w:type="dxa" w:w="7938"/> cols=4 sum=7938
+tbl3: tblW=<w:tblW w:type="dxa" w:w="7932"/> cols=7 sum=7932
+tbl4: tblW=<w:tblW w:type="dxa" w:w="7938"/> cols=8 sum=7938
+tbl5: tblW=<w:tblW w:type="dxa" w:w="7938"/> cols=5 sum=7938
+tbl6: tblW=<w:tblW w:type="dxa" w:w="7936"/> cols=4 sum=7936
+tbl7: tblW=<w:tblW w:type="dxa" w:w="7937"/> cols=6 sum=7937
+tbl8: tblW=<w:tblW w:type="dxa" w:w="7936"/> cols=5 sum=7936
+tbl9: tblW=<w:tblW w:type="dxa" w:w="7937"/> cols=4 sum=7937
+tbl10: tblW=<w:tblW w:type="dxa" w:w="7937"/> cols=6 sum=7937
+tbl11: tblW=<w:tblW w:type="dxa" w:w="7936"/> cols=5 sum=7936
+tbl12: tblW=<w:tblW w:type="dxa" w:w="7935"/> cols=6 sum=7935
+tbl13: tblW=<w:tblW w:type="dxa" w:w="7936"/> cols=6 sum=7936
+tbl14: tblW=<w:tblW w:type="dxa" w:w="7937"/> cols=4 sum=7937
+tbl15: tblW=<w:tblW w:type="dxa" w:w="7934"/> cols=8 sum=7934
+
+==== JUMLAH trPr tblHeader ====
+tblHeader: 15
+tr total: 119
+gridSpan: 0
+vAlign: 1
+
+==== BARIS DATA tabel 1 (tr ke-2) ====
+<w:tr><w:trPr><w:tblHeader w:val="false"/></w:trPr><w:tc><w:tcPr><w:tcW w:type="dxa" w:w="581"/><w:tcBorders><w:top w:val="single" w:color="000000" w:sz="4"/><w:left w:val="single" w:color="000000" w:sz="4"/><w:bottom w:val="single" w:color="000000" w:sz="4"/><w:right w:val="single" w:color="000000" w:sz="4"/></w:tcBorders></w:tcPr><w:p><w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:before="20" w:line="240"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b w:val="false"/><w:bCs w:val="false"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t xml:space="preserve">1</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW w:type="dxa" w:w="1464"/><w:tcBorders><w:top w:val="single" w:color="000000" w:sz="4"/><w:left w:val="single" w:color="000000" w:sz="4"/><w:bottom w:val="single" w:color="000000" w:sz="4"/><w:right w:val="single" w:color="000000" w:sz="4"/></w:tcBorders></w:tcPr><w:p><w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:before="20" w:line="240"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b w:val="false"/><w:bCs w:val="false"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t xml:space="preserve">Lubis (2022)</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW w:type="dxa" w:w="2131"/><w:tcBorders><w:top w:val="single" w:color="000000" w:sz="4"/><w:left w:val="single" w:color="000000" w:sz="4"/><w:bottom w:val="single" w:color="000000" w:sz="4"/><w:right w:val="single" w:color="000000" w:sz="4"/></w:tcBorders></w:tcPr><w:p><w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:before="20" w:line="240"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b w:val="false"/><w:bCs w:val="false"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t xml:space="preserve">Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pada Dinas Pendapatan Daerah Kabupaten Lampung Utara</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW w:type="dxa" w:w="1913"/><w:tcBorders><w:top w:val="single
+
+==== tcPr unik (semua tc) ====
+x722 <w:tcPr><w:tcW w:type="dxa" w:w="N"/><w:tcBorders><w:top w:val="single" w:color="N" w:sz="N"/><w:left w:val="single" w:color="N" w:sz="N"/><w:bottom w:val="single" w:color="N" w:sz="N"/><w:right w:val="single" w:color="N" w:sz="N"/></w:tcBorders></w:tcPr>

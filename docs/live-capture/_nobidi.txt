@@ -1,0 +1,242 @@
+no-bidi count 241
+    0 - (Normal)         SKRIPSIPENGARUH MOTIVASI KERJA DAN 
+    1 - (Normal)         
+    2 - (Normal)         Diajukan untuk memenuhi salah satu 
+    3 - (Normal)         Disusun oleh:Mahasiswa Uji Pipeline
+    4 - (Normal)         MANAJEMENEKONOMI DAN BISNISUNIVERSI
+    5 - (Normal)         
+    6 - Heading1         KATA PENGANTAR
+   22 - (Normal)         
+   23 - (Normal)         (Kota), 2026
+   24 - (Normal)         Penulis,
+   25 - (Normal)         
+   26 - (Normal)         
+   27 - (Normal)         Mahasiswa Uji Pipeline
+   28 - Heading1         LEMBAR PERSETUJUAN
+   32 - (Normal)         
+   33 - (Normal)         Menyetujui,
+   34 - (Normal)         
+   35 - (Normal)         Dosen Pembimbing
+   36 - (Normal)         
+   37 - (Normal)         
+   38 - (Normal)         (..................................
+   39 - Heading1         LEMBAR PENGESAHAN
+   43 - (Normal)         
+   44 - (Normal)         Mengesahkan,
+   45 - (Normal)         
+   46 - (Normal)         Dosen Pembimbing
+   47 - (Normal)         
+   48 - (Normal)         
+   49 - (Normal)         (..................................
+   50 - (Normal)         
+   51 - (Normal)         Mengetahui,
+   52 - (Normal)         
+   53 - (Normal)         Ketua Program Studi Manajemen
+   54 - (Normal)         
+   55 - (Normal)         
+   56 - (Normal)         (..................................
+   57 - Heading1         LEMBAR PERNYATAAN KEASLIAN
+   63 - (Normal)         
+   64 - (Normal)         (Kota), 2026
+   65 - (Normal)         Yang menyatakan,
+   66 - (Normal)         
+   67 - (Normal)         
+   68 - (Normal)         Mahasiswa Uji Pipeline
+   69 - (Normal)         NIM 000000000
+   70 - Heading1         ABSTRAK
+   73 - Heading1         ABSTRACT
+   76 - Heading1         DAFTAR ISI
+   77 - TOC1             KATA PENGANTARi
+   78 - TOC1             LEMBAR PERSETUJUANiii
+   79 - TOC1             LEMBAR PENGESAHANiv
+   80 - TOC1             LEMBAR PERNYATAAN KEASLIANv
+   81 - TOC1             ABSTRAKvi
+   82 - TOC1             ABSTRACTvii
+   83 - TOC1             DAFTAR ISIviii
+   84 - TOC1             DAFTAR GAMBARx
+   85 - TOC1             DAFTAR TABELxi
+   86 - TOC1             BAB I Pendahuluan1
+   87 - TOC2             1.1 Latar Belakang1
+   88 - TOC2             1.2 Identifikasi Masalah8
+   89 - TOC2             1.3 Rumusan Masalah9
+   90 - TOC2             1.4 Tujuan Penelitian10
+   91 - TOC2             1.5 Manfaat Penelitian10
+   92 - TOC2             1.6 Batasan Masalah12
+   93 - TOC2             1.7 Sistematika Penulisan13
+   94 - TOC1             BAB II Tinjauan Pustaka13
+   95 - TOC2             2.1 Landasan Teori14
+   96 - TOC2             2.2 Kerangka Teori22
+   97 - TOC2             2.3 Hubungan Antar Variabel26
+   98 - TOC2             2.4 Penelitian Terdahulu30
+   99 - TOC2             2.5 Kerangka Berpikir37
+  100 - TOC2             2.6 Hipotesis39
+  101 - TOC1             BAB III Metodologi40
+  102 - TOC2             3.1 Jenis &amp; Desain Penelitian40
+  103 - TOC2             3.2 Populasi &amp; Sampel42
+  104 - TOC2             3.3 Definisi Operasional46
+  105 - TOC2             3.4 Teknik Pengumpulan Data50
+  106 - TOC2             3.5 Teknik Analisis Data53
+  107 - TOC2             3.6 Jadwal Penelitian57
+  108 - TOC1             BAB IV Hasil Penelitian dan Pembaha
+  109 - TOC2             4.1 Gambaran Umum Objek Penelitian6
+  110 - TOC2             4.2 Hasil Penelitian60
+  111 - TOC2             4.3 Pembahasan71
+  112 - TOC2             4.4 Implikasi84
+  113 - TOC1             BAB V Penutup87
+  114 - TOC2             5.1 Simpulan87
+  115 - TOC2             5.2 Saran88
+  116 - TOC1             DAFTAR PUSTAKA90
+  117 - TOC1             LAMPIRAN99
+  118 - TOC2             Lampiran 1 Kisi-Kisi Penelitian99
+  119 - TOC2             Lampiran 2 Pernyataan Kuisioner102
+  120 - (Normal)         
+  121 - Heading1         DAFTAR GAMBAR
+  122 - TableofFigures   Gambar 2.1 Kerangka Teori26
+  123 - TableofFigures   Gambar 2.2 Kerangka Berpikir39
+  124 - TableofFigures   Gambar 4.1 Hasil Penelitian70
+  125 - (Normal)         
+  126 - Heading1         DAFTAR TABEL
+  127 - TableofFigures   Tabel 2.1 Penelitian Terdahulu31
+  128 - TableofFigures   Tabel 2.2 Pemetaan Research Gap per
+  129 - TableofFigures   Tabel 3.1 Definisi Operasional Vari
+  130 - TableofFigures   Tabel 3.2 Jadwal Penelitian58
+  131 - TableofFigures   Tabel 4.1 Hasil Uji Validitas61
+  132 - TableofFigures   Tabel 4.2 Hasil Uji Reliabilitas62
+  133 - TableofFigures   Tabel 4.3 Statistik Deskriptif Vari
+  134 - TableofFigures   Tabel 4.4 Hasil Uji Normalitas Resi
+  135 - TableofFigures   Tabel 4.5 Hasil Uji Multikolinearit
+  136 - TableofFigures   Tabel 4.6 Hasil Uji Heteroskedastis
+  137 - TableofFigures   Tabel 4.7 Model Summary Regresi66
+  138 - TableofFigures   Tabel 4.8 Hasil Uji F66
+  139 - TableofFigures   Tabel 4.9 Hasil Uji Koefisien Regre
+  140 - TableofFigures   Tabel 4.10 Keputusan Hipotesis69
+  141 - TableofFigures   Tabel L1.1 Kisi-Kisi Penelitian99
+  142 - (Normal)         
+  143 - (Normal)         
+  144 - Heading1         BAB IPendahuluan
+  145 - Heading2         1.1  Latar Belakang
+  167 - Heading2         1.2  Identifikasi Masalah
+  175 - Heading2         1.3  Rumusan Masalah
+  180 - Heading2         1.4  Tujuan Penelitian
+  185 - Heading2         1.5  Manfaat Penelitian
+  192 - Heading2         1.6  Batasan Masalah
+  198 - Heading2         1.7  Sistematika Penulisan
+  210 - Heading1         BAB IITinjauan Pustaka
+  211 - Heading2         2.1  Landasan Teori
+  324 - Heading2         2.2  Kerangka Teori
+  339 - (Normal)         Gambar 2.1 Kerangka Teori
+  340 - (Normal)         
+  341 - Heading2         2.3  Hubungan Antar Variabel
+  356 - Heading2         2.4  Penelitian Terdahulu
+  414 - (Normal)         
+  438 - (Normal)         
+  441 - Heading2         2.5  Kerangka Berpikir
+  447 - (Normal)         Gambar 2.2 Kerangka Berpikir
+  448 - (Normal)         
+  449 - Heading2         2.6  Hipotesis
+  454 - Heading1         BAB IIIMetodologi
+  455 - Heading2         3.1  Jenis &amp; Desain Penelitian
+  464 - Heading2         3.2  Populasi &amp; Sampel
+  474 - (Normal)         
+  482 - Heading2         3.3  Definisi Operasional
+  518 - (Normal)         
+  520 - Heading2         3.4  Teknik Pengumpulan Data
+  531 - Heading2         3.5  Teknik Analisis Data
+  537 - (Normal)         
+  541 - (Normal)         
+  545 - (Normal)         
+  548 - (Normal)         
+  551 - (Normal)         
+  555 - (Normal)         
+  558 - (Normal)         
+  561 - (Normal)         
+  565 - (Normal)         
+  567 - Heading2         3.6  Jadwal Penelitian
+  666 - (Normal)         
+  667 - Heading1         BAB IVHasil Penelitian dan Pembahas
+  668 - Heading2         4.1  Gambaran Umum Objek Penelitian
+  672 - Heading2         4.2  Hasil Penelitian
+  832 - (Normal)         
+  852 - (Normal)         
+  888 - (Normal)         
+  905 - (Normal)         
+  921 - (Normal)         
+  943 - (Normal)         
+  958 - (Normal)         
+  986 - (Normal)         
+ 1013 - (Normal)         
+ 1041 - (Normal)         
+ 1044 - (Normal)         Gambar 4.1 Hasil Penelitian
+ 1045 - (Normal)         
+ 1046 - Heading2         4.3  Pembahasan
+ 1086 - Heading2         4.4  Implikasi
+ 1093 - Heading1         BAB VPenutup
+ 1094 - Heading2         5.1  Simpulan
+ 1098 - Heading2         5.2  Saran
+ 1105 - Heading1         DAFTAR PUSTAKA
+ 1106 - (Normal)         Afif, Muhammad Faris, &amp; Ferine,
+ 1107 - (Normal)         Agustin, Putri, Halim, Abd., &amp; 
+ 1108 - (Normal)         Ahyuni (2024). Pengaruh Budaya Orga
+ 1109 - (Normal)         Alam, Andi Aminullah (2025). Pengar
+ 1110 - (Normal)         Alfariz, Firdaus, Rosidi, &amp; Mud
+ 1111 - (Normal)         Arikunto, Suharsimi (2019). Prosedu
+ 1112 - (Normal)         Armstrong, Michael (2017). Armstron
+ 1113 - (Normal)         Bagus, Putu Budiyasa Ida, Sumada, I
+ 1114 - (Normal)         Creswell, John W. (2017). Research 
+ 1115 - (Normal)         Deikme, Pilatus (2013). Motivasi Ke
+ 1116 - (Normal)         Desfika, Indri, Susanti, Ervin Nora
+ 1117 - (Normal)         DINARWATI (2021). Pengaruh Gaya Kep
+ 1118 - (Normal)         Dini, Ananda Putri, &amp; Deviastri
+ 1119 - (Normal)         Djatmiko, Agung Hendra, Harsono, &a
+ 1120 - (Normal)         Fauzi, Muhammad, &amp; Indrawan, Mu
+ 1121 - (Normal)         Firman, Ahmad, Latief, Fitriani, &a
+ 1122 - (Normal)         Gibson, James L., Ivancevich, John 
+ 1123 - (Normal)         Halman, Ariatmi, Ridjal, Syamsul, &
+ 1124 - (Normal)         Hamzah, Moh, Rusnani, Wahyuni, Purw
+ 1125 - (Normal)         Hansly, Rita Yuanita Toendan &amp; 
+ 1126 - (Normal)         Harun, Salmah, Andriyan, Yoga, Budi
+ 1127 - (Normal)         Hermananta, Bima Wahyu, Rokhman, Ta
+ 1128 - (Normal)         Hermayanti, Shellina, Zulistiani, &
+ 1129 - (Normal)         Hofstede, Geert, Hofstede, Gert Jan
+ 1130 - (Normal)         Hutauruk, Octayany, Setyanti, Sri W
+ 1131 - (Normal)         Khudlori, Mas&apos;ud, &amp; Baskor
+ 1132 - (Normal)         Komariah, Siti Nurul, &amp; Rosyidi
+ 1133 - (Normal)         Kurniadi, Ichsan, Menne, Firman, &a
+ 1134 - (Normal)         Leleang, Andi Tenri, Insan, Nur, &a
+ 1135 - (Normal)         Lisnayanti, Ni Kadek, Yudhaningsih,
+ 1136 - (Normal)         Lubis, Dharmawan (2022). Pengaruh B
+ 1137 - (Normal)         Mathis, Robert L., Jackson, John H.
+ 1138 - (Normal)         Maytari, Mahlya Eva, Lubis, Tukimin
+ 1139 - (Normal)         Mubarok, Alfian (2022). The Influen
+ 1140 - (Normal)         Murhan, Rasyid, Abdul, &amp; Husen,
+ 1141 - (Normal)         Nabila, Siti Maulidiya, Anwar, Syai
+ 1142 - (Normal)         Ningsih, Kadek Mellani Puspita, &am
+ 1143 - (Normal)         Novarini, Ni Nyoman Ari, Widyawati,
+ 1144 - (Normal)         Oktrissyanti, Syarah, Kosasih, Yuli
+ 1145 - (Normal)         Prasetyo, Kusuma Adi (2025). Strate
+ 1146 - (Normal)         Rahayu, Erlina Sih, Widiastuti, Ern
+ 1147 - (Normal)         Robbins, Stephen P. (2017). Organiz
+ 1148 - (Normal)         Sabtoni, Mohamad Agus, Kustiani, Li
+ 1149 - (Normal)         Savira, &amp; Agustian, Wiwin (2026
+ 1150 - (Normal)         Schein, Edgar H. (2010). Organizati
+ 1151 - (Normal)         Sinaga, Patricia Oktaviane, Wowor, 
+ 1152 - (Normal)         Siregar, Syati Manaharawan, &amp; S
+ 1153 - (Normal)         Souhoka, Semuel (2026). The Influen
+ 1154 - (Normal)         Sugiyono (2020). Metode Penelitian 
+ 1155 - (Normal)         Sulaiman, Mansur, Maria, Maya, &amp
+ 1156 - (Normal)         Sulistyowati, Intan Dwi, &amp; Alma
+ 1157 - (Normal)         Suranto, Suharto, &amp; Indratjahyo
+ 1158 - (Normal)         Susandi, Edi, Reniati, &amp; Hamsan
+ 1159 - (Normal)         Suyarti, Sri, &amp; Parela, Epi (20
+ 1160 - (Normal)         Syah, Azhar, &amp; Ferine, Kiki Far
+ 1161 - (Normal)         Syahran, Alimin, Muhammad Ichsan, B
+ 1162 - (Normal)         Syamsurizal, Permana, Erwin, &amp; 
+ 1163 - (Normal)         Syauqi, Ahmad, &amp; Riyadi, Tomi (
+ 1164 - (Normal)         Tarjono, &amp; Ghorbanhosseini, Mas
+ 1165 - (Normal)         Triany, Vina Monica, S., Lalan Soeh
+ 1166 - (Normal)         Wazirman, &amp; Efendi, Sopiyan (20
+ 1167 - (Normal)         Yulianingsih, Ani, Marsanuddin, &am
+ 1168 - Heading1         LAMPIRAN
+ 1169 - Heading2         Lampiran 1  Kisi-Kisi Penelitian
+ 1388 - (Normal)         
+ 1389 - Heading2         Lampiran 2  Pernyataan Kuisioner

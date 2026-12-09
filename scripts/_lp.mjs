@@ -1,0 +1,10 @@
+import fs from 'fs';
+const L = fs.readFileSync('docs/live-capture/_peta-live.txt', 'utf8').split(/\r?\n/);
+const lp = L.map((s, i) => [i, s]).filter((z) => /ListParagraph/.test(z[1]));
+console.log('ListParagraph di baris peta:', lp.length);
+console.log('indeks paragraf:', lp.map((z) => z[1].trim().split(/\s+/)[0]).join(','));
+console.log('--- cuplikan pertama ---');
+lp.slice(0, 6).forEach((z) => console.log(z[1]));
+console.log('--- konteks sekitar blok ListParagraph pertama ---');
+const start = lp[0][0];
+for (let i = start - 4; i < start + 8; i++) console.log(L[i]);

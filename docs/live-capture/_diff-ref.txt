@@ -1,0 +1,975 @@
+--- idx 0  [live st=][rep st=]
+  L: Afif, Muhammad Faris, &amp; Ferine, Kiki Farida (2024). The Role of Motivation in Moderating the Influence of Organizational Culture and Work Discipline on Performance Employees at The Employment Bpjs Se-Medan Raya. Best Journal of Administration and Managemen
+  R: Agustin, Putri, Halim, Abd., &amp; Rambe, Bhakty Helvi (2026). Pengaruh lingkungan kerja, budaya organisasi, pengembangan karir dan motivasi kerja terhadap kinerja pegawai pada Polres Kabupaten Labuhanbatu. Jurnal Bisnis Mahasiswa.
+--- idx 1  [live st=][rep st=]
+  L: Agustin, Putri, Halim, Abd., &amp; Rambe, Bhakty Helvi (2026). Pengaruh lingkungan kerja, budaya organisasi, pengembangan karir dan motivasi kerja terhadap kinerja pegawai pada Polres Kabupaten Labuhanbatu. Jurnal Bisnis Mahasiswa, 6(1), 138–154. https://doi.o
+  R: Ahyuni (2024). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pada Badan Pengelolaan Keuangan Aset Daerah (Bpkad) Kota Palopo. Manajemen Dewantara.
+--- idx 2  [live st=][rep st=]
+  L: Ahyuni (2024). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pada Badan Pengelolaan Keuangan Aset Daerah (Bpkad) Kota Palopo. Manajemen Dewantara, 8(2). https://doi.org/10.30738/md.v8i2.18059
+  R: Alam, Andi Aminullah (2025). Pengaruh Budaya Organisasi dan Kepemimpinan Transformasional terhadap Kinerja Pegawai Melalui Motivasi Kerja pada Dinas Pariwisata Kota Makassar. Jurnal Pengabdian Masyarakat dan Riset Pendidikan.
+--- idx 3  [live st=][rep st=]
+  L: Alam, Andi Aminullah (2025). Pengaruh Budaya Organisasi dan Kepemimpinan Transformasional terhadap Kinerja Pegawai Melalui Motivasi Kerja pada Dinas Pariwisata Kota Makassar. Jurnal Pengabdian Masyarakat dan Riset Pendidikan, 4(1), 1394–1400. https://doi.org/1
+  R: Alfariz, F., Rosidi, &amp; Muda, N. (2025). Pengaruh Lingkungan Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Melalui Variabel Motivasi. Buletin Studi Ekonomi.
+--- idx 4  [live st=][rep st=]
+  L: Alfariz, Firdaus, Rosidi, &amp; Muda, Navi (2025). Pengaruh Lingkungan Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Melalui Variabel Motivasi. Buletin Studi Ekonomi, 191–201. https://doi.org/10.24843/bse.2025.v30.i02.p06
+  R: Arikunto, Suharsimi (2019). Prosedur Penelitian: Suatu Pendekatan Praktik. Pt. Rineka Cipta. Cari buku
+--- idx 5  [live st=][rep st=]
+  L: Arikunto, Suharsimi (2019). Prosedur Penelitian: Suatu Pendekatan Praktik. Pt. Rineka Cipta.
+  R: Armstrong, Michael (2017). Armstrong's Handbook of Human Resource Management Practice. Kogan Page. Cari buku
+--- idx 6  [live st=][rep st=]
+  L: Armstrong, Michael (2017). Armstrong&apos;s Handbook of Human Resource Management Practice. Kogan Page.
+  R: Bagus, Putu Budiyasa Ida, Sumada, I. Made, &amp; Wirata, Gede (2024). Pengaruh Motivasi Kerja dan Budaya Organisasi Terhadap Kinerja Pegawai Melalui Komitmen Organisasi Pada Dinas Pendidikan, Kepemudaan dan Olah Raga Kabupaten Badung. Jurnal Ilmiah Global Educ
+--- idx 7  [live st=][rep st=]
+  L: Bagus, Putu Budiyasa Ida, Sumada, I. Made, &amp; Wirata, Gede (2024). Pengaruh Motivasi Kerja dan Budaya Organisasi Terhadap Kinerja Pegawai Melalui Komitmen Organisasi Pada Dinas Pendidikan, Kepemudaan dan Olah Raga Kabupaten Badung. Jurnal Ilmiah Global Educ
+  R: Creswell, John W. (2017). Research Design: Pendekatan Kualitatif, Kuantitatif, dan Campuran. Pustaka Pelajar. Cari buku
+--- idx 8  [live st=][rep st=]
+  L: Creswell, John W. (2017). Research Design: Pendekatan Kualitatif, Kuantitatif, dan Campuran. Pustaka Pelajar.
+  R: Deikme, Pilatus (2013). Motivasi Kerja Dan Budaya Organisasi Pengaruhnya Terhadap Kinerja Pegawai Bagian Keuangan Sekda Kabupaten Mimika Provinsi Papua. Jurnal Riset Ekonomi, Manajemen, Bisnis Dan Akuntansi.
+--- idx 9  [live st=][rep st=]
+  L: Deikme, Pilatus (2013). Motivasi Kerja Dan Budaya Organisasi Pengaruhnya Terhadap Kinerja Pegawai Bagian Keuangan Sekda Kabupaten Mimika Provinsi Papua. Jurnal Riset Ekonomi, Manajemen, Bisnis Dan Akuntansi, 1(3). https://doi.org/10.35794/emba.1.3.2013.1907
+  R: Desfika, Indri, Susanti, Ervin Nora, Hamta, Firdaus, Susanto, Alpino, Arifin, Ahmad, &amp; Nadila, Ifatin (2023). Pengaruh Motivasi, Budaya Organisasi, Disiplin Kerja, Dan Kepuasan Kerja Terhadap Kinerja Pegawai Di Kantor Kementerian Agama Kabupaten Solok. Jur
+--- idx 10  [live st=][rep st=]
+  L: Desfika, Indri, Susanti, Ervin Nora, Hamta, Firdaus, Susanto, Alpino, Arifin, Ahmad, &amp; Nadila, Ifatin (2023). Pengaruh Motivasi, Budaya Organisasi, Disiplin Kerja, Dan Kepuasan Kerja Terhadap Kinerja Pegawai Di Kantor Kementerian Agama Kabupaten Solok. Jur
+  R: DINARWATI (2021). Pengaruh Gaya Kepemimpinan, Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pemerintah Daerah Provinsi Gorontalo. Manajerial Jurnal Inovasi Manajemen dan Supervisi Pendidikan.
+--- idx 11  [live st=][rep st=]
+  L: DINARWATI (2021). Pengaruh Gaya Kepemimpinan, Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pemerintah Daerah Provinsi Gorontalo. Manajerial Jurnal Inovasi Manajemen dan Supervisi Pendidikan, 1(1), 18–24. https://doi.org/10.51878/manajerial.v1i
+  R: Dini, Ananda Putri, &amp; Deviastri, Lily (2023). The Influence of Organizational Culture, Work Environment, Knowledge Sharing and Motivation on Employee Performance. Research of Business and Management.
+--- idx 12  [live st=][rep st=]
+  L: Dini, Ananda Putri, &amp; Deviastri, Lily (2023). The Influence of Organizational Culture, Work Environment, Knowledge Sharing and Motivation on Employee Performance. Research of Business and Management, 1(1), 45–56. https://doi.org/10.58777/rbm.v1i1.22
+  R: Djatmiko, A. H., Harsono, &amp; Natsir, M. (2023). Pengaruh Budaya Organisasi terhadap Kinerja Pegawai Negeri Sipil melalui Motivasi Kerja pada Kantor Badan Pendapatan Daerah. Jurnal Sosial Teknologi.
+--- idx 13  [live st=][rep st=]
+  L: Djatmiko, Agung Hendra, Harsono, &amp; Natsir, Mokh (2023). Pengaruh Budaya Organisasi terhadap Kinerja Pegawai Negeri Sipil melalui Motivasi Kerja pada Kantor Badan Pendapatan Daerah. Jurnal Sosial Teknologi, 3(2), 114–120. https://doi.org/10.36418/jurnalsost
+  R: Fauzi, Muhammad, &amp; Indrawan, Muhammad Isa (2023). The Influence of Employee Competence and Organizational Culture on Employee Performance with Work Motivation as Intervening at the Office of the Personnel and Human Resources Development Agency Binjai. Inte
+--- idx 14  [live st=][rep st=]
+  L: Fauzi, Muhammad, &amp; Indrawan, Muhammad Isa (2023). The Influence of Employee Competence and Organizational Culture on Employee Performance with Work Motivation as Intervening at the Office of the Personnel and Human Resources Development Agency Binjai. Inte
+  R: Firman, A., Latief, F., &amp; Dirwan (2024). Efek Motivasi kerja, Lingkungan kerja dan Budaya organisasi Terhadap Kinerja Pegawai. Paradoks Jurnal Ilmu Ekonomi.
+--- idx 15  [live st=][rep st=]
+  L: Firman, Ahmad, Latief, Fitriani, &amp; Dirwan (2024). Efek Motivasi kerja, Lingkungan kerja dan Budaya organisasi Terhadap Kinerja Pegawai. Paradoks Jurnal Ilmu Ekonomi, 7(4), 425–435. https://doi.org/10.57178/paradoks.v7i4.987
+  R: Gibson, James L., Ivancevich, John M., Donnelly, James H. Jr., Konopaske, Robert (2012). Organizations: Behavior, Structure, Processes. McGraw-Hill Education. Cari buku
+--- idx 16  [live st=][rep st=]
+  L: Gibson, James L., Ivancevich, John M., Donnelly, James H. Jr., Konopaske, Robert (2012). Organizations: Behavior, Structure, Processes. McGraw-Hill Education.
+  R: Halman, Ariatmi, Ridjal, Syamsul, &amp; Djaharuddin, Dharmawaty (2023). Peran Kepuasan Kerja Memediasi Pengaruh Motivasi Dan Budaya Organisasi Terhadap Kinerja Pegawai. AkMen Jurnal Ilmiah.
+--- idx 17  [live st=][rep st=]
+  L: Halman, Ariatmi, Ridjal, Syamsul, &amp; Djaharuddin, Dharmawaty (2023). Peran Kepuasan Kerja Memediasi Pengaruh Motivasi Dan Budaya Organisasi Terhadap Kinerja Pegawai. AkMen Jurnal Ilmiah, 20(3), 283–296. https://doi.org/10.37476/akmen.v20i3.4410
+  R: Hamzah, M., Rusnani, Wahyuni, P. R., Muchtar, R., &amp; Suprapto, H. (2023). The Influence of Organizational Culture and Work Motivation on the Employee Performance at Pragaan District, Sumenep Regency, Madura, Indonesia. International Journal of Social Scienc
+--- idx 18  [live st=][rep st=]
+  L: Hamzah, Moh, Rusnani, Wahyuni, Purwati Ratna, Muchtar, R.P.Much, &amp; Suprapto, Helman (2023). The Influence of Organizational Culture and Work Motivation on the Employee Performance at Pragaan District, Sumenep Regency, Madura, Indonesia. International Journ
+  R: Hansly, Rita Yuanita Toendan &amp; Peridawaty (2024). The Influence of Work Ethics, Organizational Culture and Motivation on The Performance of Employees from The Office of Community and Village Empowerment of Central Kalimantan Province. International Journal
+--- idx 19  [live st=][rep st=]
+  L: Hansly, Rita Yuanita Toendan &amp; Peridawaty (2024). The Influence of Work Ethics, Organizational Culture and Motivation on The Performance of Employees from The Office of Community and Village Empowerment of Central Kalimantan Province. International Journal
+  R: Harun, Salmah, Andriyan, Yoga, Budi, Rosdinaman, &amp; Likewati, Wa Ode (2023). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pada Dinas Kebudayaan Dan Kepariwisataan. Jurnal Pemerintahan Politik Anggaran Dan Adiminstrasi Publik.
+--- idx 20  [live st=][rep st=]
+  L: Harun, Salmah, Andriyan, Yoga, Budi, Rosdinaman, &amp; Likewati, Wa Ode (2023). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pada Dinas Kebudayaan Dan Kepariwisataan. Jurnal Pemerintahan Politik Anggaran Dan Adiminstrasi Publik, 3(2),
+  R: Hermananta, Bima Wahyu, Rokhman, Taufiq Noor, &amp; Wobowo, Nurrokhman (2023). Kinerja Pegawai: Budaya Organisasi Dan Motivasi Kerja Melalui Kepuasan Kerja Pegawai. Jurnal Manajemen dan Akuntansi Medan.
+--- idx 21  [live st=][rep st=]
+  L: Hermananta, Bima Wahyu, Rokhman, Taufiq Noor, &amp; Wobowo, Nurrokhman (2023). Kinerja Pegawai: Budaya Organisasi Dan Motivasi Kerja Melalui Kepuasan Kerja Pegawai. Jurnal Manajemen dan Akuntansi Medan, 5(1), 121–133. https://doi.org/10.47709/jumansi.v5i1.2203
+  R: Hermayanti, S., Zulistiani, &amp; Ratnanto, S. (2026). Pengaruh Disiplin Kerja, Budaya Organisasi, Dan Motivasi Kerja Terhadap Kinerja Pegawai Di Bkpsdm Kabupaten Kediri. Prosiding Simposium Nasional Manajemen dan Bisnis.
+--- idx 22  [live st=][rep st=]
+  L: Hermayanti, Shellina, Zulistiani, &amp; Ratnanto, Sigit (2026). Pengaruh Disiplin Kerja, Budaya Organisasi, Dan Motivasi Kerja Terhadap Kinerja Pegawai Di Bkpsdm Kabupaten Kediri. Prosiding Simposium Nasional Manajemen dan Bisnis, 5, 1543–1549. https://doi.org
+  R: Hofstede, Geert, Hofstede, Gert Jan, Minkov, Michael (2010). Cultures and Organizations: Software of the Mind. McGraw-Hill. Cari buku
+--- idx 23  [live st=][rep st=]
+  L: Hofstede, Geert, Hofstede, Gert Jan, Minkov, Michael (2010). Cultures and Organizations: Software of the Mind. McGraw-Hill.
+  R: Hutauruk, Octayany, Setyanti, Sri Wahyu Lelly Hana, &amp; Utami, Elok Sri (2025). Impact Of Organizational Culture, Work Engagement And Work Ability On Employee Performance Through Motivation On Employees Of Pt Manidiri Utama Finance Area Jember. International
+--- idx 24  [live st=][rep st=]
+  L: Hutauruk, Octayany, Setyanti, Sri Wahyu Lelly Hana, &amp; Utami, Elok Sri (2025). Impact Of Organizational Culture, Work Engagement And Work Ability On Employee Performance Through Motivation On Employees Of Pt Manidiri Utama Finance Area Jember. International
+  R: Khudlori, Mas'ud, &amp; Baskoro, Heru (2024). Pengaruh Disiplin Kerja, Motivasi Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Bank Xyz. AkMen Jurnal Ilmiah.
+--- idx 25  [live st=][rep st=]
+  L: Khudlori, Mas&apos;ud, &amp; Baskoro, Heru (2024). Pengaruh Disiplin Kerja, Motivasi Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Bank Xyz. AkMen Jurnal Ilmiah, 21(2), 161–171. https://doi.org/10.37476/akmen.v21i2.4881
+  R: Komariah, Siti Nurul, &amp; Rosyidi, Syaiko (2026). Pengaruh Job Description, Budaya Organisasi, Motivasi Kerja, Dan Pengalaman Kerja Terhadap Kinerja Pegawai Badan Kepegawaian Daerah Kabupaten Rembang. Jurnal Ekuilnomi.
+--- idx 26  [live st=][rep st=]
+  L: Komariah, Siti Nurul, &amp; Rosyidi, Syaiko (2026). Pengaruh Job Description, Budaya Organisasi, Motivasi Kerja, Dan Pengalaman Kerja Terhadap Kinerja Pegawai Badan Kepegawaian Daerah Kabupaten Rembang. Jurnal Ekuilnomi, 8(1), 12–20. https://doi.org/10.36985/z
+  R: Kurniadi, Ichsan, Menne, Firman, &amp; Yunus, Muh. Kafrawi (2024). Pengaruh Lingkungan Kerja Dan Motivasi Kerja Terhadap Kinerja Pegawai Melalui Budaya Organisasi Pada Pt. Pln (Persero) Up2D Makassar. Indonesian Journal of Business and Management.
+--- idx 27  [live st=][rep st=]
+  L: Kurniadi, Ichsan, Menne, Firman, &amp; Yunus, Muh. Kafrawi (2024). Pengaruh Lingkungan Kerja Dan Motivasi Kerja Terhadap Kinerja Pegawai Melalui Budaya Organisasi Pada Pt. Pln (Persero) Up2D Makassar. Indonesian Journal of Business and Management, 7(1), 11–15.
+  R: Leleang, A. T., Insan, N., &amp; Hasniaty (2025). Pengaruh Lingkungan Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Melalui Motivasi Kerja Di Dinas Pendidikan Provinsi Sulawesi Selatan. Jurnal Ilmiah Manajemen &quot;E M O R&quot;.
+--- idx 28  [live st=][rep st=]
+  L: Leleang, Andi Tenri, Insan, Nur, &amp; Hasniaty (2025). Pengaruh Lingkungan Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Melalui Motivasi Kerja Di Dinas Pendidikan Provinsi Sulawesi Selatan. Jurnal Ilmiah Manajemen &quot;E M O R&quot;, 9(2), 195–210. h
+  R: Lisnayanti, Ni Kadek, Yudhaningsih, Ni Made, &amp; Indiani, Ni Luh (2025). Peran Budaya Organisasi dan Disiplin Kerja dengan Mediasi Motivasi Kerja terhadap Kinerja Pegawai di Badan Kesatuan Bangsa dan Politik Kota Denpasar. Mutiara: Jurnal Ilmiah Multidisipli
+--- idx 29  [live st=][rep st=]
+  L: Lisnayanti, Ni Kadek, Yudhaningsih, Ni Made, &amp; Indiani, Ni Luh (2025). Peran Budaya Organisasi dan Disiplin Kerja dengan Mediasi Motivasi Kerja terhadap Kinerja Pegawai di Badan Kesatuan Bangsa dan Politik Kota Denpasar. Mutiara: Jurnal Ilmiah Multidisipli
+  R: Lubis, Dharmawan (2022). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pada Dinas Pendapatan Daerah Kabupaten Lampung Utara. Simplex: Journal of Economic Management.
+--- idx 30  [live st=][rep st=]
+  L: Lubis, Dharmawan (2022). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pada Dinas Pendapatan Daerah Kabupaten Lampung Utara. Simplex: Journal of Economic Management, 3(2), 1–16. https://doi.org/10.24127/simplex.v3i2.3203
+  R: Mathis, Robert L., Jackson, John H. (2011). Human Resource Management. Cengage Learning. Cari buku
+--- idx 31  [live st=][rep st=]
+  L: Mathis, Robert L., Jackson, John H. (2011). Human Resource Management. Cengage Learning.
+  R: Maytari, Mahlya Eva, Lubis, Tukimin, &amp; Hardian, Arief (2021). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Dinas Pertanian Wilayah Kantor Bupati Serdang Bedagai. Jurnal Bisnis Mahasiswa.
+--- idx 32  [live st=][rep st=]
+  L: Maytari, Mahlya Eva, Lubis, Tukimin, &amp; Hardian, Arief (2021). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Dinas Pertanian Wilayah Kantor Bupati Serdang Bedagai. Jurnal Bisnis Mahasiswa, 1(2), 205–214. https://doi.org/10.60036/jbm
+  R: Mubarok, Alfian (2022). The Influence of Leadership Style, Supervisory and Organizational Culture on Employee Performance through Motivation as an Intervening Variable (Descriptive Study of Quantitative Analysis of Employee Performance at the Education and Cul
+--- idx 33  [live st=][rep st=]
+  L: Mubarok, Alfian (2022). The Influence of Leadership Style, Supervisory and Organizational Culture on Employee Performance through Motivation as an Intervening Variable (Descriptive Study of Quantitative Analysis of Employee Performance at the Education and Cul
+  R: Murhan, Rasyid, A., &amp; Husen, S. (2024). Pengaruh Kepemimpinan, Budaya Organisasi dan Motivasi Kerja Terhadap Kinerja Pegawai. Bata Ilyas Educational Management Review.
+--- idx 34  [live st=][rep st=]
+  L: Murhan, Rasyid, Abdul, &amp; Husen, Sjamsier (2024). Pengaruh Kepemimpinan, Budaya Organisasi dan Motivasi Kerja Terhadap Kinerja Pegawai. Bata Ilyas Educational Management Review, 4(1), 13–21. https://doi.org/10.37531/biemr.v4i1.1555
+  R: Nabila, Siti Maulidiya, Anwar, Syaiful, Fitriani, Dhea, Ismayanti, Rahmania, &amp; Fauziah, Syifa (2024). The Influence Of Organizational Culture And Work Motivation On Employee Performance. Oikonomia Journal of Economics and Management Science.
+--- idx 35  [live st=][rep st=]
+  L: Nabila, Siti Maulidiya, Anwar, Syaiful, Fitriani, Dhea, Ismayanti, Rahmania, &amp; Fauziah, Syifa (2024). The Influence Of Organizational Culture And Work Motivation On Employee Performance. Oikonomia Journal of Economics and Management Science, 2(2), 63–68. h
+  R: Ningsih, Kadek Mellani Puspita, &amp; Heryanda, Komang Krisna (2024). Pengaruh Budaya Organisasi dan Motivasi Kerja terhadap Kinerja Pegawai pada Kantor Camat Banjar Kabupaten Buleleng. Prospek: Jurnal Manajemen dan Bisnis.
+--- idx 36  [live st=][rep st=]
+  L: Ningsih, Kadek Mellani Puspita, &amp; Heryanda, Komang Krisna (2024). Pengaruh Budaya Organisasi dan Motivasi Kerja terhadap Kinerja Pegawai pada Kantor Camat Banjar Kabupaten Buleleng. Prospek: Jurnal Manajemen dan Bisnis, 6(2). https://doi.org/10.23887/pjmb.
+  R: Novarini, Ni Nyoman Ari, Widyawati, Sapta Rini, &amp; Nuari, I. Gusti Ayu Yuni (2025). Pengaruh Budaya Organisasi, Motivasi Kerja Dan Komitmen Organisasi Terhadap Kinerja Pegawai Pada Kantor Kelurahan Penatih Denpasar. Emas.
+--- idx 37  [live st=][rep st=]
+  L: Novarini, Ni Nyoman Ari, Widyawati, Sapta Rini, &amp; Nuari, I. Gusti Ayu Yuni (2025). Pengaruh Budaya Organisasi, Motivasi Kerja Dan Komitmen Organisasi Terhadap Kinerja Pegawai Pada Kantor Kelurahan Penatih Denpasar. Emas, 6(2), 346–359. https://doi.org/10.3
+  R: Oktrissyanti, S., Kosasih, Yuliaty, F., Kadarisman, S., &amp; Paramarta, V. (2025). Pengaruh Budaya Organisasi, Disiplin Kerja dan Motivasi Kerja Terhadap Kinerja Pegawai di Kantor Bkpsdm Kabupaten Belitung. Jurnal Ners.
+--- idx 38  [live st=][rep st=]
+  L: Oktrissyanti, Syarah, Kosasih, Yuliaty, Farida, Kadarisman, Sumeidi, &amp; Paramarta, Vip (2025). Pengaruh Budaya Organisasi, Disiplin Kerja dan Motivasi Kerja Terhadap Kinerja Pegawai di Kantor Bkpsdm Kabupaten Belitung. Jurnal Ners, 10(1), 443–453. https://d
+  R: Prasetyo, Kusuma Adi (2025). Strategy For Improving Employee Performance And Commitment To The Organization Through Strengthening Organizational Culture And Work Motivation. International Journal of Economics, Accounting, and Management.
+--- idx 39  [live st=][rep st=]
+  L: Prasetyo, Kusuma Adi (2025). Strategy For Improving Employee Performance And Commitment To The Organization Through Strengthening Organizational Culture And Work Motivation. International Journal of Economics, Accounting, and Management, 2(2), 115–127. https:/
+  R: Rahayu, E. S., Widiastuti, E., Sarsiti, Trisnowati, J., &amp; Setiawan, C. (2025). The Effect of Work Motivation and Organizational Culture on Employee Performance with Job Satisfaction as an Intervening Variable at Grogol Public Health Center, Sukoharjo Regen
+--- idx 40  [live st=][rep st=]
+  L: Rahayu, Erlina Sih, Widiastuti, Erni, Sarsiti, Trisnowati, Juni, &amp; Setiawan, Candra (2025). The Effect of Work Motivation and Organizational Culture on Employee Performance with Job Satisfaction as an Intervening Variable at Grogol Public Health Center, Su
+  R: Robbins, Stephen P. (2017). Organizational Behavior (Global Edition). Pearson Education Limited. Cari buku
+--- idx 41  [live st=][rep st=]
+  L: Robbins, Stephen P. (2017). Organizational Behavior (Global Edition). Pearson Education Limited.
+  R: Sabtoni, Mohamad Agus, Kustiani, Lilik, &amp; Sugito, Pudjo (2024). The Influence of Transformational Leadership Style, Organizational Culture, and Work Motivation on Job Satisfaction and Employee Performance in the Blitar City Government Environment. KnE Soci
+--- idx 42  [live st=][rep st=]
+  L: Sabtoni, Mohamad Agus, Kustiani, Lilik, &amp; Sugito, Pudjo (2024). The Influence of Transformational Leadership Style, Organizational Culture, and Work Motivation on Job Satisfaction and Employee Performance in the Blitar City Government Environment. KnE Soci
+  R: Savira, &amp; Agustian, W. (2026). Pengaruh Budaya Organisasi dan Motivasi Kerja terhadap Kinerja Pegawai pada Dinas Sosial Kota Palembang. Jurnal bintang manajemen.
+--- idx 43  [live st=][rep st=]
+  L: Savira, &amp; Agustian, Wiwin (2026). Pengaruh Budaya Organisasi dan Motivasi Kerja terhadap Kinerja Pegawai pada Dinas Sosial Kota Palembang. Jurnal bintang manajemen, 4(3), 251–264. https://doi.org/10.55606/jubima.v4i3.4532
+  R: Schein, Edgar H. (2010). Organizational Culture and Leadership. Jossey-Bass. Cari buku
+--- idx 44  [live st=][rep st=]
+  L: Schein, Edgar H. (2010). Organizational Culture and Leadership. Jossey-Bass.
+  R: Sinaga, Patricia Oktaviane, Wowor, Ribka Elisabeth, &amp; Rumayar, Adisti Aldegonda (2026). Hubungan Antara Motivasi Kerja Dan Budaya Organisasi Dengan Kinerja Pegawai Di Puskesmas Ranotana Weru Kota Manado. Koloni.
+--- idx 45  [live st=][rep st=]
+  L: Sinaga, Patricia Oktaviane, Wowor, Ribka Elisabeth, &amp; Rumayar, Adisti Aldegonda (2026). Hubungan Antara Motivasi Kerja Dan Budaya Organisasi Dengan Kinerja Pegawai Di Puskesmas Ranotana Weru Kota Manado. Koloni, 5(3), 3898–3904. https://doi.org/10.31004/ko
+  R: Siregar, Syati Manaharawan, &amp; Siagian, Tomy Sun (2023). Mediasi Motivasi Kerja Pada Pengaruh Budaya Organisasi Terhadap Kinerja Pegawai Organisasi Perangkat Daerah Kabupaten Tapanuli Selatan. Jurnal Manajemen Ekonomi dan Bisnis.
+--- idx 46  [live st=][rep st=]
+  L: Siregar, Syati Manaharawan, &amp; Siagian, Tomy Sun (2023). Mediasi Motivasi Kerja Pada Pengaruh Budaya Organisasi Terhadap Kinerja Pegawai Organisasi Perangkat Daerah Kabupaten Tapanuli Selatan. Jurnal Manajemen Ekonomi dan Bisnis, 2(1), 34–48. https://doi.or
+  R: Souhoka, Semuel (2026). The Influence of Servant Leadership and Organizational Culture on Employee Performance, with Work Motivation as a Mediating Variable, at the Ambon City Transportation Agency. West Science Business and Management.
+--- idx 47  [live st=][rep st=]
+  L: Souhoka, Semuel (2026). The Influence of Servant Leadership and Organizational Culture on Employee Performance, with Work Motivation as a Mediating Variable, at the Ambon City Transportation Agency. West Science Business and Management, 4(01). https://doi.org/
+  R: Sugiyono (2020). Metode Penelitian Kuantitatif, Kualitatif, dan R&amp;D. Alfabeta, Cv. Cari buku
+--- idx 48  [live st=][rep st=]
+  L: Sugiyono (2020). Metode Penelitian Kuantitatif, Kualitatif, dan R&amp;D. Alfabeta, Cv.
+  R: Sulaiman, Mansur, Maria, Maya, &amp; Nurhayati, Mafizatun (2025). Pengaruh Budaya Organisasi, Motivasi Kerja, Dan Disiplin Kerja Terhadap Kinerja Pegawai Di Lingkungan Dinas Tenaga Kerja Kabupaten Indragiri Hulu Provinsi Riau. Jurnal Ekonomi Manajemen Sistem I
+--- idx 49  [live st=][rep st=]
+  L: Sulaiman, Mansur, Maria, Maya, &amp; Nurhayati, Mafizatun (2025). Pengaruh Budaya Organisasi, Motivasi Kerja, Dan Disiplin Kerja Terhadap Kinerja Pegawai Di Lingkungan Dinas Tenaga Kerja Kabupaten Indragiri Hulu Provinsi Riau. Jurnal Ekonomi Manajemen Sistem I
+  R: Sulistyowati, Intan Dwi, &amp; Almaidah, Siti (2025). Investigating the Role of Transformational Leadership Style, Work Motivation, Organizational Culture in Improving Employee Performance. Journal of Economics Finance and Management Studies.
+--- idx 50  [live st=][rep st=]
+  L: Sulistyowati, Intan Dwi, &amp; Almaidah, Siti (2025). Investigating the Role of Transformational Leadership Style, Work Motivation, Organizational Culture in Improving Employee Performance. Journal of Economics Finance and Management Studies, 08(03). https://d
+  R: Suranto, Suharto, &amp; Indratjahyo, H. (2022). The Effect of Leadership and Organizational Culture in Increasing Employee Performance with Work Motivation as a Mediation Variable at Coordinating Ministry for Political, Legal and Security Affairs. Journal of E
+--- idx 51  [live st=][rep st=]
+  L: Suranto, Suharto, &amp; Indratjahyo, Harry (2022). The Effect of Leadership and Organizational Culture in Increasing Employee Performance with Work Motivation as a Mediation Variable at Coordinating Ministry for Political, Legal and Security Affairs. Journal o
+  R: Susandi, E., Reniati, &amp; Hamsani (2025). Pengaruh Budaya Organisasi, Motivasi Kerja Dan Lingkungan Kerja Fisik Terhadap Kinerja Pegawai Kantor Kecamatan Pangkalbalam Kota Pangkalpinang. Jurnal Riset Multidisiplin Edukasi.
+--- idx 52  [live st=][rep st=]
+  L: Susandi, Edi, Reniati, &amp; Hamsani (2025). Pengaruh Budaya Organisasi, Motivasi Kerja Dan Lingkungan Kerja Fisik Terhadap Kinerja Pegawai Kantor Kecamatan Pangkalbalam Kota Pangkalpinang. Jurnal Riset Multidisiplin Edukasi, 2(7), 742–776. https://doi.org/10.
+  R: Suyarti, Sri, &amp; Parela, Epi (2023). Pengaruh Budaya Organisasi dan Motivasi Kerja terhadap Kinerja Pegawai pada Sekretariat Daerah Kabupaten Way Kanan. Jurnal Relevansi : Ekonomi, Manajemen dan Bisnis.
+--- idx 53  [live st=][rep st=]
+  L: Suyarti, Sri, &amp; Parela, Epi (2023). Pengaruh Budaya Organisasi dan Motivasi Kerja terhadap Kinerja Pegawai pada Sekretariat Daerah Kabupaten Way Kanan. Jurnal Relevansi : Ekonomi, Manajemen dan Bisnis, 7(1), 1–15. https://doi.org/10.61401/relevansi.v7i1.78
+  R: Syah, Azhar, &amp; Ferine, Kiki Farida (2026). The Effect Of Human Resource Quality And Organizational Culture on Employee Performance in Work Motivation Moderation, in Bank Indonesia Representative Office Pematangsiantar. Equivalent Journal Of Economic Accoun
+--- idx 54  [live st=][rep st=]
+  L: Syah, Azhar, &amp; Ferine, Kiki Farida (2026). The Effect Of Human Resource Quality And Organizational Culture on Employee Performance in Work Motivation Moderation, in Bank Indonesia Representative Office Pematangsiantar. Equivalent Journal Of Economic Accoun
+  R: Syahran, Alimin, M. I., Basran, Z., Marsha, D., Hasyim, B., &amp; Ardiansyah, R. (2026). The Influence of Organizational Culture on Employee Performance with Work Motivation as a Mediation Variable in Upt. Regional Revenue Agency of North Kalimantan Province. 
+--- idx 55  [live st=][rep st=]
+  L: Syahran, Alimin, Muhammad Ichsan, Basran, Zakaria, Marsha, Deni, Hasyim, Budi, &amp; Ardiansyah, Riyans (2026). The Influence of Organizational Culture on Employee Performance with Work Motivation as a Mediation Variable in Upt. Regional Revenue Agency of Nort
+  R: Syamsurizal, Permana, E., &amp; Siswono, S. (2025). The Influence of Organizational Culture and Work Motivation on Employee Performance in the National Counting Terrorism Agency. Saudi Journal of Humanities and Social Sciences.
+--- idx 56  [live st=][rep st=]
+  L: Syamsurizal, Permana, Erwin, &amp; Siswono, Safitri (2025). The Influence of Organizational Culture and Work Motivation on Employee Performance in the National Counting Terrorism Agency. Saudi Journal of Humanities and Social Sciences, 10(03), 116–120. https:/
+  R: Syauqi, Ahmad, &amp; Riyadi, Tomi (2023). Pengaruh Motivasi Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Pada Badan Kepegawaian Sumber Daya Manusia Kabupaten Tangerang Provinsi Banten. Jurnal Adhikari.
+--- idx 57  [live st=][rep st=]
+  L: Syauqi, Ahmad, &amp; Riyadi, Tomi (2023). Pengaruh Motivasi Kerja Dan Budaya Organisasi Terhadap Kinerja Pegawai Pada Badan Kepegawaian Sumber Daya Manusia Kabupaten Tangerang Provinsi Banten. Jurnal Adhikari, 2(3), 377–391. https://doi.org/10.53968/ja.v2i3.77
+  R: Tarjono, &amp; Ghorbanhosseini, M. (2024). The Effect of Organizational Culture on Employee Performance Mediated by Work Motivation at Pt. Permodalan Nasional Madani Cianjur Branch. Involvement International Journal of Business.
+--- idx 58  [live st=][rep st=]
+  L: Tarjono, &amp; Ghorbanhosseini, Masoud (2024). The Effect of Organizational Culture on Employee Performance Mediated by Work Motivation at Pt. Permodalan Nasional Madani Cianjur Branch. Involvement International Journal of Business, 1(4), 293–301. https://doi.
+  R: Triany, Vina Monica, Soeherlan, Lalan S., &amp; Jarkasih, Aceng (2022). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai. Jurnal Dialogika Manajemen dan Administrasi.
+--- idx 59  [live st=][rep st=]
+  L: Triany, Vina Monica, S., Lalan Soeherlan, &amp; Jarkasih, Aceng (2022). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai. Jurnal Dialogika Manajemen dan Administrasi, 3(1), 10–20. https://doi.org/10.31949/dialogika.v3i1.2112
+  R: Wazirman, &amp; Efendi, S. (2026). Pengaruh manajemen perubahan, organisasi pembelajaran, budaya organisasi dan motivasi kerja terhadap kinerja pegawai. Jpgi (Jurnal Penelitian Guru Indonesia).
+--- idx 60  [live st=][rep st=]
+  L: Wazirman, &amp; Efendi, Sopiyan (2026). Pengaruh manajemen perubahan, organisasi pembelajaran, budaya organisasi dan motivasi kerja terhadap kinerja pegawai. Jpgi (Jurnal Penelitian Guru Indonesia), 11(1), 58–67. https://doi.org/10.29210/026910jpgi0005
+  R: Yulianingsih, A., Marsanuddin, &amp; Ahmaluddin (2022). Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Di Kantor Kecamatan. Dikombis Jurnal Dinamika Ekonomi Manajemen dan Bisnis.
+--- idx 61  [live st=][rep st=Heading1]
+  L: Yulianingsih, Ani, Marsanuddin, &amp; Ahmaluddin (2022). Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Di Kantor Kecamatan. Dikombis Jurnal Dinamika Ekonomi Manajemen dan Bisnis, 1(3), 405–414. https://doi.org/10.24967/dikombis.v1i3.1814
+  R: LAMPIRAN
+--- idx 62  [live st=Heading1][rep st=Heading2]
+  L: LAMPIRAN
+  R: Lampiran 1  Kisi-Kisi Penelitian
+--- idx 63  [live st=Heading2][rep st=]
+  L: Lampiran 1  Kisi-Kisi Penelitian
+  R: Kisi-kisi penelitian berikut memetakan motivasi kerja, budaya organisasi, dan kinerja pegawai Dinas Pendidikan Kota Medan ke dalam indikator serta nomor butir pengukuran.
+--- idx 64  [live st=][rep st=]
+  L: Kisi-kisi penelitian berikut memetakan motivasi kerja, budaya organisasi, dan kinerja pegawai Dinas Pendidikan Kota Medan ke dalam indikator serta nomor butir pengukuran.
+  R: Tabel L1.1 Kisi-Kisi Penelitian
+--- idx 65  [live st=][rep st=]
+  L: Tabel L1.1 Kisi-Kisi Penelitian
+  R: No
+--- idx 66  [live st=][rep st=]
+  L: No
+  R: Variabel
+--- idx 67  [live st=][rep st=]
+  L: Variabel
+  R: Definisi Operasional
+--- idx 68  [live st=][rep st=]
+  L: Definisi Operasional
+  R: Dimensi
+--- idx 69  [live st=][rep st=]
+  L: Dimensi
+  R: Indikator
+--- idx 70  [live st=][rep st=]
+  L: Indikator
+  R: Butir Pernyataan
+--- idx 71  [live st=][rep st=]
+  L: Butir Pernyataan
+  R: Skala Pengukuran
+--- idx 72  [live st=][rep st=]
+  L: Skala Pengukuran
+  R: Sumber
+--- idx 73  [live st=][rep st=]
+  L: Sumber
+  R: 1
+--- idx 74  [live st=][rep st=]
+  L: 1
+  R: Motivasi Kerja (X1)
+--- idx 75  [live st=][rep st=]
+  L: Motivasi Kerja (X1)
+  R: Skor enam butir pernyataan motivasi kerja
+--- idx 76  [live st=][rep st=]
+  L: Skor enam butir pernyataan motivasi kerja
+  R: Intensitas
+--- idx 77  [live st=][rep st=]
+  L: Intensitas
+  R: Kesungguhan dalam mencurahkan usaha
+--- idx 78  [live st=][rep st=]
+  L: Kesungguhan dalam mencurahkan usaha
+  R: 1
+--- idx 79  [live st=][rep st=]
+  L: 1
+  R: Likert 1–5
+--- idx 80  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 81  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 2
+--- idx 82  [live st=][rep st=]
+  L: 2
+  R: Motivasi Kerja (X1)
+--- idx 83  [live st=][rep st=]
+  L: Motivasi Kerja (X1)
+  R: Skor enam butir pernyataan motivasi kerja
+--- idx 84  [live st=][rep st=]
+  L: Skor enam butir pernyataan motivasi kerja
+  R: Intensitas
+--- idx 85  [live st=][rep st=]
+  L: Intensitas
+  R: Energi saat menjalankan tugas
+--- idx 86  [live st=][rep st=]
+  L: Energi saat menjalankan tugas
+  R: 2
+--- idx 87  [live st=][rep st=]
+  L: 2
+  R: Likert 1–5
+--- idx 88  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 89  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 3
+--- idx 90  [live st=][rep st=]
+  L: 3
+  R: Motivasi Kerja (X1)
+--- idx 91  [live st=][rep st=]
+  L: Motivasi Kerja (X1)
+  R: Skor enam butir pernyataan motivasi kerja
+--- idx 92  [live st=][rep st=]
+  L: Skor enam butir pernyataan motivasi kerja
+  R: Arah
+--- idx 93  [live st=][rep st=]
+  L: Arah
+  R: Keselarasan usaha dengan sasaran kerja
+--- idx 94  [live st=][rep st=]
+  L: Keselarasan usaha dengan sasaran kerja
+  R: 3
+--- idx 95  [live st=][rep st=]
+  L: 3
+  R: Likert 1–5
+--- idx 96  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 97  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 4
+--- idx 98  [live st=][rep st=]
+  L: 4
+  R: Motivasi Kerja (X1)
+--- idx 99  [live st=][rep st=]
+  L: Motivasi Kerja (X1)
+  R: Skor enam butir pernyataan motivasi kerja
+--- idx 100  [live st=][rep st=]
+  L: Skor enam butir pernyataan motivasi kerja
+  R: Arah
+--- idx 101  [live st=][rep st=]
+  L: Arah
+  R: Prioritas pada tugas dan tanggung jawab
+--- idx 102  [live st=][rep st=]
+  L: Prioritas pada tugas dan tanggung jawab
+  R: 4
+--- idx 103  [live st=][rep st=]
+  L: 4
+  R: Likert 1–5
+--- idx 104  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 105  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 5
+--- idx 106  [live st=][rep st=]
+  L: 5
+  R: Motivasi Kerja (X1)
+--- idx 107  [live st=][rep st=]
+  L: Motivasi Kerja (X1)
+  R: Skor enam butir pernyataan motivasi kerja
+--- idx 108  [live st=][rep st=]
+  L: Skor enam butir pernyataan motivasi kerja
+  R: Ketekunan
+--- idx 109  [live st=][rep st=]
+  L: Ketekunan
+  R: Ketekunan saat menghadapi kesulitan kerja
+--- idx 110  [live st=][rep st=]
+  L: Ketekunan saat menghadapi kesulitan kerja
+  R: 5
+--- idx 111  [live st=][rep st=]
+  L: 5
+  R: Likert 1–5
+--- idx 112  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 113  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 6
+--- idx 114  [live st=][rep st=]
+  L: 6
+  R: Motivasi Kerja (X1)
+--- idx 115  [live st=][rep st=]
+  L: Motivasi Kerja (X1)
+  R: Skor enam butir pernyataan motivasi kerja
+--- idx 116  [live st=][rep st=]
+  L: Skor enam butir pernyataan motivasi kerja
+  R: Ketekunan
+--- idx 117  [live st=][rep st=]
+  L: Ketekunan
+  R: Konsistensi dalam menuntaskan tugas
+--- idx 118  [live st=][rep st=]
+  L: Konsistensi dalam menuntaskan tugas
+  R: 6
+--- idx 119  [live st=][rep st=]
+  L: 6
+  R: Likert 1–5
+--- idx 120  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 121  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 7
+--- idx 122  [live st=][rep st=]
+  L: 7
+  R: Budaya Organisasi (X2)
+--- idx 123  [live st=][rep st=]
+  L: Budaya Organisasi (X2)
+  R: Skor sembilan butir pernyataan budaya organisasi
+--- idx 124  [live st=][rep st=]
+  L: Skor sembilan butir pernyataan budaya organisasi
+  R: Artefak
+--- idx 125  [live st=][rep st=]
+  L: Artefak
+  R: Kejelasan tata ruang dan simbol organisasi
+--- idx 126  [live st=][rep st=]
+  L: Kejelasan tata ruang dan simbol organisasi
+  R: 7
+--- idx 127  [live st=][rep st=]
+  L: 7
+  R: Likert 1–5
+--- idx 128  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 129  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 8
+--- idx 130  [live st=][rep st=]
+  L: 8
+  R: Budaya Organisasi (X2)
+--- idx 131  [live st=][rep st=]
+  L: Budaya Organisasi (X2)
+  R: Skor sembilan butir pernyataan budaya organisasi
+--- idx 132  [live st=][rep st=]
+  L: Skor sembilan butir pernyataan budaya organisasi
+  R: Artefak
+--- idx 133  [live st=][rep st=]
+  L: Artefak
+  R: Keberadaan tata cara serta kebiasaan kerja yang dilakukan bersama
+--- idx 134  [live st=][rep st=]
+  L: Keberadaan tata cara serta kebiasaan kerja yang dilakukan bersama
+  R: 8
+--- idx 135  [live st=][rep st=]
+  L: 8
+  R: Likert 1–5
+--- idx 136  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 137  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 9
+--- idx 138  [live st=][rep st=]
+  L: 9
+  R: Budaya Organisasi (X2)
+--- idx 139  [live st=][rep st=]
+  L: Budaya Organisasi (X2)
+  R: Skor sembilan butir pernyataan budaya organisasi
+--- idx 140  [live st=][rep st=]
+  L: Skor sembilan butir pernyataan budaya organisasi
+  R: Nilai dan keyakinan yang dinyatakan
+--- idx 141  [live st=][rep st=]
+  L: Nilai dan keyakinan yang dinyatakan
+  R: Kejelasan komunikasi nilai organisasi kepada pegawai
+--- idx 142  [live st=][rep st=]
+  L: Kejelasan komunikasi nilai organisasi kepada pegawai
+  R: 9
+--- idx 143  [live st=][rep st=]
+  L: 9
+  R: Likert 1–5
+--- idx 144  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 145  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 10
+--- idx 146  [live st=][rep st=]
+  L: 10
+  R: Budaya Organisasi (X2)
+--- idx 147  [live st=][rep st=]
+  L: Budaya Organisasi (X2)
+  R: Skor sembilan butir pernyataan budaya organisasi
+--- idx 148  [live st=][rep st=]
+  L: Skor sembilan butir pernyataan budaya organisasi
+  R: Nilai dan keyakinan yang dinyatakan
+--- idx 149  [live st=][rep st=]
+  L: Nilai dan keyakinan yang dinyatakan
+  R: Penerapan nilai pelayanan ketika menjalankan tugas
+--- idx 150  [live st=][rep st=]
+  L: Penerapan nilai pelayanan ketika menjalankan tugas
+  R: 10
+--- idx 151  [live st=][rep st=]
+  L: 10
+  R: Likert 1–5
+--- idx 152  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 153  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 11
+--- idx 154  [live st=][rep st=]
+  L: 11
+  R: Budaya Organisasi (X2)
+--- idx 155  [live st=][rep st=]
+  L: Budaya Organisasi (X2)
+  R: Skor sembilan butir pernyataan budaya organisasi
+--- idx 156  [live st=][rep st=]
+  L: Skor sembilan butir pernyataan budaya organisasi
+  R: Nilai dan keyakinan yang dinyatakan
+--- idx 157  [live st=][rep st=]
+  L: Nilai dan keyakinan yang dinyatakan
+  R: Penerapan nilai ketelitian dan tanggung jawab dalam bekerja
+--- idx 158  [live st=][rep st=]
+  L: Penerapan nilai ketelitian dan tanggung jawab dalam bekerja
+  R: 11
+--- idx 159  [live st=][rep st=]
+  L: 11
+  R: Likert 1–5
+--- idx 160  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 161  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 12
+--- idx 162  [live st=][rep st=]
+  L: 12
+  R: Budaya Organisasi (X2)
+--- idx 163  [live st=][rep st=]
+  L: Budaya Organisasi (X2)
+  R: Skor sembilan butir pernyataan budaya organisasi
+--- idx 164  [live st=][rep st=]
+  L: Skor sembilan butir pernyataan budaya organisasi
+  R: Asumsi dasar
+--- idx 165  [live st=][rep st=]
+  L: Asumsi dasar
+  R: Kesepahaman tentang arti penting kerja sama dalam organisasi
+--- idx 166  [live st=][rep st=]
+  L: Kesepahaman tentang arti penting kerja sama dalam organisasi
+  R: 12
+--- idx 167  [live st=][rep st=]
+  L: 12
+  R: Likert 1–5
+--- idx 168  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 169  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 13
+--- idx 170  [live st=][rep st=]
+  L: 13
+  R: Budaya Organisasi (X2)
+--- idx 171  [live st=][rep st=]
+  L: Budaya Organisasi (X2)
+  R: Skor sembilan butir pernyataan budaya organisasi
+--- idx 172  [live st=][rep st=]
+  L: Skor sembilan butir pernyataan budaya organisasi
+  R: Asumsi dasar
+--- idx 173  [live st=][rep st=]
+  L: Asumsi dasar
+  R: Kesamaan pemahaman tentang tanggung jawab pegawai
+--- idx 174  [live st=][rep st=]
+  L: Kesamaan pemahaman tentang tanggung jawab pegawai
+  R: 13
+--- idx 175  [live st=][rep st=]
+  L: 13
+  R: Likert 1–5
+--- idx 176  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 177  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 14
+--- idx 178  [live st=][rep st=]
+  L: 14
+  R: Budaya Organisasi (X2)
+--- idx 179  [live st=][rep st=]
+  L: Budaya Organisasi (X2)
+  R: Skor sembilan butir pernyataan budaya organisasi
+--- idx 180  [live st=][rep st=]
+  L: Skor sembilan butir pernyataan budaya organisasi
+  R: Asumsi dasar
+--- idx 181  [live st=][rep st=]
+  L: Asumsi dasar
+  R: Kesamaan pandangan mengenai pelayanan dan hubungan kerja
+--- idx 182  [live st=][rep st=]
+  L: Kesamaan pandangan mengenai pelayanan dan hubungan kerja
+  R: 14
+--- idx 183  [live st=][rep st=]
+  L: 14
+  R: Likert 1–5
+--- idx 184  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 185  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 15
+--- idx 186  [live st=][rep st=]
+  L: 15
+  R: Budaya Organisasi (X2)
+--- idx 187  [live st=][rep st=]
+  L: Budaya Organisasi (X2)
+  R: Skor sembilan butir pernyataan budaya organisasi
+--- idx 188  [live st=][rep st=]
+  L: Skor sembilan butir pernyataan budaya organisasi
+  R: Asumsi dasar
+--- idx 189  [live st=][rep st=]
+  L: Asumsi dasar
+  R: Sikap terbuka anggota organisasi terhadap perubahan
+--- idx 190  [live st=][rep st=]
+  L: Sikap terbuka anggota organisasi terhadap perubahan
+  R: 15
+--- idx 191  [live st=][rep st=]
+  L: 15
+  R: Likert 1–5
+--- idx 192  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 193  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 16
+--- idx 194  [live st=][rep st=]
+  L: 16
+  R: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+--- idx 195  [live st=][rep st=]
+  L: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+  R: Skor sebelas butir pernyataan kinerja pegawai
+--- idx 196  [live st=][rep st=]
+  L: Skor sebelas butir pernyataan kinerja pegawai
+  R: Mutu hasil kerja
+--- idx 197  [live st=][rep st=]
+  L: Mutu hasil kerja
+  R: Ketelitian ketika menuntaskan pekerjaan
+--- idx 198  [live st=][rep st=]
+  L: Ketelitian ketika menuntaskan pekerjaan
+  R: 16
+--- idx 199  [live st=][rep st=]
+  L: 16
+  R: Likert 1–5
+--- idx 200  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 201  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 17
+--- idx 202  [live st=][rep st=]
+  L: 17
+  R: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+--- idx 203  [live st=][rep st=]
+  L: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+  R: Skor sebelas butir pernyataan kinerja pegawai
+--- idx 204  [live st=][rep st=]
+  L: Skor sebelas butir pernyataan kinerja pegawai
+  R: Mutu hasil kerja
+--- idx 205  [live st=][rep st=]
+  L: Mutu hasil kerja
+  R: Kerapian hasil kerja
+--- idx 206  [live st=][rep st=]
+  L: Kerapian hasil kerja
+  R: 17
+--- idx 207  [live st=][rep st=]
+  L: 17
+  R: Likert 1–5
+--- idx 208  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 209  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 18
+--- idx 210  [live st=][rep st=]
+  L: 18
+  R: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+--- idx 211  [live st=][rep st=]
+  L: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+  R: Skor sebelas butir pernyataan kinerja pegawai
+--- idx 212  [live st=][rep st=]
+  L: Skor sebelas butir pernyataan kinerja pegawai
+  R: Mutu hasil kerja
+--- idx 213  [live st=][rep st=]
+  L: Mutu hasil kerja
+  R: Tingkat kesalahan pada hasil kerja
+--- idx 214  [live st=][rep st=]
+  L: Tingkat kesalahan pada hasil kerja
+  R: 18
+--- idx 215  [live st=][rep st=]
+  L: 18
+  R: Likert 1–5
+--- idx 216  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 217  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 19
+--- idx 218  [live st=][rep st=]
+  L: 19
+  R: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+--- idx 219  [live st=][rep st=]
+  L: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+  R: Skor sebelas butir pernyataan kinerja pegawai
+--- idx 220  [live st=][rep st=]
+  L: Skor sebelas butir pernyataan kinerja pegawai
+  R: Jumlah hasil kerja
+--- idx 221  [live st=][rep st=]
+  L: Jumlah hasil kerja
+  R: Banyaknya pekerjaan yang berhasil diselesaikan
+--- idx 222  [live st=][rep st=]
+  L: Banyaknya pekerjaan yang berhasil diselesaikan
+  R: 19
+--- idx 223  [live st=][rep st=]
+  L: 19
+  R: Likert 1–5
+--- idx 224  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 225  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 20
+--- idx 226  [live st=][rep st=]
+  L: 20
+  R: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+--- idx 227  [live st=][rep st=]
+  L: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+  R: Skor sebelas butir pernyataan kinerja pegawai
+--- idx 228  [live st=][rep st=]
+  L: Skor sebelas butir pernyataan kinerja pegawai
+  R: Jumlah hasil kerja
+--- idx 229  [live st=][rep st=]
+  L: Jumlah hasil kerja
+  R: Pencapaian sasaran jumlah pekerjaan
+--- idx 230  [live st=][rep st=]
+  L: Pencapaian sasaran jumlah pekerjaan
+  R: 20
+--- idx 231  [live st=][rep st=]
+  L: 20
+  R: Likert 1–5
+--- idx 232  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 233  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 21
+--- idx 234  [live st=][rep st=]
+  L: 21
+  R: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+--- idx 235  [live st=][rep st=]
+  L: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+  R: Skor sebelas butir pernyataan kinerja pegawai
+--- idx 236  [live st=][rep st=]
+  L: Skor sebelas butir pernyataan kinerja pegawai
+  R: Ketepatan waktu
+--- idx 237  [live st=][rep st=]
+  L: Ketepatan waktu
+  R: Pekerjaan selesai sesuai tenggat
+--- idx 238  [live st=][rep st=]
+  L: Pekerjaan selesai sesuai tenggat
+  R: 21
+--- idx 239  [live st=][rep st=]
+  L: 21
+  R: Likert 1–5
+--- idx 240  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 241  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 22
+--- idx 242  [live st=][rep st=]
+  L: 22
+  R: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+--- idx 243  [live st=][rep st=]
+  L: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+  R: Skor sebelas butir pernyataan kinerja pegawai
+--- idx 244  [live st=][rep st=]
+  L: Skor sebelas butir pernyataan kinerja pegawai
+  R: Ketepatan waktu
+--- idx 245  [live st=][rep st=]
+  L: Ketepatan waktu
+  R: Ketepatan waktu penyerahan hasil kerja
+--- idx 246  [live st=][rep st=]
+  L: Ketepatan waktu penyerahan hasil kerja
+  R: 22
+--- idx 247  [live st=][rep st=]
+  L: 22
+  R: Likert 1–5
+--- idx 248  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 249  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 23
+--- idx 250  [live st=][rep st=]
+  L: 23
+  R: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+--- idx 251  [live st=][rep st=]
+  L: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+  R: Skor sebelas butir pernyataan kinerja pegawai
+--- idx 252  [live st=][rep st=]
+  L: Skor sebelas butir pernyataan kinerja pegawai
+  R: Kehadiran
+--- idx 253  [live st=][rep st=]
+  L: Kehadiran
+  R: Keteraturan hadir menurut jadwal kerja
+--- idx 254  [live st=][rep st=]
+  L: Keteraturan hadir menurut jadwal kerja
+  R: 23
+--- idx 255  [live st=][rep st=]
+  L: 23
+  R: Likert 1–5
+--- idx 256  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 257  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 24
+--- idx 258  [live st=][rep st=]
+  L: 24
+  R: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+--- idx 259  [live st=][rep st=]
+  L: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+  R: Skor sebelas butir pernyataan kinerja pegawai
+--- idx 260  [live st=][rep st=]
+  L: Skor sebelas butir pernyataan kinerja pegawai
+  R: Kehadiran
+--- idx 261  [live st=][rep st=]
+  L: Kehadiran
+  R: Pemenuhan kewajiban kehadiran saat bertugas
+--- idx 262  [live st=][rep st=]
+  L: Pemenuhan kewajiban kehadiran saat bertugas
+  R: 24
+--- idx 263  [live st=][rep st=]
+  L: 24
+  R: Likert 1–5
+--- idx 264  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 265  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 25
+--- idx 266  [live st=][rep st=]
+  L: 25
+  R: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+--- idx 267  [live st=][rep st=]
+  L: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+  R: Skor sebelas butir pernyataan kinerja pegawai
+--- idx 268  [live st=][rep st=]
+  L: Skor sebelas butir pernyataan kinerja pegawai
+  R: Kemampuan bekerja sama
+--- idx 269  [live st=][rep st=]
+  L: Kemampuan bekerja sama
+  R: Koordinasi dengan rekan kerja untuk menyelesaikan tugas
+--- idx 270  [live st=][rep st=]
+  L: Koordinasi dengan rekan kerja untuk menyelesaikan tugas
+  R: 25
+--- idx 271  [live st=][rep st=]
+  L: 25
+  R: Likert 1–5
+--- idx 272  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 273  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 26
+--- idx 274  [live st=][rep st=]
+  L: 26
+  R: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+--- idx 275  [live st=][rep st=]
+  L: Kinerja Pegawai Dinas Pendidikan Kota Medan (Y)
+  R: Skor sebelas butir pernyataan kinerja pegawai
+--- idx 276  [live st=][rep st=]
+  L: Skor sebelas butir pernyataan kinerja pegawai
+  R: Kemampuan bekerja sama
+--- idx 277  [live st=][rep st=]
+  L: Kemampuan bekerja sama
+  R: Kesediaan mendukung kelancaran pekerjaan bersama
+--- idx 278  [live st=][rep st=]
+  L: Kesediaan mendukung kelancaran pekerjaan bersama
+  R: 26
+--- idx 279  [live st=][rep st=]
+  L: 26
+  R: Likert 1–5
+--- idx 280  [live st=][rep st=]
+  L: Likert 1–5
+  R: Dikembangkan peneliti dari Deikme (2013)
+--- idx 281  [live st=][rep st=]
+  L: Dikembangkan peneliti dari Deikme (2013)
+  R: 
+--- idx 282  [live st=][rep st=Heading2]
+  L: 
+  R: Lampiran 2  Pernyataan Kuisioner
+--- idx 283  [live st=Heading2][rep st=]
+  L: Lampiran 2  Pernyataan Kuisioner
+  R: Setiap pernyataan berikut dijawab berdasarkan pengalaman kerja dengan skala Likert: 1 = Sangat Tidak Setuju, 2 = Tidak Setuju, 3 = Netral, 4 = Setuju, dan 5 = Sangat Setuju.
+--- idx 284  [live st=][rep st=Heading3]
+  L: Setiap pernyataan berikut dijawab berdasarkan pengalaman kerja dengan skala Likert: 1 = Sangat Tidak Setuju, 2 = Tidak Setuju, 3 = Netral, 4 = Setuju, dan 5 = Sangat Setuju.
+  R: L2.1  Variabel X1 (Motivasi Kerja)
+--- idx 285  [live st=Heading3][rep st=Heading4]
+  L: L2.1  Variabel X1 (Motivasi Kerja)
+  R: L2.1.1  Intensitas
+--- idx 286  [live st=Heading4][rep st=ListParagraph]
+  L: L2.1.1  Intensitas
+  R: Saya mencurahkan usaha dengan sungguh-sungguh untuk menyelesaikan pekerjaan.
+--- idx 287  [live st=ListParagraph][rep st=ListParagraph]
+  L: Saya mencurahkan usaha dengan sungguh-sungguh untuk menyelesaikan pekerjaan.
+  R: Saya memiliki energi yang cukup untuk menjalankan tugas selama jam kerja.
+--- idx 288  [live st=ListParagraph][rep st=Heading4]
+  L: Saya memiliki energi yang cukup untuk menjalankan tugas selama jam kerja.
+  R: L2.1.2  Arah
+--- idx 289  [live st=Heading4][rep st=ListParagraph]
+  L: L2.1.2  Arah
+  R: Saya mengarahkan usaha kerja sesuai dengan sasaran yang telah ditetapkan.
+--- idx 290  [live st=ListParagraph][rep st=ListParagraph]
+  L: Saya mengarahkan usaha kerja sesuai dengan sasaran yang telah ditetapkan.
+  R: Saya memprioritaskan tugas dan tanggung jawab pekerjaan dalam kegiatan sehari-hari.
+--- idx 291  [live st=ListParagraph][rep st=Heading4]
+  L: Saya memprioritaskan tugas dan tanggung jawab pekerjaan dalam kegiatan sehari-hari.
+  R: L2.1.3  Ketekunan
+--- idx 292  [live st=Heading4][rep st=ListParagraph]
+  L: L2.1.3  Ketekunan
+  R: Saya tetap berusaha menyelesaikan pekerjaan ketika menghadapi kesulitan.
+--- idx 293  [live st=ListParagraph][rep st=ListParagraph]
+  L: Saya tetap berusaha menyelesaikan pekerjaan ketika menghadapi kesulitan.
+  R: Saya konsisten menuntaskan tugas yang menjadi tanggung jawab saya.
+--- idx 294  [live st=ListParagraph][rep st=Heading3]
+  L: Saya konsisten menuntaskan tugas yang menjadi tanggung jawab saya.
+  R: L2.2  Variabel X2 (Budaya Organisasi)
+--- idx 295  [live st=Heading3][rep st=Heading4]
+  L: L2.2  Variabel X2 (Budaya Organisasi)
+  R: L2.2.1  Artefak
+--- idx 296  [live st=Heading4][rep st=ListParagraph]
+  L: L2.2.1  Artefak
+  R: Tata ruang dan simbol organisasi di tempat kerja saya disajikan dengan jelas.
+--- idx 297  [live st=ListParagraph][rep st=ListParagraph]
+  L: Tata ruang dan simbol organisasi di tempat kerja saya disajikan dengan jelas.
+  R: Pegawai di lingkungan kerja saya menjalankan tata cara dan kebiasaan kerja bersama.
+--- idx 298  [live st=ListParagraph][rep st=Heading4]
+  L: Pegawai di lingkungan kerja saya menjalankan tata cara dan kebiasaan kerja bersama.
+  R: L2.2.2  Nilai dan keyakinan yang dinyatakan
+--- idx 299  [live st=Heading4][rep st=ListParagraph]
+  L: L2.2.2  Nilai dan keyakinan yang dinyatakan
+  R: Organisasi menyampaikan nilai-nilai kerja dengan jelas kepada para pegawai.
+--- idx 300  [live st=ListParagraph][rep st=ListParagraph]
+  L: Organisasi menyampaikan nilai-nilai kerja dengan jelas kepada para pegawai.
+  R: Saya menerapkan nilai pelayanan ketika menjalankan tugas.
+--- idx 301  [live st=ListParagraph][rep st=ListParagraph]
+  L: Saya menerapkan nilai pelayanan ketika menjalankan tugas.
+  R: Saya menerapkan ketelitian dan tanggung jawab dalam menyelesaikan pekerjaan.
+--- idx 302  [live st=ListParagraph][rep st=Heading4]
+  L: Saya menerapkan ketelitian dan tanggung jawab dalam menyelesaikan pekerjaan.
+  R: L2.2.3  Asumsi dasar
+--- idx 303  [live st=Heading4][rep st=ListParagraph]
+  L: L2.2.3  Asumsi dasar
+  R: Saya memahami pentingnya kerja sama dalam mencapai tujuan organisasi.
+--- idx 304  [live st=ListParagraph][rep st=ListParagraph]
+  L: Saya memahami pentingnya kerja sama dalam mencapai tujuan organisasi.
+  R: Saya memiliki pemahaman yang sama dengan rekan kerja mengenai tanggung jawab pegawai.
+--- idx 305  [live st=ListParagraph][rep st=ListParagraph]
+  L: Saya memiliki pemahaman yang sama dengan rekan kerja mengenai tanggung jawab pegawai.
+  R: Saya memiliki pandangan yang sejalan dengan rekan kerja mengenai pelayanan dan hubungan kerja.
+--- idx 306  [live st=ListParagraph][rep st=ListParagraph]
+  L: Saya memiliki pandangan yang sejalan dengan rekan kerja mengenai pelayanan dan hubungan kerja.
+  R: Saya bersikap terbuka terhadap perubahan yang berkaitan dengan pekerjaan dan organisasi.
+--- idx 307  [live st=ListParagraph][rep st=Heading3]
+  L: Saya bersikap terbuka terhadap perubahan yang berkaitan dengan pekerjaan dan organisasi.
+  R: L2.3  Variabel Y (Kinerja Pegawai Dinas Pendidikan Kota Medan)
+--- idx 308  [live st=Heading3][rep st=Heading4]
+  L: L2.3  Variabel Y (Kinerja Pegawai Dinas Pendidikan Kota Medan)
+  R: L2.3.1  Mutu hasil kerja
+--- idx 309  [live st=Heading4][rep st=ListParagraph]
+  L: L2.3.1  Mutu hasil kerja
+  R: Saya menyelesaikan pekerjaan dengan teliti.
+--- idx 310  [live st=ListParagraph][rep st=ListParagraph]
+  L: Saya menyelesaikan pekerjaan dengan teliti.
+  R: Saya menyusun hasil kerja dengan rapi.
+--- idx 311  [live st=ListParagraph][rep st=ListParagraph]
+  L: Saya menyusun hasil kerja dengan rapi.
+  R: Saya menghasilkan pekerjaan dengan tingkat kesalahan yang rendah.
+--- idx 312  [live st=ListParagraph][rep st=Heading4]
+  L: Saya menghasilkan pekerjaan dengan tingkat kesalahan yang rendah.
+  R: L2.3.2  Jumlah hasil kerja
+--- idx 313  [live st=Heading4][rep st=ListParagraph]
+  L: L2.3.2  Jumlah hasil kerja
+  R: Saya menyelesaikan jumlah pekerjaan sesuai beban tugas yang diberikan.
+--- idx 314  [live st=ListParagraph][rep st=ListParagraph]
+  L: Saya menyelesaikan jumlah pekerjaan sesuai beban tugas yang diberikan.
+  R: Saya mencapai sasaran jumlah pekerjaan yang telah ditetapkan.
+--- idx 315  [live st=ListParagraph][rep st=Heading4]
+  L: Saya mencapai sasaran jumlah pekerjaan yang telah ditetapkan.
+  R: L2.3.3  Ketepatan waktu
+--- idx 316  [live st=Heading4][rep st=ListParagraph]
+  L: L2.3.3  Ketepatan waktu
+  R: Saya menyelesaikan pekerjaan sesuai tenggat waktu yang ditetapkan.
+--- idx 317  [live st=ListParagraph][rep st=ListParagraph]
+  L: Saya menyelesaikan pekerjaan sesuai tenggat waktu yang ditetapkan.
+  R: Saya menyerahkan hasil kerja tepat waktu.
+--- idx 318  [live st=ListParagraph][rep st=Heading4]
+  L: Saya menyerahkan hasil kerja tepat waktu.
+  R: L2.3.4  Kehadiran
+--- idx 319  [live st=Heading4][rep st=ListParagraph]
+  L: L2.3.4  Kehadiran
+  R: Saya hadir bekerja secara teratur sesuai jadwal kerja.
+--- idx 320  [live st=ListParagraph][rep st=ListParagraph]
+  L: Saya hadir bekerja secara teratur sesuai jadwal kerja.
+  R: Saya memenuhi kewajiban kehadiran selama bertugas.
+--- idx 321  [live st=ListParagraph][rep st=Heading4]
+  L: Saya memenuhi kewajiban kehadiran selama bertugas.
+  R: L2.3.5  Kemampuan bekerja sama
+--- idx 322  [live st=Heading4][rep st=ListParagraph]
+  L: L2.3.5  Kemampuan bekerja sama
+  R: Saya berkoordinasi dengan rekan kerja untuk menyelesaikan tugas.
+--- idx 323  [live st=ListParagraph][rep st=ListParagraph]
+  L: Saya berkoordinasi dengan rekan kerja untuk menyelesaikan tugas.
+  R: Saya bersedia mendukung kelancaran pekerjaan bersama.
+--- idx 324  [live st=ListParagraph][rep st=undefined]
+  L: Saya bersedia mendukung kelancaran pekerjaan bersama.
+  R: (HABIS)

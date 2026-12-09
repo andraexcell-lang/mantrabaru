@@ -1,0 +1,848 @@
+{
+  "judul": "Studio | Mantra Riset",
+  "heading": [
+    {
+      "tag": "H1",
+      "id": "",
+      "cls": "mx-auto mt-4 max-w-xl font-heading text-xl uppercase leading",
+      "teks": "PENGARUH MOTIVASI KERJA DAN BUDAYA ORGANISASI TERHADAP KINERJA PEGAWAI DINAS PENDIDIKAN KOTA MEDAN"
+    },
+    {
+      "tag": "H2",
+      "id": "",
+      "cls": "mb-4 text-center font-heading text-lg uppercase text-brand-d",
+      "teks": "KATA PENGANTAR"
+    },
+    {
+      "tag": "H2",
+      "id": "",
+      "cls": "mb-4 text-center font-heading text-lg uppercase text-brand-d",
+      "teks": "LEMBAR PERSETUJUAN"
+    },
+    {
+      "tag": "H2",
+      "id": "",
+      "cls": "mb-4 text-center font-heading text-lg uppercase text-brand-d",
+      "teks": "LEMBAR PENGESAHAN"
+    },
+    {
+      "tag": "H2",
+      "id": "",
+      "cls": "mb-4 text-center font-heading text-lg uppercase text-brand-d",
+      "teks": "LEMBAR PERNYATAAN KEASLIAN"
+    },
+    {
+      "tag": "H2",
+      "id": "",
+      "cls": "mb-4 text-center font-heading text-lg uppercase text-brand-d",
+      "teks": "ABSTRAK"
+    },
+    {
+      "tag": "H2",
+      "id": "",
+      "cls": "mb-4 text-center font-heading text-lg uppercase text-brand-d",
+      "teks": "ABSTRACT"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "mt-2 font-heading text-lg text-brand-dark",
+      "teks": "Selamat! Penelitian Anda sudah selesai 🎓✨"
+    },
+    {
+      "tag": "H2",
+      "id": "",
+      "cls": "mb-4 text-center font-heading text-lg uppercase text-brand-d",
+      "teks": "BAB I PENDAHULUAN"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "1.1 Latar Belakang"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "1.2 Identifikasi Masalah"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "1.3 Rumusan Masalah"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "1.4 Tujuan Penelitian"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "1.5 Manfaat Penelitian"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "1.6 Batasan Masalah"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "1.7 Sistematika Penulisan"
+    },
+    {
+      "tag": "H2",
+      "id": "",
+      "cls": "mb-4 text-center font-heading text-lg uppercase text-brand-d",
+      "teks": "BAB II TINJAUAN PUSTAKA"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "2.1 Landasan Teori"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "2.2 Kerangka Teori"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "2.3 Hubungan Antar Variabel"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "2.4 Penelitian Terdahulu"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "2.5 Kerangka Berpikir"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "2.6 Hipotesis"
+    },
+    {
+      "tag": "H2",
+      "id": "",
+      "cls": "mb-4 text-center font-heading text-lg uppercase text-brand-d",
+      "teks": "BAB III METODOLOGI"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "3.1 Jenis & Desain Penelitian"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "3.2 Populasi & Sampel"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "3.3 Definisi Operasional"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "3.4 Teknik Pengumpulan Data"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "3.5 Teknik Analisis Data"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "3.6 Jadwal Penelitian"
+    },
+    {
+      "tag": "H2",
+      "id": "",
+      "cls": "mb-4 text-center font-heading text-lg uppercase text-brand-d",
+      "teks": "BAB IV HASIL PENELITIAN DAN PEMBAHASAN"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "4.1 Gambaran Umum Objek Penelitian"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "4.2 Hasil Penelitian"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "4.3 Pembahasan"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "4.4 Implikasi"
+    },
+    {
+      "tag": "H2",
+      "id": "",
+      "cls": "mb-4 text-center font-heading text-lg uppercase text-brand-d",
+      "teks": "BAB V PENUTUP"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "5.1 Simpulan"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "5.2 Saran"
+    },
+    {
+      "tag": "H2",
+      "id": "",
+      "cls": "mb-4 text-center font-heading text-lg uppercase text-brand-d",
+      "teks": "DAFTAR PUSTAKA"
+    },
+    {
+      "tag": "H2",
+      "id": "",
+      "cls": "mb-4 text-center font-heading text-lg uppercase text-brand-d",
+      "teks": "LAMPIRAN"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "6.1 Kisi-Kisi Penelitian"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "flex-1 font-semibold text-brand-dark lg:font-bold",
+      "teks": "6.2 Pernyataan Kuisioner"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "font-heading text-lg text-brand-dark",
+      "teks": "⚠️ Perhatian"
+    },
+    {
+      "tag": "H2",
+      "id": "",
+      "cls": "flex items-center gap-2 font-heading text-lg text-brand-dark",
+      "teks": "✅ Pemeliharaan Selesai"
+    },
+    {
+      "tag": "H3",
+      "id": "",
+      "cls": "font-heading text-lg text-brand-dark",
+      "teks": "Scan untuk Bayar (QRIS)"
+    }
+  ],
+  "kelas": [
+    [
+      "border",
+      749
+    ],
+    [
+      "border-brand-dark/30",
+      639
+    ],
+    [
+      "align-top",
+      639
+    ],
+    [
+      "font-semibold",
+      585
+    ],
+    [
+      "py-1",
+      487
+    ],
+    [
+      "px-2",
+      415
+    ],
+    [
+      "px-1",
+      346
+    ],
+    [
+      "py-0.5",
+      314
+    ],
+    [
+      "break-words",
+      312
+    ],
+    [
+      "sm:text-justify",
+      308
+    ],
+    [
+      "rounded",
+      261
+    ],
+    [
+      "text-brand-blue",
+      250
+    ],
+    [
+      "lucide",
+      249
+    ],
+    [
+      "items-center",
+      230
+    ],
+    [
+      "text-brand-dark",
+      226
+    ],
+    [
+      "text-xs",
+      202
+    ],
+    [
+      "shrink-0",
+      174
+    ],
+    [
+      "font-sans",
+      159
+    ],
+    [
+      "underline",
+      155
+    ],
+    [
+      "bg-brand-blue/10",
+      154
+    ],
+    [
+      "inline-flex",
+      153
+    ],
+    [
+      "decoration-dotted",
+      153
+    ],
+    [
+      "underline-offset-2",
+      153
+    ],
+    [
+      "px-0.5",
+      152
+    ],
+    [
+      "hover:bg-brand-blue/20",
+      152
+    ],
+    [
+      "gap-1",
+      145
+    ],
+    [
+      "text-sm",
+      136
+    ],
+    [
+      "size-4",
+      134
+    ],
+    [
+      "flex",
+      131
+    ],
+    [
+      "transition-opacity",
+      102
+    ],
+    [
+      "focus-visible:opacity-100",
+      101
+    ],
+    [
+      "[@media(hover:hover)]:opacity-0",
+      101
+    ],
+    [
+      "[@media(hover:hover)]:group-hover:opacity-100",
+      101
+    ],
+    [
+      "text-left",
+      98
+    ],
+    [
+      "rounded-md",
+      90
+    ],
+    [
+      "transition-colors",
+      83
+    ],
+    [
+      "border-brand-dark/40",
+      83
+    ],
+    [
+      "leading-relaxed",
+      78
+    ],
+    [
+      "px-1.5",
+      76
+    ],
+    [
+      "hidden",
+      74
+    ],
+    [
+      "px-3",
+      73
+    ],
+    [
+      "gap-2",
+      71
+    ],
+    [
+      "text-muted-fg",
+      70
+    ],
+    [
+      "whitespace-nowrap",
+      65
+    ],
+    [
+      "lucide-external-link",
+      62
+    ],
+    [
+      "hover:underline",
+      62
+    ],
+    [
+      "size-3",
+      62
+    ],
+    [
+      "italic",
+      61
+    ],
+    [
+      "ml-1",
+      61
+    ],
+    [
+      "sm:inline",
+      47
+    ],
+    [
+      "hover:bg-secondary",
+      43
+    ],
+    [
+      "font-medium",
+      43
+    ],
+    [
+      "flex-1",
+      42
+    ],
+    [
+      "w-full",
+      42
+    ],
+    [
+      "py-2",
+      40
+    ],
+    [
+      "lg:font-bold",
+      40
+    ],
+    [
+      "size-5",
+      38
+    ],
+    [
+      "text-muted",
+      38
+    ],
+    [
+      "ease-in-out",
+      37
+    ],
+    [
+      "space-y-1",
+      37
+    ],
+    [
+      "text-center",
+      37
+    ],
+    [
+      "transition-[opacity,transform]",
+      36
+    ],
+    [
+      "duration-200",
+      36
+    ],
+    [
+      "lg:pointer-events-none",
+      36
+    ],
+    [
+      "lg:-translate-x-1",
+      36
+    ],
+    [
+      "lg:opacity-0",
+      36
+    ],
+    [
+      "hover:bg-brand-blue/5",
+      36
+    ],
+    [
+      "group",
+      35
+    ],
+    [
+      "items-start",
+      34
+    ],
+    [
+      "cursor-text",
+      33
+    ]
+  ],
+  "kandidatAkar": [
+    {
+      "tag": "DIV",
+      "cls": "flex min-h-dvh flex-col overflow-x-clip bg-surface lg:flex-row",
+      "panjang": 206003,
+      "anak": 7,
+      "teksAwal": "Dashboard AI Mantra Riset 🔥 Cek Plagiasi 🔥 HOT Proyek Penelitian Pedoman Kampus Brainstorming Judul Kelayakan Judul Te"
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex min-w-0 flex-1 flex-col",
+      "panjang": 205100,
+      "anak": 1,
+      "teksAwal": "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan SKRIPSI 5 dari 5 Bab "
+    },
+    {
+      "tag": "MAIN",
+      "cls": "flex-1 p-3 lg:p-5",
+      "panjang": 205100,
+      "anak": 1,
+      "teksAwal": "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan SKRIPSI 5 dari 5 Bab "
+    },
+    {
+      "tag": "DIV",
+      "cls": "-mx-3 -mb-3 flex min-h-dvh first:-mt-3 lg:-mx-5 lg:-mb-5 lg:first:-mt-5",
+      "panjang": 205100,
+      "anak": 3,
+      "teksAwal": "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan SKRIPSI 5 dari 5 Bab "
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex min-w-0 flex-1 flex-col overflow-x-clip",
+      "panjang": 204033,
+      "anak": 4,
+      "teksAwal": "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan · Times New Roman 12 "
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex-1 bg-surface px-2 py-3 [--hw-kanvas:#e3e6ea] sm:p-4 lg:bg-[var(--hw-kanvas)] lg:p-8 dark:[--hw-kanvas:#1c1f24]",
+      "panjang": 203263,
+      "anak": 3,
+      "teksAwal": "⚠️ Disclaimer: Hasil ini adalah DRAFT AWAL yang dibuat AI. Anda wajib mendalami, mengkritisi, memverifikasi fakta/data/r"
+    },
+    {
+      "tag": "DIV",
+      "cls": "",
+      "panjang": 202793,
+      "anak": 1,
+      "teksAwal": "SKRIPSI PENGARUH MOTIVASI KERJA DAN BUDAYA ORGANISASI TERHADAP KINERJA PEGAWAI DINAS PENDIDIKAN KOTA MEDAN Diajukan untu"
+    },
+    {
+      "tag": "DIV",
+      "cls": "mx-auto w-full max-w-3xl rounded-md bg-card p-4 font-serif shadow-soft sm:p-8 lg:max-w-[21cm] lg:rounded-[2px] lg:p-0 lg",
+      "panjang": 202793,
+      "anak": 1,
+      "teksAwal": "SKRIPSI PENGARUH MOTIVASI KERJA DAN BUDAYA ORGANISASI TERHADAP KINERJA PEGAWAI DINAS PENDIDIKAN KOTA MEDAN Diajukan untu"
+    },
+    {
+      "tag": "DIV",
+      "cls": "lg:pb-[var(--hw-bawah)] lg:pl-[var(--hw-kiri)] lg:pr-[var(--hw-kanan)] lg:pt-[var(--hw-atas)] lg:font-[family-name:var(-",
+      "panjang": 202793,
+      "anak": 17,
+      "teksAwal": "SKRIPSI PENGARUH MOTIVASI KERJA DAN BUDAYA ORGANISASI TERHADAP KINERJA PEGAWAI DINAS PENDIDIKAN KOTA MEDAN Diajukan untu"
+    }
+  ],
+  "sitasi": {
+    "jumlah": 0,
+    "contoh": []
+  },
+  "polaSitasi": {
+    "jumlah": 80,
+    "unik": [
+      "(Sabtoni et al., 2024)",
+      "(Lubis, 2022)",
+      "(Maytari et al., 2021)",
+      "(Triany et al., 2022)",
+      "(Hamzah et al., 2023)",
+      "(Agustin et al., 2026)",
+      "(Susandi et al., 2025)",
+      "(Mubarok, 2022)",
+      "(Alam, 2025)",
+      "(Sinaga et al., 2026)",
+      "(Prasetyo, 2025)",
+      "(Robbins, 2017)",
+      "(Armstrong, 2017)",
+      "(Gibson et al., 2012)",
+      "(Schein, 2010)",
+      "(Hofstede et al., 2010)",
+      "(Leleang et al., 2025)",
+      "(Oktrissyanti et al., 2025)",
+      "(Novarini et al., 2025)",
+      "(Murhan et al., 2024)",
+      "(Suranto et al., 2022)",
+      "(Nabila et al., 2024)",
+      "(Sugiyono, 2020)",
+      "(Creswell, 2017)",
+      "(Arikunto, 2019)",
+      "(Harun et al., 2023)",
+      "(Desfika et al., 2023)",
+      "(Ahyuni, 2024)",
+      "(Syahran et al., 2026)"
+    ]
+  },
+  "tabel": {
+    "jumlah": 15,
+    "contoh": [
+      {
+        "baris": 11,
+        "teksAwal": "No Nama (Tahun) Judul Hasil Gap 1 Lubis (2022) Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegawai Pada Dinas Pendapatan Daerah Kabupaten Lampung Utara Kedua variabel berpengaruh pa"
+      },
+      {
+        "baris": 3,
+        "teksAwal": "Jalur Hubungan Berpengaruh Signifikan Tidak Signifikan / Arah Berlawanan Keterangan Celah Motivasi Kerja → Kinerja Pegawai Positif: Savira dan Agustian (2026); Syah dan Ferine (2026); Rahayu et al. (2"
+      },
+      {
+        "baris": 4,
+        "teksAwal": "Variabel Definisi Konseptual Definisi Operasional Dimensi Indikator Skala Pengukuran Sumber X1: Motivasi Kerja Dorongan yang mengarahkan tindakan menuju tujuan kerja Skor enam butir pernyataan motivas"
+      },
+      {
+        "baris": 12,
+        "teksAwal": "No Kegiatan Desember 2026 Januari 2027 Februari 2027 Maret 2027 April 2027 Mei 2027 1 Penyusunan dan penyempurnaan proposal penelitian ✓ 2 Bimbingan dan revisi proposal penelitian ✓ ✓ 3 Pelaksanaan se"
+      },
+      {
+        "baris": 31,
+        "teksAwal": "Variabel Item r-hitung r-tabel Keterangan Motivasi kerja X1.1 0,691 0,187 Valid Motivasi kerja X1.2 0,709 0,187 Valid Motivasi kerja X1.3 0,732 0,187 Valid Motivasi kerja X1.4 0,682 0,187 Valid Motiva"
+      }
+    ]
+  },
+  "tombol": [
+    "Mantra Riset",
+    "Install",
+    "3 kredit",
+    "Dashboard",
+    "AI Mantra Riset",
+    "🔥 Cek Plagiasi 🔥 HOT",
+    "Proyek Penelitian",
+    "Pedoman Kampus",
+    "Brainstorming Judul",
+    "Kelayakan Judul",
+    "Temukan Novelty",
+    "Cari Artikel",
+    "Cari Ebook",
+    "Olah Data",
+    "Generate PPT",
+    "Lanjutkan Skripsi",
+    "Simulasi Sidang",
+    "Verifikasi Referensi",
+    "Lab Revisi",
+    "Rapihkan Dokumen",
+    "Parafrase",
+    "AI Writer",
+    "Mantra Word",
+    "Karil UT",
+    "Grup Diskusi",
+    "Tanya Dosen AI",
+    "Tutorial",
+    "Pembelajaran",
+    "Riwayat Kredit",
+    "Billing",
+    "Affiliate",
+    "Pengaturan",
+    "Keluar",
+    "Bab I Pendahuluan",
+    "Bab II Tinjauan Pustaka",
+    "Bab III Metodologi",
+    "Bab IV Hasil Penelitian dan Pembahasan",
+    "Bab V Penutup",
+    "Lampiran",
+    "Daftar Pustaka 61",
+    "Tambah Sitasi GRATIS",
+    "Tinjau Hasil",
+    "BAB 1 ✓",
+    "BAB 2 ✓",
+    "BAB 3 ✓",
+    "BAB 4 ✓",
+    "BAB 5 ✓",
+    "BAB 6 ✓",
+    "Pustaka (61)",
+    "Revisi",
+    "Mode Word",
+    "Unggah Artikel",
+    "Tambah Sub-bab",
+    "Prediksi Soal",
+    "Tinjau",
+    "PPT",
+    "Cek Sitasi",
+    "Unduh Word",
+    "Mode Word perlu diperbarui",
+    "Mendeley",
+    "Cek Plagiasi",
+    "Sesuaikan Skripsi",
+    "Setelan Naskah",
+    "Selengkapnya",
+    "Lihat",
+    "Perbarui abstrak",
+    "Generate Ulang Bab Ini",
+    "Buat PPT 📊",
+    "Buat Pertanyaan Sidang 🎤",
+    "Perkaya",
+    "Ringkas",
+    "Penjelasan",
+    "(Wazirman & Efendi, 2026)",
+    "(Sabtoni et al., 2024)",
+    "(Lubis, 2022)",
+    "(Savira & Agustian, 2026)",
+    "(Maytari et al., 2021)",
+    "(Triany et al., 2022)",
+    "(Hamzah et al., 2023)",
+    "(Komariah & Rosyidi, 2026)",
+    "(Agustin et al., 2026)",
+    "(Susandi et al., 2025)",
+    "(Mubarok, 2022)",
+    "(Alam, 2025)",
+    "(Sinaga et al., 2026)",
+    "(Prasetyo, 2025)",
+    "Tambah data awal",
+    "Tulis ulang Latar Belakang",
+    "(Robbins, 2017)",
+    "(Armstrong, 2017)",
+    "(Gibson et al., 2012)",
+    "(Mathis & Jackson, 2011)",
+    "(Schein, 2010)",
+    "Robbins, 2017",
+    "Gibson et al., 2012",
+    "(Hofstede et al., 2010)",
+    "Schein, 2010",
+    "(Siregar & Siagian, 2023)",
+    "(Leleang et al., 2025)",
+    "(Oktrissyanti et al., 2025)",
+    "(Novarini et al., 2025)",
+    "Ubah bagan",
+    "Djatmiko et al., 2023",
+    "Ahyuni, 2024",
+    "Hamzah et al., 2023",
+    "Halman et al., 2023",
+    "Hermananta et al. (2023)",
+    "DINARWATI (2021)",
+    "Hermananta et al., 2023",
+    "DINARWATI, 2021",
+    "Fauzi dan Indrawan (2023)",
+    "Syahran et al. (2026)",
+    "Fauzi & Indrawan, 2023",
+    "Syahran et al., 2026",
+    "Murhan et al. (2024)",
+    "(Murhan et al., 2024)",
+    "(Suyarti & Parela, 2023)",
+    "Lubis (2022)",
+    "Syauqi dan Riyadi (2023)",
+    "Leleang et al. (2025)",
+    "Bagus et al. (2024)",
+    "Ningsih dan Heryanda (2024)",
+    "Djatmiko et al. (2023)",
+    "Suyarti dan Parela (2023)",
+    "Hermayanti et al. (2026)",
+    "Yulianingsih et al. (2022)",
+    "Leleang et al., 2025",
+    "Bagus et al., 2024",
+    "Syauqi & Riyadi, 2023",
+    "Ningsih & Heryanda, 2024",
+    "(Suranto et al., 2022)",
+    "(Sulistyowati & Almaidah, 2025)",
+    "(Nabila et al., 2024)",
+    "(Sugiyono, 2020)",
+    "Creswell (2017)",
+    "Sugiyono (2020)",
+    "(Creswell, 2017)",
+    "(Arikunto, 2019)",
+    "Armstrong (2017)",
+    "Robbins (2017)",
+    "Mathis dan Jackson (2011)",
+    "Arikunto (2019)",
+    "(Harun et al., 2023)",
+    "(Dini & Deviastri, 2023)",
+    "(Desfika et al., 2023)",
+    "(Ahyuni, 2024)",
+    "Hamzah et al. (2023)",
+    "Desfika et al. (2023)",
+    "Dinarwati (2021)",
+    "Lisnayanti et al. (2025)",
+    "Dini dan Deviastri (2023)",
+    "(Syahran et al., 2026)",
+    "Schein (2010)",
+    "Unduh RIS (Mendeley/Zotero)",
+    "DOI",
+    "Cari buku",
+    "Tambah foto",
+    "Syarat, Ketentuan & Kebijakan Privasi",
+    "Saya mengerti",
+    "Mengerti"
+  ],
+  "adaKredit": true
+}

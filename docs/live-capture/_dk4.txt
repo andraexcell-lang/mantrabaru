@@ -1,0 +1,121 @@
+  560:   };
+  561: 
+  562:   tulisToc('DAFTAR ISI', 'TOC \\h \\o "1-2"', entri);
+  563:   tulisToc('DAFTAR GAMBAR', 'TOC \\c "Gambar" \\h', daftarGambar.map((x) => ({ gaya: 'TableofFigures', teks: x.teks, hal: halDari(x.teks, halamanSub.get(x.subjudul) || halamanDepan + 1) })));
+  564:   tulisToc('DAFTAR TABEL', 'TOC \\c "Tabel" \\h', daftarTabel.map((x) => ({ gaya: 'TableofFigures', teks: x.teks, hal: halDari(x.teks, halamanSub.get(x.subjudul) || halamanDepan + 1) })));
+  565: 
+  566:   body.push(sectPr({ footerId: 'rId3', mar, kertas, pageNum: '<w:pgNumType w:fmt="lowerRoman" w:start="1"/>' }));
+  567: 
+  568:   /* ---- 3. Isi naskah ---- */
+  569:   (proyek.bab || []).forEach((b) => {
+  570:     body.push(headXml(`BAB ${romawi(b.nomor)}<br/>${String(b.judul || '')}`, 'Heading1', { font, pageBreakBefore: true }));
+  571:     (b.sub || []).forEach((s, i) => {
+  572:       body.push(headXml(judulSub(s.judul), 'Heading2', { font, before: i === 0 ? 0 : 300 }));
+  573:       body.push(s.konten ? blokXml(s.konten, { font, line, indent, align: 'both', gambar, nomor: nomorBaru }) : para('(belum digenerate)', { font, line, indent, align: 'both' }));
+  574:     });
+  575:   });
+  576: 
+  577:   /* ---- 4. Daftar Pustaka ---- */
+  578:   if (jumlahRef) {
+  579:     body.push(headXml('DAFTAR PUSTAKA', 'Heading1', { font, pageBreakBefore: true }));
+  580:     if (referensiDocx) {
+  581:       referensiDocx.forEach((item) => body.push(refPara(item)));
+  582:     } else {
+  583:       referensi.forEach((r) => {
+  584:         const teks = r.teks || [r.penulis, r.tahun ? `(${r.tahun}).` : '', r.judul ? `${r.judul}.` : '', r.sumber ? `${r.sumber}.` : '', r.doi || ''].filter(Boolean).join(' ');
+  585:         body.push(para(teks, { font, line, align: 'both', after: 0, hanging: 720 }));
+  586:       });
+  587:     }
+  588:   }
+  589: 
+  590:   /* ---- 5. Lampiran ---- */
+  591:   if (lampiran.length) {
+  592:     body.push(headXml('LAMPIRAN', 'Heading1', { font, pageBreakBefore: true }));
+  593:     lampiran.forEach((s, i) => {
+  594:       const j = String(s.judul || '');
+  595:       const ml = j.match(/^6\.(\d+)\s+(.+)$/);
+  596:       const judulLampiran = ml ? `Lampiran ${ml[1]}  ${ml[2]}` : j.replace(/^(\d+(?:\.\d+)*)\s+/, '$1  ');
+  597:       body.push(headXml(judulLampiran, 'Heading2', { font, before: i === 0 ? 0 : 300 }));
+  598:       body.push(blokXml(s.konten || '', { font, line, indent, align: 'both', gambar, lampiran: true, nomor: nomorBaru }));
+  599:     });
+  600:   }
+  601: 
+  602:   body.push(sectPr({ footerId: 'rId4', mar, kertas, pageNum: '<w:pgNumType w:fmt="decimal" w:start="1"/>', akhir: true }));
+  603: 
+  604:   /* ---- Paket OOXML ---- */
+  605:   const zip = new JSZip();
+  606:   zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+  607: <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="jpeg" ContentType="image/jpeg"/>
+  608: <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  609: <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+  610: <Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>
+  611: <Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
+  612: <Override PartName="/word/footer2.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
+  613: <Override PartName="/word/footer3.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
+  614: <Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>
+  615: <Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>`);
+  616: 
+  617:   zip.file('_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+  618: <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>`);
+  619: 
+  620:   zip.file('docProps/core.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+  621: <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${esc(proyek.judul || '')}</dc:title><dc:creator>${esc(proyek.nama || '')}</dc:creator><cp:lastModifiedBy>Mantra Riset</cp:lastModifiedBy><cp:revision>${Number(versi) || 1}</cp:revision></cp:coreProperties>`);
+  622:   zip.file('docProps/app.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+  623: <Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Mantra Riset</Application></Properties>`);
+  624: 
+  625:   const relsGambarXml = relsGambar.map((g) => `<Relationship Id="${g.rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${g.target}"/>`).join('');
+  626:   const relsTautXml = relsTaut.map((u, i) => `<Relationship Id="rIdTaut${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${esc(u)}" TargetMode="External"/>`).join('');
+  627:   zip.file('word/_rels/document.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+  628: <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  629: <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+  630: <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>
+  631: <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer2.xml"/>
+  632: <Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer3.xml"/>
+  633: <Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>
+  634: ${relsGambarXml}${relsTautXml}</Relationships>`);
+  635: 
+  636:   // Definisi penomoran daftar (semua daftar live memakai format desimal "%1.").
+  637:   const absXml = daftarNomor.map((id) => `<w:abstractNum w:abstractNumId="${id}"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="680" w:hanging="340"/></w:pPr></w:lvl></w:abstractNum>`).join('');
+  638:   const numXml = daftarNomor.map((id) => `<w:num w:numId="${id}"><w:abstractNumId w:val="${id}"/></w:num>`).join('');
+  639:   zip.file('word/numbering.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+  640: <w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">${absXml}${numXml}</w:numbering>`);
+  641: 
+  642:   for (const m of media) zip.file(`word/${m.nama}`, m.buf);
+  643: 
+  644:   const footer = (isi) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+  645: <w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}"/><w:sz w:val="20"/></w:rPr></w:pPr>${isi}</w:p></w:ftr>`;
+  646:   const nomor = `<w:r><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}"/><w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>`;
+  647:   zip.file('word/footer1.xml', footer(''));
+  648:   zip.file('word/footer2.xml', footer(nomor));
+  649:   zip.file('word/footer3.xml', footer(nomor));
+  650: 
+  651:   zip.file('word/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+  652: <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  653: <w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:line="${line}" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+  654: <w:style w:type="paragraph" w:styleId="Normal" w:default="1"><w:name w:val="Normal"/><w:qFormat/></w:style>
+  655: <w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="Heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:rPr><w:color w:val="2E74B5"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:style>
+  656: <w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="Heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:rPr><w:color w:val="2E74B5"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr></w:style>
+  657: <w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="Heading 3"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:rPr><w:color w:val="1F4D78"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>
+  658: <w:style w:type="paragraph" w:styleId="Heading4"><w:name w:val="Heading 4"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:rPr><w:i/><w:iCs/><w:color w:val="2E74B5"/></w:rPr></w:style>
+  659: <w:style w:type="paragraph" w:styleId="TOC1"><w:name w:val="toc 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:spacing w:after="60" w:line="300" w:lineRule="auto"/><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="${lebarTeks}"/></w:tabs></w:pPr><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style>
+  660: <w:style w:type="paragraph" w:styleId="TOC2"><w:name w:val="toc 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:spacing w:after="40" w:line="288" w:lineRule="auto"/><w:ind w:left="567"/><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="${lebarTeks}"/></w:tabs></w:pPr><w:rPr><w:sz w:val="24"/></w:rPr></w:style>
+  661: <w:style w:type="paragraph" w:styleId="TableofFigures"><w:name w:val="table of figures"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:spacing w:after="40" w:line="288" w:lineRule="auto"/><w:ind w:left="567"/><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="${lebarTeks}"/></w:tabs></w:pPr><w:rPr><w:sz w:val="24"/></w:rPr></w:style>
+  662: <w:style w:type="paragraph" w:styleId="ListParagraph"><w:name w:val="List Paragraph"/><w:basedOn w:val="Normal"/><w:qFormat/></w:style>
+  663: <w:style w:type="paragraph" w:styleId="Caption"><w:name w:val="caption"/><w:basedOn w:val="Normal"/><w:pPr><w:jc w:val="center"/></w:pPr><w:rPr><w:i/><w:sz w:val="20"/></w:rPr></w:style>
+  664: <w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="0563C1"/><w:u w:val="single"/></w:rPr></w:style>
+  665: <w:style w:type="table" w:styleId="TableGrid"><w:name w:val="Table Grid"/><w:tblPr><w:tblBorders><w:top w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:insideH w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:insideV w:val="single" w:sz="6" w:space="0" w:color="000000"/></w:tblBorders></w:tblPr></w:style>
+  666: </w:styles>`);
+  667: 
+  668:   zip.file('word/document.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+  669: <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${body.join('')}</w:body></w:document>`);
+  670: 
+  671:   const buf = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });
+  672:   return { buf, ringkas: { depan: depan.length, bab: (proyek.bab || []).length, lampiran: lampiran.length, referensi: jumlahRef, tabel: (String(JSON.stringify(proyek)).match(/<table/gi) || []).length, bersih } };
+  673: 
+  674:   function sectPr({ footerId, mar: m, kertas: k, pageNum, akhir = false }) {
+  675:     const isi = `<w:footerReference w:type="default" r:id="${footerId}"/><w:pgSz w:w="${k.w}" w:h="${k.h}"/><w:pgMar w:top="${m.top}" w:right="${m.right}" w:bottom="${m.bottom}" w:left="${m.left}" w:header="720" w:footer="720" w:gutter="0"/>${pageNum || ''}`;
+  676:     // SectPr antara harus berada di dalam pPr sebuah paragraf; hanya bagian terakhir
+  677:     // yang boleh berdiri langsung di dalam <w:body>.
+  678:     return akhir ? `<w:sectPr>${isi}</w:sectPr>` : `<w:p><w:pPr><w:sectPr>${isi}</w:sectPr></w:pPr></w:p>`;
+  679:   }
+  680: }

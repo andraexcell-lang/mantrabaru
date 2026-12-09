@@ -1,0 +1,138 @@
+
+### KATA PENGANTAR
+  HANYA-LIVE: "Kata Pengantar"
+
+### LEMBAR PERSETUJUAN
+  HANYA-LIVE: "Lembar Persetujuan"
+
+### LEMBAR PENGESAHAN
+  HANYA-LIVE: "Lembar Pengesahan"
+
+### LEMBAR PERNYATAAN KEASLIAN
+  HANYA-LIVE: "Lembar Pernyataan Keaslian"
+
+### ABSTRAK
+  HANYA-LIVE: "Abstrak"
+
+### ABSTRACT
+  HANYA-LIVE: "Abstract | Datanya salah atau hasilnya kurang tepat? Bab ini bisa ditulis ulang dari awal. 🎉🥳🎊"
+[TIDAK-ADA-PASANGAN] Selamat! Penelitian Anda sudah selesai 🎓✨
+
+### Selamat! Penelitian Anda sudah selesai 🎓✨ (tanpa pasangan)
+  HANYA-LIVE: "Selamat! Penelitian Anda sudah selesai 🎓✨ Semua bab sudah lengkap. Lanjut siapkan presentasi atau latihan sidang? 💪"
+  HANYA-REP : ""
+
+### BAB I PENDAHULUAN
+  HANYA-LIVE: "BAB I Pendahuluan"
+  HANYA-REP : ""
+
+### 1.1 Latar Belakang
+  HANYA-LIVE: "1.1 Latar Belakang | Saran data (tidak masuk naskah) Latar belakangmu akan lebih kuat bila ditambah data tentang Dinas Pendidikan Kota Medan: capaian target kerja dan hasil penilaian kinerja pegawai (mis. SKP/KPI) beberapa periode terakhir; sebutkan sumbernya (laporan kinerja instansi atau prasurvei) dan tahunnya."
+
+### 1.2 Identifikasi Masalah
+  HANYA-LIVE: "1.2 Identifikasi Masalah"
+
+### 1.3 Rumusan Masalah
+  HANYA-LIVE: "1.3 Rumusan Masalah"
+
+### 1.4 Tujuan Penelitian
+  HANYA-LIVE: "1.4 | Penelitian Tujuan"
+
+### 1.5 Manfaat Penelitian
+  HANYA-LIVE: "1.5 Manfaat | Penelitian"
+
+### 1.6 Batasan Masalah
+  HANYA-LIVE: "1.6 Batasan Masalah"
+
+### 1.7 Sistematika Penulisan
+  HANYA-LIVE: "1.7 | Penulisan Sistematika"
+
+### BAB II TINJAUAN PUSTAKA
+  HANYA-LIVE: "BAB II Tinjauan Pustaka"
+  HANYA-REP : ""
+
+### 2.1 Landasan Teori
+  HANYA-LIVE: "2.1 Landasan Teori"
+
+### 2.2 Kerangka Teori
+  HANYA-LIVE: "2.2 Kerangka Teori"
+
+### 2.3 Hubungan Antar Variabel
+  HANYA-LIVE: "2.3 Hubungan Antar Variabel"
+
+### 2.4 Penelitian Terdahulu
+  HANYA-LIVE: "2.4 Penelitian Terdahulu"
+
+### 2.5 Kerangka Berpikir
+  HANYA-LIVE: "2.5 Kerangka Berpikir"
+
+### 2.6 Hipotesis
+  HANYA-LIVE: "2.6 | Hipotesis"
+
+### BAB III METODOLOGI
+  HANYA-LIVE: "BAB III Metodologi"
+  HANYA-REP : ""
+
+### 3.1 Jenis & Desain Penelitian
+  HANYA-LIVE: "3.1 Jenis & Desain | Penelitian"
+
+### 3.2 Populasi & Sampel
+  HANYA-LIVE: "3.2 Populasi & Sampel"
+
+### 3.3 Definisi Operasional
+  HANYA-LIVE: "3.3 | Operasional Definisi"
+
+### 3.4 Teknik Pengumpulan Data
+  HANYA-LIVE: "3.4 Teknik Pengumpulan Data"
+
+### 3.5 Teknik Analisis Data
+  HANYA-LIVE: "3.5 Teknik | Data Analisis"
+
+### 3.6 Jadwal Penelitian
+  HANYA-LIVE: "3.6 Jadwal | Penelitian"
+
+### BAB IV HASIL PENELITIAN DAN PEMBAHASAN
+  HANYA-LIVE: "BAB IV Hasil Penelitian dan Pembahasan"
+  HANYA-REP : ""
+
+### 4.1 Gambaran Umum Objek Penelitian
+  HANYA-LIVE: "4.1 Gambaran Umum Objek Penelitian"
+
+### 4.2 Hasil Penelitian
+  HANYA-LIVE: "4.2 | Penelitian Hasil"
+
+### 4.3 Pembahasan
+  HANYA-LIVE: "4.3 Pembahasan"
+
+### 4.4 Implikasi
+  HANYA-LIVE: "4.4 Implikasi"
+
+### BAB V PENUTUP
+  HANYA-LIVE: "BAB V Penutup"
+  HANYA-REP : ""
+
+### 5.1 Simpulan
+  HANYA-LIVE: "5.1 Simpulan"
+
+### 5.2 Saran
+  HANYA-LIVE: "5.2 Saran"
+
+### DAFTAR PUSTAKA
+  HANYA-LIVE: "Daftar Pustaka Setelan referensi proyek ini: asal Indonesia + Internasional · sumber Umum . Indeks Sinta/Scopus dan batas tahun berlaku untuk artikel jurnal; buku teori & metodologi tidak diindeks. | ( 2026 ). Pengaruh lingkungan kerja, budaya organisasi, pengembangan karir dan motivasi kerja terhadap kinerja pegawai pada Polres Kabupaten Labuhanbatu . Jurnal Bisnis Mahasiswa . DOI Ahyuni ( 2024 )"
+  HANYA-REP : "(2026). | lingkungan kerja, budaya organisasi, pengembangan karir dan motivasi kerja terhadap kinerja pegawai pada Polres Kabupaten Labuhanbatu. Jurnal Bisnis Mahasiswa Ahyuni (2024). Pengaruh | Palopo. Manajemen Dewantara Alam, Andi Aminullah (2025). Pengaruh Budaya Organisasi dan Kepemimpinan Transformasional terhadap Kinerja Pegawai Melalui Motivasi Kerja pada Dinas Pariwisata Kota Makassar. | "
+
+### LAMPIRAN
+  HANYA-LIVE: "Lampiran"
+  HANYA-REP : "6.1 Kisi-Kisi Penelitian Kisi-kisi penelitian berikut memetakan motivasi kerja, budaya organisasi, dan kinerja pegawai Dinas Pendidikan Kota Medan ke dalam indikator serta nomor butir pengukuran. Tabel Kisi-Kisi Penelitian No Variabel Definisi Operasional Dimensi Indikator Butir Pernyataan Skala Pengukuran Sumber 1 Motivasi Kerja (X1) Skor enam butir pernyataan motivasi kerja Intensitas Kesungguha"
+[TIDAK-ADA-PASANGAN] 6.1 Kisi-Kisi Penelitian
+
+### 6.1 Kisi-Kisi Penelitian (tanpa pasangan)
+  HANYA-LIVE: "6.1 Kisi-Kisi Penelitian Kisi-kisi penelitian berikut memetakan motivasi kerja, budaya organisasi, dan kinerja pegawai Dinas Pendidikan Kota Medan ke dalam indikator serta nomor butir pengukuran. Tabel Kisi-Kisi Penelitian No Variabel Definisi Operasional Dimensi Indikator Butir Pernyataan Skala Pengukuran Sumber 1 Motivasi Kerja (X1) Skor enam butir pernyataan motivasi kerja Intensitas Kesungguha"
+  HANYA-REP : ""
+[TIDAK-ADA-PASANGAN] 6.2 Pernyataan Kuisioner
+
+### 6.2 Pernyataan Kuisioner (tanpa pasangan)
+  HANYA-LIVE: "6.2 Pernyataan Kuisioner Setiap pernyataan berikut dijawab berdasarkan pengalaman kerja dengan skala Likert: 1 = Sangat Tidak Setuju, 2 = Tidak Setuju, 3 = Netral, 4 = Setuju, dan 5 = Sangat Setuju. 6.2.1 Variabel X1 (Motivasi Kerja) a. Intensitas Saya mencurahkan usaha dengan sungguh-sungguh untuk menyelesaikan pekerjaan. Saya memiliki energi yang cukup untuk menjalankan tugas selama jam kerja. b"
+  HANYA-REP : ""
+
+ringkas: blok hanya-live 121 | hanya-rep 15

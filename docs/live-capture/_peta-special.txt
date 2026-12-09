@@ -1,0 +1,420 @@
+#5 (kosong)
+    3:<w:pPr><w:spacing w:after="0" w:before="480" w:line="360"/><|Disusun oleh:Mahasiswa Uji Pipel
+    4:<w:pPr><w:spacing w:after="0" w:before="480" w:line="360"/><|MANAJEMENEKONOMI DAN BISNISUNIVE
+    5:<w:pPr><w:sectPr><w:footerReference w:type="default" r:id="r|
+    6:<w:pPr><w:pStyle w:val="Heading1"/></w:pPr>|KATA PENGANTAR
+    7:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Puji dan syukur penulis panjatka
+
+#23 (Kota), 2026
+    21:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Penulis menyadari bahwa skripsi 
+    22:<w:pPr><w:spacing w:before="360"/></w:pPr>|
+    23:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(Kota), 2026
+    24:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Penulis,
+    25:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+
+#24 Penulis,
+    22:<w:pPr><w:spacing w:before="360"/></w:pPr>|
+    23:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(Kota), 2026
+    24:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Penulis,
+    25:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    26:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+
+#25 (kosong)
+    23:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(Kota), 2026
+    24:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Penulis,
+    25:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    26:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    27:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Mahasiswa Uji Pipeline
+
+#26 (kosong)
+    24:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Penulis,
+    25:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    26:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    27:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Mahasiswa Uji Pipeline
+    28:<w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:p|LEMBAR PERSETUJUAN
+
+#27 Mahasiswa Uji Pipeline
+    25:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    26:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    27:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Mahasiswa Uji Pipeline
+    28:<w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:p|LEMBAR PERSETUJUAN
+    29:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Skripsi dengan judul:
+
+#33 Menyetujui,
+    31:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|yang disusun oleh Mahasiswa Uji 
+    32:<w:pPr><w:spacing w:before="360"/></w:pPr>|
+    33:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Menyetujui,
+    34:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    35:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Dosen Pembimbing
+
+#34 (kosong)
+    32:<w:pPr><w:spacing w:before="360"/></w:pPr>|
+    33:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Menyetujui,
+    34:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    35:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Dosen Pembimbing
+    36:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+
+#35 Dosen Pembimbing
+    33:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Menyetujui,
+    34:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    35:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Dosen Pembimbing
+    36:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    37:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+
+#36 (kosong)
+    34:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    35:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Dosen Pembimbing
+    36:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    37:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    38:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(...............................
+
+#37 (kosong)
+    35:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Dosen Pembimbing
+    36:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    37:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    38:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(...............................
+    39:<w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:p|LEMBAR PENGESAHAN
+
+#38 (...............................
+    36:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    37:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    38:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(...............................
+    39:<w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:p|LEMBAR PENGESAHAN
+    40:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Skripsi dengan judul:
+
+#44 Mengesahkan,
+    42:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|yang disusun oleh Mahasiswa Uji 
+    43:<w:pPr><w:spacing w:before="360"/></w:pPr>|
+    44:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Mengesahkan,
+    45:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    46:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Dosen Pembimbing
+
+#45 (kosong)
+    43:<w:pPr><w:spacing w:before="360"/></w:pPr>|
+    44:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Mengesahkan,
+    45:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    46:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Dosen Pembimbing
+    47:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+
+#46 Dosen Pembimbing
+    44:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Mengesahkan,
+    45:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    46:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Dosen Pembimbing
+    47:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    48:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+
+#47 (kosong)
+    45:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    46:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Dosen Pembimbing
+    47:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    48:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    49:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(...............................
+
+#48 (kosong)
+    46:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Dosen Pembimbing
+    47:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    48:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    49:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(...............................
+    50:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+
+#49 (...............................
+    47:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    48:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    49:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(...............................
+    50:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    51:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Mengetahui,
+
+#50 (kosong)
+    48:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    49:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(...............................
+    50:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    51:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Mengetahui,
+    52:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+
+#51 Mengetahui,
+    49:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(...............................
+    50:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    51:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Mengetahui,
+    52:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    53:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Ketua Program Studi Manajemen
+
+#52 (kosong)
+    50:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    51:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Mengetahui,
+    52:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    53:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Ketua Program Studi Manajemen
+    54:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+
+#53 Ketua Program Studi Manajemen
+    51:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Mengetahui,
+    52:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    53:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Ketua Program Studi Manajemen
+    54:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    55:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+
+#54 (kosong)
+    52:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    53:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Ketua Program Studi Manajemen
+    54:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    55:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    56:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(...............................
+
+#55 (kosong)
+    53:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Ketua Program Studi Manajemen
+    54:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    55:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    56:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(...............................
+    57:<w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:p|LEMBAR PERNYATAAN KEASLIAN
+
+#56 (...............................
+    54:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    55:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    56:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(...............................
+    57:<w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:p|LEMBAR PERNYATAAN KEASLIAN
+    58:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Yang bertanda tangan di bawah in
+
+#64 (Kota), 2026
+    62:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Dengan ini menyatakan bahwa skri
+    63:<w:pPr><w:spacing w:before="360"/></w:pPr>|
+    64:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(Kota), 2026
+    65:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Yang menyatakan,
+    66:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+
+#65 Yang menyatakan,
+    63:<w:pPr><w:spacing w:before="360"/></w:pPr>|
+    64:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(Kota), 2026
+    65:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Yang menyatakan,
+    66:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    67:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+
+#66 (kosong)
+    64:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|(Kota), 2026
+    65:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Yang menyatakan,
+    66:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    67:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    68:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Mahasiswa Uji Pipeline
+
+#67 (kosong)
+    65:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Yang menyatakan,
+    66:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    67:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    68:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Mahasiswa Uji Pipeline
+    69:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|NIM 000000000
+
+#68 Mahasiswa Uji Pipeline
+    66:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    67:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    68:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Mahasiswa Uji Pipeline
+    69:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|NIM 000000000
+    70:<w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:p|ABSTRAK
+
+#69 NIM 000000000
+    67:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|
+    68:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|Mahasiswa Uji Pipeline
+    69:<w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vA|NIM 000000000
+    70:<w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:p|ABSTRAK
+    71:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Penelitian ini bertujuan mengana
+
+#143 (kosong)
+    141:<w:pPr><w:pStyle w:val="TableofFigures"/><w:tabs><w:tab w:va|Tabel L1.1 Kisi-Kisi Penelitian9
+    142:|
+    143:<w:pPr><w:sectPr><w:footerReference w:type="default" r:id="r|
+    144:<w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:p|BAB IPendahuluan
+    145:<w:pPr><w:pStyle w:val="Heading2"/><w:spacing w:before="0"/>|1.1  Latar Belakang
+
+#340 (kosong)
+    338:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Rancangan konseptual penelitian 
+    339:<w:pPr><w:spacing w:after="40" w:before="120" w:line="360"/>|Gambar 2.1 Kerangka Teori
+    340:<w:pPr><w:spacing w:after="0" w:before="120"/><w:jc w:val="c|
+    341:<w:pPr><w:pStyle w:val="Heading2"/><w:spacing w:before="300"|2.3  Hubungan Antar Variabel
+    342:<w:pPr><w:pStyle w:val="Heading3"/><w:bidi w:val="false"/></|2.3.1  Motivasi Kerja terhadap K
+
+#414 (kosong)
+    412:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|Budaya berpengaruh; motivasi tid
+    413:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|Hasil motivasi berbeda dan ada v
+    414:<w:pPr><w:spacing w:after="60"/></w:pPr>|
+    415:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Studi pada lembaga pemerintah um
+    416:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Kajian di lembaga pendidikan mem
+
+#438 (kosong)
+    436:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|Tidak signifikan: Hutauruk et al
+    437:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|Hasil tidak konsisten (21 signif
+    438:<w:pPr><w:spacing w:after="60"/></w:pPr>|
+    439:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Sumber: Diolah dari abstrak stud
+    440:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Ketidakkonsistenan temuan pada p
+
+#448 (kosong)
+    446:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Besarnya kontribusi bersama juga
+    447:<w:pPr><w:spacing w:after="40" w:before="120" w:line="360"/>|Gambar 2.2 Kerangka Berpikir
+    448:<w:pPr><w:spacing w:after="0" w:before="120"/><w:jc w:val="c|
+    449:<w:pPr><w:pStyle w:val="Heading2"/><w:spacing w:before="300"|2.6  Hipotesis
+    450:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Hipotesis penelitian ini dirumus
+
+#474 (kosong)
+    472:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Persyaratan tersebut memastikan 
+    473:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Penelitian ini menggunakan rumus
+    474:<w:pPr><w:spacing w:after="120" w:before="120" w:line="360"/|
+    475:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Perhitungan menghasilkan nilai 1
+    476:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Penelitian ini menerapkan simple
+
+#518 (kosong)
+    516:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|Likert 1–5
+    517:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|Dikembangkan peneliti dari Deikm
+    518:<w:pPr><w:spacing w:after="60"/></w:pPr>|
+    519:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Penggunaan satu butir untuk seti
+    520:<w:pPr><w:pStyle w:val="Heading2"/><w:spacing w:before="300"|3.4  Teknik Pengumpulan Data
+
+#537 (kosong)
+    535:<w:pPr><w:pStyle w:val="Heading3"/><w:bidi w:val="false"/></|3.5.2  Uji Validitas
+    536:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Uji validitas menilai kemampuan 
+    537:<w:pPr><w:spacing w:after="120" w:before="120" w:line="360"/|
+    538:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Pada rumus tersebut, rxy menyata
+    539:<w:pPr><w:pStyle w:val="Heading3"/><w:bidi w:val="false"/></|3.5.3  Uji Reliabilitas
+
+#541 (kosong)
+    539:<w:pPr><w:pStyle w:val="Heading3"/><w:bidi w:val="false"/></|3.5.3  Uji Reliabilitas
+    540:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Uji reliabilitas memeriksa konsi
+    541:<w:pPr><w:spacing w:after="120" w:before="120" w:line="360"/|
+    542:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Simbol α menunjukkan koefisien r
+    543:<w:pPr><w:pStyle w:val="Heading3"/><w:bidi w:val="false"/></|3.5.4  Uji Asumsi Regresi
+
+#545 (kosong)
+    543:<w:pPr><w:pStyle w:val="Heading3"/><w:bidi w:val="false"/></|3.5.4  Uji Asumsi Regresi
+    544:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Uji normalitas memeriksa distrib
+    545:<w:pPr><w:spacing w:after="120" w:before="120" w:line="360"/|
+    546:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|D menyatakan selisih maksimum di
+    547:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Uji multikolinearitas memeriksa 
+
+#548 (kosong)
+    546:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|D menyatakan selisih maksimum di
+    547:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Uji multikolinearitas memeriksa 
+    548:<w:pPr><w:spacing w:after="120" w:before="120" w:line="360"/|
+    549:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Rj² menunjukkan koefisien determ
+    550:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Uji heteroskedastisitas Glejser 
+
+#551 (kosong)
+    549:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Rj² menunjukkan koefisien determ
+    550:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Uji heteroskedastisitas Glejser 
+    551:<w:pPr><w:spacing w:after="120" w:before="120" w:line="360"/|
+    552:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|e_i menunjukkan residual pengama
+    553:<w:pPr><w:pStyle w:val="Heading3"/><w:bidi w:val="false"/></|3.5.5  Regresi dan Pengujian Hip
+
+#555 (kosong)
+    553:<w:pPr><w:pStyle w:val="Heading3"/><w:bidi w:val="false"/></|3.5.5  Regresi dan Pengujian Hip
+    554:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Model regresi linear berganda me
+    555:<w:pPr><w:spacing w:after="120" w:before="120" w:line="360"/|
+    556:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Y menunjukkan kinerja pegawai Di
+    557:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Uji t menilai pengaruh parsial s
+
+#558 (kosong)
+    556:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Y menunjukkan kinerja pegawai Di
+    557:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Uji t menilai pengaruh parsial s
+    558:<w:pPr><w:spacing w:after="120" w:before="120" w:line="360"/|
+    559:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|bi menyatakan koefisien regresi 
+    560:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Uji F mengevaluasi pengaruh moti
+
+#561 (kosong)
+    559:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|bi menyatakan koefisien regresi 
+    560:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Uji F mengevaluasi pengaruh moti
+    561:<w:pPr><w:spacing w:after="120" w:before="120" w:line="360"/|
+    562:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|R² merupakan koefisien determina
+    563:<w:pPr><w:pStyle w:val="Heading3"/><w:bidi w:val="false"/></|3.5.6  Koefisien Determinasi dan
+
+#565 (kosong)
+    563:<w:pPr><w:pStyle w:val="Heading3"/><w:bidi w:val="false"/></|3.5.6  Koefisien Determinasi dan
+    564:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Koefisien determinasi menunjukka
+    565:<w:pPr><w:spacing w:after="120" w:before="120" w:line="360"/|
+    566:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|SSregresi menunjukkan jumlah kua
+    567:<w:pPr><w:pStyle w:val="Heading2"/><w:spacing w:before="300"|3.6  Jadwal Penelitian
+
+#666 (kosong)
+    664:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|
+    665:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|✓
+    666:<w:pPr><w:spacing w:after="60"/></w:pPr>|
+    667:<w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:p|BAB IVHasil Penelitian dan Pemba
+    668:<w:pPr><w:pStyle w:val="Heading2"/><w:spacing w:before="0"/>|4.1  Gambaran Umum Objek Penelit
+
+#832 (kosong)
+    830:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|0,187
+    831:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|Valid
+    832:<w:pPr><w:spacing w:after="60"/></w:pPr>|
+    833:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Sumber: Data primer diolah (2026
+    834:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Korelasi butir dengan skor total
+
+#852 (kosong)
+    850:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|0,905
+    851:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|Reliabel
+    852:<w:pPr><w:spacing w:after="60"/></w:pPr>|
+    853:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Sumber: Data primer diolah (2026
+    854:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Nilai Cronbach’s Alpha seluruh v
+
+#888 (kosong)
+    886:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|
+    887:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|
+    888:<w:pPr><w:spacing w:after="60"/></w:pPr>|
+    889:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Sumber: Data primer diolah (2026
+    890:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Rata-rata skor motivasi kerja se
+
+#905 (kosong)
+    903:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|0,337
+    904:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|Residual memenuhi kriteria norma
+    905:<w:pPr><w:spacing w:after="60"/></w:pPr>|
+    906:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Sumber: Data primer diolah (2026
+    907:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Uji multikolinearitas memeriksa 
+
+#921 (kosong)
+    919:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|1,001
+    920:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|Tidak terjadi multikolinearitas
+    921:<w:pPr><w:spacing w:after="60"/></w:pPr>|
+    922:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Sumber: Data primer diolah (2026
+    923:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Uji Glejser digunakan untuk meme
+
+#943 (kosong)
+    941:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|0,733
+    942:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|Tidak terjadi heteroskedastisita
+    943:<w:pPr><w:spacing w:after="60"/></w:pPr>|
+    944:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Sumber: Data primer diolah (2026
+    945:<w:pPr><w:pStyle w:val="Heading3"/><w:bidi w:val="false"/></|4.2.4  Hasil Regresi Linear Berg
+
+#958 (kosong)
+    956:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|0,616
+    957:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|3,711
+    958:<w:pPr><w:spacing w:after="60"/></w:pPr>|
+    959:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Sumber: Data primer diolah (2026
+    960:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Uji simultan menunjukkan nilai F
+
+#986 (kosong)
+    984:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|
+    985:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|
+    986:<w:pPr><w:spacing w:after="60"/></w:pPr>|
+    987:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Koefisien regresi memperlihatkan
+    988:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="40" w:befo|Tabel 4.9 Hasil Uji Koefisien Re
+
+#1013 (kosong)
+    1011:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|7,583
+    1012:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|&lt;0,001
+    1013:<w:pPr><w:spacing w:after="60"/></w:pPr>|
+    1014:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Sumber: Data primer diolah (2026
+    1015:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Persamaan regresi berdasarkan ko
+
+#1041 (kosong)
+    1039:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|&lt;0,001
+    1040:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|Diterima
+    1041:<w:pPr><w:spacing w:after="60"/></w:pPr>|
+    1042:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Sumber: Hamzah et al. (2023)
+    1043:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Rangkaian pengujian menunjukkan 
+
+#1045 (kosong)
+    1043:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Rangkaian pengujian menunjukkan 
+    1044:<w:pPr><w:spacing w:after="40" w:before="120" w:line="360"/>|Gambar 4.1 Hasil Penelitian
+    1045:<w:pPr><w:spacing w:after="0" w:before="120"/><w:jc w:val="c|
+    1046:<w:pPr><w:pStyle w:val="Heading2"/><w:spacing w:before="300"|4.3  Pembahasan
+    1047:<w:pPr><w:pStyle w:val="Heading3"/><w:bidi w:val="false"/></|4.3.1  Motivasi Kerja terhadap K
+
+#1388 (kosong)
+    1386:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|Likert 1–5
+    1387:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:befo|Dikembangkan peneliti dari Deikm
+    1388:<w:pPr><w:spacing w:after="60"/></w:pPr>|
+    1389:<w:pPr><w:pStyle w:val="Heading2"/><w:spacing w:before="300"|Lampiran 2  Pernyataan Kuisioner
+    1390:<w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:befor|Setiap pernyataan berikut dijawa
+

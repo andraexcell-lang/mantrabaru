@@ -1,0 +1,67 @@
+=== TTD (3 contoh) ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">(Kota), 2026</w:t></w:r></w:p> 
+
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Penulis,</w:t></w:r></w:p> 
+
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr></w:p> 
+
+=== TTD teks 5 paragraf pertama ===
+["(Kota), 2026"]
+["Penulis,"]
+[]
+[]
+["Mahasiswa Uji Pipeline"]
+=== TOC1 teks ===
+"TOC \\h \\o &quot;1-2&quot;KATA PENGANTAR || i"
+"LEMBAR PERSETUJUAN || iii"
+"LEMBAR PENGESAHAN || iv"
+"LEMBAR PERNYATAAN KEASLIAN || v"
+"ABSTRAK || vi"
+"ABSTRACT || vii"
+"DAFTAR ISI || viii"
+"DAFTAR GAMBAR || x"
+"DAFTAR TABEL || xi"
+"BAB I Pendahuluan || 1"
+"BAB II Tinjauan Pustaka || 13"
+"BAB III Metodologi || 40"
+"BAB IV Hasil Penelitian dan Pembahasan || 60"
+"BAB V Penutup || 87"
+"DAFTAR PUSTAKA || 90"
+"LAMPIRAN || 99"
+=== TOC2 teks (pertama 10) ===
+"1.1 Latar Belakang || 1"
+"1.2 Identifikasi Masalah || 8"
+"1.3 Rumusan Masalah || 9"
+"1.4 Tujuan Penelitian || 10"
+"1.5 Manfaat Penelitian || 10"
+"1.6 Batasan Masalah || 12"
+"1.7 Sistematika Penulisan || 13"
+"2.1 Landasan Teori || 14"
+"2.2 Kerangka Teori || 22"
+"2.3 Hubungan Antar Variabel || 26"
+=== TableofFigures teks ===
+"TOC \\c &quot;Gambar&quot; \\hGambar 2.1 Kerangka Teori || 26"
+"Gambar 2.2 Kerangka Berpikir || 39"
+"Gambar 4.1 Hasil Penelitian || 70"
+"TOC \\c &quot;Tabel&quot; \\hTabel 2.1 Penelitian Terdahulu || 31"
+"Tabel 2.2 Pemetaan Research Gap per Jalur Hubungan || 36"
+"Tabel 3.1 Definisi Operasional Variabel Penelitian || 48"
+"Tabel 3.2 Jadwal Penelitian || 58"
+"Tabel 4.1 Hasil Uji Validitas || 61"
+"Tabel 4.2 Hasil Uji Reliabilitas || 62"
+"Tabel 4.3 Statistik Deskriptif Variabel Penelitian || 63"
+"Tabel 4.4 Hasil Uji Normalitas Residual || 64"
+"Tabel 4.5 Hasil Uji Multikolinearitas || 65"
+"Tabel 4.6 Hasil Uji Heteroskedastisitas Glejser || 65"
+"Tabel 4.7 Model Summary Regresi || 66"
+"Tabel 4.8 Hasil Uji F || 66"
+"Tabel 4.9 Hasil Uji Koefisien Regresi || 67"
+"Tabel 4.10 Keputusan Hipotesis || 69"
+"Tabel L1.1 Kisi-Kisi Penelitian || 99"
+=== Heading1 run mentah (KATA PENGANTAR + BAB I) ===
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t xml:space="preserve">KATA PENGANTAR</w:t></w:r></w:p>
+=== Lampiran Heading2 mentah ===
+<w:p><w:pPr><w:pStyle w:val="Heading2"/><w:spacing w:before="0"/></w:pPr><w:r><w:t xml:space="preserve">Lampiran 1  Kisi-Kisi Penelitian</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/><w:spacing w:before="300"/></w:pPr><w:r><w:t xml:space="preserve">Lampiran 2  Pernyataan Kuisioner</w:t></w:r></w:p>
+=== Heading3 mentah contoh ===
+<w:p><w:pPr><w:pStyle w:val="Heading3"/><w:bidi w:val="false"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">2.1.1  Motivasi Kerja</w:t></w:r></w:p>

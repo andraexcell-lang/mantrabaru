@@ -1,0 +1,221 @@
+  340:       for (const m of html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+  341:         const t = teksPolos(m[1]);
+  342:         const mm = t.match(/^(Tabel|Gambar)\s+(.+)$/i);
+  343:         if (!mm || PROSA_CAPTION.test(mm[2])) continue;
+  344:         kejadian.push({
+  345:           idx: m.index,
+  346:           jenis: mm[1][0].toUpperCase() + mm[1].slice(1).toLowerCase(),
+  347:           isi: mm[2],
+  348:           asli: t,
+  349:           isiHtml: bersihInline(m[1]).replace(/^\s*(Tabel|Gambar)\s+/i, ''),
+  350:         });
+  351:       }
+  352:       for (const m of html.matchAll(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/gi)) {
+  353:         const t = teksPolos(m[1]);
+  354:         const mm = t.match(/^(Gambar)\s+(.+)$/i);
+  355:         if (!mm) continue;
+  356:         kejadian.push({
+  357:           idx: m.index,
+  358:           jenis: 'Gambar',
+  359:           isi: mm[2],
+  360:           asli: t,
+  361:           isiHtml: bersihInline(m[1]).replace(/^\s*(Gambar)\s+/i, ''),
+  362:         });
+  363:       }
+  364:       kejadian.sort((a, b) => a.idx - b.idx);
+  365:       for (const k of kejadian) {
+  366:         const nomor = k.jenis === 'Tabel' ? `${label}.${++nT}` : `${label}.${++nG}`;
+  367:         const teks = `${k.jenis} ${nomor} ${k.isi}`;
+  368:         peta.set(k.asli, teks);
+  369:         petaHtml.set(k.asli, `${k.jenis} ${nomor} ${k.isiHtml}`);
+  370:         (k.jenis === 'Tabel' ? daftarTabel : daftarGambar).push({ teks, subjudul });
+  371:       }
+  372:     }
+  373:   };
+  374:   for (const b of proyek.bab || []) {
+  375:     telaah((b.sub || []).map((s) => ({ konten: s.konten, subjudul: s.judul })), String(b.nomor));
+  376:   }
+  377:   const lsub = proyek.lampiran?.sub || [];
+  378:   for (let i = 0; i < lsub.length; i += 1) {
+  379:     telaah([{ konten: lsub[i].konten, subjudul: lsub[i].judul }], `L${i + 1}`);
+  380:   }
+  381:   return { peta, petaHtml, daftarTabel, daftarGambar };
+  382: }
+  383: 
+  384: /* ------------------------------ GAMBAR ------------------------------ */
+  385: // Membaca dimensi PNG dari header IHDR agar gambar tidak gepeng di Word.
+  386: function ukuranGambar(buf) {
+  387:   try {
+  388:     if (buf.length > 24 && buf.readUInt32BE(0) === 0x89504e47) {
+  389:       return { w: buf.readUInt32BE(16) || 600, h: buf.readUInt32BE(20) || 400 };
+  390:     }
+  391:   } catch { /* abaikan */ }
+  392:   return { w: 640, h: 420 };
+  393: }
+  394: 
+  395: // EMU: 9525 per piksel (96 dpi). Batas lebar area teks ± 5,5 inci.
+  396: function emuGambar(buf) {
+  397:   const { w, h } = ukuranGambar(buf);
+  398:   let cx = Math.max(1, Math.round(w * 9525));
+  399:   let cy = Math.max(1, Math.round(h * 9525));
+  400:   const maksW = 5029200;
+  401:   const maksH = 6858000;
+  402:   if (cx > maksW) { cy = Math.round((cy * maksW) / cx); cx = maksW; }
+  403:   if (cy > maksH) { cx = Math.round((cx * maksH) / cy); cy = maksH; }
+  404:   return { cx, cy };
+  405: }
+  406: 
+  407: function gambarXml(rId, cx, cy, id) {
+  408:   return `<w:p><w:pPr><w:spacing w:before="120" w:after="60" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr>`
+  409:     + `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">`
+  410:     + `<wp:extent cx="${cx}" cy="${cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/>`
+  411:     + `<wp:docPr id="${id}" name="Gambar ${id}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>`
+  412:     + `<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">`
+  413:     + `<pic:pic><pic:nvPicPr><pic:cNvPr id="${id}" name="Gambar ${id}"/><pic:cNvPicPr/></pic:nvPicPr>`
+  414:     + `<pic:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>`
+  415:     + `<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm>`
+  416:     + `<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic>`
+  417:     + `</wp:inline></w:drawing></w:r></w:p>`;
+  418: }
+  419: 
+  420: /* ---------------------------- DOKUMEN ---------------------------- */
+  421: export async function buildDocxNaskah(proyek = {}, { versi = 1, bersih = false } = {}) {
+  422:   const setelan = proyek.setelan || {};
+  423:   const font = String(setelan.font || 'Times New Roman 12').replace(/\s*\d+$/, '') || 'Times New Roman';
+  424:   const spasi = LEBIH(setelan.spasi);
+  425:   const line = Math.round(spasi * 240);
+  426:   const kertas = KERTAS[setelan.kertas] || KERTAS.A4;
+  427:   const mar = marginDari(setelan.margin);
+  428:   const lebarTeks = kertas.w - mar.left - mar.right;
+  429:   const barisPerHalaman = Math.max(18, Math.floor((kertas.h - mar.top - mar.bottom) / (line * 0.96)));
+  430:   const jenis = String(proyek.jenis || 'Skripsi').toUpperCase();
+  431:   const depan = proyek.depan?.halaman || [];
+  432:   const lampiran = proyek.lampiran?.sub || [];
+  433:   const referensi = proyek.referensi || [];
+  434:   // Daftar pustaka khusus DOCX (opsional): salinan persis struktur run dokumen
+  435:   // live (teks/italik/tautan). Bila ada, dipakai menggantikan referensi biasa
+  436:   // sehingga berkas Word identik tanpa mengubah halaman HTML.
+  437:   const referensiDocx = Array.isArray(proyek.referensiDocx) && proyek.referensiDocx.length ? proyek.referensiDocx : null;
+  438:   const jumlahRef = referensiDocx ? referensiDocx.length : referensi.length;
+  439:   // Peta nomor halaman daftar isi (opsional, agar identik dengan dokumen live).
+  440:   const petaHal = proyek.tocHalaman && typeof proyek.tocHalaman === 'object' ? proyek.tocHalaman : null;
+  441:   const halDari = (teks, cadangan) => (petaHal && petaHal[teks] != null ? String(petaHal[teks]) : cadangan);
+  442:   const indent = 720; // 1,27 cm
+  443: 
+  444:   // Registri gambar (media) + relasi rId untuk lampiran/docx.
+  445:   const media = [];
+  446:   const relsGambar = [];
+  447:   let rIdBerikut = 6; // rId1 styles, rId2-4 footer, rId5 numbering
+  448:   let idGambar = 0;
+  449:   // Registri daftar bernomor (numId 2, 3, ... seperti dokumen live).
+  450:   const daftarNomor = [];
+  451:   const nomorBaru = () => {
+  452:     const numId = daftarNomor.length + 2;
+  453:     daftarNomor.push(numId);
+  454:     return numId;
+  455:   };
+  456:   const gambar = {
+  457:     peta: new Map(),
+  458:     simpan(b64, tipe) {
+  459:       const jpg = /jpe?g/i.test(tipe || '');
+  460:       const nama = `media/image${media.length + 1}.${jpg ? 'jpg' : 'png'}`;
+  461:       const buf = Buffer.from(b64, 'base64');
+  462:       media.push({ nama, buf });
+  463:       const rId = `rId${rIdBerikut++}`;
+  464:       relsGambar.push({ rId, target: nama, tipe: jpg ? 'image/jpeg' : 'image/png' });
+  465:       return { buf, rId };
+  466:     },
+  467:     idBerikut() { idGambar += 1; return idGambar; },
+  468:   };
+  469:   const { peta, petaHtml, daftarTabel, daftarGambar } = analisisCaption(proyek);
+  470:   gambar.peta = peta;
+  471:   gambar.petaHtml = petaHtml;
+  472: 
+  473:   // Registri tautan (hyperlink) untuk daftar pustaka.
+  474:   const relsTaut = [];
+  475:   const daftarTaut = (url) => {
+  476:     let i = relsTaut.indexOf(url);
+  477:     if (i < 0) { relsTaut.push(url); i = relsTaut.length - 1; }
+  478:     return `rIdTaut${i + 1}`;
+  479:   };
+  480: 
+  481:   // Satu "run" daftar pustaka: teks biasa, miring, dan/atau tautan (hyperlink).
+  482:   const refRun = (r) => {
+  483:     const rpr = `<w:rPr>${r.link ? '<w:rStyle w:val="Hyperlink"/>' : ''}`
+  484:       + `<w:rFonts w:ascii="${font}" w:cs="${font}" w:eastAsia="${font}" w:hAnsi="${font}"/>`
+  485:       + `${r.i ? '<w:i/><w:iCs/>' : ''}<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>`;
+  486:     const isi = `<w:r>${rpr}<w:t xml:space="preserve">${esc(r.t)}</w:t></w:r>`;
+  487:     return r.link ? `<w:hyperlink r:id="${daftarTaut(r.link)}" w:history="1">${isi}</w:hyperlink>` : isi;
+  488:   };
+  489:   const refPara = (item) => `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="${line}"/>`
+  490:     + `<w:ind w:left="720" w:hanging="720"/><w:jc w:val="both"/></w:pPr>`
+  491:     + `${(item.runs || []).map(refRun).join('')}</w:p>`;
+  492: 
+  493:   const body = [];
+  494: 
+  495:   /* ---- 1. Halaman judul ---- */
+  496:   body.push(coverXml(proyek, { font, jenis }));
+  497:   body.push(sectPr({ footerId: 'rId2', mar, kertas, pageNum: '' }));
+  498: 
+  499:   /* ---- 2. Halaman depan (kata pengantar … abstract) ---- */
+  500:   depan.forEach((h, i) => {
+  501:     body.push(headXml(String(h.judul || '').toUpperCase(), 'Heading1', {
+  502:       font, pageBreakBefore: i > 0,
+  503:     }));
+  504:     body.push(blokXml(h.konten || '', { font, line, indent, align: 'both', gambar, nomor: nomorBaru }));
+  505:     const ekor = ttdEkor(h.judul, proyek, { font });
+  506:     if (ekor) body.push(ekor);
+  507:   });
+  508:   const halamanDepan = Math.max(1, depan.reduce((a, h) => a + perkiraanHalaman(h.konten, line, barisPerHalaman), 0) + depan.length);
+  509: 
+  510:   /* ---- Perkiraan halaman isi untuk daftar isi ---- */
+  511:   const struktur = [];
+  512:   (proyek.bab || []).forEach((b) => {
+  513:     const judulBab = `BAB ${romawi(b.nomor)} ${String(b.judul || '')}`;
+  514:     struktur.push({ level: 1, judul: judulBab, toc: judulBab, isi: '' });
+  515:     (b.sub || []).forEach((s) => struktur.push({ level: 2, judul: judulSub(s.judul), toc: String(s.judul || ''), isi: s.konten || '' }));
+  516:   });
+  517:   if (jumlahRef) struktur.push({ level: 1, judul: 'DAFTAR PUSTAKA', toc: 'DAFTAR PUSTAKA', isi: '' });
+  518:   if (lampiran.length) {
+  519:     struktur.push({ level: 1, judul: 'LAMPIRAN', toc: 'LAMPIRAN', isi: '' });
+  520:     lampiran.forEach((s) => {
+  521:       const j = String(s.judul || '');
+  522:       const ml = j.match(/^6\.(\d+)\s+(.+)$/);
+  523:       const toc = ml ? `Lampiran ${ml[1]} ${ml[2]}` : j;
+  524:       struktur.push({ level: 2, judul: ml ? `Lampiran ${ml[1]}  ${ml[2]}` : judulSub(j), toc, isi: s.konten || '' });
+  525:     });
+  526:   }
+  527:   let halaman = 1;
+  528:   const entriIsi = struktur.map((s) => {
+  529:     s.halaman = halaman;
+  530:     if (s.level === 1) halaman += 1;
+  531:     else halaman += perkiraanHalaman(s.isi || s.judul, line, barisPerHalaman);
+  532:     return s;
+  533:   });
+  534: 
+  535:   // Peta halaman sub-bab (untuk daftar gambar/tabel).
+  536:   const halamanSub = new Map();
+  537:   entriIsi.forEach((s) => { if (s.level === 2 && !halamanSub.has(s.judul)) halamanSub.set(s.judul, s.halaman + halamanDepan); });
+  538: 
+  539:   // Daftar isi = halaman depan + daftar pendukung + seluruh isi naskah.
+  540:   const entri = [
+  541:     ...depan.map((h, i) => ({ gaya: 'TOC1', teks: String(h.judul || '').toUpperCase(), hal: halDari(String(h.judul || '').toUpperCase(), i + 1) })),
+  542:     { gaya: 'TOC1', teks: 'DAFTAR ISI', hal: halDari('DAFTAR ISI', halamanDepan + 1) },
+  543:     ...(daftarGambar.length ? [{ gaya: 'TOC1', teks: 'DAFTAR GAMBAR', hal: halDari('DAFTAR GAMBAR', halamanDepan + 2) }] : []),
+  544:     ...(daftarTabel.length ? [{ gaya: 'TOC1', teks: 'DAFTAR TABEL', hal: halDari('DAFTAR TABEL', halamanDepan + 3) }] : []),
+  545:     ...entriIsi.map((s) => ({ gaya: s.level === 1 ? 'TOC1' : 'TOC2', teks: s.toc, hal: halDari(s.toc, s.halaman + halamanDepan) })),
+  546:   ];
+  547: 
+  548:   // Field TOC terpisah tiap bagian (daftar isi, gambar, tabel) seperti dokumen live.
+  549:   const tocRun = (isi) => `<w:r><w:rPr><w:noProof/></w:rPr>${isi}</w:r>`;
+  550:   const fldBegin = (instr) => `<w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/><w:instrText xml:space="preserve">${esc(instr)}</w:instrText><w:fldChar w:fldCharType="separate"/></w:r>`;
+  551:   const pprToc = (gaya) => `<w:pPr><w:pStyle w:val="${gaya}"/><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="${lebarTeks}"/></w:tabs></w:pPr>`;
+  552:   const tulisToc = (judul, instr, daftar) => {
+  553:     if (!daftar.length) return;
+  554:     body.push(headXml(judul, 'Heading1', { font, pageBreakBefore: true }));
+  555:     daftar.forEach((e, i) => {
+  556:       const awal = i === 0 ? fldBegin(instr) : '';
+  557:       body.push(`<w:p>${pprToc(e.gaya)}${awal}${tocRun(`<w:t xml:space="preserve">${txt(e.teks)}</w:t>`)}${tocRun('<w:tab/>')}${tocRun(`<w:t>${e.hal}</w:t>`)}</w:p>`);
+  558:     });
+  559:     body.push('<w:p><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>');
+  560:   };

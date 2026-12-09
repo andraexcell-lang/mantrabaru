@@ -1,0 +1,125 @@
+=== p21 ===
+<w:p><w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:before="0" w:line="360"/><w:ind w:firstLine="720"/><w:jc w:val="both"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b w:val="false"/><w:bCs w:val="false"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Penulis menyadari bahwa skripsi ini masih jauh dari sempurna, baik dari segi isi maupun penulisan. Oleh karena itu, kritik dan saran yang membangun sangat penulis harapkan demi perbaikan di masa mendatang. Akhir kata, semoga skripsi ini dapat memberikan manfaat bagi pengembangan ilmu pengetahuan dan bagi semua pihak yang membutuhkannya.</w:t></w:r></w:p>
+
+=== p22 ===
+<w:p><w:pPr><w:spacing w:before="360"/></w:pPr></w:p>
+
+=== p23 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">(Kota), 2026</w:t></w:r></w:p>
+
+=== p24 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Penulis,</w:t></w:r></w:p>
+
+=== p25 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr></w:p>
+
+=== p26 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr></w:p>
+
+=== p27 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Mahasiswa Uji Pipeline</w:t></w:r></w:p>
+
+=== p28 ===
+<w:p><w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:pPr><w:r><w:t xml:space="preserve">LEMBAR PERSETUJUAN</w:t></w:r></w:p>
+
+=== p31 ===
+<w:p><w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:before="0" w:line="360"/><w:ind w:firstLine="720"/><w:jc w:val="both"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b w:val="false"/><w:bCs w:val="false"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">yang disusun oleh Mahasiswa Uji Pipeline, NIM 000000000, Program Studi Manajemen, telah diperiksa dan disetujui oleh dosen pembimbing untuk diujikan dalam sidang skripsi.</w:t></w:r></w:p>
+
+=== p32 ===
+<w:p><w:pPr><w:spacing w:before="360"/></w:pPr></w:p>
+
+=== p33 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Menyetujui,</w:t></w:r></w:p>
+
+=== p34 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr></w:p>
+
+=== p35 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Dosen Pembimbing</w:t></w:r></w:p>
+
+=== p36 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr></w:p>
+
+=== p37 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr></w:p>
+
+=== p38 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">(........................................)</w:t></w:r></w:p>
+
+=== p39 ===
+<w:p><w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:pPr><w:r><w:t xml:space="preserve">LEMBAR PENGESAHAN</w:t></w:r></w:p>
+
+=== p42 ===
+<w:p><w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:before="0" w:line="360"/><w:ind w:firstLine="720"/><w:jc w:val="both"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b w:val="false"/><w:bCs w:val="false"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">yang disusun oleh Mahasiswa Uji Pipeline, NIM 000000000, Program Studi Manajemen, telah dipertahankan di depan dewan penguji dan disahkan sebagai salah satu syarat memperoleh gelar pada Program Studi Manajemen Universitas Uji Pipeline.</w:t></w:r></w:p>
+
+=== p43 ===
+<w:p><w:pPr><w:spacing w:before="360"/></w:pPr></w:p>
+
+=== p44 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Mengesahkan,</w:t></w:r></w:p>
+
+=== p45 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr></w:p>
+
+=== p46 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Dosen Pembimbing</w:t></w:r></w:p>
+
+=== p47 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr></w:p>
+
+=== p48 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr></w:p>
+
+=== p49 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">(........................................)</w:t></w:r></w:p>
+
+=== p50 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr></w:p>
+
+=== p51 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Mengetahui,</w:t></w:r></w:p>
+
+=== p52 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr></w:p>
+
+=== p53 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Ketua Program Studi Manajemen</w:t></w:r></w:p>
+
+=== p54 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr></w:p>
+
+=== p55 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr></w:p>
+
+=== p56 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">(........................................)</w:t></w:r></w:p>
+
+=== p57 ===
+<w:p><w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:pPr><w:r><w:t xml:space="preserve">LEMBAR PERNYATAAN KEASLIAN</w:t></w:r></w:p>
+
+=== p62 ===
+<w:p><w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:before="0" w:line="360"/><w:ind w:firstLine="720"/><w:jc w:val="both"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b w:val="false"/><w:bCs w:val="false"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Dengan ini menyatakan bahwa skripsi yang berjudul &quot;Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan&quot; adalah benar-benar hasil karya sendiri dan bukan merupakan plagiat dari karya orang lain. Dalam penyusunannya, penulis memanfaatkan alat bantu berbasis kecerdasan artifisial (AI), yaitu Mantra Riset, untuk membantu penelusuran literatur dan penyusunan draf naskah. Seluruh isi, data, dan rujukan telah penulis periksa, sunting, dan verifikasi sendiri, dan penulis bertanggung jawab penuh atasnya. Penggunaan alat bantu tersebut penulis nyatakan secara terbuka sesuai ketentuan yang berlaku di institusi. Apabila di kemudian hari terbukti sebaliknya, penulis bersedia menerima sanksi sesuai ketentuan yang berlaku.</w:t></w:r></w:p>
+
+=== p63 ===
+<w:p><w:pPr><w:spacing w:before="360"/></w:pPr></w:p>
+
+=== p64 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">(Kota), 2026</w:t></w:r></w:p>
+
+=== p65 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Yang menyatakan,</w:t></w:r></w:p>
+
+=== p66 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr></w:p>
+
+=== p67 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr></w:p>
+
+=== p68 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Mahasiswa Uji Pipeline</w:t></w:r></w:p>
+
+=== p69 ===
+<w:p><w:pPr><w:framePr w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">NIM 000000000</w:t></w:r></w:p>
+
+=== p70 ===
+<w:p><w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:pPr><w:r><w:t xml:space="preserve">ABSTRAK</w:t></w:r></w:p>

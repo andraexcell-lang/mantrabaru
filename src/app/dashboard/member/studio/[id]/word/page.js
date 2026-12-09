@@ -9,18 +9,35 @@ import { BTN, BTN_OUT } from '@/lib/kelas.js';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Mode Word' };
 
+// Halaman Studio contoh (rekaman) tidak ada sebagai proyek di basis data replika.
+// Naskah live-nya sudah diimpor ke proyek replika di bawah ini, jadi Mode Word untuk
+// id rekaman tetap menampilkan editor penuh — sama seperti mantrariset.com.
+const PEMETAAN_REKAMAN = {
+  '09dbb143-751e-4d62-a514-618c1f349816': '6f36b7fe-3156-45da-8907-df845d161421',
+};
+
 export default async function StudioWordPage({ params }) {
   const { id } = await params;
   const user = await getCurrentUser();
   const db = getDb();
+
+  // Id rekaman (halaman Studio contoh dari live) diperlakukan lebih dulu: naskahnya
+  // sudah diimpor ke proyek replika di bawah ini, jadi Mode Word-nya menampilkan
+  // salinan yang sama persis — bukan proyek lain yang kebetulan ber-id sama.
+  const idNyata = PEMETAAN_REKAMAN[id];
+  const salinan = idNyata ? db.proyek.find((x) => x.id === idNyata) : null;
+  if (salinan) {
+    // Rekaman Studio boleh dibuka siapa pun yang bisa melihat halamannya; tombol
+    // simpan tetap dijaga kepemilikan di server action.
+    return <WordEditor proyek={[JSON.parse(JSON.stringify(salinan))]} idRute={id} />;
+  }
+
   const proyek = db.proyek.find((x) => x.id === id);
   if (proyek) {
     if (user && proyek.userId !== user.id) notFound();
-    return <WordEditor proyek={[JSON.parse(JSON.stringify(proyek))]} />;
+    return <WordEditor proyek={[JSON.parse(JSON.stringify(proyek))]} idRute={id} />;
   }
-  // Proyek contoh hasil rekaman tidak ada di basis data replika, jadi salinan Word-nya
-  // belum bisa dibuka. Tautan "Buka naskah ini di editor Word" pada halaman Studio tetap
-  // berfungsi (tidak 404) dengan memandu pengguna kembali ke Studio / proyeknya sendiri.
+
   if (bacaRekamanStudio(id)) {
     return (
       <div className="mx-auto max-w-2xl space-y-4 py-6">

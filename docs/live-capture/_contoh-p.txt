@@ -1,0 +1,46 @@
+=== H1 BAB ===
+<w:p><w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:pPr><w:r><w:t xml:space="preserve">BAB I</w:t></w:r><w:r><w:br/><w:t xml:space="preserve">Pendahuluan</w:t></w:r></w:p>
+
+=== H2 ===
+<w:p><w:pPr><w:pStyle w:val="Heading2"/><w:spacing w:before="0"/></w:pPr><w:r><w:t xml:space="preserve">1.1  Latar Belakang</w:t></w:r></w:p>
+
+=== H3 ===
+<w:p><w:pPr><w:pStyle w:val="Heading3"/><w:bidi w:val="false"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">2.1.1  Motivasi Kerja</w:t></w:r></w:p>
+
+=== H4 ===
+<w:p><w:pPr><w:pStyle w:val="Heading4"/><w:bidi w:val="false"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">2.1.1.1  Teori yang Mendasari Motivasi Kerja</w:t></w:r></w:p>
+
+=== TOC1 ===
+<w:p><w:pPr><w:pStyle w:val="TOC1"/><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w:rPr><w:noProof/></w:rPr><w:t xml:space="preserve">DAFTAR ISI</w:t></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:tab/></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:t>viii</w:t></w:r></w:p>
+
+=== TOC1 (bab) ===
+<w:p><w:pPr><w:pStyle w:val="TOC1"/><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w:rPr><w:noProof/></w:rPr><w:t xml:space="preserve">BAB I Pendahuluan</w:t></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:tab/></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:t>1</w:t></w:r></w:p>
+
+=== TOC2 ===
+<w:p><w:pPr><w:pStyle w:val="TOC2"/><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w:rPr><w:noProof/></w:rPr><w:t xml:space="preserve">1.1 Latar Belakang</w:t></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:tab/></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:t>1</w:t></w:r></w:p>
+
+=== TableofFigures ===
+<w:p><w:pPr><w:pStyle w:val="TableofFigures"/><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/><w:instrText xml:space="preserve">TOC \c &quot;Gambar&quot; \h</w:instrText><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:t xml:space="preserve">Gambar 2.1 Kerangka Teori</w:t></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:tab/></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:t>26</w:t></w:r></w:p>
+
+=== LIST ===
+<w:p><w:pPr><w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr><w:bidi w:val="false"/><w:spacing w:after="0" w:before="0" w:line="360"/><w:jc w:val="both"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b w:val="false"/><w:bCs w:val="false"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Bapak/Ibu (Nama Rektor), selaku Rektor Universitas Uji Pipeline;</w:t></w:r></w:p>
+
+=== CAPTION TABEL ===
+<w:p><w:pPr><w:bidi w:val="false"/><w:spacing w:after="40" w:before="120" w:line="360"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Tabel 2.</w:t></w:r><w:fldSimple w:instr="SEQ Tabel \s 1 \* ARABIC"><w:r><w:t xml:space="preserve">1</w:t></w:r></w:fldSimple><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve"> Penelitian Terdahulu</w:t></w:r></w:p>
+
+<w:p><w:pPr><w:bidi w:val="false"/><w:spacing w:after="40" w:before="120" w:line="360"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Tabel 2.</w:t></w:r><w:fldSimple w:instr="SEQ Tabel \s 1 \* ARABIC"><w:r><w:t xml:space="preserve">2</w:t></w:r></w:fldSimple><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve"> Pemetaan </w:t></w:r><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:bCs/><w:i/><w:iCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xm
+
+=== CAPTION GAMBAR ===
+<w:p><w:pPr><w:spacing w:after="40" w:before="120" w:line="360"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Gambar 2.</w:t></w:r><w:fldSimple w:instr="SEQ Gambar \s 1 \* ARABIC"><w:r><w:t xml:space="preserve">1</w:t></w:r></w:fldSimple><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve"> Kerangka Teori</w:t></w:r></w:p>
+
+=== REF (daftar pustaka, baris pertama) ===
+<w:p><w:pPr><w:spacing w:after="0" w:before="0" w:line="360"/><w:ind w:left="720" w:hanging="720"/><w:jc w:val="both"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Afif, Muhammad Faris, &amp; Ferine, Kiki Farida (2024). </w:t></w:r><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">The Role of Motivation in Moderating the Influence of Organizational Culture and Work Discipline on Performance Employees at The Employment Bpjs Se-Medan Raya</w:t></w:r><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:va
+
+<w:p><w:pPr><w:spacing w:after="0" w:before="0" w:line="360"/><w:ind w:left="720" w:hanging="720"/><w:jc w:val="both"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Agustin, Putri, Halim, Abd., &amp; Rambe, Bhakty Helvi (2026). </w:t></w:r><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Pengaruh lingkungan kerja, budaya organisasi, pengembangan karir dan motivasi kerja terhadap kinerja pegawai pada Polres Kabupaten Labuhanbatu</w:t></w:r><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><
+
+=== FIELD BEGIN TOC DECL ===
+<w:p><w:pPr><w:pStyle w:val="TOC1"/><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/><w:instrText xml:space="preserve">TOC \h \o &quot;1-2&quot;</w:instrText><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:t xml:space="preserve">KATA PENGANTAR</w:t></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:tab/></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:t>i</w:t></w:r></w:p>
+
+=== TOC END P ===
+<w:p><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>
+

@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+const J = JSON.parse(fs.readFileSync('docs/live-capture/live-naskah-09dbb143-751e-4d62-a514-618c1f349816.json', 'utf8'));
+console.log('=== SAMPUL (html) ===');
+console.log(J.sampul);
+const get = (j) => (J.seksi.find((s) => s.judul.toLowerCase().startsWith(j.toLowerCase())) || {});
+console.log('\n=== ABSTRAK ===');
+console.log((get('ABSTRAK').teks || '').slice(0, 1200));
+console.log('\n=== ABSTRACT ===');
+console.log((get('ABSTRACT').teks || '').slice(0, 700));
+console.log('\n=== DAFTAR PUSTAKA (html 800 char) ===');
+console.log((get('DAFTAR PUSTAKA').html || '').slice(0, 1200));
+console.log('\n=== DAFTAR PUSTAKA: daftar paragraf ===');
+const dp = get('DAFTAR PUSTAKA');
+const paras = [...(dp.html || '').matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()).filter(Boolean);
+console.log('jumlah <p>:', paras.length);
+paras.forEach((p, i) => console.log('  ', i, p.slice(0, 120)));

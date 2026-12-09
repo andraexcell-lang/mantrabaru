@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server';
 import { getDb } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
-import { buildDocx } from '@/lib/docx';
+import { buildDocxNaskah } from '@/lib/docx-naskah';
 
 export const dynamic = 'force-dynamic';
 
+// Ekspor naskah lengkap: halaman judul, halaman depan, daftar isi, bab, tabel,
+// daftar pustaka, lampiran, dan nomor halaman — setara "Unduh Word" di live.
 export async function GET(req, ctx) {
   const { id } = await ctx.params;
   const user = await getCurrentUser();
@@ -13,30 +15,23 @@ export async function GET(req, ctx) {
   if (!p) return NextResponse.json({ error: 'Proyek tidak ditemukan.' }, { status: 404 });
   if (user && p.userId !== user.id) return NextResponse.json({ error: 'Tidak berhak.' }, { status: 403 });
 
-  const sections = [];
-  p.bab.forEach((b) => {
-    sections.push({ heading: `BAB ${romawi(b.nomor)} — ${b.judul.toUpperCase()}`, paragraphs: [] });
-    b.sub.forEach((s) => {
-      sections.push({ heading: s.judul, paragraphs: [s.konten || '(belum digenerate)'] });
-    });
-  });
+  const url = new URL(req.url);
+  const bersih = url.searchParams.get('bersih') === '1';
+  const versi = Number(p.wordVersi || 1);
 
-  const buf = await buildDocx({
-    title: p.judul.toUpperCase(),
-    meta: [`${p.jenis} — ${p.jenjang}`, p.kampus || '', p.jurusan || ''],
-    sections,
-    font: (p.setelan?.font || 'Times New Roman 12').replace(/\s*\d+$/, ''),
-    spacing: p.setelan?.spasi === 2 ? 480 : 360,
-  });
+  const { buf } = await buildDocxNaskah(p, { versi, bersih });
+
+  const nama = String(p.judul || 'naskah')
+    .slice(0, 60)
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  const akhiran = bersih ? '-bersih' : '';
 
   return new NextResponse(buf, {
     headers: {
       'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-      'Content-Disposition': `attachment; filename="${p.judul.slice(0, 60).replace(/[^a-zA-Z0-9]+/g, '-')}.docx"`,
+      'Content-Disposition': `attachment; filename="${nama}${akhiran}.docx"`,
+      'Cache-Control': 'no-store',
     },
   });
-}
-
-function romawi(n) {
-  return ['', 'I', 'II', 'III', 'IV', 'V', 'VI'][n] || String(n);
 }

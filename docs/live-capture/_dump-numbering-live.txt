@@ -1,0 +1,101 @@
+len=16582
+abstractNum count=31
+
+--- abs#0 id=1 lvl=9 len=1821 ---
+<w:abstractNum w:abstractNumId="1" w15:restartNumberingAfterBreak="0"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0" w15:tentative="1"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="●"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl><w:lvl w:ilvl="1" w15:tentative="1"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="○"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="1440" w:hanging="360"/></w:pPr></w:lvl><w:lvl w:ilvl="2" w15:tentative="1"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="■"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="2160" w:hanging="360"/></w:pPr></w:lvl><w:lvl w:ilvl="3" w15:tentative="1"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="●"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="2880" w:hanging="360"/></w:pPr></w:lvl><w:lvl w:ilvl="4" w15:tentative="1"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="○"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="3600" w:hanging="360"/></w:pPr></w:lvl><w:lvl w:ilvl="5" w15:tentative="1"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="■"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="4320" w:hanging="360"/></w:pPr></w:lvl><w:lvl w:ilvl="6" w15:tentative="1"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="●"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="5040" w:hanging="360"/></w:pPr></w:lvl><w:lvl w:ilvl="7" w15:tentative="1"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="●"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="5760" w:hanging="360"/></w:pPr></w:lvl><w:lvl w:ilvl="8" w15:tentative="1"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="●"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="6480" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum>
+
+--- abs#1 id=2 lvl=1 len=320 ---
+<w:abstractNum w:abstractNumId="2" w15:restartNumberingAfterBreak="0"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0" w15:tentative="1"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="680" w:hanging="340"/></w:pPr></w:lvl></w:abstractNum>
+
+--- abs#2 id=3 lvl=1 len=320 ---
+<w:abstractNum w:abstractNumId="3" w15:restartNumberingAfterBreak="0"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0" w15:tentative="1"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="680" w:hanging="340"/></w:pPr></w:lvl></w:abstractNum>
+
+--- abs#3 id=4 lvl=1 len=320 ---
+
+--- abs#4 id=5 lvl=1 len=320 ---
+
+--- abs#5 id=6 lvl=1 len=320 ---
+
+--- abs#6 id=7 lvl=1 len=320 ---
+
+--- abs#7 id=8 lvl=1 len=320 ---
+
+--- abs#8 id=9 lvl=1 len=320 ---
+
+--- abs#9 id=10 lvl=1 len=321 ---
+
+--- abs#10 id=11 lvl=1 len=321 ---
+
+--- abs#11 id=12 lvl=1 len=321 ---
+
+--- abs#12 id=13 lvl=1 len=321 ---
+
+--- abs#13 id=14 lvl=1 len=321 ---
+
+--- abs#14 id=15 lvl=1 len=321 ---
+
+--- abs#15 id=16 lvl=1 len=321 ---
+
+--- abs#16 id=17 lvl=1 len=321 ---
+
+--- abs#17 id=18 lvl=1 len=321 ---
+
+--- abs#18 id=19 lvl=1 len=321 ---
+
+--- abs#19 id=20 lvl=1 len=321 ---
+
+--- abs#20 id=21 lvl=1 len=321 ---
+
+--- abs#21 id=22 lvl=1 len=321 ---
+
+--- abs#22 id=23 lvl=1 len=321 ---
+
+--- abs#23 id=24 lvl=1 len=321 ---
+
+--- abs#24 id=25 lvl=1 len=322 ---
+
+--- abs#25 id=26 lvl=1 len=322 ---
+
+--- abs#26 id=27 lvl=1 len=322 ---
+
+--- abs#27 id=28 lvl=1 len=322 ---
+
+--- abs#28 id=29 lvl=1 len=322 ---
+
+--- abs#29 id=30 lvl=1 len=322 ---
+
+--- abs#30 id=31 lvl=1 len=321 ---
+
+==== NAMA num ====
+num count=31
+0: <w:num w:numId="1"><w:abstractNumId w:val="1"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+1: <w:num w:numId="2"><w:abstractNumId w:val="31"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+2: <w:num w:numId="3"><w:abstractNumId w:val="2"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+3: <w:num w:numId="4"><w:abstractNumId w:val="3"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+4: <w:num w:numId="5"><w:abstractNumId w:val="4"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+5: <w:num w:numId="6"><w:abstractNumId w:val="5"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+6: <w:num w:numId="7"><w:abstractNumId w:val="6"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+7: <w:num w:numId="8"><w:abstractNumId w:val="7"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+8: <w:num w:numId="9"><w:abstractNumId w:val="8"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+9: <w:num w:numId="10"><w:abstractNumId w:val="9"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+10: <w:num w:numId="11"><w:abstractNumId w:val="10"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+11: <w:num w:numId="12"><w:abstractNumId w:val="11"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+12: <w:num w:numId="13"><w:abstractNumId w:val="12"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+13: <w:num w:numId="14"><w:abstractNumId w:val="13"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+14: <w:num w:numId="15"><w:abstractNumId w:val="14"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+15: <w:num w:numId="16"><w:abstractNumId w:val="15"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+16: <w:num w:numId="17"><w:abstractNumId w:val="16"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+17: <w:num w:numId="18"><w:abstractNumId w:val="17"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+18: <w:num w:numId="19"><w:abstractNumId w:val="18"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+19: <w:num w:numId="20"><w:abstractNumId w:val="19"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+20: <w:num w:numId="21"><w:abstractNumId w:val="20"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+21: <w:num w:numId="22"><w:abstractNumId w:val="21"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="3"/></w:lvlOverride></w:num>
+22: <w:num w:numId="23"><w:abstractNumId w:val="22"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="5"/></w:lvlOverride></w:num>
+23: <w:num w:numId="24"><w:abstractNumId w:val="23"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="7"/></w:lvlOverride></w:num>
+24: <w:num w:numId="25"><w:abstractNumId w:val="24"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="9"/></w:lvlOverride></w:num>
+25: <w:num w:numId="26"><w:abstractNumId w:val="25"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="12"/></w:lvlOverride></w:num>
+26: <w:num w:numId="27"><w:abstractNumId w:val="26"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="16"/></w:lvlOverride></w:num>
+27: <w:num w:numId="28"><w:abstractNumId w:val="27"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="19"/></w:lvlOverride></w:num>
+28: <w:num w:numId="29"><w:abstractNumId w:val="28"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="21"/></w:lvlOverride></w:num>
+29: <w:num w:numId="30"><w:abstractNumId w:val="29"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="23"/></w:lvlOverride></w:num>
+30: <w:num w:numId="31"><w:abstractNumId w:val="30"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="25"/></w:lvlOverride></w:num>

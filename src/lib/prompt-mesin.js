@@ -6,7 +6,7 @@
 // dan halaman admin /dashboard/admin/prompt (pratinjau struktur prompt).
 // Referensi yang boleh dikutip hanya berasal dari RAG proyek (anti-halusinasi).
 // ============================================================================
-import { variabelProyek, daftarReferensiUntukPrompt, promptSubbab } from './prompt-naskah.js';
+import { variabelProyek, daftarReferensiUntukPrompt, promptSubbab, promptBagianDepan, promptLampiran } from './prompt-naskah.js';
 
 // ---------- aturan bahasa & keluaran (dipakai bersama) ----------------------
 function aturanDasar() {
@@ -74,6 +74,8 @@ export const TUGAS = [
   { id: 'parafrase', nama: 'Parafrase/penyuntingan gaya', ikon: 'wand-sparkles', kredit: 'gratis', butuhData: true, keluaran: 'HTML <p>', deskripsi: 'Memperbaiki gaya akademik teks yang ditempel peneliti tanpa mengubah makna/sitasi.' },
   { id: 'ringkas', nama: 'Ringkasan teks', ikon: 'align-left', kredit: 'gratis', butuhData: true, keluaran: 'HTML <p>', deskripsi: 'Meringkas teks menjadi 3–5 kalimat kunci atau poin utama.' },
   { id: 'pustaka', nama: 'Daftar pustaka (APA 7th)', ikon: 'book-marked', kredit: 'gratis', butuhData: true, keluaran: 'HTML <p>', deskripsi: 'Menyusun daftar pustaka APA dari referensi nyata yang tersimpan di proyek.' },
+  { id: 'halaman-depan', nama: 'Halaman depan (kata pengantar, lembar, abstrak)', ikon: 'file-text', kredit: 'gratis', butuhData: true, keluaran: 'HTML <p>', deskripsi: 'Menulis kata pengantar, lembar persetujuan/pengesahan/pernyataan keaslian, abstrak, atau abstract sesuai tata naskah live.' },
+  { id: 'lampiran', nama: 'Lampiran (kisi-kisi & kuesioner)', ikon: 'clipboard-list', kredit: 'gratis', butuhData: true, keluaran: 'HTML <p> + <table>', deskripsi: 'Menyusun kisi-kisi penelitian dan pernyataan kuesioner dalam satu tabel bergaris siap ekspor DOCX.' },
   { id: 'asisten', nama: 'Asisten akademik (tanya-jawab)', ikon: 'message-circle', kredit: 'gratis', butuhData: true, keluaran: 'HTML <p>', deskripsi: 'Menjawab pertanyaan metodologi/penulisan dengan konteks proyek dan referensi.' },
 ];
 
@@ -96,6 +98,24 @@ export function susunPromptTugas({ tugas = 'subbab', proyek = {}, bab = 1, sub =
 
   if (tugas === 'subbab') {
     return { tugas: m.id, nama: m.nama, sistem: sistem('naskah'), prompt: promptSubbab({ proyek, bab, sub, arahan, referensi, minParagraf }) };
+  }
+
+  if (tugas === 'halaman-depan') {
+    return {
+      tugas: m.id,
+      nama: m.nama,
+      sistem: sistem('editor'),
+      prompt: promptBagianDepan({ proyek, bagian: data.bagian || sub || 'kata-pengantar', referensi, data: { ...data, arahan } }),
+    };
+  }
+
+  if (tugas === 'lampiran') {
+    return {
+      tugas: m.id,
+      nama: m.nama,
+      sistem: sistem('metodolog', 'Keluaran HANYA HTML: paragraf <p>…</p>, sub-judul <h3> bila perlu, dan tepat satu <table>…</table> untuk tabel. Tanpa penjelasan di luar isi.'),
+      prompt: promptLampiran({ proyek, bagian: data.bagian || sub || 'kisi-kisi', referensi, data: { ...data, arahan } }),
+    };
   }
 
   const konteks = konteksProyek(proyek, referensi);

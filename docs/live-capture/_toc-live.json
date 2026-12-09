@@ -1,0 +1,368 @@
+[
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "KATA PENGANTAR",
+  "hal": "i"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "LEMBAR PERSETUJUAN",
+  "hal": "iii"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "LEMBAR PENGESAHAN",
+  "hal": "iv"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "LEMBAR PERNYATAAN KEASLIAN",
+  "hal": "v"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "ABSTRAK",
+  "hal": "vi"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "ABSTRACT",
+  "hal": "vii"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "DAFTAR ISI",
+  "hal": "viii"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "DAFTAR GAMBAR",
+  "hal": "x"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "DAFTAR TABEL",
+  "hal": "xi"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "BAB I Pendahuluan",
+  "hal": "1"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "1.1 Latar Belakang",
+  "hal": "1"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "1.2 Identifikasi Masalah",
+  "hal": "8"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "1.3 Rumusan Masalah",
+  "hal": "9"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "1.4 Tujuan Penelitian",
+  "hal": "10"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "1.5 Manfaat Penelitian",
+  "hal": "10"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "1.6 Batasan Masalah",
+  "hal": "12"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "1.7 Sistematika Penulisan",
+  "hal": "13"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "BAB II Tinjauan Pustaka",
+  "hal": "13"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "2.1 Landasan Teori",
+  "hal": "14"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "2.2 Kerangka Teori",
+  "hal": "22"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "2.3 Hubungan Antar Variabel",
+  "hal": "26"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "2.4 Penelitian Terdahulu",
+  "hal": "30"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "2.5 Kerangka Berpikir",
+  "hal": "37"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "2.6 Hipotesis",
+  "hal": "39"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "BAB III Metodologi",
+  "hal": "40"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "3.1 Jenis & Desain Penelitian",
+  "hal": "40"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "3.2 Populasi & Sampel",
+  "hal": "42"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "3.3 Definisi Operasional",
+  "hal": "46"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "3.4 Teknik Pengumpulan Data",
+  "hal": "50"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "3.5 Teknik Analisis Data",
+  "hal": "53"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "3.6 Jadwal Penelitian",
+  "hal": "57"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "BAB IV Hasil Penelitian dan Pembahasan",
+  "hal": "60"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "4.1 Gambaran Umum Objek Penelitian",
+  "hal": "60"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "4.2 Hasil Penelitian",
+  "hal": "60"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "4.3 Pembahasan",
+  "hal": "71"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "4.4 Implikasi",
+  "hal": "84"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "BAB V Penutup",
+  "hal": "87"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "5.1 Simpulan",
+  "hal": "87"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "5.2 Saran",
+  "hal": "88"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "DAFTAR PUSTAKA",
+  "hal": "90"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC1",
+  "teks": "LAMPIRAN",
+  "hal": "99"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "Lampiran 1 Kisi-Kisi Penelitian",
+  "hal": "99"
+ },
+ {
+  "bagian": "isi",
+  "gaya": "TOC2",
+  "teks": "Lampiran 2 Pernyataan Kuisioner",
+  "hal": "102"
+ },
+ {
+  "bagian": "gambar",
+  "gaya": "TableofFigures",
+  "teks": "Gambar 2.1 Kerangka Teori",
+  "hal": "26"
+ },
+ {
+  "bagian": "gambar",
+  "gaya": "TableofFigures",
+  "teks": "Gambar 2.2 Kerangka Berpikir",
+  "hal": "39"
+ },
+ {
+  "bagian": "gambar",
+  "gaya": "TableofFigures",
+  "teks": "Gambar 4.1 Hasil Penelitian",
+  "hal": "70"
+ },
+ {
+  "bagian": "tabel",
+  "gaya": "TableofFigures",
+  "teks": "Tabel 2.1 Penelitian Terdahulu",
+  "hal": "31"
+ },
+ {
+  "bagian": "tabel",
+  "gaya": "TableofFigures",
+  "teks": "Tabel 2.2 Pemetaan Research Gap per Jalur Hubungan",
+  "hal": "36"
+ },
+ {
+  "bagian": "tabel",
+  "gaya": "TableofFigures",
+  "teks": "Tabel 3.1 Definisi Operasional Variabel Penelitian",
+  "hal": "48"
+ },
+ {
+  "bagian": "tabel",
+  "gaya": "TableofFigures",
+  "teks": "Tabel 3.2 Jadwal Penelitian",
+  "hal": "58"
+ },
+ {
+  "bagian": "tabel",
+  "gaya": "TableofFigures",
+  "teks": "Tabel 4.1 Hasil Uji Validitas",
+  "hal": "61"
+ },
+ {
+  "bagian": "tabel",
+  "gaya": "TableofFigures",
+  "teks": "Tabel 4.2 Hasil Uji Reliabilitas",
+  "hal": "62"
+ },
+ {
+  "bagian": "tabel",
+  "gaya": "TableofFigures",
+  "teks": "Tabel 4.3 Statistik Deskriptif Variabel Penelitian",
+  "hal": "63"
+ },
+ {
+  "bagian": "tabel",
+  "gaya": "TableofFigures",
+  "teks": "Tabel 4.4 Hasil Uji Normalitas Residual",
+  "hal": "64"
+ },
+ {
+  "bagian": "tabel",
+  "gaya": "TableofFigures",
+  "teks": "Tabel 4.5 Hasil Uji Multikolinearitas",
+  "hal": "65"
+ },
+ {
+  "bagian": "tabel",
+  "gaya": "TableofFigures",
+  "teks": "Tabel 4.6 Hasil Uji Heteroskedastisitas Glejser",
+  "hal": "65"
+ },
+ {
+  "bagian": "tabel",
+  "gaya": "TableofFigures",
+  "teks": "Tabel 4.7 Model Summary Regresi",
+  "hal": "66"
+ },
+ {
+  "bagian": "tabel",
+  "gaya": "TableofFigures",
+  "teks": "Tabel 4.8 Hasil Uji F",
+  "hal": "66"
+ },
+ {
+  "bagian": "tabel",
+  "gaya": "TableofFigures",
+  "teks": "Tabel 4.9 Hasil Uji Koefisien Regresi",
+  "hal": "67"
+ },
+ {
+  "bagian": "tabel",
+  "gaya": "TableofFigures",
+  "teks": "Tabel 4.10 Keputusan Hipotesis",
+  "hal": "69"
+ },
+ {
+  "bagian": "tabel",
+  "gaya": "TableofFigures",
+  "teks": "Tabel L1.1 Kisi-Kisi Penelitian",
+  "hal": "99"
+ }
+]

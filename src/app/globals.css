@@ -83,6 +83,66 @@ body {
   .prose-naskah th, .prose-naskah td { @apply border border-line p-2 text-left; }
 }
 
+/* ===== Naskah A4 (Studio & Mode Word) — meniru tipografi halaman live ===== */
+.naskah-a4 {
+  font-family: 'Times New Roman', Times, Georgia, serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgb(15 23 42);
+}
+.dark .naskah-a4 { color: rgb(226 232 240); }
+.naskah-a4 p {
+  margin: 0 0 0.4rem;
+  text-align: justify;
+  text-indent: 1.27cm;
+}
+.naskah-a4.tanpa-inden p { text-indent: 0; }
+.naskah-a4 li p, .naskah-a4 td p, .naskah-a4 th p, .naskah-a4 blockquote p { text-indent: 0; text-align: left; }
+.naskah-a4 ul, .naskah-a4 ol { margin: 0 0 .6rem; padding-left: 1.6rem; }
+.naskah-a4 ul { list-style: disc; }
+.naskah-a4 ol { list-style: decimal; }
+.naskah-a4 li { margin-bottom: .25rem; text-align: justify; }
+.naskah-a4 table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: .6rem 0 1rem;
+  font-size: 10.5px;
+  line-height: 1.35;
+  font-family: 'Times New Roman', Times, serif;
+}
+.naskah-a4 th, .naskah-a4 td {
+  border: 1px solid rgb(100 116 139 / .6);
+  padding: 4px 6px;
+  vertical-align: top;
+  text-align: left;
+}
+.naskah-a4 th { background: rgb(241 245 249); font-weight: 700; text-align: center; }
+.dark .naskah-a4 th { background: rgb(30 41 59); }
+.naskah-a4 h2, .naskah-a4 h3, .naskah-a4 h4 {
+  font-family: inherit;
+  font-weight: 700;
+  color: rgb(15 23 42);
+}
+.dark .naskah-a4 h2, .dark .naskah-a4 h3, .dark .naskah-a4 h4 { color: rgb(226 232 240); }
+.naskah-a4 h2 { font-size: 15px; margin: 1rem 0 .5rem; }
+.naskah-a4 h3 { font-size: 15px; margin: .9rem 0 .4rem; }
+.naskah-a4 a { color: #1d4ed8; text-decoration: underline; word-break: break-word; }
+.naskah-a4:focus { outline: none; }
+.naskah-a4 strong { font-weight: 700; }
+
+/* Halaman Word (A4) */
+.lembar-a4 {
+  width: 21cm;
+  min-height: 29.7cm;
+  padding: 4cm 3cm 3cm 4cm;
+  background: #fff;
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgb(15 23 42 / .18), 0 12px 30px -12px rgb(15 23 42 / .25);
+}
+@media (max-width: 900px) {
+  .lembar-a4 { width: 100%; min-height: 0; padding: 1.5rem 1.15rem; }
+}
+
 /* Utiliti khusus agar sama dengan kelas live. */
 @layer utilities {
   .border-kotak { border-width: 1px; }

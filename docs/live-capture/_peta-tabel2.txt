@@ -1,0 +1,45 @@
+TBL#1
+   BEFORE: 355:BODY "Kinerja pegawai Dinas Pendid" ; 356:n "2.4  Penelitian Terdahulu" ; 357:BODY "Kajian empiris tentang motiv" ; 358:CAPTION "Tabel 2.1 Penelitian Terdahu"
+   AFTER : 414:SPACER60 ; 415:BODY "Studi pada lembaga pemerinta" ; 416:BODY "Kajian di lembaga pendidikan" ; 417:BODY "Penelitian dengan konteks da"
+TBL#2
+   BEFORE: 422:BODY "Pada BKPSDM Kota Binjai, Fau" ; 423:BODY "Rancangan Fauzi dan Indrawan" ; 424:BODY "Untuk memetakan research gap" ; 425:CAPTION "Tabel 2.2 Pemetaan Research "
+   AFTER : 438:SPACER60 ; 439:BODY "Sumber: Diolah dari abstrak " ; 440:BODY "Ketidakkonsistenan temuan pa" ; 441:n "2.5  Kerangka Berpikir"
+TBL#3
+   BEFORE: 486:BODY "Kinerja pegawai dinas pendid" ; 487:BODY "Sugiyono (2020) menempatkan " ; 488:BODY "Tabel berikut merangkum defi" ; 489:CAPTION "Tabel 3.1 Definisi Operasion"
+   AFTER : 518:SPACER60 ; 519:BODY "Penggunaan satu butir untuk " ; 520:n "3.4  Teknik Pengumpulan Data" ; 521:BODY "Penelitian ini menghimpun da"
+TBL#4
+   BEFORE: 566:BODY "SSregresi menunjukkan jumlah" ; 567:n "3.6  Jadwal Penelitian" ; 568:BODY "Penelitian direncanakan berl" ; 569:CAPTION "Tabel 3.2 Jadwal Penelitian"
+   AFTER : 666:SPACER60 ; 667:n "BAB IVHasil Penelitian dan P" ; 668:n "4.1  Gambaran Umum Objek Pen" ; 669:BODY "Dinas Pendidikan Kota Medan "
+TBL#5
+   BEFORE: 673:BODY "Hasil penelitian disajikan b" ; 674:BODY "4.2.1  Pemeriksaan Instrumen" ; 675:BODY "Uji validitas dilakukan deng" ; 676:CAPTION "Tabel 4.1 Hasil Uji Validita"
+   AFTER : 832:SPACER60 ; 833:BODY "Sumber: Data primer diolah (" ; 834:BODY "Korelasi butir dengan skor t" ; 835:CAPTION "Tabel 4.2 Hasil Uji Reliabil"
+TBL#6
+   BEFORE: 832:SPACER60 ; 833:BODY "Sumber: Data primer diolah (" ; 834:BODY "Korelasi butir dengan skor t" ; 835:CAPTION "Tabel 4.2 Hasil Uji Reliabil"
+   AFTER : 852:SPACER60 ; 853:BODY "Sumber: Data primer diolah (" ; 854:BODY "Nilai Cronbach’s Alpha selur" ; 855:BODY "4.2.2  Statistik Deskriptif"
+TBL#7
+   BEFORE: 854:BODY "Nilai Cronbach’s Alpha selur" ; 855:BODY "4.2.2  Statistik Deskriptif" ; 856:BODY "Statistik deskriptif dihitun" ; 857:CAPTION "Tabel 4.3 Statistik Deskript"
+   AFTER : 888:SPACER60 ; 889:BODY "Sumber: Data primer diolah (" ; 890:BODY "Rata-rata skor motivasi kerj" ; 891:BODY "Kinerja pegawai dinas pendid"
+TBL#8
+   BEFORE: 891:BODY "Kinerja pegawai dinas pendid" ; 892:BODY "4.2.3  Pengujian Asumsi Regr" ; 893:BODY "Normalitas diperiksa pada ni" ; 894:CAPTION "Tabel 4.4 Hasil Uji Normalit"
+   AFTER : 905:SPACER60 ; 906:BODY "Sumber: Data primer diolah (" ; 907:BODY "Uji multikolinearitas memeri" ; 908:CAPTION "Tabel 4.5 Hasil Uji Multikol"
+TBL#9
+   BEFORE: 905:SPACER60 ; 906:BODY "Sumber: Data primer diolah (" ; 907:BODY "Uji multikolinearitas memeri" ; 908:CAPTION "Tabel 4.5 Hasil Uji Multikol"
+   AFTER : 921:SPACER60 ; 922:BODY "Sumber: Data primer diolah (" ; 923:BODY "Uji Glejser digunakan untuk " ; 924:CAPTION "Tabel 4.6 Hasil Uji Heterosk"
+TBL#10
+   BEFORE: 921:SPACER60 ; 922:BODY "Sumber: Data primer diolah (" ; 923:BODY "Uji Glejser digunakan untuk " ; 924:CAPTION "Tabel 4.6 Hasil Uji Heterosk"
+   AFTER : 943:SPACER60 ; 944:BODY "Sumber: Data primer diolah (" ; 945:BODY "4.2.4  Hasil Regresi Linear " ; 946:BODY "Regresi linear berganda meng"
+TBL#11
+   BEFORE: 944:BODY "Sumber: Data primer diolah (" ; 945:BODY "4.2.4  Hasil Regresi Linear " ; 946:BODY "Regresi linear berganda meng" ; 947:CAPTION "Tabel 4.7 Model Summary Regr"
+   AFTER : 958:SPACER60 ; 959:BODY "Sumber: Data primer diolah (" ; 960:BODY "Uji simultan menunjukkan nil" ; 961:CAPTION "Tabel 4.8 Hasil Uji F"
+TBL#12
+   BEFORE: 958:SPACER60 ; 959:BODY "Sumber: Data primer diolah (" ; 960:BODY "Uji simultan menunjukkan nil" ; 961:CAPTION "Tabel 4.8 Hasil Uji F"
+   AFTER : 986:SPACER60 ; 987:BODY "Koefisien regresi memperliha" ; 988:CAPTION "Tabel 4.9 Hasil Uji Koefisie" ; 989:TBL#13
+TBL#13
+   BEFORE: 986:SPACER60 ; 987:BODY "Koefisien regresi memperliha" ; 988:CAPTION "Tabel 4.9 Hasil Uji Koefisie"
+   AFTER : 1013:SPACER60 ; 1014:BODY "Sumber: Data primer diolah (" ; 1015:BODY "Persamaan regresi berdasarka" ; 1016:BODY "Nilai beta terstandar memban"
+TBL#14
+   BEFORE: 1021:BODY "Arah hubungan positif budaya" ; 1022:BODY "Hipotesis ketiga menguji pen" ; 1023:BODY "Hasil simultan tersebut sear" ; 1024:CAPTION "Tabel 4.10 Keputusan Hipotes"
+   AFTER : 1041:SPACER60 ; 1042:BODY "Sumber: Hamzah et al. (2023)" ; 1043:BODY "Rangkaian pengujian menunjuk" ; 1044:CAPTION "Gambar 4.1 Hasil Penelitian"
+TBL#15
+   BEFORE: 1168:n "LAMPIRAN" ; 1169:n "Lampiran 1  Kisi-Kisi Peneli" ; 1170:BODY "Kisi-kisi penelitian berikut" ; 1171:CAPTION "Tabel L1.1 Kisi-Kisi Penelit"
+   AFTER : 1388:SPACER60 ; 1389:n "Lampiran 2  Pernyataan Kuisi" ; 1390:BODY "Setiap pernyataan berikut di" ; 1391:BODY "L2.1  Variabel X1 (Motivasi "

@@ -1,0 +1,1431 @@
+    0 - (Normal)         SKRIPSIPENGARUH MOTIVASI KERJA DAN BUDAYA 
+    1 - (Normal)         
+    2 - (Normal)         Diajukan untuk memenuhi salah satu syarat 
+    3 - (Normal)         Disusun oleh:Mahasiswa Uji PipelineNIM. 00
+    4 - (Normal)         MANAJEMENEKONOMI DAN BISNISUNIVERSITAS UJI
+    5 - (Normal)         
+    6 - Heading1         KATA PENGANTAR
+    7 B (Normal)         Puji dan syukur penulis panjatkan ke hadir
+    8 B (Normal)         Skripsi ini disusun untuk memenuhi salah s
+    9 B (Normal)         Penulis menyadari bahwa skripsi ini tidak 
+   10 B ListParagraph    Bapak/Ibu (Nama Rektor), selaku Rektor Uni
+   11 B ListParagraph    Bapak/Ibu (Nama Pimpinan Fakultas), selaku
+   12 B ListParagraph    Bapak/Ibu (Nama Ketua Program Studi), sela
+   13 B ListParagraph    Bapak/Ibu (Nama Dosen Pembimbing), selaku 
+   14 B ListParagraph    Bapak/Ibu Dosen Penguji yang telah memberi
+   15 B ListParagraph    Seluruh dosen dan tenaga kependidikan Prog
+   16 B ListParagraph    Pihak (Tempat Penelitian) yang telah membe
+   17 B ListParagraph    Kedua orang tua dan seluruh keluarga terci
+   18 B ListParagraph    Rekan-rekan seperjuangan dan semua pihak y
+   19 B (Normal)         Semoga segala kebaikan yang telah diberika
+   20 B (Normal)         Selama proses penyusunan, penulis banyak b
+   21 B (Normal)         Penulis menyadari bahwa skripsi ini masih 
+   22 - (Normal)         
+   23 - (Normal)         (Kota), 2026
+   24 - (Normal)         Penulis,
+   25 - (Normal)         
+   26 - (Normal)         
+   27 - (Normal)         Mahasiswa Uji Pipeline
+   28 - Heading1         LEMBAR PERSETUJUAN
+   29 B (Normal)         Skripsi dengan judul:
+   30 B (Normal)         &quot;Pengaruh Motivasi Kerja dan Budaya O
+   31 B (Normal)         yang disusun oleh Mahasiswa Uji Pipeline, 
+   32 - (Normal)         
+   33 - (Normal)         Menyetujui,
+   34 - (Normal)         
+   35 - (Normal)         Dosen Pembimbing
+   36 - (Normal)         
+   37 - (Normal)         
+   38 - (Normal)         (........................................)
+   39 - Heading1         LEMBAR PENGESAHAN
+   40 B (Normal)         Skripsi dengan judul:
+   41 B (Normal)         &quot;Pengaruh Motivasi Kerja dan Budaya O
+   42 B (Normal)         yang disusun oleh Mahasiswa Uji Pipeline, 
+   43 - (Normal)         
+   44 - (Normal)         Mengesahkan,
+   45 - (Normal)         
+   46 - (Normal)         Dosen Pembimbing
+   47 - (Normal)         
+   48 - (Normal)         
+   49 - (Normal)         (........................................)
+   50 - (Normal)         
+   51 - (Normal)         Mengetahui,
+   52 - (Normal)         
+   53 - (Normal)         Ketua Program Studi Manajemen
+   54 - (Normal)         
+   55 - (Normal)         
+   56 - (Normal)         (........................................)
+   57 - Heading1         LEMBAR PERNYATAAN KEASLIAN
+   58 B (Normal)         Yang bertanda tangan di bawah ini:
+   59 B (Normal)         Nama : Mahasiswa Uji Pipeline
+   60 B (Normal)         NIM : 000000000
+   61 B (Normal)         Program Studi : Manajemen
+   62 B (Normal)         Dengan ini menyatakan bahwa skripsi yang b
+   63 - (Normal)         
+   64 - (Normal)         (Kota), 2026
+   65 - (Normal)         Yang menyatakan,
+   66 - (Normal)         
+   67 - (Normal)         
+   68 - (Normal)         Mahasiswa Uji Pipeline
+   69 - (Normal)         NIM 000000000
+   70 - Heading1         ABSTRAK
+   71 B (Normal)         Penelitian ini bertujuan menganalisis peng
+   72 B (Normal)         Model menghasilkan R sebesar 0,789 dan R² 
+   73 - Heading1         ABSTRACT
+   74 B (Normal)         This study examined the partial and joint 
+   75 B (Normal)         The model yielded an R of 0.789 and an R² 
+   76 - Heading1         DAFTAR ISI
+   77 - TOC1             KATA PENGANTARi
+   78 - TOC1             LEMBAR PERSETUJUANiii
+   79 - TOC1             LEMBAR PENGESAHANiv
+   80 - TOC1             LEMBAR PERNYATAAN KEASLIANv
+   81 - TOC1             ABSTRAKvi
+   82 - TOC1             ABSTRACTvii
+   83 - TOC1             DAFTAR ISIviii
+   84 - TOC1             DAFTAR GAMBARx
+   85 - TOC1             DAFTAR TABELxi
+   86 - TOC1             BAB I Pendahuluan1
+   87 - TOC2             1.1 Latar Belakang1
+   88 - TOC2             1.2 Identifikasi Masalah8
+   89 - TOC2             1.3 Rumusan Masalah9
+   90 - TOC2             1.4 Tujuan Penelitian10
+   91 - TOC2             1.5 Manfaat Penelitian10
+   92 - TOC2             1.6 Batasan Masalah12
+   93 - TOC2             1.7 Sistematika Penulisan13
+   94 - TOC1             BAB II Tinjauan Pustaka13
+   95 - TOC2             2.1 Landasan Teori14
+   96 - TOC2             2.2 Kerangka Teori22
+   97 - TOC2             2.3 Hubungan Antar Variabel26
+   98 - TOC2             2.4 Penelitian Terdahulu30
+   99 - TOC2             2.5 Kerangka Berpikir37
+  100 - TOC2             2.6 Hipotesis39
+  101 - TOC1             BAB III Metodologi40
+  102 - TOC2             3.1 Jenis &amp; Desain Penelitian40
+  103 - TOC2             3.2 Populasi &amp; Sampel42
+  104 - TOC2             3.3 Definisi Operasional46
+  105 - TOC2             3.4 Teknik Pengumpulan Data50
+  106 - TOC2             3.5 Teknik Analisis Data53
+  107 - TOC2             3.6 Jadwal Penelitian57
+  108 - TOC1             BAB IV Hasil Penelitian dan Pembahasan60
+  109 - TOC2             4.1 Gambaran Umum Objek Penelitian60
+  110 - TOC2             4.2 Hasil Penelitian60
+  111 - TOC2             4.3 Pembahasan71
+  112 - TOC2             4.4 Implikasi84
+  113 - TOC1             BAB V Penutup87
+  114 - TOC2             5.1 Simpulan87
+  115 - TOC2             5.2 Saran88
+  116 - TOC1             DAFTAR PUSTAKA90
+  117 - TOC1             LAMPIRAN99
+  118 - TOC2             Lampiran 1 Kisi-Kisi Penelitian99
+  119 - TOC2             Lampiran 2 Pernyataan Kuisioner102
+  120 - (Normal)         
+  121 - Heading1         DAFTAR GAMBAR
+  122 - TableofFigures   Gambar 2.1 Kerangka Teori26
+  123 - TableofFigures   Gambar 2.2 Kerangka Berpikir39
+  124 - TableofFigures   Gambar 4.1 Hasil Penelitian70
+  125 - (Normal)         
+  126 - Heading1         DAFTAR TABEL
+  127 - TableofFigures   Tabel 2.1 Penelitian Terdahulu31
+  128 - TableofFigures   Tabel 2.2 Pemetaan Research Gap per Jalur 
+  129 - TableofFigures   Tabel 3.1 Definisi Operasional Variabel Pe
+  130 - TableofFigures   Tabel 3.2 Jadwal Penelitian58
+  131 - TableofFigures   Tabel 4.1 Hasil Uji Validitas61
+  132 - TableofFigures   Tabel 4.2 Hasil Uji Reliabilitas62
+  133 - TableofFigures   Tabel 4.3 Statistik Deskriptif Variabel Pe
+  134 - TableofFigures   Tabel 4.4 Hasil Uji Normalitas Residual64
+  135 - TableofFigures   Tabel 4.5 Hasil Uji Multikolinearitas65
+  136 - TableofFigures   Tabel 4.6 Hasil Uji Heteroskedastisitas Gl
+  137 - TableofFigures   Tabel 4.7 Model Summary Regresi66
+  138 - TableofFigures   Tabel 4.8 Hasil Uji F66
+  139 - TableofFigures   Tabel 4.9 Hasil Uji Koefisien Regresi67
+  140 - TableofFigures   Tabel 4.10 Keputusan Hipotesis69
+  141 - TableofFigures   Tabel L1.1 Kisi-Kisi Penelitian99
+  142 - (Normal)         
+  143 - (Normal)         
+  144 - Heading1         BAB IPendahuluan
+  145 - Heading2         1.1  Latar Belakang
+  146 B (Normal)         Kinerja pegawai pada instansi pemerintah b
+  147 B (Normal)         Konteks pemerintahan daerah menempatkan ki
+  148 B (Normal)         Penelitian terdahulu pada instansi pemerin
+  149 B (Normal)         Dinas Pendidikan Kota Medan merupakan pera
+  150 B (Normal)         Lingkungan kerja Dinas Pendidikan Kota Med
+  151 B (Normal)         Tuntutan kerja pada instansi pendidikan da
+  152 B (Normal)         Kajian pada instansi pemerintah menunjukka
+  153 B (Normal)         Sejumlah penelitian lain juga melaporkan k
+  154 B (Normal)         Hasil penelitian tidak selalu menunjukkan 
+  155 B (Normal)         Penelitian yang menggunakan susunan variab
+  156 B (Normal)         Penelitian pada instansi pemerintah juga m
+  157 B (Normal)         Temuan pada sektor lain dapat menjadi pemb
+  158 B (Normal)         Penelitian terdahulu telah menguji motivas
+  159 B (Normal)         Kesenjangan penelitian terutama terletak p
+  160 B (Normal)         Perbedaan susunan model dalam penelitian t
+  161 B (Normal)         Kebaruan penelitian ini terletak pada peng
+  162 B (Normal)         Temuan-temuan tersebut belum sepenuhnya me
+  163 B (Normal)         Celah tersebut juga menyangkut batas pener
+  164 B (Normal)         Masih diperlukan bukti yang secara bersama
+  165 B (Normal)         Urgensi penelitian muncul dari kebutuhan i
+  166 B (Normal)         Penelitian ini perlu dilakukan agar pembah
+  167 - Heading2         1.2  Identifikasi Masalah
+  168 B (Normal)         Kinerja pegawai pada Dinas Pendidikan Kota
+  169 B ListParagraph    Kinerja pegawai Dinas Pendidikan Kota Meda
+  170 B ListParagraph    Pelaksanaan prosedur formal belum sepenuhn
+  171 B ListParagraph    Motivasi kerja pegawai perlu diperhatikan 
+  172 B ListParagraph    Budaya organisasi menjadi persoalan yang r
+  173 B ListParagraph    Kinerja pegawai Dinas Pendidikan Kota Meda
+  174 B ListParagraph    Keterkaitan motivasi kerja dan budaya orga
+  175 - Heading2         1.3  Rumusan Masalah
+  176 B (Normal)         Kinerja pegawai Dinas Pendidikan Kota Meda
+  177 B ListParagraph    Apakah motivasi kerja berpengaruh terhadap
+  178 B ListParagraph    Apakah budaya organisasi berpengaruh terha
+  179 B ListParagraph    Apakah motivasi kerja dan budaya organisas
+  180 - Heading2         1.4  Tujuan Penelitian
+  181 B (Normal)         Tujuan tersebut mencakup pengujian pengaru
+  182 B ListParagraph    Menganalisis pengaruh motivasi kerja terha
+  183 B ListParagraph    Menganalisis pengaruh budaya organisasi te
+  184 B ListParagraph    Menganalisis pengaruh motivasi kerja dan b
+  185 - Heading2         1.5  Manfaat Penelitian
+  186 B (Normal)         Penelitian ini diharapkan memperkaya kajia
+  187 B ListParagraph    Bagi Dinas Pendidikan Kota Medan, hasil pe
+  188 B ListParagraph    Bagi pimpinan Dinas Pendidikan Kota Medan,
+  189 B ListParagraph    Bagi pegawai Dinas Pendidikan Kota Medan, 
+  190 B ListParagraph    Bagi peneliti selanjutnya, penelitian ini 
+  191 B ListParagraph    Bagi mahasiswa Manajemen, penelitian ini d
+  192 - Heading2         1.6  Batasan Masalah
+  193 B (Normal)         Penelitian ini dibatasi pada ruang lingkup
+  194 B ListParagraph    Variabel yang dikaji meliputi motivasi ker
+  195 B ListParagraph    Subjek penelitian mencakup pegawai yang be
+  196 B ListParagraph    Lokasi penelitian dibatasi pada Dinas Pend
+  197 B ListParagraph    Penelitian direncanakan berlangsung pada D
+  198 - Heading2         1.7  Sistematika Penulisan
+  199 B (Normal)         Sistematika penulisan disusun untuk member
+  200 B (Normal)         BAB I PENDAHULUAN
+  201 B (Normal)         Bab ini memuat latar belakang, identifikas
+  202 B (Normal)         BAB II TINJAUAN PUSTAKA
+  203 B (Normal)         Bab ini memuat landasan teori, kerangka te
+  204 B (Normal)         BAB III METODOLOGI
+  205 B (Normal)         Bab ini menjelaskan jenis &amp; desain pen
+  206 B (Normal)         BAB IV HASIL PENELITIAN DAN PEMBAHASAN
+  207 B (Normal)         Bab ini menyajikan gambaran umum objek pen
+  208 B (Normal)         BAB V PENUTUP
+  209 B (Normal)         Bab ini memuat simpulan serta saran.
+  210 - Heading1         BAB IITinjauan Pustaka
+  211 - Heading2         2.1  Landasan Teori
+  212 B Heading3         2.1.1  Motivasi Kerja
+  213 B Heading4         2.1.1.1  Teori yang Mendasari Motivasi Ker
+  214 B (Normal)         Beberapa studi terdahulu membagi faktor ya
+  215 B (Normal)         Penelitian ini menggunakan teori tersebut 
+  216 B Heading4         2.1.1.2  Pengertian Motivasi Kerja
+  217 B (Normal)         Armstrong menjelaskan bahwa motivasi merup
+  218 B (Normal)         Gibson et al. mengartikan motivasi sebagai
+  219 B (Normal)         Mathis dan Jackson mendefinisikan motivasi
+  220 B (Normal)         Berdasarkan sejumlah pandangan tersebut, M
+  221 B Heading4         2.1.1.3  Dimensi Motivasi Kerja
+  222 B (Normal)         Robbins menguraikan motivasi ke dalam tiga
+  223 B ListParagraph    Intensitas menunjukkan kadar usaha atau en
+  224 B ListParagraph    Arah menggambarkan keselarasan usaha pegaw
+  225 B ListParagraph    Ketekunan mencerminkan kemampuan pegawai m
+  226 B Heading4         2.1.1.4  Indikator Motivasi Kerja
+  227 B ListParagraph    Kesungguhan dalam mencurahkan usaha.
+  228 B ListParagraph    Energi saat menjalankan tugas.
+  229 B ListParagraph    Keselarasan usaha dengan sasaran kerja.
+  230 B ListParagraph    Prioritas pada tugas dan tanggung jawab.
+  231 B ListParagraph    Ketekunan saat menghadapi kesulitan kerja.
+  232 B ListParagraph    Konsistensi dalam menuntaskan tugas.
+  233 B (Normal)         Indikator tersebut disusun berdasarkan dim
+  234 B Heading4         2.1.1.5  Faktor-Faktor yang Memengaruhi Mo
+  235 B (Normal)         Unsur internal yang berkaitan dengan motiv
+  236 B ListParagraph    Kebutuhan dan sasaran pribadi yang hendak 
+  237 B ListParagraph    Ketertarikan pada tugas dan nilai yang dip
+  238 B ListParagraph    Penilaian pegawai terhadap kemampuannya da
+  239 B ListParagraph    Dorongan untuk meraih prestasi dan mempero
+  240 B (Normal)         Unsur eksternal yang berkaitan dengan moti
+  241 B ListParagraph    Imbalan serta penghargaan yang diperoleh p
+  242 B ListParagraph    Kejelasan sasaran kerja, tanggung jawab, d
+  243 B ListParagraph    Relasi dengan atasan serta rekan kerja.
+  244 B ListParagraph    Dukungan dan keadaan lingkungan kerja.
+  245 B ListParagraph    Kebijakan serta praktik pengelolaan sumber
+  246 B (Normal)         Praktik pengelolaan sumber daya manusia me
+  247 B Heading3         2.1.2  Budaya Organisasi
+  248 B Heading4         2.1.2.1  Teori yang Mendasari Budaya Organ
+  249 B (Normal)         Edgar H. Schein mengembangkan Model Tiga T
+  250 B (Normal)         Schein memaknai budaya organisasi sebagai 
+  251 B Heading4         2.1.2.2  Pengertian Budaya Organisasi
+  252 B (Normal)         Robbins mengartikan budaya organisasi seba
+  253 B (Normal)         Gibson dan rekan-rekan menjelaskan budaya 
+  254 B (Normal)         Armstrong mendefinisikan budaya organisasi
+  255 B (Normal)         Dengan merangkum beberapa pandangan terseb
+  256 B Heading4         2.1.2.3  Dimensi Budaya Organisasi
+  257 B (Normal)         Schein membagi budaya organisasi ke dalam 
+  258 B ListParagraph    Artefak. Lapisan budaya yang paling mudah 
+  259 B ListParagraph    Nilai dan keyakinan yang dinyatakan. Dimen
+  260 B ListParagraph    Asumsi dasar. Anggota menerima asumsi dasa
+  261 B Heading4         2.1.2.4  Indikator Budaya Organisasi
+  262 B (Normal)         Rumusan indikator berikut membantu mengama
+  263 B ListParagraph    Kejelasan tata ruang dan simbol organisasi
+  264 B ListParagraph    Keberadaan tata cara serta kebiasaan kerja
+  265 B ListParagraph    Kejelasan komunikasi nilai organisasi kepa
+  266 B ListParagraph    Penerapan nilai pelayanan ketika menjalank
+  267 B ListParagraph    Penerapan nilai ketelitian dan tanggung ja
+  268 B ListParagraph    Kesepahaman tentang arti penting kerja sam
+  269 B ListParagraph    Kesamaan pemahaman tentang tanggung jawab 
+  270 B ListParagraph    Kesamaan pandangan mengenai pelayanan dan 
+  271 B ListParagraph    Sikap terbuka anggota organisasi terhadap 
+  272 B (Normal)         Indikator tersebut disusun berdasarkan art
+  273 B Heading4         2.1.2.5  Faktor-Faktor yang Memengaruhi Bu
+  274 B (Normal)         Unsur internal organisasi dapat menumbuhka
+  275 B ListParagraph    Prioritas dan nilai pimpinan saat mengarah
+  276 B ListParagraph    Kebiasaan kerja yang berkembang dari penga
+  277 B ListParagraph    Praktik pengelolaan pegawai, termasuk peng
+  278 B ListParagraph    Hubungan kerja dan pola komunikasi antaran
+  279 B (Normal)         Faktor eksternal membentuk lingkungan yang
+  280 B ListParagraph    Nilai budaya dan sosial masyarakat di ling
+  281 B ListParagraph    Ekspektasi masyarakat atas pelayanan dan p
+  282 B ListParagraph    Perubahan lingkungan yang menuntut penyesu
+  283 B (Normal)         Penelitian ini menggunakan faktor internal
+  284 B Heading3         2.1.3  Kinerja Pegawai Dinas Pendidikan Ko
+  285 B Heading4         2.1.3.1  Teori yang Mendasari Kinerja Pega
+  286 B (Normal)         Model Kinerja Kerja Campbell menjelaskan k
+  287 B (Normal)         Penelitian ini menggunakan Model Kinerja K
+  288 B Heading4         2.1.3.2  Pengertian Kinerja Pegawai Dinas 
+  289 B (Normal)         Kinerja dapat diartikan sebagai perilaku d
+  290 B (Normal)         Kinerja pegawai mencerminkan kontribusi ke
+  291 B (Normal)         Dalam organisasi, kinerja berkaitan dengan
+  292 B (Normal)         Berdasarkan sejumlah pandangan tersebut, K
+  293 B Heading4         2.1.3.3  Dimensi Kinerja Pegawai Dinas Pen
+  294 B (Normal)         Mathis dan Jackson mengemukakan lima dimen
+  295 B ListParagraph    Mutu hasil kerja menunjukkan tingkat keses
+  296 B ListParagraph    Jumlah hasil kerja menggambarkan banyaknya
+  297 B ListParagraph    Ketepatan waktu menunjukkan kecakapan pega
+  298 B ListParagraph    Kehadiran menggambarkan pemenuhan kewajiba
+  299 B ListParagraph    Kemampuan bekerja sama mencerminkan kecaka
+  300 B Heading4         2.1.3.4  Indikator Kinerja Pegawai Dinas P
+  301 B (Normal)         Indikator berikut dirumuskan untuk mengama
+  302 B ListParagraph    Ketelitian ketika menuntaskan pekerjaan.
+  303 B ListParagraph    Kerapian hasil kerja.
+  304 B ListParagraph    Tingkat kesalahan pada hasil kerja.
+  305 B ListParagraph    Banyaknya pekerjaan yang berhasil diselesa
+  306 B ListParagraph    Pencapaian sasaran jumlah pekerjaan.
+  307 B ListParagraph    Pekerjaan selesai sesuai tenggat.
+  308 B ListParagraph    Ketepatan waktu penyerahan hasil kerja.
+  309 B ListParagraph    Keteraturan hadir menurut jadwal kerja.
+  310 B ListParagraph    Pemenuhan kewajiban kehadiran saat bertuga
+  311 B ListParagraph    Koordinasi dengan rekan kerja untuk menyel
+  312 B ListParagraph    Kesediaan mendukung kelancaran pekerjaan b
+  313 B (Normal)         Indikator tersebut dirumuskan berdasarkan 
+  314 B Heading4         2.1.3.5  Faktor-Faktor yang Memengaruhi Ki
+  315 B (Normal)         Karakteristik pegawai termasuk faktor inte
+  316 B ListParagraph    Kemampuan dan keterampilan, yaitu kapasita
+  317 B ListParagraph    Pengetahuan kerja, yaitu pemahaman mengena
+  318 B ListParagraph    Sikap serta karakteristik individu, yang d
+  319 B (Normal)         Kondisi kerja dan lingkungan organisasi te
+  320 B ListParagraph    Dukungan organisasi dan pengelolaan kinerj
+  321 B ListParagraph    Budaya organisasi, yaitu pola asumsi dan n
+  322 B ListParagraph    Konteks dan struktur organisasi yang menga
+  323 B (Normal)         Penelitian ini menempatkan motivasi kerja 
+  324 - Heading2         2.2  Kerangka Teori
+  325 B Heading3         2.2.1  Teori Perilaku Organisasi
+  326 B (Normal)         Teori perilaku organisasi menyediakan kera
+  327 B (Normal)         Gibson et al. mengaitkan perilaku organisa
+  328 B Heading3         2.2.2  Teori Dua Faktor
+  329 B (Normal)         Teori Dua Faktor digunakan sebagai pendeka
+  330 B (Normal)         Armstrong menguraikan praktik manajemen su
+  331 B Heading3         2.2.3  Model Tiga Tingkat Budaya Organisas
+  332 B (Normal)         Model Tiga Tingkat Budaya Organisasi memba
+  333 B (Normal)         Hofstede et al. mengkaji hubungan budaya d
+  334 B Heading3         2.2.4  Integrasi Kerangka Teoretis
+  335 B (Normal)         Penelitian ini menggabungkan perilaku orga
+  336 B (Normal)         Penelitian di organisasi perangkat daerah 
+  337 B (Normal)         Kajian pada instansi pemerintah lain juga 
+  338 B (Normal)         Rancangan konseptual penelitian menempatka
+  339 - (Normal)         Gambar 2.1 Kerangka Teori
+  340 - (Normal)         
+  341 - Heading2         2.3  Hubungan Antar Variabel
+  342 B Heading3         2.3.1  Motivasi Kerja terhadap Kinerja Peg
+  343 B (Normal)         Pada pegawai Dinas Pendidikan Kota Medan, 
+  344 B (Normal)         Penelitian di sejumlah instansi pemerintah
+  345 B (Normal)         Temuan dari kantor pemerintahan lain turut
+  346 B (Normal)         Pengujian motivasi kerja bersama faktor or
+  347 B (Normal)         Studi di Sekretariat DPRD Kabupaten Kerom 
+  348 B Heading3         2.3.2  Budaya Organisasi terhadap Kinerja 
+  349 B (Normal)         Nilai, norma, dan kebiasaan kerja organisa
+  350 B (Normal)         Penelitian di instansi pemerintah menunjuk
+  351 B (Normal)         Penelitian di Kantor Kementerian Agama Kab
+  352 B (Normal)         Bukti dari sejumlah lembaga pemerintah lai
+  353 B (Normal)         Hasil penelitian menunjukkan bahwa kekuata
+  354 B Heading3         2.3.3  Hubungan Simultan Motivasi Kerja da
+  355 B (Normal)         Kinerja pegawai Dinas Pendidikan Kota Meda
+  356 - Heading2         2.4  Penelitian Terdahulu
+  357 B (Normal)         Kajian empiris tentang motivasi kerja, bud
+  358 B (Normal)         Tabel 2.1 Penelitian Terdahulu
+  359 B (Normal)         No
+  360 B (Normal)         Nama (Tahun)
+  361 B (Normal)         Judul
+  362 B (Normal)         Hasil
+  363 B (Normal)         Gap
+  364 B (Normal)         1
+  365 B (Normal)         Lubis (2022)
+  366 B (Normal)         Pengaruh Budaya Organisasi Dan Motivasi Ke
+  367 B (Normal)         Kedua variabel berpengaruh parsial dan sim
+  368 B (Normal)         Lokasi dan instansi berbeda
+  369 B (Normal)         2
+  370 B (Normal)         Leleang et al. (2025)
+  371 B (Normal)         Pengaruh Lingkungan Kerja Dan Budaya Organ
+  372 B (Normal)         Budaya organisasi berpengaruh langsung pos
+  373 B (Normal)         Motivasi kerja berperan sebagai mediator
+  374 B (Normal)         3
+  375 B (Normal)         Syauqi dan Riyadi (2023)
+  376 B (Normal)         Pengaruh Motivasi Kerja Dan Budaya Organis
+  377 B (Normal)         Motivasi berpengaruh positif dan signifika
+  378 B (Normal)         Objek bukan dinas pendidikan
+  379 B (Normal)         4
+  380 B (Normal)         Ningsih dan Heryanda (2024)
+  381 B (Normal)         Pengaruh Budaya Organisasi dan Motivasi Ke
+  382 B (Normal)         Budaya dan motivasi berpengaruh positif
+  383 B (Normal)         Menguji hubungan melalui motivasi
+  384 B (Normal)         5
+  385 B (Normal)         Djatmiko et al. (2023)
+  386 B (Normal)         Pengaruh Budaya Organisasi terhadap Kinerj
+  387 B (Normal)         Budaya dan motivasi berpengaruh positif
+  388 B (Normal)         Motivasi diuji sebagai mediator
+  389 B (Normal)         6
+  390 B (Normal)         Yulianingsih et al. (2022)
+  391 B (Normal)         Budaya Organisasi Dan Motivasi Kerja Terha
+  392 B (Normal)         Menguji pengaruh kedua variabel terhadap k
+  393 B (Normal)         Objek dan wilayah berbeda
+  394 B (Normal)         7
+  395 B (Normal)         Bagus et al. (2024)
+  396 B (Normal)         Pengaruh Motivasi Kerja dan Budaya Organis
+  397 B (Normal)         Keduanya berpengaruh langsung terhadap kin
+  398 B (Normal)         Komitmen organisasi menjadi variabel media
+  399 B (Normal)         8
+  400 B (Normal)         Savira dan Agustian (2026)
+  401 B (Normal)         Pengaruh Budaya Organisasi dan Motivasi Ke
+  402 B (Normal)         Kedua variabel berpengaruh parsial dan sim
+  403 B (Normal)         Instansi dan kota berbeda
+  404 B (Normal)         9
+  405 B (Normal)         Suyarti dan Parela (2023)
+  406 B (Normal)         Pengaruh Budaya Organisasi dan Motivasi Ke
+  407 B (Normal)         Kedua variabel berpengaruh sendiri dan ber
+  408 B (Normal)         Konteks sekretariat daerah berbeda
+  409 B (Normal)         10
+  410 B (Normal)         Hermayanti et al. (2026)
+  411 B (Normal)         Pengaruh Disiplin Kerja, Budaya Organisasi
+  412 B (Normal)         Budaya berpengaruh; motivasi tidak signifi
+  413 B (Normal)         Hasil motivasi berbeda dan ada variabel di
+  414 - (Normal)         
+  415 B (Normal)         Studi pada lembaga pemerintah umumnya mene
+  416 B (Normal)         Kajian di lembaga pendidikan memberikan pe
+  417 B (Normal)         Penelitian dengan konteks dan rancangan pe
+  418 B (Normal)         Temuan dari beragam instansi ini mendukung
+  419 B (Normal)         Pengujian motivasi kerja menghasilkan temu
+  420 B (Normal)         Celah penelitian ini berkaitan dengan perb
+  421 B (Normal)         Pengujian mencakup pengaruh masing-masing 
+  422 B (Normal)         Pada BKPSDM Kota Binjai, Fauzi dan Indrawa
+  423 B (Normal)         Rancangan Fauzi dan Indrawan membedakan pe
+  424 B (Normal)         Untuk memetakan research gap secara sistem
+  425 B (Normal)         Tabel 2.2 Pemetaan Research Gap per Jalur 
+  426 B (Normal)         Jalur Hubungan
+  427 B (Normal)         Berpengaruh Signifikan
+  428 B (Normal)         Tidak Signifikan / Arah Berlawanan
+  429 B (Normal)         Keterangan Celah
+  430 B (Normal)         Motivasi Kerja → Kinerja Pegawai
+  431 B (Normal)         Positif: Savira dan Agustian (2026); Syah 
+  432 B (Normal)         Tidak signifikan: Leleang et al. (2025). A
+  433 B (Normal)         Hasil tidak konsisten (17 signifikan posit
+  434 B (Normal)         Budaya Organisasi → Kinerja Pegawai
+  435 B (Normal)         Positif: Savira dan Agustian (2026); Souho
+  436 B (Normal)         Tidak signifikan: Hutauruk et al. (2025); 
+  437 B (Normal)         Hasil tidak konsisten (21 signifikan posit
+  438 - (Normal)         
+  439 B (Normal)         Sumber: Diolah dari abstrak studi terdahul
+  440 B (Normal)         Ketidakkonsistenan temuan pada pengaruh Mo
+  441 - Heading2         2.5  Kerangka Berpikir
+  442 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  443 B (Normal)         Perspektif perilaku organisasi menjadi das
+  444 B (Normal)         Budaya organisasi dipahami dalam alur pene
+  445 B (Normal)         Motivasi kerja dan budaya organisasi selan
+  446 B (Normal)         Besarnya kontribusi bersama juga menjadi b
+  447 - (Normal)         Gambar 2.2 Kerangka Berpikir
+  448 - (Normal)         
+  449 - Heading2         2.6  Hipotesis
+  450 B (Normal)         Hipotesis penelitian ini dirumuskan sebaga
+  451 B (Normal)         H1: Motivasi Kerja berpengaruh terhadap Ki
+  452 B (Normal)         H2: Budaya Organisasi berpengaruh terhadap
+  453 B (Normal)         H3: Motivasi Kerja dan Budaya Organisasi s
+  454 - Heading1         BAB IIIMetodologi
+  455 - Heading2         3.1  Jenis &amp; Desain Penelitian
+  456 B (Normal)         Penelitian ini menggunakan metode kuantita
+  457 B (Normal)         Pendekatan kuantitatif mengarahkan pengump
+  458 B (Normal)         Rumusan masalah tentang pengaruh motivasi 
+  459 B (Normal)         Peneliti memulai pelaksanaan desain dengan
+  460 B (Normal)         Pelaksanaan survei perlu menjaga kesesuaia
+  461 B (Normal)         Peneliti perlu mempertahankan konteks orga
+  462 B (Normal)         Keseragaman pelaksanaan pengisian instrume
+  463 B (Normal)         Peneliti perlu membedakan penafsiran hubun
+  464 - Heading2         3.2  Populasi &amp; Sampel
+  465 B (Normal)         Penelitian ini menetapkan seluruh pegawai 
+  466 B (Normal)         Penelitian ini menerapkan kriteria inklusi
+  467 B ListParagraph    Berstatus sebagai pegawai aktif Dinas Pend
+  468 B ListParagraph    Bekerja di lingkungan Dinas Pendidikan Kot
+  469 B ListParagraph    Menjalankan pekerjaan yang memungkinkan pe
+  470 B ListParagraph    Bersedia berpartisipasi sebagai responden 
+  471 B ListParagraph    Mengisi kuesioner penelitian dengan lengka
+  472 B (Normal)         Persyaratan tersebut memastikan bahwa resp
+  473 B (Normal)         Penelitian ini menggunakan rumus Slovin de
+  474 - (Normal)         
+  475 B (Normal)         Perhitungan menghasilkan nilai 109,09, yan
+  476 B (Normal)         Penelitian ini menerapkan simple random sa
+  477 B (Normal)         Peneliti menggunakan daftar pegawai aktif 
+  478 B (Normal)         Sebelum responden berpartisipasi, peneliti
+  479 B (Normal)         Sebelum pengacakan, peneliti perlu memerik
+  480 B (Normal)         Peneliti perlu mempertahankan kesetaraan p
+  481 B (Normal)         Target operasional menjadi acuan dalam mer
+  482 - Heading2         3.3  Definisi Operasional
+  483 B (Normal)         Definisi operasional menjelaskan batas pen
+  484 B (Normal)         Motivasi kerja dipahami sebagai dorongan y
+  485 B (Normal)         Budaya organisasi mengacu pada sistem makn
+  486 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  487 B (Normal)         Sugiyono (2020) menempatkan pengukuran var
+  488 B (Normal)         Tabel berikut merangkum definisi konseptua
+  489 B (Normal)         Tabel 3.1 Definisi Operasional Variabel Pe
+  490 B (Normal)         Variabel
+  491 B (Normal)         Definisi Konseptual
+  492 B (Normal)         Definisi Operasional
+  493 B (Normal)         Dimensi
+  494 B (Normal)         Indikator
+  495 B (Normal)         Skala Pengukuran
+  496 B (Normal)         Sumber
+  497 B (Normal)         X1: Motivasi Kerja
+  498 B (Normal)         Dorongan yang mengarahkan tindakan menuju 
+  499 B (Normal)         Skor enam butir pernyataan motivasi kerja
+  500 B (Normal)         Intensitas; arah; ketekunan
+  501 B (Normal)         Kesungguhan usaha; energi kerja; keselaras
+  502 B (Normal)         Likert 1–5
+  503 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+  504 B (Normal)         X2: Budaya Organisasi
+  505 B (Normal)         Sistem makna bersama yang membedakan organ
+  506 B (Normal)         Skor sembilan butir pernyataan budaya orga
+  507 B (Normal)         Artefak; nilai dan keyakinan yang dinyatak
+  508 B (Normal)         Tata ruang dan simbol; tata cara dan kebia
+  509 B (Normal)         Likert 1–5
+  510 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+  511 B (Normal)         Y: Kinerja Pegawai Dinas Pendidikan Kota M
+  512 B (Normal)         Perilaku dan hasil kerja dalam pelaksanaan
+  513 B (Normal)         Skor sebelas butir pernyataan kinerja pega
+  514 B (Normal)         Mutu hasil kerja; jumlah hasil kerja; kete
+  515 B (Normal)         Ketelitian; kerapian; tingkat kesalahan; j
+  516 B (Normal)         Likert 1–5
+  517 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+  518 - (Normal)         
+  519 B (Normal)         Penggunaan satu butir untuk setiap indikat
+  520 - Heading2         3.4  Teknik Pengumpulan Data
+  521 B (Normal)         Penelitian ini menghimpun data untuk mempe
+  522 B (Normal)         Instrumen penelitian memuat 26 pernyataan,
+  523 B (Normal)         Penelitian ini menggunakan skala Likert li
+  524 B (Normal)         Sebelum menggunakan kuesioner untuk pengum
+  525 B (Normal)         Peneliti membagikan kuesioner secara langs
+  526 B (Normal)         Peneliti menggunakan dokumentasi sebagai t
+  527 B (Normal)         Peneliti mengutamakan persetujuan, kerahas
+  528 B (Normal)         Sebelum menyebarkan kuesioner, peneliti me
+  529 B (Normal)         Setelah menerima kembali kuesioner, peneli
+  530 B (Normal)         Peneliti mencatat dokumen instansi yang te
+  531 - Heading2         3.5  Teknik Analisis Data
+  532 B (Normal)         Analisis data penelitian ini menggunakan s
+  533 B Heading3         3.5.1  Pemeriksaan Data dan Instrumen
+  534 B (Normal)         Pemeriksaan awal memastikan setiap kuesion
+  535 B Heading3         3.5.2  Uji Validitas
+  536 B (Normal)         Uji validitas menilai kemampuan setiap but
+  537 - (Normal)         
+  538 B (Normal)         Pada rumus tersebut, rxy menyatakan korela
+  539 B Heading3         3.5.3  Uji Reliabilitas
+  540 B (Normal)         Uji reliabilitas memeriksa konsistensi int
+  541 - (Normal)         
+  542 B (Normal)         Simbol α menunjukkan koefisien reliabilita
+  543 B Heading3         3.5.4  Uji Asumsi Regresi
+  544 B (Normal)         Uji normalitas memeriksa distribusi residu
+  545 - (Normal)         
+  546 B (Normal)         D menyatakan selisih maksimum distribusi k
+  547 B (Normal)         Uji multikolinearitas memeriksa apakah mot
+  548 - (Normal)         
+  549 B (Normal)         Rj² menunjukkan koefisien determinasi keti
+  550 B (Normal)         Uji heteroskedastisitas Glejser menilai ap
+  551 - (Normal)         
+  552 B (Normal)         e_i menunjukkan residual pengamatan ke-i, 
+  553 B Heading3         3.5.5  Regresi dan Pengujian Hipotesis
+  554 B (Normal)         Model regresi linear berganda mengestimasi
+  555 - (Normal)         
+  556 B (Normal)         Y menunjukkan kinerja pegawai Dinas Pendid
+  557 B (Normal)         Uji t menilai pengaruh parsial setiap vari
+  558 - (Normal)         
+  559 B (Normal)         bi menyatakan koefisien regresi variabel k
+  560 B (Normal)         Uji F mengevaluasi pengaruh motivasi kerja
+  561 - (Normal)         
+  562 B (Normal)         R² merupakan koefisien determinasi, k meny
+  563 B Heading3         3.5.6  Koefisien Determinasi dan Ketepatan
+  564 B (Normal)         Koefisien determinasi menunjukkan proporsi
+  565 - (Normal)         
+  566 B (Normal)         SSregresi menunjukkan jumlah kuadrat yang 
+  567 - Heading2         3.6  Jadwal Penelitian
+  568 B (Normal)         Penelitian direncanakan berlangsung selama
+  569 B (Normal)         Tabel 3.2 Jadwal Penelitian
+  570 B (Normal)         No
+  571 B (Normal)         Kegiatan
+  572 B (Normal)         Desember 2026
+  573 B (Normal)         Januari 2027
+  574 B (Normal)         Februari 2027
+  575 B (Normal)         Maret 2027
+  576 B (Normal)         April 2027
+  577 B (Normal)         Mei 2027
+  578 B (Normal)         1
+  579 B (Normal)         Penyusunan dan penyempurnaan proposal pene
+  580 B (Normal)         ✓
+  581 B (Normal)         
+  582 B (Normal)         
+  583 B (Normal)         
+  584 B (Normal)         
+  585 B (Normal)         
+  586 B (Normal)         2
+  587 B (Normal)         Bimbingan dan revisi proposal penelitian
+  588 B (Normal)         ✓
+  589 B (Normal)         ✓
+  590 B (Normal)         
+  591 B (Normal)         
+  592 B (Normal)         
+  593 B (Normal)         
+  594 B (Normal)         3
+  595 B (Normal)         Pelaksanaan seminar proposal dan revisi ha
+  596 B (Normal)         
+  597 B (Normal)         ✓
+  598 B (Normal)         
+  599 B (Normal)         
+  600 B (Normal)         
+  601 B (Normal)         
+  602 B (Normal)         4
+  603 B (Normal)         Penyusunan kuesioner berdasarkan indikator
+  604 B (Normal)         
+  605 B (Normal)         ✓
+  606 B (Normal)         
+  607 B (Normal)         
+  608 B (Normal)         
+  609 B (Normal)         
+  610 B (Normal)         5
+  611 B (Normal)         Uji coba kuesioner dan penyempurnaan instr
+  612 B (Normal)         
+  613 B (Normal)         
+  614 B (Normal)         ✓
+  615 B (Normal)         
+  616 B (Normal)         
+  617 B (Normal)         
+  618 B (Normal)         6
+  619 B (Normal)         Pengurusan izin dan koordinasi dengan Dina
+  620 B (Normal)         
+  621 B (Normal)         
+  622 B (Normal)         ✓
+  623 B (Normal)         
+  624 B (Normal)         
+  625 B (Normal)         
+  626 B (Normal)         7
+  627 B (Normal)         Penyebaran kuesioner dan pengumpulan data 
+  628 B (Normal)         
+  629 B (Normal)         
+  630 B (Normal)         
+  631 B (Normal)         ✓
+  632 B (Normal)         
+  633 B (Normal)         
+  634 B (Normal)         8
+  635 B (Normal)         Pemeriksaan kelengkapan jawaban dan pengod
+  636 B (Normal)         
+  637 B (Normal)         
+  638 B (Normal)         
+  639 B (Normal)         ✓
+  640 B (Normal)         ✓
+  641 B (Normal)         
+  642 B (Normal)         9
+  643 B (Normal)         Pengolahan serta analisis data penelitian
+  644 B (Normal)         
+  645 B (Normal)         
+  646 B (Normal)         
+  647 B (Normal)         
+  648 B (Normal)         ✓
+  649 B (Normal)         
+  650 B (Normal)         10
+  651 B (Normal)         Penyusunan Bab IV–V dan bimbingan laporan 
+  652 B (Normal)         
+  653 B (Normal)         
+  654 B (Normal)         
+  655 B (Normal)         
+  656 B (Normal)         ✓
+  657 B (Normal)         ✓
+  658 B (Normal)         11
+  659 B (Normal)         Revisi akhir dan persiapan sidang skripsi
+  660 B (Normal)         
+  661 B (Normal)         
+  662 B (Normal)         
+  663 B (Normal)         
+  664 B (Normal)         
+  665 B (Normal)         ✓
+  666 - (Normal)         
+  667 - Heading1         BAB IVHasil Penelitian dan Pembahasan
+  668 - Heading2         4.1  Gambaran Umum Objek Penelitian
+  669 B (Normal)         Dinas Pendidikan Kota Medan menjadi objek 
+  670 B (Normal)         Unit analisis penelitian ini adalah pegawa
+  671 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  672 - Heading2         4.2  Hasil Penelitian
+  673 B (Normal)         Hasil penelitian disajikan berdasarkan jaw
+  674 B Heading3         4.2.1  Pemeriksaan Instrumen
+  675 B (Normal)         Uji validitas dilakukan dengan membandingk
+  676 B (Normal)         Tabel 4.1 Hasil Uji Validitas
+  677 B (Normal)         Variabel
+  678 B (Normal)         Item
+  679 B (Normal)         r-hitung
+  680 B (Normal)         r-tabel
+  681 B (Normal)         Keterangan
+  682 B (Normal)         Motivasi kerja
+  683 B (Normal)         X1.1
+  684 B (Normal)         0,691
+  685 B (Normal)         0,187
+  686 B (Normal)         Valid
+  687 B (Normal)         Motivasi kerja
+  688 B (Normal)         X1.2
+  689 B (Normal)         0,709
+  690 B (Normal)         0,187
+  691 B (Normal)         Valid
+  692 B (Normal)         Motivasi kerja
+  693 B (Normal)         X1.3
+  694 B (Normal)         0,732
+  695 B (Normal)         0,187
+  696 B (Normal)         Valid
+  697 B (Normal)         Motivasi kerja
+  698 B (Normal)         X1.4
+  699 B (Normal)         0,682
+  700 B (Normal)         0,187
+  701 B (Normal)         Valid
+  702 B (Normal)         Motivasi kerja
+  703 B (Normal)         X1.5
+  704 B (Normal)         0,738
+  705 B (Normal)         0,187
+  706 B (Normal)         Valid
+  707 B (Normal)         Motivasi kerja
+  708 B (Normal)         X1.6
+  709 B (Normal)         0,748
+  710 B (Normal)         0,187
+  711 B (Normal)         Valid
+  712 B (Normal)         Motivasi kerja
+  713 B (Normal)         X1.7
+  714 B (Normal)         0,741
+  715 B (Normal)         0,187
+  716 B (Normal)         Valid
+  717 B (Normal)         Motivasi kerja
+  718 B (Normal)         X1.8
+  719 B (Normal)         0,775
+  720 B (Normal)         0,187
+  721 B (Normal)         Valid
+  722 B (Normal)         Motivasi kerja
+  723 B (Normal)         X1.9
+  724 B (Normal)         0,721
+  725 B (Normal)         0,187
+  726 B (Normal)         Valid
+  727 B (Normal)         Motivasi kerja
+  728 B (Normal)         X1.10
+  729 B (Normal)         0,738
+  730 B (Normal)         0,187
+  731 B (Normal)         Valid
+  732 B (Normal)         Budaya organisasi
+  733 B (Normal)         X2.1
+  734 B (Normal)         0,711
+  735 B (Normal)         0,187
+  736 B (Normal)         Valid
+  737 B (Normal)         Budaya organisasi
+  738 B (Normal)         X2.2
+  739 B (Normal)         0,779
+  740 B (Normal)         0,187
+  741 B (Normal)         Valid
+  742 B (Normal)         Budaya organisasi
+  743 B (Normal)         X2.3
+  744 B (Normal)         0,744
+  745 B (Normal)         0,187
+  746 B (Normal)         Valid
+  747 B (Normal)         Budaya organisasi
+  748 B (Normal)         X2.4
+  749 B (Normal)         0,740
+  750 B (Normal)         0,187
+  751 B (Normal)         Valid
+  752 B (Normal)         Budaya organisasi
+  753 B (Normal)         X2.5
+  754 B (Normal)         0,707
+  755 B (Normal)         0,187
+  756 B (Normal)         Valid
+  757 B (Normal)         Budaya organisasi
+  758 B (Normal)         X2.6
+  759 B (Normal)         0,716
+  760 B (Normal)         0,187
+  761 B (Normal)         Valid
+  762 B (Normal)         Budaya organisasi
+  763 B (Normal)         X2.7
+  764 B (Normal)         0,765
+  765 B (Normal)         0,187
+  766 B (Normal)         Valid
+  767 B (Normal)         Budaya organisasi
+  768 B (Normal)         X2.8
+  769 B (Normal)         0,711
+  770 B (Normal)         0,187
+  771 B (Normal)         Valid
+  772 B (Normal)         Budaya organisasi
+  773 B (Normal)         X2.9
+  774 B (Normal)         0,698
+  775 B (Normal)         0,187
+  776 B (Normal)         Valid
+  777 B (Normal)         Budaya organisasi
+  778 B (Normal)         X2.10
+  779 B (Normal)         0,645
+  780 B (Normal)         0,187
+  781 B (Normal)         Valid
+  782 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  783 B (Normal)         Y.1
+  784 B (Normal)         0,753
+  785 B (Normal)         0,187
+  786 B (Normal)         Valid
+  787 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  788 B (Normal)         Y.2
+  789 B (Normal)         0,771
+  790 B (Normal)         0,187
+  791 B (Normal)         Valid
+  792 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  793 B (Normal)         Y.3
+  794 B (Normal)         0,743
+  795 B (Normal)         0,187
+  796 B (Normal)         Valid
+  797 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  798 B (Normal)         Y.4
+  799 B (Normal)         0,766
+  800 B (Normal)         0,187
+  801 B (Normal)         Valid
+  802 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  803 B (Normal)         Y.5
+  804 B (Normal)         0,721
+  805 B (Normal)         0,187
+  806 B (Normal)         Valid
+  807 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  808 B (Normal)         Y.6
+  809 B (Normal)         0,701
+  810 B (Normal)         0,187
+  811 B (Normal)         Valid
+  812 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  813 B (Normal)         Y.7
+  814 B (Normal)         0,684
+  815 B (Normal)         0,187
+  816 B (Normal)         Valid
+  817 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  818 B (Normal)         Y.8
+  819 B (Normal)         0,713
+  820 B (Normal)         0,187
+  821 B (Normal)         Valid
+  822 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  823 B (Normal)         Y.9
+  824 B (Normal)         0,747
+  825 B (Normal)         0,187
+  826 B (Normal)         Valid
+  827 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  828 B (Normal)         Y.10
+  829 B (Normal)         0,746
+  830 B (Normal)         0,187
+  831 B (Normal)         Valid
+  832 - (Normal)         
+  833 B (Normal)         Sumber: Data primer diolah (2026)
+  834 B (Normal)         Korelasi butir dengan skor total memperlih
+  835 B (Normal)         Tabel 4.2 Hasil Uji Reliabilitas
+  836 B (Normal)         Variabel
+  837 B (Normal)         Jumlah item
+  838 B (Normal)         Cronbach’s Alpha
+  839 B (Normal)         Keterangan
+  840 B (Normal)         Motivasi kerja
+  841 B (Normal)         10
+  842 B (Normal)         0,901
+  843 B (Normal)         Reliabel
+  844 B (Normal)         Budaya organisasi
+  845 B (Normal)         10
+  846 B (Normal)         0,898
+  847 B (Normal)         Reliabel
+  848 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  849 B (Normal)         10
+  850 B (Normal)         0,905
+  851 B (Normal)         Reliabel
+  852 - (Normal)         
+  853 B (Normal)         Sumber: Data primer diolah (2026)
+  854 B (Normal)         Nilai Cronbach’s Alpha seluruh variabel me
+  855 B Heading3         4.2.2  Statistik Deskriptif
+  856 B (Normal)         Statistik deskriptif dihitung menggunakan 
+  857 B (Normal)         Tabel 4.3 Statistik Deskriptif Variabel Pe
+  858 B (Normal)         Variabel
+  859 B (Normal)         N
+  860 B (Normal)         Minimum
+  861 B (Normal)         Maksimum
+  862 B (Normal)         Mean
+  863 B (Normal)         Std. Deviation
+  864 B (Normal)         Motivasi kerja (X1)
+  865 B (Normal)         110
+  866 B (Normal)         24,00
+  867 B (Normal)         50,00
+  868 B (Normal)         37,927
+  869 B (Normal)         6,004
+  870 B (Normal)         Budaya organisasi (X2)
+  871 B (Normal)         110
+  872 B (Normal)         24,00
+  873 B (Normal)         50,00
+  874 B (Normal)         37,891
+  875 B (Normal)         6,020
+  876 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  877 B (Normal)         110
+  878 B (Normal)         28,00
+  879 B (Normal)         50,00
+  880 B (Normal)         40,373
+  881 B (Normal)         5,988
+  882 B (Normal)         Valid N (listwise)
+  883 B (Normal)         110
+  884 B (Normal)         
+  885 B (Normal)         
+  886 B (Normal)         
+  887 B (Normal)         
+  888 - (Normal)         
+  889 B (Normal)         Sumber: Data primer diolah (2026)
+  890 B (Normal)         Rata-rata skor motivasi kerja sebesar 37,9
+  891 B (Normal)         Kinerja pegawai dinas pendidikan kota meda
+  892 B Heading3         4.2.3  Pengujian Asumsi Regresi
+  893 B (Normal)         Normalitas diperiksa pada nilai residual t
+  894 B (Normal)         Tabel 4.4 Hasil Uji Normalitas Residual
+  895 B (Normal)         Uji
+  896 B (Normal)         Nilai statistik
+  897 B (Normal)         N
+  898 B (Normal)         Sig.
+  899 B (Normal)         Keterangan
+  900 B (Normal)         Kolmogorov-Smirnov
+  901 B (Normal)         0,090
+  902 B (Normal)         110
+  903 B (Normal)         0,337
+  904 B (Normal)         Residual memenuhi kriteria normalitas
+  905 - (Normal)         
+  906 B (Normal)         Sumber: Data primer diolah (2026)
+  907 B (Normal)         Uji multikolinearitas memeriksa keterkaita
+  908 B (Normal)         Tabel 4.5 Hasil Uji Multikolinearitas
+  909 B (Normal)         Variabel
+  910 B (Normal)         Tolerance
+  911 B (Normal)         VIF
+  912 B (Normal)         Keterangan
+  913 B (Normal)         Motivasi kerja (X1)
+  914 B (Normal)         0,999
+  915 B (Normal)         1,001
+  916 B (Normal)         Tidak terjadi multikolinearitas
+  917 B (Normal)         Budaya organisasi (X2)
+  918 B (Normal)         0,999
+  919 B (Normal)         1,001
+  920 B (Normal)         Tidak terjadi multikolinearitas
+  921 - (Normal)         
+  922 B (Normal)         Sumber: Data primer diolah (2026)
+  923 B (Normal)         Uji Glejser digunakan untuk memeriksa geja
+  924 B (Normal)         Tabel 4.6 Hasil Uji Heteroskedastisitas Gl
+  925 B (Normal)         Variabel
+  926 B (Normal)         B
+  927 B (Normal)         Std. Error
+  928 B (Normal)         t
+  929 B (Normal)         Sig.
+  930 B (Normal)         Keterangan
+  931 B (Normal)         Motivasi kerja (X1)
+  932 B (Normal)         -0,022
+  933 B (Normal)         0,033
+  934 B (Normal)         -0,651
+  935 B (Normal)         0,516
+  936 B (Normal)         Tidak terjadi heteroskedastisitas
+  937 B (Normal)         Budaya organisasi (X2)
+  938 B (Normal)         0,011
+  939 B (Normal)         0,033
+  940 B (Normal)         0,342
+  941 B (Normal)         0,733
+  942 B (Normal)         Tidak terjadi heteroskedastisitas
+  943 - (Normal)         
+  944 B (Normal)         Sumber: Data primer diolah (2026)
+  945 B Heading3         4.2.4  Hasil Regresi Linear Berganda
+  946 B (Normal)         Regresi linear berganda menguji motivasi k
+  947 B (Normal)         Tabel 4.7 Model Summary Regresi
+  948 B (Normal)         Model
+  949 B (Normal)         R
+  950 B (Normal)         R Square
+  951 B (Normal)         Adjusted R Square
+  952 B (Normal)         Std. Error of the Estimate
+  953 B (Normal)         1
+  954 B (Normal)         0,789
+  955 B (Normal)         0,623
+  956 B (Normal)         0,616
+  957 B (Normal)         3,711
+  958 - (Normal)         
+  959 B (Normal)         Sumber: Data primer diolah (2026)
+  960 B (Normal)         Uji simultan menunjukkan nilai F sebesar 8
+  961 B (Normal)         Tabel 4.8 Hasil Uji F
+  962 B (Normal)         Sumber variasi
+  963 B (Normal)         Sum of Squares
+  964 B (Normal)         df
+  965 B (Normal)         Mean Square
+  966 B (Normal)         F
+  967 B (Normal)         Sig.
+  968 B (Normal)         Regression
+  969 B (Normal)         2433,872
+  970 B (Normal)         2
+  971 B (Normal)         1216,936
+  972 B (Normal)         88,349
+  973 B (Normal)         &lt;0,001
+  974 B (Normal)         Residual
+  975 B (Normal)         1473,846
+  976 B (Normal)         107
+  977 B (Normal)         13,774
+  978 B (Normal)         
+  979 B (Normal)         
+  980 B (Normal)         Total
+  981 B (Normal)         3907,718
+  982 B (Normal)         109
+  983 B (Normal)         
+  984 B (Normal)         
+  985 B (Normal)         
+  986 - (Normal)         
+  987 B (Normal)         Koefisien regresi memperlihatkan arah dan 
+  988 B (Normal)         Tabel 4.9 Hasil Uji Koefisien Regresi
+  989 B (Normal)         Prediktor
+  990 B (Normal)         B
+  991 B (Normal)         Std. Error
+  992 B (Normal)         Beta
+  993 B (Normal)         t
+  994 B (Normal)         Sig.
+  995 B (Normal)         Konstanta
+  996 B (Normal)         -0,606
+  997 B (Normal)         3,143
+  998 B (Normal)         
+  999 B (Normal)         -0,193
+ 1000 B (Normal)         0,848
+ 1001 B (Normal)         Motivasi kerja (X1)
+ 1002 B (Normal)         0,633
+ 1003 B (Normal)         0,059
+ 1004 B (Normal)         0,635
+ 1005 B (Normal)         10,685
+ 1006 B (Normal)         &lt;0,001
+ 1007 B (Normal)         Budaya organisasi (X2)
+ 1008 B (Normal)         0,448
+ 1009 B (Normal)         0,059
+ 1010 B (Normal)         0,450
+ 1011 B (Normal)         7,583
+ 1012 B (Normal)         &lt;0,001
+ 1013 - (Normal)         
+ 1014 B (Normal)         Sumber: Data primer diolah (2026)
+ 1015 B (Normal)         Persamaan regresi berdasarkan koefisien ti
+ 1016 B (Normal)         Nilai beta terstandar membantu membandingk
+ 1017 B Heading3         4.2.5  Pengujian Hipotesis
+ 1018 B (Normal)         Hipotesis pertama menyatakan bahwa motivas
+ 1019 B (Normal)         Temuan mengenai pengaruh parsial motivasi 
+ 1020 B (Normal)         Hipotesis kedua menyatakan bahwa budaya or
+ 1021 B (Normal)         Arah hubungan positif budaya organisasi de
+ 1022 B (Normal)         Hipotesis ketiga menguji pengaruh motivasi
+ 1023 B (Normal)         Hasil simultan tersebut searah dengan pene
+ 1024 B (Normal)         Tabel 4.10 Keputusan Hipotesis
+ 1025 B (Normal)         Hipotesis
+ 1026 B (Normal)         Statistik pengujian
+ 1027 B (Normal)         Sig.
+ 1028 B (Normal)         Keputusan
+ 1029 B (Normal)         H1: Motivasi kerja berpengaruh terhadap ki
+ 1030 B (Normal)         t = 10,685
+ 1031 B (Normal)         &lt;0,001
+ 1032 B (Normal)         Diterima
+ 1033 B (Normal)         H2: Budaya organisasi berpengaruh terhadap
+ 1034 B (Normal)         t = 7,583
+ 1035 B (Normal)         &lt;0,001
+ 1036 B (Normal)         Diterima
+ 1037 B (Normal)         H3: Motivasi kerja dan budaya organisasi s
+ 1038 B (Normal)         F = 88,349
+ 1039 B (Normal)         &lt;0,001
+ 1040 B (Normal)         Diterima
+ 1041 - (Normal)         
+ 1042 B (Normal)         Sumber: Hamzah et al. (2023)
+ 1043 B (Normal)         Rangkaian pengujian menunjukkan bahwa keti
+ 1044 - (Normal)         Gambar 4.1 Hasil Penelitian
+ 1045 - (Normal)         
+ 1046 - Heading2         4.3  Pembahasan
+ 1047 B Heading3         4.3.1  Motivasi Kerja terhadap Kinerja Peg
+ 1048 B (Normal)         Rumusan masalah pertama menelaah hubungan 
+ 1049 B (Normal)         Teori perilaku organisasi menjelaskan bahw
+ 1050 B (Normal)         Desfika et al. (2023) meneliti pengaruh mo
+ 1051 B (Normal)         Mekanisme hubungan motivasi kerja dengan k
+ 1052 B (Normal)         Murhan et al. (2024) menganalisis pengaruh
+ 1053 B (Normal)         Kontribusi teoretis temuan ini terletak pa
+ 1054 B Heading3         4.3.2  Budaya Organisasi terhadap Kinerja 
+ 1055 B (Normal)         Rumusan masalah kedua menguji hubungan bud
+ 1056 B (Normal)         Model Tiga Tingkat Budaya Organisasi dari 
+ 1057 B (Normal)         Fauzi dan Indrawan (2023) meneliti pengaru
+ 1058 B (Normal)         Nilai, norma, dan kebiasaan kerja dapat me
+ 1059 B (Normal)         Perbedaan tersebut menunjukkan bahwa hubun
+ 1060 B (Normal)         Kontribusi teoretis pada variabel budaya o
+ 1061 B Heading3         4.3.3  Pengaruh Simultan Motivasi Kerja da
+ 1062 B (Normal)         Rumusan masalah ketiga menilai pengaruh si
+ 1063 B (Normal)         Teori perilaku organisasi menyediakan kera
+ 1064 B (Normal)         Dini dan Deviastri (2023) melaporkan bahwa
+ 1065 B (Normal)         Kontribusi gabungan kedua variabel dapat d
+ 1066 B (Normal)         Studi pada UPT Badan Pendapatan Daerah Pro
+ 1067 B (Normal)         Kontribusi teoretis penelitian terletak pa
+ 1068 B (Normal)         Kelayakan pembacaan hasil regresi bergantu
+ 1069 B (Normal)         Konsistensi internal instrumen juga member
+ 1070 B (Normal)         Perbedaan antara validitas butir dan relia
+ 1071 B (Normal)         Skor rata-rata kinerja pegawai tercatat 40
+ 1072 B (Normal)         Rentang skor juga memperlihatkan bahwa sko
+ 1073 B (Normal)         Simpangan baku motivasi kerja sebesar 6,00
+ 1074 B (Normal)         Koefisien tidak terstandar motivasi kerja 
+ 1075 B (Normal)         Koefisien tidak terstandar dan koefisien b
+ 1076 B (Normal)         Nilai t motivasi kerja sebesar 10,685 dan 
+ 1077 B (Normal)         Konstanta regresi sebesar −0,606 memiliki 
+ 1078 B (Normal)         Hasil uji Kolmogorov–Smirnov pada residual
+ 1079 B (Normal)         Nilai tolerance sebesar 0,999 dan VIF sebe
+ 1080 B (Normal)         Uji Glejser menunjukkan nilai signifikansi
+ 1081 B (Normal)         Nilai R Square sebesar 0,623 menyatakan pr
+ 1082 B (Normal)         Nilai adjusted R Square sebesar 0,616 bera
+ 1083 B (Normal)         Rancangan analisis yang disajikan menguji 
+ 1084 B (Normal)         Implikasi analitis lainnya berkaitan denga
+ 1085 B (Normal)         Bukti pengukuran, pemeriksaan asumsi, dan 
+ 1086 - Heading2         4.4  Implikasi
+ 1087 B Heading3         4.4.1  Implikasi Teoretis
+ 1088 B (Normal)         Hasil pengujian memperkuat pemahaman bahwa
+ 1089 B (Normal)         Daya jelas model sebesar 62,3 persen menun
+ 1090 B Heading3         4.4.2  Implikasi Praktis
+ 1091 B (Normal)         Pimpinan Dinas Pendidikan Kota Medan dapat
+ 1092 B (Normal)         Pengelolaan budaya organisasi dapat diarah
+ 1093 - Heading1         BAB VPenutup
+ 1094 - Heading2         5.1  Simpulan
+ 1095 B (Normal)         Motivasi kerja berpengaruh positif dan sig
+ 1096 B (Normal)         Budaya organisasi berpengaruh positif dan 
+ 1097 B (Normal)         Motivasi kerja dan budaya organisasi secar
+ 1098 - Heading2         5.2  Saran
+ 1099 B (Normal)         Bagi Pegawai Dinas Pendidikan Kota Medan:
+ 1100 B (Normal)         Pegawai Dinas Pendidikan Kota Medan perlu 
+ 1101 B (Normal)         Bagi Pimpinan Dinas Pendidikan Kota Medan:
+ 1102 B (Normal)         Pimpinan Dinas Pendidikan Kota Medan dapat
+ 1103 B (Normal)         Bagi Peneliti Selanjutnya:
+ 1104 B (Normal)         Peneliti selanjutnya dapat menguji kembali
+ 1105 - Heading1         DAFTAR PUSTAKA
+ 1106 - (Normal)         Afif, Muhammad Faris, &amp; Ferine, Kiki F
+ 1107 - (Normal)         Agustin, Putri, Halim, Abd., &amp; Rambe, 
+ 1108 - (Normal)         Ahyuni (2024). Pengaruh Budaya Organisasi 
+ 1109 - (Normal)         Alam, Andi Aminullah (2025). Pengaruh Buda
+ 1110 - (Normal)         Alfariz, Firdaus, Rosidi, &amp; Muda, Navi
+ 1111 - (Normal)         Arikunto, Suharsimi (2019). Prosedur Penel
+ 1112 - (Normal)         Armstrong, Michael (2017). Armstrong&apos;
+ 1113 - (Normal)         Bagus, Putu Budiyasa Ida, Sumada, I. Made,
+ 1114 - (Normal)         Creswell, John W. (2017). Research Design:
+ 1115 - (Normal)         Deikme, Pilatus (2013). Motivasi Kerja Dan
+ 1116 - (Normal)         Desfika, Indri, Susanti, Ervin Nora, Hamta
+ 1117 - (Normal)         DINARWATI (2021). Pengaruh Gaya Kepemimpin
+ 1118 - (Normal)         Dini, Ananda Putri, &amp; Deviastri, Lily 
+ 1119 - (Normal)         Djatmiko, Agung Hendra, Harsono, &amp; Nat
+ 1120 - (Normal)         Fauzi, Muhammad, &amp; Indrawan, Muhammad 
+ 1121 - (Normal)         Firman, Ahmad, Latief, Fitriani, &amp; Dir
+ 1122 - (Normal)         Gibson, James L., Ivancevich, John M., Don
+ 1123 - (Normal)         Halman, Ariatmi, Ridjal, Syamsul, &amp; Dj
+ 1124 - (Normal)         Hamzah, Moh, Rusnani, Wahyuni, Purwati Rat
+ 1125 - (Normal)         Hansly, Rita Yuanita Toendan &amp; Peridaw
+ 1126 - (Normal)         Harun, Salmah, Andriyan, Yoga, Budi, Rosdi
+ 1127 - (Normal)         Hermananta, Bima Wahyu, Rokhman, Taufiq No
+ 1128 - (Normal)         Hermayanti, Shellina, Zulistiani, &amp; Ra
+ 1129 - (Normal)         Hofstede, Geert, Hofstede, Gert Jan, Minko
+ 1130 - (Normal)         Hutauruk, Octayany, Setyanti, Sri Wahyu Le
+ 1131 - (Normal)         Khudlori, Mas&apos;ud, &amp; Baskoro, Heru
+ 1132 - (Normal)         Komariah, Siti Nurul, &amp; Rosyidi, Syaik
+ 1133 - (Normal)         Kurniadi, Ichsan, Menne, Firman, &amp; Yun
+ 1134 - (Normal)         Leleang, Andi Tenri, Insan, Nur, &amp; Has
+ 1135 - (Normal)         Lisnayanti, Ni Kadek, Yudhaningsih, Ni Mad
+ 1136 - (Normal)         Lubis, Dharmawan (2022). Pengaruh Budaya O
+ 1137 - (Normal)         Mathis, Robert L., Jackson, John H. (2011)
+ 1138 - (Normal)         Maytari, Mahlya Eva, Lubis, Tukimin, &amp;
+ 1139 - (Normal)         Mubarok, Alfian (2022). The Influence of L
+ 1140 - (Normal)         Murhan, Rasyid, Abdul, &amp; Husen, Sjamsi
+ 1141 - (Normal)         Nabila, Siti Maulidiya, Anwar, Syaiful, Fi
+ 1142 - (Normal)         Ningsih, Kadek Mellani Puspita, &amp; Hery
+ 1143 - (Normal)         Novarini, Ni Nyoman Ari, Widyawati, Sapta 
+ 1144 - (Normal)         Oktrissyanti, Syarah, Kosasih, Yuliaty, Fa
+ 1145 - (Normal)         Prasetyo, Kusuma Adi (2025). Strategy For 
+ 1146 - (Normal)         Rahayu, Erlina Sih, Widiastuti, Erni, Sars
+ 1147 - (Normal)         Robbins, Stephen P. (2017). Organizational
+ 1148 - (Normal)         Sabtoni, Mohamad Agus, Kustiani, Lilik, &a
+ 1149 - (Normal)         Savira, &amp; Agustian, Wiwin (2026). Peng
+ 1150 - (Normal)         Schein, Edgar H. (2010). Organizational Cu
+ 1151 - (Normal)         Sinaga, Patricia Oktaviane, Wowor, Ribka E
+ 1152 - (Normal)         Siregar, Syati Manaharawan, &amp; Siagian,
+ 1153 - (Normal)         Souhoka, Semuel (2026). The Influence of S
+ 1154 - (Normal)         Sugiyono (2020). Metode Penelitian Kuantit
+ 1155 - (Normal)         Sulaiman, Mansur, Maria, Maya, &amp; Nurha
+ 1156 - (Normal)         Sulistyowati, Intan Dwi, &amp; Almaidah, S
+ 1157 - (Normal)         Suranto, Suharto, &amp; Indratjahyo, Harry
+ 1158 - (Normal)         Susandi, Edi, Reniati, &amp; Hamsani (2025
+ 1159 - (Normal)         Suyarti, Sri, &amp; Parela, Epi (2023). Pe
+ 1160 - (Normal)         Syah, Azhar, &amp; Ferine, Kiki Farida (20
+ 1161 - (Normal)         Syahran, Alimin, Muhammad Ichsan, Basran, 
+ 1162 - (Normal)         Syamsurizal, Permana, Erwin, &amp; Siswono
+ 1163 - (Normal)         Syauqi, Ahmad, &amp; Riyadi, Tomi (2023). 
+ 1164 - (Normal)         Tarjono, &amp; Ghorbanhosseini, Masoud (20
+ 1165 - (Normal)         Triany, Vina Monica, S., Lalan Soeherlan, 
+ 1166 - (Normal)         Wazirman, &amp; Efendi, Sopiyan (2026). Pe
+ 1167 - (Normal)         Yulianingsih, Ani, Marsanuddin, &amp; Ahma
+ 1168 - Heading1         LAMPIRAN
+ 1169 - Heading2         Lampiran 1  Kisi-Kisi Penelitian
+ 1170 B (Normal)         Kisi-kisi penelitian berikut memetakan mot
+ 1171 B (Normal)         Tabel L1.1 Kisi-Kisi Penelitian
+ 1172 B (Normal)         No
+ 1173 B (Normal)         Variabel
+ 1174 B (Normal)         Definisi Operasional
+ 1175 B (Normal)         Dimensi
+ 1176 B (Normal)         Indikator
+ 1177 B (Normal)         Butir Pernyataan
+ 1178 B (Normal)         Skala Pengukuran
+ 1179 B (Normal)         Sumber
+ 1180 B (Normal)         1
+ 1181 B (Normal)         Motivasi Kerja (X1)
+ 1182 B (Normal)         Skor enam butir pernyataan motivasi kerja
+ 1183 B (Normal)         Intensitas
+ 1184 B (Normal)         Kesungguhan dalam mencurahkan usaha
+ 1185 B (Normal)         1
+ 1186 B (Normal)         Likert 1–5
+ 1187 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1188 B (Normal)         2
+ 1189 B (Normal)         Motivasi Kerja (X1)
+ 1190 B (Normal)         Skor enam butir pernyataan motivasi kerja
+ 1191 B (Normal)         Intensitas
+ 1192 B (Normal)         Energi saat menjalankan tugas
+ 1193 B (Normal)         2
+ 1194 B (Normal)         Likert 1–5
+ 1195 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1196 B (Normal)         3
+ 1197 B (Normal)         Motivasi Kerja (X1)
+ 1198 B (Normal)         Skor enam butir pernyataan motivasi kerja
+ 1199 B (Normal)         Arah
+ 1200 B (Normal)         Keselarasan usaha dengan sasaran kerja
+ 1201 B (Normal)         3
+ 1202 B (Normal)         Likert 1–5
+ 1203 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1204 B (Normal)         4
+ 1205 B (Normal)         Motivasi Kerja (X1)
+ 1206 B (Normal)         Skor enam butir pernyataan motivasi kerja
+ 1207 B (Normal)         Arah
+ 1208 B (Normal)         Prioritas pada tugas dan tanggung jawab
+ 1209 B (Normal)         4
+ 1210 B (Normal)         Likert 1–5
+ 1211 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1212 B (Normal)         5
+ 1213 B (Normal)         Motivasi Kerja (X1)
+ 1214 B (Normal)         Skor enam butir pernyataan motivasi kerja
+ 1215 B (Normal)         Ketekunan
+ 1216 B (Normal)         Ketekunan saat menghadapi kesulitan kerja
+ 1217 B (Normal)         5
+ 1218 B (Normal)         Likert 1–5
+ 1219 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1220 B (Normal)         6
+ 1221 B (Normal)         Motivasi Kerja (X1)
+ 1222 B (Normal)         Skor enam butir pernyataan motivasi kerja
+ 1223 B (Normal)         Ketekunan
+ 1224 B (Normal)         Konsistensi dalam menuntaskan tugas
+ 1225 B (Normal)         6
+ 1226 B (Normal)         Likert 1–5
+ 1227 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1228 B (Normal)         7
+ 1229 B (Normal)         Budaya Organisasi (X2)
+ 1230 B (Normal)         Skor sembilan butir pernyataan budaya orga
+ 1231 B (Normal)         Artefak
+ 1232 B (Normal)         Kejelasan tata ruang dan simbol organisasi
+ 1233 B (Normal)         7
+ 1234 B (Normal)         Likert 1–5
+ 1235 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1236 B (Normal)         8
+ 1237 B (Normal)         Budaya Organisasi (X2)
+ 1238 B (Normal)         Skor sembilan butir pernyataan budaya orga
+ 1239 B (Normal)         Artefak
+ 1240 B (Normal)         Keberadaan tata cara serta kebiasaan kerja
+ 1241 B (Normal)         8
+ 1242 B (Normal)         Likert 1–5
+ 1243 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1244 B (Normal)         9
+ 1245 B (Normal)         Budaya Organisasi (X2)
+ 1246 B (Normal)         Skor sembilan butir pernyataan budaya orga
+ 1247 B (Normal)         Nilai dan keyakinan yang dinyatakan
+ 1248 B (Normal)         Kejelasan komunikasi nilai organisasi kepa
+ 1249 B (Normal)         9
+ 1250 B (Normal)         Likert 1–5
+ 1251 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1252 B (Normal)         10
+ 1253 B (Normal)         Budaya Organisasi (X2)
+ 1254 B (Normal)         Skor sembilan butir pernyataan budaya orga
+ 1255 B (Normal)         Nilai dan keyakinan yang dinyatakan
+ 1256 B (Normal)         Penerapan nilai pelayanan ketika menjalank
+ 1257 B (Normal)         10
+ 1258 B (Normal)         Likert 1–5
+ 1259 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1260 B (Normal)         11
+ 1261 B (Normal)         Budaya Organisasi (X2)
+ 1262 B (Normal)         Skor sembilan butir pernyataan budaya orga
+ 1263 B (Normal)         Nilai dan keyakinan yang dinyatakan
+ 1264 B (Normal)         Penerapan nilai ketelitian dan tanggung ja
+ 1265 B (Normal)         11
+ 1266 B (Normal)         Likert 1–5
+ 1267 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1268 B (Normal)         12
+ 1269 B (Normal)         Budaya Organisasi (X2)
+ 1270 B (Normal)         Skor sembilan butir pernyataan budaya orga
+ 1271 B (Normal)         Asumsi dasar
+ 1272 B (Normal)         Kesepahaman tentang arti penting kerja sam
+ 1273 B (Normal)         12
+ 1274 B (Normal)         Likert 1–5
+ 1275 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1276 B (Normal)         13
+ 1277 B (Normal)         Budaya Organisasi (X2)
+ 1278 B (Normal)         Skor sembilan butir pernyataan budaya orga
+ 1279 B (Normal)         Asumsi dasar
+ 1280 B (Normal)         Kesamaan pemahaman tentang tanggung jawab 
+ 1281 B (Normal)         13
+ 1282 B (Normal)         Likert 1–5
+ 1283 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1284 B (Normal)         14
+ 1285 B (Normal)         Budaya Organisasi (X2)
+ 1286 B (Normal)         Skor sembilan butir pernyataan budaya orga
+ 1287 B (Normal)         Asumsi dasar
+ 1288 B (Normal)         Kesamaan pandangan mengenai pelayanan dan 
+ 1289 B (Normal)         14
+ 1290 B (Normal)         Likert 1–5
+ 1291 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1292 B (Normal)         15
+ 1293 B (Normal)         Budaya Organisasi (X2)
+ 1294 B (Normal)         Skor sembilan butir pernyataan budaya orga
+ 1295 B (Normal)         Asumsi dasar
+ 1296 B (Normal)         Sikap terbuka anggota organisasi terhadap 
+ 1297 B (Normal)         15
+ 1298 B (Normal)         Likert 1–5
+ 1299 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1300 B (Normal)         16
+ 1301 B (Normal)         Kinerja Pegawai Dinas Pendidikan Kota Meda
+ 1302 B (Normal)         Skor sebelas butir pernyataan kinerja pega
+ 1303 B (Normal)         Mutu hasil kerja
+ 1304 B (Normal)         Ketelitian ketika menuntaskan pekerjaan
+ 1305 B (Normal)         16
+ 1306 B (Normal)         Likert 1–5
+ 1307 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1308 B (Normal)         17
+ 1309 B (Normal)         Kinerja Pegawai Dinas Pendidikan Kota Meda
+ 1310 B (Normal)         Skor sebelas butir pernyataan kinerja pega
+ 1311 B (Normal)         Mutu hasil kerja
+ 1312 B (Normal)         Kerapian hasil kerja
+ 1313 B (Normal)         17
+ 1314 B (Normal)         Likert 1–5
+ 1315 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1316 B (Normal)         18
+ 1317 B (Normal)         Kinerja Pegawai Dinas Pendidikan Kota Meda
+ 1318 B (Normal)         Skor sebelas butir pernyataan kinerja pega
+ 1319 B (Normal)         Mutu hasil kerja
+ 1320 B (Normal)         Tingkat kesalahan pada hasil kerja
+ 1321 B (Normal)         18
+ 1322 B (Normal)         Likert 1–5
+ 1323 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1324 B (Normal)         19
+ 1325 B (Normal)         Kinerja Pegawai Dinas Pendidikan Kota Meda
+ 1326 B (Normal)         Skor sebelas butir pernyataan kinerja pega
+ 1327 B (Normal)         Jumlah hasil kerja
+ 1328 B (Normal)         Banyaknya pekerjaan yang berhasil diselesa
+ 1329 B (Normal)         19
+ 1330 B (Normal)         Likert 1–5
+ 1331 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1332 B (Normal)         20
+ 1333 B (Normal)         Kinerja Pegawai Dinas Pendidikan Kota Meda
+ 1334 B (Normal)         Skor sebelas butir pernyataan kinerja pega
+ 1335 B (Normal)         Jumlah hasil kerja
+ 1336 B (Normal)         Pencapaian sasaran jumlah pekerjaan
+ 1337 B (Normal)         20
+ 1338 B (Normal)         Likert 1–5
+ 1339 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1340 B (Normal)         21
+ 1341 B (Normal)         Kinerja Pegawai Dinas Pendidikan Kota Meda
+ 1342 B (Normal)         Skor sebelas butir pernyataan kinerja pega
+ 1343 B (Normal)         Ketepatan waktu
+ 1344 B (Normal)         Pekerjaan selesai sesuai tenggat
+ 1345 B (Normal)         21
+ 1346 B (Normal)         Likert 1–5
+ 1347 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1348 B (Normal)         22
+ 1349 B (Normal)         Kinerja Pegawai Dinas Pendidikan Kota Meda
+ 1350 B (Normal)         Skor sebelas butir pernyataan kinerja pega
+ 1351 B (Normal)         Ketepatan waktu
+ 1352 B (Normal)         Ketepatan waktu penyerahan hasil kerja
+ 1353 B (Normal)         22
+ 1354 B (Normal)         Likert 1–5
+ 1355 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1356 B (Normal)         23
+ 1357 B (Normal)         Kinerja Pegawai Dinas Pendidikan Kota Meda
+ 1358 B (Normal)         Skor sebelas butir pernyataan kinerja pega
+ 1359 B (Normal)         Kehadiran
+ 1360 B (Normal)         Keteraturan hadir menurut jadwal kerja
+ 1361 B (Normal)         23
+ 1362 B (Normal)         Likert 1–5
+ 1363 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1364 B (Normal)         24
+ 1365 B (Normal)         Kinerja Pegawai Dinas Pendidikan Kota Meda
+ 1366 B (Normal)         Skor sebelas butir pernyataan kinerja pega
+ 1367 B (Normal)         Kehadiran
+ 1368 B (Normal)         Pemenuhan kewajiban kehadiran saat bertuga
+ 1369 B (Normal)         24
+ 1370 B (Normal)         Likert 1–5
+ 1371 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1372 B (Normal)         25
+ 1373 B (Normal)         Kinerja Pegawai Dinas Pendidikan Kota Meda
+ 1374 B (Normal)         Skor sebelas butir pernyataan kinerja pega
+ 1375 B (Normal)         Kemampuan bekerja sama
+ 1376 B (Normal)         Koordinasi dengan rekan kerja untuk menyel
+ 1377 B (Normal)         25
+ 1378 B (Normal)         Likert 1–5
+ 1379 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1380 B (Normal)         26
+ 1381 B (Normal)         Kinerja Pegawai Dinas Pendidikan Kota Meda
+ 1382 B (Normal)         Skor sebelas butir pernyataan kinerja pega
+ 1383 B (Normal)         Kemampuan bekerja sama
+ 1384 B (Normal)         Kesediaan mendukung kelancaran pekerjaan b
+ 1385 B (Normal)         26
+ 1386 B (Normal)         Likert 1–5
+ 1387 B (Normal)         Dikembangkan peneliti dari Deikme (2013)
+ 1388 - (Normal)         
+ 1389 - Heading2         Lampiran 2  Pernyataan Kuisioner
+ 1390 B (Normal)         Setiap pernyataan berikut dijawab berdasar
+ 1391 B Heading3         L2.1  Variabel X1 (Motivasi Kerja)
+ 1392 B Heading4         L2.1.1  Intensitas
+ 1393 B ListParagraph    Saya mencurahkan usaha dengan sungguh-sung
+ 1394 B ListParagraph    Saya memiliki energi yang cukup untuk menj
+ 1395 B Heading4         L2.1.2  Arah
+ 1396 B ListParagraph    Saya mengarahkan usaha kerja sesuai dengan
+ 1397 B ListParagraph    Saya memprioritaskan tugas dan tanggung ja
+ 1398 B Heading4         L2.1.3  Ketekunan
+ 1399 B ListParagraph    Saya tetap berusaha menyelesaikan pekerjaa
+ 1400 B ListParagraph    Saya konsisten menuntaskan tugas yang menj
+ 1401 B Heading3         L2.2  Variabel X2 (Budaya Organisasi)
+ 1402 B Heading4         L2.2.1  Artefak
+ 1403 B ListParagraph    Tata ruang dan simbol organisasi di tempat
+ 1404 B ListParagraph    Pegawai di lingkungan kerja saya menjalank
+ 1405 B Heading4         L2.2.2  Nilai dan keyakinan yang dinyataka
+ 1406 B ListParagraph    Organisasi menyampaikan nilai-nilai kerja 
+ 1407 B ListParagraph    Saya menerapkan nilai pelayanan ketika men
+ 1408 B ListParagraph    Saya menerapkan ketelitian dan tanggung ja
+ 1409 B Heading4         L2.2.3  Asumsi dasar
+ 1410 B ListParagraph    Saya memahami pentingnya kerja sama dalam 
+ 1411 B ListParagraph    Saya memiliki pemahaman yang sama dengan r
+ 1412 B ListParagraph    Saya memiliki pandangan yang sejalan denga
+ 1413 B ListParagraph    Saya bersikap terbuka terhadap perubahan y
+ 1414 B Heading3         L2.3  Variabel Y (Kinerja Pegawai Dinas Pe
+ 1415 B Heading4         L2.3.1  Mutu hasil kerja
+ 1416 B ListParagraph    Saya menyelesaikan pekerjaan dengan teliti
+ 1417 B ListParagraph    Saya menyusun hasil kerja dengan rapi.
+ 1418 B ListParagraph    Saya menghasilkan pekerjaan dengan tingkat
+ 1419 B Heading4         L2.3.2  Jumlah hasil kerja
+ 1420 B ListParagraph    Saya menyelesaikan jumlah pekerjaan sesuai
+ 1421 B ListParagraph    Saya mencapai sasaran jumlah pekerjaan yan
+ 1422 B Heading4         L2.3.3  Ketepatan waktu
+ 1423 B ListParagraph    Saya menyelesaikan pekerjaan sesuai tengga
+ 1424 B ListParagraph    Saya menyerahkan hasil kerja tepat waktu.
+ 1425 B Heading4         L2.3.4  Kehadiran
+ 1426 B ListParagraph    Saya hadir bekerja secara teratur sesuai j
+ 1427 B ListParagraph    Saya memenuhi kewajiban kehadiran selama b
+ 1428 B Heading4         L2.3.5  Kemampuan bekerja sama
+ 1429 B ListParagraph    Saya berkoordinasi dengan rekan kerja untu
+ 1430 B ListParagraph    Saya bersedia mendukung kelancaran pekerja

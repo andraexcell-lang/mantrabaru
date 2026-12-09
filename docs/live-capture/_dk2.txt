@@ -1,0 +1,221 @@
+  120: function coverXml(proyek = {}, { font = 'Times New Roman', jenis = 'SKRIPSI' } = {}) {
+  121:   const R = (teks, { bold = false, sz = 24, br = false } = {}) =>
+  122:     `<w:r><w:rPr><w:rFonts w:ascii="${font}" w:cs="${font}" w:eastAsia="${font}" w:hAnsi="${font}"/>${bold ? '<w:b/><w:bCs/>' : ''}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>${br ? '<w:br/>' : ''}<w:t xml:space="preserve">${txt(teks)}</w:t></w:r>`;
+  123:   const P = (spacing, runsXml) => `<w:p><w:pPr>${spacing}<w:jc w:val="center"/></w:pPr>${runsXml}</w:p>`;
+  124:   const upp = (s) => String(s || '').toUpperCase();
+  125:   const keluar = [];
+  126:   // 1. SKRIPSI / judul
+  127:   keluar.push(P('<w:spacing w:after="0" w:before="600" w:line="360"/>',
+  128:     R(jenis, { bold: true, sz: 28 }) + R('', { sz: 24, br: true }) + R(upp(proyek.judul), { bold: true, sz: 28, br: true })));
+  129:   // 2. jeda
+  130:   keluar.push(`<w:p><w:pPr><w:spacing w:before="600"/></w:pPr></w:p>`);
+  131:   // 3. pengantar gelar
+  132:   keluar.push(P('<w:spacing w:after="0" w:before="240" w:line="360"/>',
+  133:     R('Diajukan untuk memenuhi salah satu syarat memperoleh gelar akademik')));
+  134:   // 4. penyusun
+  135:   keluar.push(P('<w:spacing w:after="0" w:before="480" w:line="360"/>',
+  136:     R('Disusun oleh:') + R(String(proyek.nama || ''), { bold: true, br: true }) + R(`NIM. ${proyek.nim || '—'}`, { br: true })));
+  137:   // 5. identitas
+  138:   keluar.push(P('<w:spacing w:after="0" w:before="480" w:line="360"/>',
+  139:     R(upp(proyek.jurusan), { bold: true }) + R(upp(proyek.fak), { bold: true, br: true })
+  140:     + R(upp(proyek.kampus), { bold: true, br: true }) + R(String(proyek.tahun || new Date().getFullYear()), { bold: true, br: true })));
+  141:   return keluar.join('');
+  142: }
+  143: 
+  144: /* ------------------ EKOR TANDA TANGAN (halaman depan) ------------------ */
+  145: // Live menempatkan blok tanda tangan pada bingkai (framePr) rata kanan-bawah.
+  146: const FRAME_TTD = 'w:w="4251" w:h="0" w:hAnchor="margin" w:vAnchor="margin" w:hRule="auto" w:xAlign="right" w:yAlign="bottom" w:wrap="notBeside"';
+  147: function ttdPar(teks = '', { font = 'Times New Roman', sz = 24 } = {}) {
+  148:   const isi = teks
+  149:     ? `<w:r><w:rPr><w:rFonts w:ascii="${font}" w:cs="${font}" w:eastAsia="${font}" w:hAnsi="${font}"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${txt(teks)}</w:t></w:r>`
+  150:     : '';
+  151:   return `<w:p><w:pPr><w:framePr ${FRAME_TTD}/><w:jc w:val="center"/></w:pPr>${isi}</w:p>`;
+  152: }
+  153: function ttdEkor(judul, proyek = {}, { font = 'Times New Roman' } = {}) {
+  154:   const j = String(judul || '').toUpperCase();
+  155:   const nama = String(proyek.nama || '');
+  156:   const nim = String(proyek.nim || '');
+  157:   const konfig = {
+  158:     'KATA PENGANTAR': ['(Kota), 2026', 'Penulis,', '', '', nama],
+  159:     'LEMBAR PERSETUJUAN': ['Menyetujui,', '', 'Dosen Pembimbing', '', '', '(........................................)'],
+  160:     'LEMBAR PENGESAHAN': ['Mengesahkan,', '', 'Dosen Pembimbing', '', '', '(........................................)', '', 'Mengetahui,', '',
+  161:       `Ketua Program Studi ${proyek.jurusan || ''}`, '', '', '(........................................)'],
+  162:     'LEMBAR PERNYATAAN KEASLIAN': ['(Kota), 2026', 'Yang menyatakan,', '', '', nama, `NIM ${nim}`],
+  163:   };
+  164:   const baris = konfig[j];
+  165:   if (!baris) return '';
+  166:   return '<w:p><w:pPr><w:spacing w:before="360"/></w:pPr></w:p>' + baris.map((t) => ttdPar(t, { font })).join('');
+  167: }
+  168: 
+  169: /* ------------------- CAPTION (Tabel/Gambar + field SEQ) ------------------- */
+  170: // Live menulis caption sebagai "Gambar 2." + fldSimple SEQ (+ hasil cache) + judul,
+  171: // bold 12pt, rata tengah, spasi before 120 / after 40.
+  172: function captionXml(teks = '', { font = 'Times New Roman', sz = 24 } = {}) {
+  173:   const rpr = `<w:rPr><w:rFonts w:ascii="${font}" w:cs="${font}" w:eastAsia="${font}" w:hAnsi="${font}"/><w:b/><w:bCs/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
+  174:   const ppr = '<w:pPr><w:spacing w:after="40" w:before="120" w:line="360"/><w:jc w:val="center"/></w:pPr>';
+  175:   const m = String(teks).match(/^(Tabel|Gambar)\s+([A-Za-z]?\d+)\.(\d+)\s*(.*)$/);
+  176:   if (!m) return `<w:p>${ppr}<w:r>${rpr}<w:t xml:space="preserve">${txt(teks)}</w:t></w:r></w:p>`;
+  177:   const [, label, bab, n, sisa] = m;
+  178:   const ekor = sisa
+  179:     ? (/<[a-z][^>]*>/i.test(sisa)
+  180:       ? runs(' ' + sisa, { bold: true, sz }).map((r) => runXml(r, font)).join('')
+  181:       : `<w:r>${rpr}<w:t xml:space="preserve">${txt(' ' + sisa)}</w:t></w:r>`)
+  182:     : '';
+  183:   return `<w:p>${ppr}<w:r>${rpr}<w:t xml:space="preserve">${txt(`${label} ${bab}.`)}</w:t></w:r>`
+  184:     + `<w:fldSimple w:instr="SEQ ${label} \\s 1 \\* ARABIC"><w:r><w:t xml:space="preserve">${n}</w:t></w:r></w:fldSimple>`
+  185:     + ekor
+  186:     + '</w:p>';
+  187: }
+  188: 
+  189: /* ------------------- PARAGRAF HEADING (gaya live) ------------------- */
+  190: // Live (python-docx) memakai pPr minimalis: hanya pStyle, kadang pageBreakBefore
+  191: // atau spacing before. Warna/ukuran huruf datang dari styles.xml, bukan override.
+  192: // Heading3/Heading4 di live memakai run bold 12pt eksplisit.
+  193: function headXml(teks = '', gaya = 'Heading1', o = {}) {
+  194:   const { font = 'Times New Roman', before = null, pageBreakBefore = false, bold = false, sz = 24 } = o;
+  195:   const ppr = `<w:pPr><w:pStyle w:val="${gaya}"/>${pageBreakBefore ? '<w:pageBreakBefore/>' : ''}`
+  196:     + `${before !== null ? `<w:spacing w:before="${before}"/>` : ''}</w:pPr>`;
+  197:   const rpr = bold
+  198:     ? `<w:rPr><w:rFonts w:ascii="${font}" w:cs="${font}" w:eastAsia="${font}" w:hAnsi="${font}"/><w:b/><w:bCs/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`
+  199:     : '';
+  200:   const isi = String(teks).split(/<br\s*\/?>/i)
+  201:     .map((b) => `<w:r>${rpr}<w:t xml:space="preserve">${txt(b)}</w:t></w:r>`)
+  202:     .join('');
+  203:   return `<w:p>${ppr}${isi}</w:p>`;
+  204: }
+  205: 
+  206: /* ---------------------------- TABEL ---------------------------- */
+  207: function tabel(html = '', { font = 'Times New Roman', lebar = 7937, sz = 20 } = {}) {
+  208:   const baris = [...String(html).matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((m) => m[1]);
+  209:   if (!baris.length) return '';
+  210:   const sel = baris.map((b) => [...b.matchAll(/<(t[hd])\b([^>]*)>([\s\S]*?)<\/\1>/gi)].map((c) => ({ th: c[1].toLowerCase() === 'th', isi: /^[-–—]$/.test(teksPolos(c[3]).trim()) ? '' : bersihInline(c[3]), colspan: Number((c[2].match(/colspan\s*=\s*"(\d+)"/i) || [])[1] || 1) })));
+  211:   const kolom = Math.max(...sel.map((r) => r.reduce((a, c) => a + c.colspan, 0)), 1);
+  212:   const w = Math.floor(lebar / kolom);
+  213:   const border = '<w:top w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:insideH w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:insideV w:val="single" w:sz="6" w:space="0" w:color="000000"/>';
+  214:   const barisXml = sel.map((r) => `<w:tr>${r.map((c) => `<w:tc><w:tcPr><w:tcW w:w="${w * c.colspan}" w:type="dxa"/>${c.colspan > 1 ? `<w:gridSpan w:val="${c.colspan}"/>` : ''}<w:vAlign w:val="center"/></w:tcPr>${para(c.isi, { font, sz, line: 240, align: c.th ? 'center' : 'left', bold: c.th, keepNext: false })}</w:tc>`).join('')}</w:tr>`).join('');
+  215:   return `<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="${lebar}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>${border}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="57" w:type="dxa"/><w:left w:w="85" w:type="dxa"/><w:bottom w:w="57" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${Array.from({ length: kolom }).map(() => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${barisXml}</w:tbl>${kosong(font, 240)}`;
+  216: }
+  217: 
+  218: /* ---------------------- BLOK HTML → XML ---------------------- */
+  219: function blokXml(html = '', o = {}) {
+  220:   const { font, line, indent, align = 'both', sz = 24 } = o;
+  221:   html = bersihInline(html);
+  222:   const keluar = [];
+  223:   let h3num = null; // nomor sub-sub-bab aktif (mis. "3.5.2"), untuk penomoran Heading4
+  224:   const re = /<(table|ul|ol|p|h[2-6]|blockquote|figure)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+  225:   let last = 0;
+  226:   let m;
+  227:   while ((m = re.exec(html))) {
+  228:     const sisa = String(html).slice(last, m.index).replace(/<[^>]+>/g, ' ').trim();
+  229:     if (sisa) keluar.push(para(sisa, { font, line, indent, align, sz }));
+  230:     last = m.index + m[0].length;
+  231:     const tag = m[1].toLowerCase();
+  232:     const isi = m[2];
+  233:     if (tag === 'table') { keluar.push(tabel(m[0], { font, sz: sz - 2 })); continue; }
+  234:     if (tag === 'ul' || tag === 'ol') {
+  235:       const butir = [...isi.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)].map((x) => x[1]);
+  236:       butir.forEach((b) => {
+  237:         keluar.push(para('', {
+  238:           font, line, align, style: 'ListParagraph', numId: o.nomor ? o.nomor() : 0,
+  239:           runs: runs(b, { sz }),
+  240:         }));
+  241:       });
+  242:       continue;
+  243:     }
+  244:     if (tag === 'blockquote') { keluar.push(para(isi, { font, line, align, indent: 720, sz })); continue; }
+  245:     if (tag === 'figure') {
+  246:       const gambar = o.gambar;
+  247:       const img = /<img[^>]*src="data:image\/(\w+);base64,([^"]+)"/i.exec(isi);
+  248:       // Dokumen live menaruh keterangan gambar DI ATAS gambar.
+  249:       const cap = (/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/i.exec(isi) || [])[1];
+  250:       if (cap) {
+  251:         const t = teksPolos(cap);
+  252:         const teks = (gambar && gambar.petaHtml && gambar.petaHtml.get(t)) || (gambar && gambar.peta.get(t)) || t;
+  253:         keluar.push(captionXml(teks, { font }));
+  254:       }
+  255:       if (img && gambar) {
+  256:         const { buf, rId } = gambar.simpan(img[2], img[1]);
+  257:         const { cx, cy } = emuGambar(buf);
+  258:         keluar.push(gambarXml(rId, cx, cy, gambar.idBerikut()));
+  259:       }
+  260:       continue;
+  261:     }
+  262:     const lvl = tag.startsWith('h') ? Number(tag[1]) : 0;
+  263:     // Paragraf biasa (tag <p> atau teks lepas) HARUS gaya Normal, bukan Heading.
+  264:     if (!lvl) {
+  265:       const t = teksPolos(isi);
+  266:       // Sub-sub-bab yang disimpan sebagai paragraf ("3.5.2  Uji Validitas")
+  267:       // dipromosikan menjadi Heading3 persis seperti dokumen live.
+  268:       const m3 = t.match(/^(\d+)\.(\d+)\.(\d+)\s+(.+)$/);
+  269:       if (m3) {
+  270:         const bagian = t.split(/\s+/)[0];
+  271:         h3num = o.lampiran ? 'L' + bagian.split('.').slice(1).join('.') : bagian;
+  272:         keluar.push(headXml(`${h3num}  ${m3[4]}`, 'Heading3', { font, bold: true, sz: 24 }));
+  273:         continue;
+  274:       }
+  275:       // Butir "a.  Judul" di bawah sub-sub-bab menjadi Heading4 bernomor.
+  276:       const ma = t.match(/^([a-z])\.\s+(.+)$/);
+  277:       if (ma && h3num) {
+  278:         const idx = ma[1].charCodeAt(0) - 96;
+  279:         keluar.push(headXml(`${h3num}.${idx}  ${ma[2]}`, 'Heading4', { font, bold: true, sz: 24 }));
+  280:         continue;
+  281:       }
+  282:       const nomorHtml = o.gambar && o.gambar.petaHtml && o.gambar.petaHtml.get(t);
+  283:       const nomor = nomorHtml || (o.gambar && o.gambar.peta.get(t));
+  284:       if (nomor) { keluar.push(captionXml(nomor, { font })); continue; }
+  285:       keluar.push(para(isi, { font, line, indent, align, sz }));
+  286:       // Sisipkan gambar rumus statistik bila paragraf memuat kunci katalog
+  287:       // (setara "Unduh Word" live yang menyisipkan gambar rumus pada metode penelitian).
+  288:       if (o.gambar) {
+  289:         const rum = KATALOG_RUMUS.find((r) => t.includes(r.kunci));
+  290:         if (rum) {
+  291:           const g = o.gambar.simpan(rum.data, rum.tipe);
+  292:           const dim = emuGambar(g.buf);
+  293:           keluar.push(gambarXml(g.rId, dim.cx, dim.cy, o.gambar.idBerikut()));
+  294:         }
+  295:       }
+  296:       continue;
+  297:     }
+  298:     const gaya = lvl <= 2 ? 'Heading1' : lvl === 3 ? 'Heading2' : 'Heading3';
+  299:     if (lvl >= 3) h3num = null;
+  300:     keluar.push(headXml(teksPolos(isi), gaya, { font, bold: gaya !== 'Heading1' && gaya !== 'Heading2', sz: 24 }));
+  301:   }
+  302:   const ekor = String(html).slice(last).replace(/<[^>]+>/g, ' ').trim();
+  303:   if (ekor) keluar.push(para(ekor, { font, line, indent, align, sz }));
+  304:   return keluar.join('');
+  305: }
+  306: 
+  307: /* ---------------------- PERKIRAAN HALAMAN (daftar isi) ---------------------- */
+  308: function perkiraanHalaman(blokHtml, line, barisPerHalaman) {
+  309:   let baris = 0;
+  310:   const teks = String(blokHtml);
+  311:   const re = /<(p|h[2-6]|li|tr)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+  312:   let m;
+  313:   while ((m = re.exec(teks))) {
+  314:     const t = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  315:     if (!t) continue;
+  316:     baris += Math.max(1, Math.ceil(t.length / 78));
+  317:     baris += 0.35 * (line / 360);
+  318:   }
+  319:   return Math.max(1, Math.ceil(baris / barisPerHalaman));
+  320: }
+  321: 
+  322: /* ------------------- CAPTION (nomor Tabel/Gambar) ------------------- */
+  323: const teksPolos = (html = '') => String(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  324: // Kalimat biasa yang kebetulan diawali "Tabel/Gambar berikut..." bukan caption.
+  325: const PROSA_CAPTION = /^(berikut|berisi|di|dibawah|di bawah|menunjukkan|menyajikan|ini|memuat|menyatakan|tersebut|memperlihatkan)\b/i;
+  326: 
+  327: // Menelusuri naskah: memberi nomor "Tabel <bab>.<n>" / "Gambar <bab>.<n>" dan
+  328: // mengumpulkan daftar tabel/gambar berikut halaman (diperkirakan dari sub-bab).
+  329: function analisisCaption(proyek = {}) {
+  330:   const peta = new Map(); // teks caption asli -> teks bernomor
+  331:   const petaHtml = new Map(); // teks caption asli -> teks bernomor (HTML, menjaga <em>/<strong>)
+  332:   const daftarTabel = [];
+  333:   const daftarGambar = [];
+  334:   const telaah = (bagian, label) => {
+  335:     let nT = 0;
+  336:     let nG = 0;
+  337:     for (const { konten, subjudul } of bagian) {
+  338:       const html = String(konten || '');
+  339:       const kejadian = [];
+  340:       for (const m of html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {

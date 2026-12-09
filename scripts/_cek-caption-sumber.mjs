@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+const db = JSON.parse(fs.readFileSync('.data/db.json', 'utf8'));
+const p = db.proyek.find((x) => x.id === '6f36b7fe-3156-45da-8907-df845d161421');
+const k = [];
+for (const b of p.bab || []) for (const s of b.sub || []) k.push(String(s.konten || ''));
+for (const h of p.depan?.halaman || []) k.push(String(h.konten || ''));
+for (const l of p.lampiran?.sub || []) k.push(String(l.konten || ''));
+const g = k.join('\n');
+const cap = [...g.matchAll(/<p[^>]*>\s*((?:Tabel|Gambar)\s+[^<]{0,90})/gi)].map((m) => m[1].trim());
+console.log('caption di sumber:', cap.length);
+cap.forEach((c) => console.log('  -', c));
+const img = [...g.matchAll(/<img[^>]*src="([^"]+)"/gi)].map((m) => m[1]);
+console.log('img src:', img);
+const tag = (t) => (g.match(new RegExp('<' + t + '[\\s>]', 'gi')) || []).length;
+console.log('img:', tag('img'), '| table:', tag('table'), '| caption-any:', tag('figcaption'));

@@ -1,0 +1,120 @@
+    1: // ============================================================================
+    2: // PEMBANGUN DOCX NASKAH LENGKAP
+    3: // Menghasilkan berkas Word setara hasil "Unduh Word" di mantrariset.com:
+    4: // halaman judul, halaman depan (kata pengantar s.d. abstract), daftar isi,
+    5: // bab & sub-bab, tabel, daftar pustaka, lampiran, serta nomor halaman
+    6: // (romawi kecil untuk halaman depan, angka untuk isi).
+    7: // ============================================================================
+    8: import JSZip from 'jszip';
+    9: import { KATALOG_RUMUS } from './rumus-katalog.js';
+   10: 
+   11: const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+   12: const dec = (s = '') => String(s)
+   13:   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+   14:   .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&rsquo;/g, '’').replace(/&ndash;/g, '–').replace(/&mdash;/g, '—');
+   15: const txt = (s) => esc(dec(s));
+   16: 
+   17: // Buang elemen antarmuka halaman (tombol "bukti kutipan", ikon svg) yang tidak
+   18: // boleh muncul di berkas Word; teks di dalam tombol tetap dipertahankan.
+   19: const bersihInline = (s = '') => String(s)
+   20:   .replace(/<svg\b[\s\S]*?<\/svg>/gi, '')
+   21:   .replace(/<button\b[^>]*>/gi, '')
+   22:   .replace(/<\/button>/gi, '');
+   23: 
+   24: export const ROMAWI = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+   25: export const romawi = (n) => ROMAWI[Number(n)] || String(n);
+   26: 
+   27: const KERTAS = {
+   28:   A4: { w: 11906, h: 16838 },
+   29:   Letter: { w: 12240, h: 15840 },
+   30:   Legal: { w: 12240, h: 20160 },
+   31:   A5: { w: 8391, h: 11906 },
+   32: };
+   33: 
+   34: // Margin 4-3-3-3 cm → atas 4, kiri 4, kanan 3, bawah 3 (kebiasaan skripsi Indonesia).
+   35: function marginDari(s = '') {
+   36:   const cm = (String(s).match(/\d+(?:[.,]\d+)?/g) || []).map((x) => Number(String(x).replace(',', '.')));
+   37:   const tw = (v) => Math.round(v * 567);
+   38:   if (cm.length >= 4) return { top: tw(cm[0]), left: tw(cm[1]), right: tw(cm[2]), bottom: tw(cm[3]) };
+   39:   if (cm.length === 1) return { top: tw(cm[0]), left: tw(cm[0]), right: tw(cm[0]), bottom: tw(cm[0]) };
+   40:   return { top: tw(4), left: tw(4), right: tw(3), bottom: tw(3) };
+   41: }
+   42: 
+   43: const LEBIH = (s) => (Number(s) || 1.5);
+   44: 
+   45: /* ---------------------------- INLINE → RUN ---------------------------- */
+   46: // Mengubah potongan HTML inline menjadi <w:r> (tebal, miring, garis bawah, sub/sup, tautan).
+   47: function runs(html = '', o = {}) {
+   48:   const base = { b: !!o.bold, i: !!o.italic, sz: o.sz || 24 };
+   49:   let t = String(html).replace(/<br\s*\/?>/gi, '\u0001');
+   50:   const re = /<(\/?)(strong|b|em|i|u|sup|sub|a)\b([^>]*)>/gi;
+   51:   const st = { b: 0, i: 0, u: 0, sup: 0, sub: 0, a: 0 };
+   52:   let href = '';
+   53:   const out = [];
+   54:   let last = 0;
+   55:   const dorong = (teks) => {
+   56:     if (!teks) return;
+   57:     const potong = teks.split('\u0001');
+   58:     potong.forEach((bagian, idx) => {
+   59:       if (idx > 0) out.push({ br: true });
+   60:       if (!bagian) return;
+   61:       out.push({
+   62:         text: bagian,
+   63:         b: base.b || st.b > 0 || st.a > 0,
+   64:         i: base.i || st.i > 0,
+   65:         u: st.u > 0 || st.a > 0,
+   66:         va: st.sup > 0 ? 'superscript' : st.sub > 0 ? 'subscript' : '',
+   67:         sz: base.sz,
+   68:         href: st.a > 0 ? href : '',
+   69:       });
+   70:     });
+   71:   };
+   72:   let m;
+   73:   while ((m = re.exec(t))) {
+   74:     dorong(t.slice(last, m.index));
+   75:     last = m.index + m[0].length;
+   76:     const tutup = m[1] === '/';
+   77:     const tag = m[2].toLowerCase();
+   78:     if (tag === 'a') {
+   79:       if (!tutup) { st.a += 1; href = (m[3].match(/href\s*=\s*"([^"]*)"/i) || [])[1] || ''; }
+   80:       else { st.a = Math.max(0, st.a - 1); if (!st.a) href = ''; }
+   81:     } else if (tag === 'strong' || tag === 'b') st.b += tutup ? -1 : 1;
+   82:     else if (tag === 'em' || tag === 'i') st.i += tutup ? -1 : 1;
+   83:     else if (tag === 'u') st.u += tutup ? -1 : 1;
+   84:     else if (tag === 'sup') st.sup += tutup ? -1 : 1;
+   85:     else if (tag === 'sub') st.sub += tutup ? -1 : 1;
+   86:   }
+   87:   dorong(t.slice(last));
+   88:   return out;
+   89: }
+   90: 
+   91: function runXml(r, font) {
+   92:   if (r.br) return '<w:r><w:br/></w:r>';
+   93:   const rpr = `<w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/>${r.b ? '<w:b/>' : ''}${r.i ? '<w:i/>' : ''}${r.u ? '<w:u w:val="single"/>' : ''}${r.va ? `<w:vertAlign w:val="${r.va}"/>` : ''}${r.href ? '<w:color w:val="0563C1"/>' : ''}${r.sz ? `<w:sz w:val="${r.sz}"/><w:szCs w:val="${r.sz}"/>` : ''}</w:rPr>`;
+   94:   return `<w:r>${rpr}<w:t xml:space="preserve">${txt(r.text)}</w:t></w:r>`;
+   95: }
+   96: 
+   97: /* --------------------------- PARAGRAF --------------------------- */
+   98: function para(html = '', o = {}) {
+   99:   const {
+  100:     font = 'Times New Roman', style = 'Normal', align = '', sz = 24, line = 360,
+  101:     before = 0, after = 0, indent = 0, hanging = 0, keepNext = false, runs: runList = null,
+  102:     tabs = '', pageBreakBefore = false, right = 0, numId = 0,
+  103:   } = o;
+  104:   const ppr = `<w:pPr>${style && style !== 'Normal' ? `<w:pStyle w:val="${style}"/>` : ''}${numId ? `<w:numPr><w:ilvl w:val="0"/><w:numId w:val="${numId}"/></w:numPr>` : ''}${keepNext ? '<w:keepNext/>' : ''}${pageBreakBefore ? '<w:pageBreakBefore/>' : ''}${tabs}`
+  105:     + `<w:spacing w:before="${before}" w:after="${after}" w:line="${line}" w:lineRule="auto"/>`
+  106:     + `${indent || hanging || right ? `<w:ind${indent ? ` w:firstLine="${indent}"` : ''}${hanging ? ` w:left="${hanging}" w:hanging="${hanging}"` : ''}${right ? ` w:right="${right}"` : ''}/>` : ''}`
+  107:     + `${align ? `<w:jc w:val="${align}"/>` : ''}`
+  108:     + `<w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}"/><w:sz w:val="${sz}"/></w:rPr></w:pPr>`;
+  109:   const isi = runList ? runList.map((r) => runXml(r, font)).join('') : runs(html, { sz }).map((r) => runXml(r, font)).join('');
+  110:   return `<w:p>${ppr}${isi}</w:p>`;
+  111: }
+  112: 
+  113: const kosong = (font = 'Times New Roman', line = 360) => para('', { font, line });
+  114: 
+  115: const judulSub = (j) => String(j || '').replace(/^(\d+(?:\.\d+)*)\s+/, (m, p) => `${p}  `);
+  116: 
+  117: /* --------------------- HALAMAN JUDUL (cover) --------------------- */
+  118: // Menyalin tata letak cover dokumen live: satu paragraf berisi "SKRIPSI" + br +
+  119: // judul, jeda, pengantar gelar, penyusun, lalu identitas prodi/fakultas/kampus.
+  120: function coverXml(proyek = {}, { font = 'Times New Roman', jenis = 'SKRIPSI' } = {}) {

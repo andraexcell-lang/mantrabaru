@@ -1,0 +1,34 @@
+=== PROSA NORMAL ===
+<w:p><w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:before="0" w:line="360"/><w:ind w:firstLine="720"/><w:jc w:val="both"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b w:val="false"/><w:bCs w:val="false"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Puji dan syukur penulis panjatkan ke hadirat Tuhan Yang Maha Esa atas limpahan rahmat, karunia, dan kemudahan-Nya sehingga penulis dapat menyelesaikan skripsi yang berjudul &quot;Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan&quot;.</w:t></w:r></w:p>
+
+=== PROSA ITALIK ===
+<w:p><w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:before="0" w:line="360"/><w:ind w:firstLine="720"/><w:jc w:val="both"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b w:val="false"/><w:bCs w:val="false"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">Untuk memetakan </w:t></w:r><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b w:val="false"/><w:bCs w:val="false"/><w:i/><w:iCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">research gap</w:t></w:r><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b w:val="false"/><w:bCs w:val="false"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve"> secara sistematis, arah temuan studi terdahulu dirangkum per jalur hubungan dalam model penelitian ini. Pemetaan hanya memuat studi rujukan yang abstraknya melaporkan hasil pengujian jalur tersebut; studi yang tidak melaporkan arah temuannya tidak dimasukkan.</w:t></w:r></w:p>
+
+=== SPACER after60 ===
+<w:p><w:pPr><w:spacing w:after="60"/></w:pPr></w:p>
+
+<w:p><w:pPr><w:spacing w:after="60"/></w:pPr></w:p>
+
+=== SPACER before ===
+<w:p><w:pPr><w:spacing w:before="600"/></w:pPr></w:p>
+
+<w:p><w:pPr><w:spacing w:before="360"/></w:pPr></w:p>
+
+<w:p><w:pPr><w:spacing w:before="360"/></w:pPr></w:p>
+
+=== HYPERLINK BODY ===
+=== numId=1 dipakai: 0x ===
+bullet lvlText di numbering: 9
+=== H1 LAIN ===
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t xml:space="preserve">KATA PENGANTAR</w:t></w:r></w:p>
+
+<w:p><w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/></w:pPr><w:r><w:t xml:space="preserve">ABSTRAK</w:t></w:r></w:p>
+
+=== SEL CONTOH ===
+<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="581"/><w:tcBorders><w:top w:val="single" w:color="000000" w:sz="4"/><w:left w:val="single" w:color="000000" w:sz="4"/><w:bottom w:val="single" w:color="000000" w:sz="4"/><w:right w:val="single" w:color="000000" w:sz="4"/></w:tcBorders></w:tcPr><w:p><w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:before="20" w:line="240"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:bCs/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t xml:space="preserve">No</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="1464"/><w:tcBorders><w:top w:val="single" w:color="000000" w:sz="4"/><w:left w:val="single" w:color="000000" w:sz="4"/><w:bottom w:val="single" w:color="000000" w:sz="4"/><w:right w:val="single" w:color="000000" w:sz="4"/></w:tcBorders></w:tcPr><w:p><w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:before="20" w:line="240"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:bCs/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t xml:space="preserve">Nama (Tahun)</w:t></w:r></w:p></w:tc>
+--- baris data pertama tbl1 ---
+<w:tr><w:trPr><w:tblHeader w:val="false"/></w:trPr><w:tc><w:tcPr><w:tcW w:type="dxa" w:w="581"/><w:tcBorders><w:top w:val="single" w:color="000000" w:sz="4"/><w:left w:val="single" w:color="000000" w:sz="4"/><w:bottom w:val="single" w:color="000000" w:sz="4"/><w:right w:val="single" w:color="000000" w:sz="4"/></w:tcBorders></w:tcPr><w:p><w:pPr><w:bidi w:val="false"/><w:spacing w:after="20" w:before="20" w:line="240"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/><w:b w:val="false"/><w:bCs w:val="false"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t xml:space="preserve">1</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW w:type="dxa" w:w="1464"/><w:tcBorders><w:top w:val="single" w:color="000000" w:sz="4"/><w:left w:val="single" w:color="000000" w:sz="4"/><w:bottom w:val="single" w:color="000000" w:sz
+=== tblPr/grid tbl1 ===
+<w:tblPr><w:tblW w:type="dxa" w:w="7936"/><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4"/><w:left w:val="single" w:color="auto" w:sz="4"/><w:bottom w:val="single" w:color="auto" w:sz="4"/><w:right w:val="single" w:color="auto" w:sz="4"/><w:insideH w:val="single" w:color="auto" w:sz="4"/><w:insideV w:val="single" w:color="auto" w:sz="4"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr>
+<w:tblGrid><w:gridCol w:w="581"/><w:gridCol w:w="1464"/><w:gridCol w:w="2131"/><w:gridCol w:w="1913"/><w:gridCol w:w="1847"/></w:tblGrid>

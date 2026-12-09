@@ -1,0 +1,41 @@
+import fs from 'fs';
+const B = 'docs/live-capture/_dxm/live/word/';
+const doc = fs.readFileSync(B + 'document.xml', 'utf8');
+const paras = doc.match(/<w:p>[\s\S]*?<\/w:p>/g) || [];
+const show = (pred, n = 1) => {
+  let c = 0;
+  for (const p of paras) {
+    if (!pred(p)) continue;
+    console.log(p.slice(0, 900));
+    console.log('');
+    if (++c >= n) break;
+  }
+};
+console.log('=== H1 BAB ===');
+show((p) => /w:pStyle w:val="Heading1"/.test(p) && /BAB/.test(p));
+console.log('=== H2 ===');
+show((p) => /w:pStyle w:val="Heading2"/.test(p) && /1\.1/.test(p));
+console.log('=== H3 ===');
+show((p) => /w:pStyle w:val="Heading3"/.test(p));
+console.log('=== H4 ===');
+show((p) => /w:pStyle w:val="Heading4"/.test(p));
+console.log('=== TOC1 ===');
+show((p) => /w:pStyle w:val="TOC1"/.test(p) && /DAFTAR/.test(p));
+console.log('=== TOC1 (bab) ===');
+show((p) => /w:pStyle w:val="TOC1"/.test(p) && /BAB/.test(p));
+console.log('=== TOC2 ===');
+show((p) => /w:pStyle w:val="TOC2"/.test(p));
+console.log('=== TableofFigures ===');
+show((p) => /w:pStyle w:val="TableofFigures"/.test(p));
+console.log('=== LIST ===');
+show((p) => /ListParagraph/.test(p) && /Bapak/.test(p));
+console.log('=== CAPTION TABEL ===');
+show((p) => /after="40" w:before="120"/.test(p) && /Tabel/.test(p), 2);
+console.log('=== CAPTION GAMBAR ===');
+show((p) => /after="40" w:before="120"/.test(p) && /Gambar/.test(p), 1);
+console.log('=== REF (daftar pustaka, baris pertama) ===');
+show((p) => /w:hanging="720"/.test(p) && /\(20/.test(p), 2);
+console.log('=== FIELD BEGIN TOC DECL ===');
+show((p) => /fldChar w:fldCharType="begin"/.test(p), 1);
+console.log('=== TOC END P ===');
+show((p) => /<w:p><w:r><w:fldChar w:fldCharType="end"\/><\/w:r><\/w:p>/.test(p), 1);

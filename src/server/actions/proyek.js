@@ -6,16 +6,31 @@ import { potongKredit, langgananAktif } from '@/lib/kredit';
 import { biayaBab } from '@/lib/harga';
 import { generateSubbab } from '@/lib/ai';
 import { konfigDari, aiSiap } from '@/lib/ai-provider';
-import { tulisSubbabAi } from '@/lib/ai-naskah';
+import { tulisSubbabAi, tulisTugasAi } from '@/lib/ai-naskah';
 
-// Struktur bab live: Bab I 7 sub-bab, Bab II–IV 5, Bab V 3, Lampiran.
+// Struktur bab live (mantrariset.com): Bab I 7 sub-bab, Bab II 6, Bab III 6, Bab IV 4, Bab V 2,
+// ditambah halaman depan (6) dan lampiran (2) — lihat docs/live-capture/live-naskah-09dbb143-*.json
 // Catatan: berkas ini 'use server' — hanya boleh mengekspor fungsi async, jadi ini TIDAK diekspor.
 const BAB_STANDAR = [
   { nomor: 1, judul: 'Pendahuluan', subs: ['Latar Belakang', 'Identifikasi Masalah', 'Rumusan Masalah', 'Tujuan Penelitian', 'Manfaat Penelitian', 'Batasan Masalah', 'Sistematika Penulisan'] },
-  { nomor: 2, judul: 'Tinjauan Pustaka', subs: ['Landasan Teori', 'Kajian Variabel', 'Penelitian Terdahulu', 'Kerangka Berpikir', 'Hipotesis Penelitian'] },
-  { nomor: 3, judul: 'Metodologi', subs: ['Jenis dan Pendekatan Penelitian', 'Populasi dan Sampel', 'Teknik Pengumpulan Data', 'Instrumen Penelitian', 'Teknik Analisis Data'] },
-  { nomor: 4, judul: 'Hasil Penelitian dan Pembahasan', subs: ['Deskripsi Data', 'Uji Prasyarat Analisis', 'Uji Hipotesis', 'Pembahasan'] },
-  { nomor: 5, judul: 'Penutup', subs: ['Kesimpulan', 'Saran'] },
+  { nomor: 2, judul: 'Tinjauan Pustaka', subs: ['Landasan Teori', 'Kerangka Teori', 'Hubungan Antar Variabel', 'Penelitian Terdahulu', 'Kerangka Berpikir', 'Hipotesis'] },
+  { nomor: 3, judul: 'Metodologi', subs: ['Jenis & Desain Penelitian', 'Populasi & Sampel', 'Definisi Operasional', 'Teknik Pengumpulan Data', 'Teknik Analisis Data', 'Jadwal Penelitian'] },
+  { nomor: 4, judul: 'Hasil Penelitian dan Pembahasan', subs: ['Gambaran Umum Objek Penelitian', 'Hasil Penelitian', 'Pembahasan', 'Implikasi'] },
+  { nomor: 5, judul: 'Penutup', subs: ['Simpulan', 'Saran'] },
+];
+
+// Halaman depan & lampiran bawaan — sama dengan susunan naskah live.
+const DEPAN_STANDAR = [
+  { kunci: 'kata-pengantar', judul: 'Kata Pengantar' },
+  { kunci: 'lembar-persetujuan', judul: 'Lembar Persetujuan' },
+  { kunci: 'lembar-pengesahan', judul: 'Lembar Pengesahan' },
+  { kunci: 'lembar-pernyataan', judul: 'Lembar Pernyataan Keaslian' },
+  { kunci: 'abstrak', judul: 'Abstrak' },
+  { kunci: 'abstract', judul: 'Abstract' },
+];
+const LAMPIRAN_STANDAR = [
+  { judul: '6.1 Kisi-Kisi Penelitian' },
+  { judul: '6.2 Pernyataan Kuisioner' },
 ];
 
 function jumlahBabTahap(tahap) {
@@ -66,6 +81,13 @@ export async function buatProyekAction(data = {}) {
       font: 'Times New Roman 12', spasi: 1.5, margin: '4-3-3-3 cm', kertas: 'A4',
     },
     bab: [],
+    depan: {
+      judulHalaman: data.jenis || 'Skripsi',
+      tandaTanganKota: data.kota || '',
+      halaman: DEPAN_STANDAR.map((d) => ({ id: 'd-' + d.kunci, kunci: d.kunci, judul: d.judul, konten: '' })),
+    },
+    referensi: [],
+    lampiran: { judul: 'Lampiran', sub: LAMPIRAN_STANDAR.map((l, i) => ({ id: 'l-0' + (i + 1), judul: l.judul, konten: '' })) },
   };
   const dipakai = BAB_STANDAR.slice(0, jumlahBabTahap(tahap));
   p.bab = dipakai.map((b) => ({
@@ -250,4 +272,81 @@ export async function simpanKontenSubbabAction({ proyekId = '', bab = 1, subId =
   p.diperbarui = now();
   saveDb();
   return { ok: true };
+}
+
+// Menyimpan halaman depan (kata pengantar, lembar persetujuan, abstrak, …) dan
+// lampiran. Bagian ini bukan sub-bab, jadi disimpan ke p.depan.halaman / p.lampiran.sub.
+export async function simpanBagianNaskahAction({ proyekId = '', jenis = 'depan', id = '', konten = '' } = {}) {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, error: 'Belum masuk.' };
+  const db = getDb();
+  const p = db.proyek.find((x) => x.id === proyekId && x.userId === user.id);
+  if (!p) return { ok: false, error: 'Proyek tidak ditemukan.' };
+  const daftar = jenis === 'lampiran' ? p.lampiran?.sub : p.depan?.halaman;
+  const bagian = (daftar || []).find((x) => x.id === id);
+  if (!bagian) return { ok: false, error: 'Bagian naskah tidak ditemukan.' };
+  bagian.konten = String(konten || '');
+  p.diperbarui = now();
+  saveDb();
+  revalidatePath(`/dashboard/member/studio/${proyekId}`);
+  return { ok: true };
+}
+
+// Menulis satu halaman depan (kata pengantar/lembar/abstrak) atau lampiran
+// (kisi-kisi/kuesioner) dengan prompt khusus — GRATIS, tidak memotong kredit.
+export async function generateBagianNaskahAction({ proyekId = '', jenis = 'depan', id = '', arahan = '' } = {}) {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, error: 'Belum masuk.' };
+  const gerbang = langgananAktif(user.id);
+  if (!gerbang.aktif && gerbang.langganan) {
+    return {
+      ok: false, code: 'LANGGANAN_BERAKHIR',
+      error: `Masa langganan berakhir — ${gerbang.alasan} Sisa kreditmu tidak hilang dan bisa dipakai lagi setelah diperpanjang.`,
+    };
+  }
+  const db = getDb();
+  const p = db.proyek.find((x) => x.id === proyekId && x.userId === user.id);
+  if (!p) return { ok: false, error: 'Proyek tidak ditemukan.' };
+  const daftar = jenis === 'lampiran' ? p.lampiran?.sub : p.depan?.halaman;
+  const bagian = (daftar || []).find((x) => x.id === id);
+  if (!bagian) return { ok: false, error: 'Bagian naskah tidak ditemukan.' };
+
+  const isi = (p.bab || [])
+    .flatMap((b) => (b.sub || []).map((s) => `${s.judul}: ${String(s.konten || '').replace(/<[^>]+>/g, ' ')}`))
+    .join(' ')
+    .slice(0, 6000);
+
+  const r = await tulisTugasAi({
+    db,
+    proyek: p,
+    tugas: jenis === 'lampiran' ? 'lampiran' : 'halaman-depan',
+    bab: 1,
+    sub: bagian.judul,
+    arahan,
+    data: { bagian: bagian.judul || id, isi },
+    pengguna: user.email,
+    kredit: 0,
+  });
+  if (!r.ok) return { ok: false, error: r.galat || 'Mesin AI belum siap.' };
+
+  bagian.konten = r.konten;
+  p.diperbarui = now();
+  saveDb();
+  revalidatePath(`/dashboard/member/studio/${proyekId}`);
+  return { ok: true, konten: r.konten, kata: r.kata, paragraf: r.paragraf, model: r.model };
+}
+
+// Tombol "Perbarui dari Studio" pada Mode Word: menandai salinan Word sudah memuat
+// isi Studio terbaru (menghapus spanduk kuning) dan menaikkan nomor versi.
+export async function tandaiWordTersinkronAction({ proyekId = '' } = {}) {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, error: 'Belum masuk.' };
+  const db = getDb();
+  const p = db.proyek.find((x) => x.id === proyekId && x.userId === user.id);
+  if (!p) return { ok: false, error: 'Proyek tidak ditemukan.' };
+  p.wordSnap = now();
+  p.wordVersi = (Number(p.wordVersi) || 1) + 1;
+  saveDb();
+  revalidatePath(`/dashboard/member/studio/${proyekId}/word`);
+  return { ok: true, versi: p.wordVersi, waktu: p.wordSnap };
 }

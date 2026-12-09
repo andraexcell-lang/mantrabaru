@@ -1790,6 +1790,60 @@ Login admin → **Proyek Penelitian** → buka proyek "Pengaruh Kepemimpinan Tra
 
 **Catatan:** daftar contoh tetap ada di markup (demi identitas capture) tetapi disembunyikan di klien. Bila nanti identitas live tidak lagi diprioritaskan, daftar contoh itu bisa dihapus permanen dari `page.js`.
 
+## 7al. Sesi lanjutan 35 (2026-12-09) — MESIN DOCX NASKAH DISUSUN ULANG TOTAL → IDENTIK DENGAN LIVE
+
+**Sasaran:** berkas Word hasil "Unduh Word" replika harus sama persis dengan Word live (proyek live `09dbb143-751e-4d62-a514-618c1f349816`, judul "Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendidikan Kota Medan"; replika `6f36b7fe-3156-45da-8907-df845d161421`).
+
+**Cara kerja:** seluruh bentuk XML live diekstrak dulu (document.xml 1.045.116 byte) lalu tiap elemen disensus, baru mesin ditulis ulang mengikuti bukti — bukan menebak.
+
+**Berkas:**
+- `src/lib/docx-naskah.js` — **ditulis ulang total (835 baris)**.
+- `src/lib/docx-live-assets.js` — **BARU**: `styles.xml` (6.910 char) & `settings.xml` (1.425 char) dokumen live **VERBATIM** (font dijadikan placeholder `@@F@@`).
+- `scripts/_gen-live-assets.mjs` — menghasilkan berkas di atas dari `docs/live-capture/_dump-paket-live.txt` (dijalankan sukses).
+- Skrip analisis baru: `_dump-contoh-p.mjs`, `_dump-contoh-p2.mjs`, `_dump-contoh-p3.mjs`, `_dump-struktur-live.mjs`, `_dump-sisa-live.mjs`, `_census-sel-line.mjs`, `_banding-kata.mjs`, `_banding-satu.mjs`, `_banding-semua-seksi.mjs`.
+
+**15 perbaikan batch yang diterapkan:**
+1. `marginDari()` urutan **KIRI-ATAS-KANAN-BAWAH** + konversi `floor(cm*360000/635)` (4 cm = 2267 twips) — cocok dengan live.
+2. `rFonts` **4 atribut** (ascii/cs/eastAsia/hAnsi) di semua run.
+3. `<w:t xml:space="preserve">` untuk kalimat; polos untuk nomor halaman daftar isi.
+4. `spacing` **tanpa** `lineRule` (live tidak punya).
+5. **Tidak** menulis `<w:rPr>` di dalam `<w:pPr>` (live tidak punya).
+6. Urutan elemen `pPr` persis skema OOXML: `pStyle, keepNext, pageBreakBefore, framePr, numPr, tabs, bidi, spacing, ind, jc`.
+7. `bidi` selalu `<w:bidi w:val="false"/>` (dulu salah tulis `<w:bidi/>`); daftar pustaka tanpa `bidi`.
+8. Heading1/Heading2: **run tanpa rPr**; Heading3/Heading4: run dengan `bidi + b/bCs + sz24`.
+9. `<br/>` pada judul bab dipancarkan di **run berikutnya** (dulu hilang → "BAB I" + "Pendahuluan" menempel).
+10. Caption memakai `fldSimple SEQ` (`SEQ Tabel \s 1 \* ARABIC` / `SEQ Gambar`), caption tabel ber-`bidi false`, caption gambar tanpa `bidi`.
+11. Tabel: `tblPr` = `tblW` + `tblBorders sz4 color auto` + `tblLayout fixed` (tanpa tblStyle/jc/tblCellMar); **`<w:trPr><w:tblHeader/></w:trPr>` di setiap baris** (true untuk header, false untuk data); `tcW` type dxa + `tcBorders` 4 sisi `color 000000 sz4`; lebar kolom via heuristik proporsional (`bagiKolom`); penutup `<w:spacing w:after="60"/>` setelah tiap tabel.
+12. Gambar/rumus: `drawing` gaya LibreOffice (inline, `docPr id name="" descr="" title=""`, `graphicFrameLocks noChangeAspect`, `picLocks noChangeAspect noChangeArrowheads`, `blip cstate="none"`, `prstGeom rect`) + dua varian `pPr` (figure `before120`, rumus `before120 after120 line360`).
+13. `sectPr` 3 bagian **persis live** (cover `vAlign both`, romawi `pgNumType start=1 fmt=lowerRoman`, isi `decimal`), urutan `footerReference, type, pgSz, pgMar, pgNumType, docGrid`.
+14. Footer: footer1 kosong; footer2/3 = field `PAGE` + disclaimer AI (`sz12` italic `999999`) — teks & rPr sama live.
+15. `numbering.xml` gaya live (satu `numId` per daftar agar selalu mulai dari 1; `lvlOverride/startOverride`), `settings.xml` + `styles.xml` **verbatim live**.
+
+**Kalibrasi bukti (live):** Normal 1152 par = x666 sel tabel (`bidi false`, `spacing after20 before20 line240|360`), x278 prosa (`firstLine 720`, `jc both`), x62 daftar pustaka (`left 720 hanging 720`, tanpa bidi), x30 framePr tanda tangan, x15 caption tabel, x15 spacer setelah tabel, x10 gambar rumus. `ind` hanya dua bentuk: `firstLine=720` & `left=720 hanging=720`. Line 360 hanya untuk tabel ber-4 kolom (tbl2/6/9/14, 56 sel); 11 tabel lain line 240 (666 sel). 13 drawing = 3 gambar figure + 10 rumus.
+
+**Verifikasi (semua dijalankan pada `npm run start` + stub 8787):**
+| Pemeriksaan | Hasil |
+|---|---|
+| `node --check` docx-naskah & docx-live-assets | lolos |
+| `npm run build` | ✓ Compiled successfully (29,8 s) |
+| `scripts/_unduh-docx.mjs` | replika-naskah.docx **200 · 373.454 b** (versi/bersih sama) |
+| `scripts/_extract-docx.mjs` | 30 entri, **w:p 1431 / 1431 seimbang**, 13 media |
+| `scripts/_validasi-docx.mjs` | **SEMUA PART XML WELL-FORMED** (12 part) |
+| `scripts/_banding-docx.mjs` | live vs replika **sama**: w:p 1431 · w:tbl 15 · w:tr 119 · sectPr 3 · pStyle 279 · drawings 13 · fldChar 9 · instrText 3 · sebaran gaya identik |
+| `scripts/_banding-seksi.mjs` | 17 seksi, jumlah paragraf **sama semua** |
+| `scripts/_diff-paragraf.mjs` | **total beda titik: 0** |
+| `scripts/_diff-italic.mjs` | **116 / 116** |
+| `scripts/_diff-ppr.mjs` | **paragraf ber-pPr beda: 0 · pola unik: 0** (sebelumnya 1.343 par / 137 pola) |
+| `scripts/_banding-gambar.mjs` | 3 gambar figure **byte-identik** (sha1 f4bd3602…, 56674b7d…, 2d216a0c…) |
+| `scripts/_banding-referensi.mjs` | **61 / 61** |
+| `scripts/_banding-fresh-all.mjs` | **identik 199 · beda 0 · CSR 2 · err 0** |
+
+**Sisa yang memang tak bisa byte-identik (dan alasannya):** (a) `Id` hyperlink acak di live; (b) lebar `tblGrid` = hasil autofit LibreOffice (tak seragam, total ≈7936–7938) → replika pakai heuristik proporsional; (c) 10 gambar rumus dirender ulang (bukan hasil raster LibreOffice). Semua ini **tidak** memengaruhi isi/kerapian tampilan.
+
+**Sisa beda "tampilan" yang sifatnya elemen antarmuka live (bukan isi naskah)** — terdeteksi `_banding-semua-seksi.mjs`: judul bab dibaca sebagai `h2` ("BAB I PENDAHULUAN") di halaman bacaan live, gelembung **"Saran data (tidak masuk naskah)"** di 1.1, ajakan **"Datanya salah atau hasilnya kurang tepat?…"** + 🎉🥳🎊 di ABSTRACT, banner **"Selamat! Penelitian Anda sudah selesai 🎓✨"**, dan baris setelan referensi pada DAFTAR PUSTAKA. Ini teks bantuan AI yang **memang tidak masuk naskah** — karena itu DOCX tetap **0 beda**.
+
+**Temuan bug nyata yang diperbaiki:** (i) `numId` dulu dipanggil per `<li>` → tiap butir daftar punya `numId` beda (kini satu per daftar); (ii) judul bab kehilangan `<w:br/>`; (iii) `marginDari` salah urutan & memakai `Math.round(v*567)`; (iv) `lineRule` & `rPr` paragraf yang tidak ada di live dihapus.
+
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.
 - `curl -w '%{http_code}'` rusak di cmd → pakai `node fetch`.

@@ -1,0 +1,103 @@
+### 0 L=6 R=17 |L:(awal) |R:(awal) | beda=17
+   0 L:Normal|SKRIPSIPENGARUH MOTIVASI KERJA DAN BUDAYA ORGANISASI TERHADAP KINERJA PEGAWAI DINAS || R:Normal|
+   1 L:Normal| || R:Normal|SKRIPSI
+   2 L:Normal|Diajukan untuk memenuhi salah satu syarat memperoleh gelar akademik || R:Normal|Pengaruh Motivasi Kerja dan Budaya Organisasi terhadap Kinerja Pegawai Dinas Pendid
+   3 L:Normal|Disusun oleh:Mahasiswa Uji PipelineNIM. 000000000 || R:Normal|
+   4 L:Normal|MANAJEMENEKONOMI DAN BISNISUNIVERSITAS UJI PIPELINE2026/2027 || R:Normal|
+   5 L:Normal| || R:Normal|Diajukan untuk memenuhi salah satu syarat memperoleh gelar akademik
+### 1 L=22 R=16 |L:KATA PENGANTAR |R:KATA PENGANTAR | beda=15
+   4 L:ListParagraph|Bapak/Ibu (Nama Rektor), selaku Rektor Universitas Uji Pipeline; || R:ListParagraph|1. Bapak/Ibu (Nama Rektor), selaku Rektor Universitas Uji Pipeline;
+   5 L:ListParagraph|Bapak/Ibu (Nama Pimpinan Fakultas), selaku Dekan Fakultas Ekonomi dan Bisnis || R:ListParagraph|2. Bapak/Ibu (Nama Pimpinan Fakultas), selaku Dekan Fakultas Ekonomi dan Bis
+   6 L:ListParagraph|Bapak/Ibu (Nama Ketua Program Studi), selaku Ketua Program Studi Manajemen; || R:ListParagraph|3. Bapak/Ibu (Nama Ketua Program Studi), selaku Ketua Program Studi Manajeme
+   7 L:ListParagraph|Bapak/Ibu (Nama Dosen Pembimbing), selaku Dosen Pembimbing yang dengan sabar || R:ListParagraph|4. Bapak/Ibu (Nama Dosen Pembimbing), selaku Dosen Pembimbing yang dengan sa
+   8 L:ListParagraph|Bapak/Ibu Dosen Penguji yang telah memberikan kritik dan saran demi penyempu || R:ListParagraph|5. Bapak/Ibu Dosen Penguji yang telah memberikan kritik dan saran demi penye
+   9 L:ListParagraph|Seluruh dosen dan tenaga kependidikan Program Studi Manajemen yang telah mem || R:ListParagraph|6. Seluruh dosen dan tenaga kependidikan Program Studi Manajemen yang telah 
+### 2 L=11 R=4 |L:LEMBAR PERSETUJUAN |R:LEMBAR PERSETUJUAN | beda=7
+   4 L:Normal| || R:(habis)
+   5 L:Normal|Menyetujui, || R:(habis)
+   6 L:Normal| || R:(habis)
+   7 L:Normal|Dosen Pembimbing || R:(habis)
+   8 L:Normal| || R:(habis)
+   9 L:Normal| || R:(habis)
+### 3 L=18 R=4 |L:LEMBAR PENGESAHAN |R:LEMBAR PENGESAHAN | beda=14
+   4 L:Normal| || R:(habis)
+   5 L:Normal|Mengesahkan, || R:(habis)
+   6 L:Normal| || R:(habis)
+   7 L:Normal|Dosen Pembimbing || R:(habis)
+   8 L:Normal| || R:(habis)
+   9 L:Normal| || R:(habis)
+### 4 L=13 R=6 |L:LEMBAR PERNYATAAN KEASLIAN |R:LEMBAR PERNYATAAN KEASLIAN | beda=7
+   6 L:Normal| || R:(habis)
+   7 L:Normal|(Kota), 2026 || R:(habis)
+   8 L:Normal|Yang menyatakan, || R:(habis)
+   9 L:Normal| || R:(habis)
+   10 L:Normal| || R:(habis)
+   11 L:Normal|Mahasiswa Uji Pipeline || R:(habis)
+### 5 L=3 R=3 |L:ABSTRAK |R:ABSTRAK | beda=0
+### 6 L=3 R=5 |L:ABSTRACT |R:ABSTRACT | beda=2
+   3 L:(habis) || R:Normal|Datanya salah atau hasilnya kurang tepat? Bab ini bisa ditulis ulang dari awal.
+   4 L:(habis) || R:Normal|🎉🥳🎊
+### 7 L=45 R=44 |L:DAFTAR ISI |R:DAFTAR ISI | beda=44
+   1 L:TOC1|<w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w:fldChar w: || R:TOC1|<w:tab w:val="right" w:leader="dot" w:pos="8504"/></w:tabs><w:rPr><w:rFonts w:ascii="
+   2 L:TOC1|<w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w:rPr><w:noP || R:TOC1|<w:tab w:val="right" w:leader="dot" w:pos="8504"/></w:tabs><w:rPr><w:rFonts w:ascii="
+   3 L:TOC1|<w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w:rPr><w:noP || R:TOC1|<w:tab w:val="right" w:leader="dot" w:pos="8504"/></w:tabs><w:rPr><w:rFonts w:ascii="
+   4 L:TOC1|<w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w:rPr><w:noP || R:TOC1|<w:tab w:val="right" w:leader="dot" w:pos="8504"/></w:tabs><w:rPr><w:rFonts w:ascii="
+   5 L:TOC1|<w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w:rPr><w:noP || R:TOC1|<w:tab w:val="right" w:leader="dot" w:pos="8504"/></w:tabs><w:rPr><w:rFonts w:ascii="
+   6 L:TOC1|<w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w:rPr><w:noP || R:TOC1|<w:tab w:val="right" w:leader="dot" w:pos="8504"/></w:tabs><w:rPr><w:rFonts w:ascii="
+### 8 L=5 R=16 |L:DAFTAR GAMBAR |R:DAFTAR TABEL | beda=16
+   0 L:Heading1|DAFTAR GAMBAR || R:Heading1|DAFTAR TABEL
+   1 L:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w: || R:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="8504"/></w:tabs><w:rPr><w:rFonts
+   2 L:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w: || R:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="8504"/></w:tabs><w:rPr><w:rFonts
+   3 L:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w: || R:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="8504"/></w:tabs><w:rPr><w:rFonts
+   4 L:Normal| || R:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="8504"/></w:tabs><w:rPr><w:rFonts
+   5 L:(habis) || R:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="8504"/></w:tabs><w:rPr><w:rFonts
+### 9 L=18 R=5 |L:DAFTAR TABEL |R:DAFTAR GAMBAR | beda=18
+   0 L:Heading1|DAFTAR TABEL || R:Heading1|DAFTAR GAMBAR
+   1 L:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w: || R:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="8504"/></w:tabs><w:rPr><w:rFonts
+   2 L:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w: || R:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="8504"/></w:tabs><w:rPr><w:rFonts
+   3 L:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w: || R:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="8504"/></w:tabs><w:rPr><w:rFonts
+   4 L:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w: || R:Normal|
+   5 L:TableofFigures|<w:tab w:val="right" w:leader="dot" w:pos="7938"/></w:tabs></w:pPr><w:r><w: || R:(habis)
+### 10 L=66 R=68 |L:BAB IPendahuluan |R:BAB IPendahuluan | beda=58
+   2 L:Normal|Kinerja pegawai pada instansi pemerintah berkaitan dengan terlaksananya tugas pelay || R:Normal|Kinerja pegawai pada instansi pemerintah berkaitan dengan terlaksananya tugas pelay
+   3 L:Normal|Konteks pemerintahan daerah menempatkan kinerja pegawai sebagai bagian dari pelaksa || R:Normal|Konteks pemerintahan daerah menempatkan kinerja pegawai sebagai bagian dari pelaksa
+   4 L:Normal|Penelitian terdahulu pada instansi pemerintah daerah belum menghasilkan gambaran ya || R:Normal|Penelitian terdahulu pada instansi pemerintah daerah belum menghasilkan gambaran ya
+   6 L:Normal|Lingkungan kerja Dinas Pendidikan Kota Medan memuat tata kerja, hubungan antarpegaw || R:Normal|Lingkungan kerja Dinas Pendidikan Kota Medan memuat tata kerja, hubungan antarpegaw
+   7 L:Normal|Tuntutan kerja pada instansi pendidikan daerah mencakup konsistensi administrasi, k || R:Normal|Tuntutan kerja pada instansi pendidikan daerah mencakup konsistensi administrasi, k
+   8 L:Normal|Kajian pada instansi pemerintah menunjukkan hasil yang mendukung hubungan motivasi  || R:Normal|Kajian pada instansi pemerintah menunjukkan hasil yang mendukung hubungan motivasi 
+### 11 L=244 R=244 |L:BAB IITinjauan Pustaka |R:BAB IITinjauan Pustaka | beda=112
+   4 L:Normal|Beberapa studi terdahulu membagi faktor yang berkaitan dengan pekerjaan ke dalam du || R:Normal|Beberapa studi terdahulu membagi faktor yang berkaitan dengan pekerjaan ke dalam du
+   7 L:Normal|Armstrong menjelaskan bahwa motivasi merupakan faktor yang memengaruhi tindakan ses || R:Normal|Armstrong menjelaskan bahwa motivasi merupakan faktor yang memengaruhi tindakan ses
+   8 L:Normal|Gibson et al. mengartikan motivasi sebagai konsep yang menjelaskan arah, kekuatan,  || R:Normal|Gibson et al. mengartikan motivasi sebagai konsep yang menjelaskan arah, kekuatan, 
+   9 L:Normal|Mathis dan Jackson mendefinisikan motivasi kerja sebagai dorongan yang memengaruhi  || R:Normal|Mathis dan Jackson mendefinisikan motivasi kerja sebagai dorongan yang memengaruhi 
+   12 L:Normal|Robbins menguraikan motivasi ke dalam tiga unsur, yaitu intensitas, arah, dan ketek || R:Normal|Robbins menguraikan motivasi ke dalam tiga unsur, yaitu intensitas, arah, dan ketek
+   13 L:ListParagraph|Intensitas menunjukkan kadar usaha atau energi yang dicurahkan pegawai untuk || R:ListParagraph|1. Intensitas menunjukkan kadar usaha atau energi yang dicurahkan pegawai un
+### 12 L=213 R=213 |L:BAB IIIMetodologi |R:BAB IIIMetodologi | beda=39
+   2 L:Normal|Penelitian ini menggunakan metode kuantitatif dengan desain survei korelasional aso || R:Normal|Penelitian ini menggunakan metode kuantitatif dengan desain survei korelasional aso
+   3 L:Normal|Pendekatan kuantitatif mengarahkan pengumpulan data secara terstruktur agar informa || R:Normal|Pendekatan kuantitatif mengarahkan pengumpulan data secara terstruktur agar informa
+   4 L:Normal|Rumusan masalah tentang pengaruh motivasi kerja dan budaya organisasi terhadap kine || R:Normal|Rumusan masalah tentang pengaruh motivasi kerja dan budaya organisasi terhadap kine
+   5 L:Normal|Peneliti memulai pelaksanaan desain dengan menetapkan motivasi kerja dan budaya org || R:Normal|Peneliti memulai pelaksanaan desain dengan menetapkan motivasi kerja dan budaya org
+   6 L:Normal|Pelaksanaan survei perlu menjaga kesesuaian isi pernyataan dengan batas makna setia || R:Normal|Pelaksanaan survei perlu menjaga kesesuaian isi pernyataan dengan batas makna setia
+   7 L:Normal|Peneliti perlu mempertahankan konteks organisasi ketika memaknai hasil hubungan ant || R:Normal|Peneliti perlu mempertahankan konteks organisasi ketika memaknai hasil hubungan ant
+### 13 L=426 R=426 |L:BAB IVHasil Penelitian dan Pem |R:BAB IVHasil Penelitian dan Pem | beda=26
+   217 L:Normal| || R:Normal|-
+   218 L:Normal| || R:Normal|-
+   219 L:Normal| || R:Normal|-
+   220 L:Normal| || R:Normal|-
+   311 L:Normal| || R:Normal|-
+   312 L:Normal| || R:Normal|-
+### 14 L=12 R=12 |L:BAB VPenutup |R:BAB VPenutup | beda=0
+### 15 L=63 R=62 |L:DAFTAR PUSTAKA |R:DAFTAR PUSTAKA | beda=62
+   1 L:Normal|Afif, Muhammad Faris, &amp; Ferine, Kiki Farida (2024). The Role of Motivation in M || R:Normal|Agustin, Putri, Halim, Abd., &amp; Rambe, Bhakty Helvi (2026). Pengaruh lingkungan 
+   2 L:Normal|Agustin, Putri, Halim, Abd., &amp; Rambe, Bhakty Helvi (2026). Pengaruh lingkungan  || R:Normal|Ahyuni (2024). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegaw
+   3 L:Normal|Ahyuni (2024). Pengaruh Budaya Organisasi Dan Motivasi Kerja Terhadap Kinerja Pegaw || R:Normal|Alam, Andi Aminullah (2025). Pengaruh Budaya Organisasi dan Kepemimpinan Transforma
+   4 L:Normal|Alam, Andi Aminullah (2025). Pengaruh Budaya Organisasi dan Kepemimpinan Transforma || R:Normal|Alfariz, F., Rosidi, &amp; Muda, N. (2025). Pengaruh Lingkungan Kerja Dan Budaya Or
+   5 L:Normal|Alfariz, Firdaus, Rosidi, &amp; Muda, Navi (2025). Pengaruh Lingkungan Kerja Dan Bu || R:Normal|Arikunto, Suharsimi (2019). Prosedur Penelitian: Suatu Pendekatan Praktik. Pt. Rine
+   6 L:Normal|Arikunto, Suharsimi (2019). Prosedur Penelitian: Suatu Pendekatan Praktik. Pt. Rine || R:Normal|Armstrong, Michael (2017). Armstrong's Handbook of Human Resource Management Practi
+### 16 L=263 R=268 |L:LAMPIRAN |R:LAMPIRAN | beda=31
+   225 L:ListParagraph|Saya mencurahkan usaha dengan sungguh-sungguh untuk menyelesaikan pekerjaan. || R:ListParagraph|1. Saya mencurahkan usaha dengan sungguh-sungguh untuk menyelesaikan pekerja
+   226 L:ListParagraph|Saya memiliki energi yang cukup untuk menjalankan tugas selama jam kerja. || R:ListParagraph|2. Saya memiliki energi yang cukup untuk menjalankan tugas selama jam kerja.
+   228 L:ListParagraph|Saya mengarahkan usaha kerja sesuai dengan sasaran yang telah ditetapkan. || R:ListParagraph|1. Saya mengarahkan usaha kerja sesuai dengan sasaran yang telah ditetapkan.
+   229 L:ListParagraph|Saya memprioritaskan tugas dan tanggung jawab pekerjaan dalam kegiatan sehar || R:ListParagraph|2. Saya memprioritaskan tugas dan tanggung jawab pekerjaan dalam kegiatan se
+   231 L:ListParagraph|Saya tetap berusaha menyelesaikan pekerjaan ketika menghadapi kesulitan. || R:ListParagraph|1. Saya tetap berusaha menyelesaikan pekerjaan ketika menghadapi kesulitan.
+   232 L:ListParagraph|Saya konsisten menuntaskan tugas yang menjadi tanggung jawab saya. || R:ListParagraph|2. Saya konsisten menuntaskan tugas yang menjadi tanggung jawab saya.
