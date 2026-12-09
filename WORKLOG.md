@@ -1903,7 +1903,7 @@ Banner berada **di ATAS lembar A4** (setelah bilah aksi "Tambah Sub-bab"), bukan
 
 **Skrip baru:** `_cari-chrome-live.mjs`, `_cari-chrome-live2.mjs`, `_cari-chrome-live3.mjs`, `_cari-banner-full.mjs`, `_cek-banner-rep.mjs`, `_cek-emoji-banner.mjs`.
 
-**Catatan:** CTA per-bab `Datanya salah…` & tombol `Lab Revisi Skripsi` di live adalah chrome sesi AI (bukan naskah) dan **tidak** ditambahkan ke StudioEditor fungsional; untuk halaman target 09dbb143 semuanya tampil apa adanya via rekaman (StudioLive) sehingga sudah identik.
+**CTA akhir naskah (baru):** blok `Datanya salah atau hasilnya kurang tepat? Bab ini bisa ditulis ulang dari awal.` + tombol `Generate Ulang Bab Ini` (→ `generateBab()` dengan konfirmasi; `generateBabAction` menulis ulang semua sub non-`diterima`, memotong kredit) + `Tambah Sub-bab` (→ `tambah()`) ditambahkan **di akhir seluruh bab, sebelum Daftar Pustaka**, persis teks & posisi live (muncul 1×). Tombol `Lab Revisi Skripsi` tidak ditambahkan (tak ada padanan aksi di replika).
 
 ## 10. Kendala harian (Windows)
 - `timeout /t` gagal → pakai `powershell Start-Sleep`.

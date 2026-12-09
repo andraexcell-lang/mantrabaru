@@ -659,6 +659,24 @@ export default function StudioEditor({ proyek, aiAktif = false, aiAlasan = '' })
               </div>
             ))}
 
+            {/* CTA akhir naskah — persis live */}
+            <div className="mt-10 flex flex-col items-center gap-2 border-t border-line pt-6 text-center font-sans">
+              <p className="text-xs text-muted-fg">Datanya salah atau hasilnya kurang tepat? Bab ini bisa ditulis ulang dari awal.</p>
+              <button
+                type="button"
+                onClick={() => { if (window.confirm(`Tulis ulang seluruh sub-bab Bab ${bab.nomor} dari awal?`)) generateBab(); }}
+                disabled={muat === 'gantibab'}
+                className="btn-ghost btn-sm"
+              >
+                <Ikon nama="sparkles" className="size-4" /> Generate Ulang Bab Ini
+              </button>
+              <div className="mt-2 flex flex-wrap justify-center gap-2">
+                <button type="button" onClick={tambah} className="btn-ghost btn-sm">
+                  <Ikon nama="sparkles" className="size-4" /> Tambah Sub-bab
+                </button>
+              </div>
+            </div>
+
             {/* Daftar Pustaka */}
             {(proyek.referensi || []).length > 0 && (
               <section className="mb-10">
